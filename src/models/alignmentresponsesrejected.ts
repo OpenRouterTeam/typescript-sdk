@@ -53,6 +53,10 @@ import {
   OutputItemReasoning$inboundSchema,
 } from "./outputitemreasoning.js";
 import {
+  OutputItemToolSearchCall,
+  OutputItemToolSearchCall$inboundSchema,
+} from "./outputitemtoolsearchcall.js";
+import {
   OutputItemWebSearchCall,
   OutputItemWebSearchCall$inboundSchema,
 } from "./outputitemwebsearchcall.js";
@@ -71,6 +75,7 @@ export type AlignmentResponsesRejected =
   | OutputItemMcpListTools
   | OutputMessage
   | OutputItemReasoning
+  | OutputItemToolSearchCall
   | OutputItemWebSearchCall
   | discriminatedUnionTypes.Unknown<"type">;
 
@@ -91,6 +96,7 @@ export const AlignmentResponsesRejected$inboundSchema: z.ZodType<
   mcp_list_tools: OutputItemMcpListTools$inboundSchema,
   message: OutputMessage$inboundSchema,
   reasoning: OutputItemReasoning$inboundSchema,
+  tool_search_call: OutputItemToolSearchCall$inboundSchema,
   web_search_call: OutputItemWebSearchCall$inboundSchema,
 });
 

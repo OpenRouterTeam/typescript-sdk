@@ -1,0 +1,27 @@
+---
+title: "OutputItemToolSearchCall"
+---
+
+A native client-executed tool_search_call item returned by OpenAI Responses
+
+## Example Usage
+
+```typescript
+import { OutputItemToolSearchCall } from "@openrouter/sdk/models";
+
+let value: OutputItemToolSearchCall = {
+  callId: "call_search_1",
+  type: "tool_search_call",
+};
+```
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `arguments`                                                                                | *any*                                                                                      | ➖                                                                         | N/A                                                                                        |
+| `callId`                                                                                   | *string*                                                                                   | ✔️                                                                         | N/A                                                                                        |
+| `execution`                                                                                | [models.OutputItemToolSearchCallExecution](../models/outputitemtoolsearchcallexecution.mdx) | ➖                                                                         | N/A                                                                                        |
+| `id`                                                                                       | *string*                                                                                   | ➖                                                                         | N/A                                                                                        |
+| `status`                                                                                   | [models.OutputItemToolSearchCallStatus](../models/outputitemtoolsearchcallstatus.mdx)       | ➖                                                                         | N/A                                                                                        |
+| `type`                                                                                     | *"tool_search_call"*                                                                       | ✔️                                                                         | N/A                                                                                        |

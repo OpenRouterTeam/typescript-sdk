@@ -687,6 +687,7 @@ export * from "./outputitemmcpcall.js";
 export * from "./outputitemmcplisttools.js";
 export * from "./outputitemreasoning.js";
 export * from "./outputitems.js";
+export * from "./outputitemtoolsearchcall.js";
 export * from "./outputitemwebsearchcall.js";
 export * from "./outputmemoryservertoolitem.js";
 export * from "./outputmessage.js";

@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 51a732e7a6355f3ab7e8ebeffed131aa
+  docChecksum: fb1a2e8569dab3c5f4ece3d76d8ae26f
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.144
-  configChecksum: 6e2dd99b4435d2413d26fcffe69cf1c8
+  releaseVersion: 1.5.145
+  configChecksum: bc80aa4d619db1ac7bd51a8e79a318bb
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -10581,6 +10581,9 @@ trackedFiles:
   docs/models/outputitems.mdx:
     id: 7e0bdbedd384
     pristine_git_object: e55439d8a916c9290d24ae13cd44f2724551b3ae
+  docs/models/outputitemtoolsearchcall.mdx: {}
+  docs/models/outputitemtoolsearchcallexecution.mdx: {}
+  docs/models/outputitemtoolsearchcallstatus.mdx: {}
   docs/models/outputitemwebsearchcall.mdx:
     id: 1bfad1f58da7
     pristine_git_object: 8e2f76a287e6ab1a2e3a6bfeb992174b686a6cab
@@ -17465,6 +17468,7 @@ trackedFiles:
   src/models/outputitems.ts:
     id: 0d7161b3403e
     pristine_git_object: e3e7cfe9ab62ca7d9c3e5579a41109e6df3956f8
+  src/models/outputitemtoolsearchcall.ts: {}
   src/models/outputitemwebsearchcall.ts:
     id: 759b367102df
     pristine_git_object: 1dc6805401f35bfaa80261cf223312fbd5735800
@@ -23676,3 +23680,10 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult).error.metadata.alignment.rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
+  * `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult).error.metadata.alignment.rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
+  * `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult).error.metadata.alignment.rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
+  * `openrouter.responses.send()`:  `response` **Changed**
+  * `openrouter.beta.responses.send()`:  `response` **Changed**
