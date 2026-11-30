@@ -30,6 +30,7 @@ export const Endpoint = {
   RootV1Messages: "/v1/messages",
   RootV1Embeddings: "/v1/embeddings",
   RootV1AudioSpeech: "/v1/audio/speech",
+  RootV1ImagesGenerations: "/v1/images/generations",
 } as const;
 export type Endpoint = OpenEnum<typeof Endpoint>;
 

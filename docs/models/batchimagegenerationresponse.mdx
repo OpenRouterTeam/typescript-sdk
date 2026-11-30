@@ -1,0 +1,26 @@
+---
+title: "BatchImageGenerationResponse"
+---
+
+Image generation result of a batch request: image links and when they expire
+
+## Example Usage
+
+```typescript
+import { BatchImageGenerationResponse } from "@openrouter/sdk/models";
+
+let value: BatchImageGenerationResponse = {
+  created: 1748372400,
+  data: [],
+  expiresAt: 1748458800,
+};
+```
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           | Example                                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `created`                                                                                             | *number*                                                                                              | ✔️                                                                                    | Unix timestamp (seconds) when the image was generated                                                 | 1748372400                                                                                            |
+| `data`                                                                                                | [models.BatchImageGenerationImage](../models/batchimagegenerationimage.mdx)[]                          | ✔️                                                                                    | N/A                                                                                                   |                                                                                                       |
+| `expiresAt`                                                                                           | *number*                                                                                              | ✔️                                                                                    | Unix timestamp (seconds) when the image URLs in `data` stop working. Download the images before then. | 1748458800                                                                                            |
+| `usage`                                                                                               | [models.ImageGenerationUsage](../models/imagegenerationusage.mdx)                                      | ➖                                                                                    | Token and cost usage for the image generation request, when available                                 | \{<br/>"completion_tokens": 4175,<br/>"cost": 0.04,<br/>"prompt_tokens": 0,<br/>"total_tokens": 4175<br/>} |
