@@ -21,6 +21,10 @@ export type SpeechOutputModalityType = ClosedEnum<
 >;
 
 export type SpeechOutputModality = {
+  /**
+   * BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.
+   */
+  languages?: Array<string> | undefined;
   supportedParameters: SpeechSupportedParameters;
   type: SpeechOutputModalityType;
 };
@@ -35,6 +39,7 @@ export const SpeechOutputModality$inboundSchema: z.ZodType<
   SpeechOutputModality,
   unknown
 > = z.object({
+  languages: z.array(z.string()).optional(),
   supported_parameters: SpeechSupportedParameters$inboundSchema,
   type: SpeechOutputModalityType$inboundSchema,
 }).transform((v) => {
