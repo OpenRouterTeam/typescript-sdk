@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: fb1a2e8569dab3c5f4ece3d76d8ae26f
+  docChecksum: 7d2dbbb5ccef2f12573293e9c0bc49e8
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.145
-  configChecksum: bc80aa4d619db1ac7bd51a8e79a318bb
+  releaseVersion: 1.5.146
+  configChecksum: 11152d786472cfba413d485e35ca895b
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -23682,8 +23682,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult).error.metadata.alignment.rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
-  * `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult).error.metadata.alignment.rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
-  * `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult).error.metadata.alignment.rejected.union(Array<AlignmentResponsesRejected>)[].union(tool_search_call)` **Added**
-  * `openrouter.responses.send()`:  `response` **Changed**
-  * `openrouter.beta.responses.send()`:  `response` **Changed**
+  * `openrouter.tts.listModels()`:  `response.data[].endpoints[].outputModalities[].languages` **Added**
+  * `openrouter.tts.getModel()`:  `response.endpoints[].outputModalities[].languages` **Added**
