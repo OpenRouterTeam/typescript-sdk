@@ -73,7 +73,7 @@ export type PublicPricing = {
    */
   prompt: string;
   /**
-   * Price in USD per request
+   * Price in USD per request. For rerank models, price in USD per search unit: one query over up to 100 documents, so a call with more documents costs a multiple of this rate
    */
   request?: string | undefined;
   /**

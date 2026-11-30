@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: f3f45eafd91a2c8621a37f6bc5321858
+  docChecksum: 90771b2f888322faa1e54c09cf3742dd
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.148
-  configChecksum: 5e96a5ea163aea178572404349c4ebaf
+  releaseVersion: 1.5.149
+  configChecksum: b8b7c27b3a82de0917484b8ee11208d0
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -23684,4 +23684,3 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.endpoint.enum(/v1/images/generations)` **Added**\n  *  `response.results[].response.body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n"
