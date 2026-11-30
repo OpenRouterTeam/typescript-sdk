@@ -166,6 +166,8 @@ export * from "./batchdeletedobject.js";
 export * from "./batchdeletionoutcome.js";
 export * from "./batchdeletiontargets.js";
 export * from "./batcherrorresponse.js";
+export * from "./batchimagegenerationimage.js";
+export * from "./batchimagegenerationresponse.js";
 export * from "./batchinputreference.js";
 export * from "./batchlistitem.js";
 export * from "./batchlistresponse.js";

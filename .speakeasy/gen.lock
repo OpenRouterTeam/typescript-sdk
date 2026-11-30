@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 4378bacda2cea0750b67be5b65854e65
+  docChecksum: f3f45eafd91a2c8621a37f6bc5321858
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.147
-  configChecksum: 82afdf4fb0944c0569c8a85b7eb951c8
+  releaseVersion: 1.5.148
+  configChecksum: 5e96a5ea163aea178572404349c4ebaf
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1624,6 +1624,8 @@ trackedFiles:
   docs/models/batcherrorresponseerror.mdx:
     id: 2a1312a38f2a
     pristine_git_object: 52a0d7ef7034b3b4b077b4d91aaf33af18a53117
+  docs/models/batchimagegenerationimage.mdx: {}
+  docs/models/batchimagegenerationresponse.mdx: {}
   docs/models/batchinputreference.mdx:
     id: c3be424a4ad9
     pristine_git_object: 0ce10f670d222d4a86549348cb037ae194f092b7
@@ -15326,6 +15328,8 @@ trackedFiles:
   src/models/batcherrorresponse.ts:
     id: 61c415402d74
     pristine_git_object: 1b8bf7795089ff1d8333b03619792739db4bbce5
+  src/models/batchimagegenerationimage.ts: {}
+  src/models/batchimagegenerationresponse.ts: {}
   src/models/batchinputreference.ts:
     id: 28a8897d1937
     pristine_git_object: 83aa57a3d9ff9920d83b261fde37bed3e95ab6ea
@@ -23680,3 +23684,4 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.endpoint.enum(/v1/images/generations)` **Added**\n  *  `response.results[].response.body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(BatchImageGenerationResponse)` **Added** (Breaking ⚠️)\n"

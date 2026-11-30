@@ -56,6 +56,10 @@ import {
   ArmorSafeguardResult$inboundSchema,
 } from "./armorsafeguardresult.js";
 import {
+  BatchImageGenerationResponse,
+  BatchImageGenerationResponse$inboundSchema,
+} from "./batchimagegenerationresponse.js";
+import {
   ChatAnnotation,
   ChatAnnotation$inboundSchema,
 } from "./chatannotation.js";
@@ -574,7 +578,8 @@ export type Body =
   | BodyMessage
   | BodyChatCompletion
   | BodyAudioSpeech
-  | BodyList;
+  | BodyList
+  | BatchImageGenerationResponse;
 
 export type BatchResultResponse = {
   body:
@@ -582,7 +587,8 @@ export type BatchResultResponse = {
     | BodyMessage
     | BodyChatCompletion
     | BodyAudioSpeech
-    | BodyList;
+    | BodyList
+    | BatchImageGenerationResponse;
   requestId: string | null;
   statusCode: number;
 };
@@ -1494,6 +1500,7 @@ export const Body$inboundSchema: z.ZodType<Body, unknown> = z.union([
   z.lazy(() => BodyChatCompletion$inboundSchema),
   z.lazy(() => BodyAudioSpeech$inboundSchema),
   z.lazy(() => BodyList$inboundSchema),
+  BatchImageGenerationResponse$inboundSchema,
 ]);
 
 export function bodyFromJSON(
@@ -1517,6 +1524,7 @@ export const BatchResultResponse$inboundSchema: z.ZodType<
     z.lazy(() => BodyChatCompletion$inboundSchema),
     z.lazy(() => BodyAudioSpeech$inboundSchema),
     z.lazy(() => BodyList$inboundSchema),
+    BatchImageGenerationResponse$inboundSchema,
   ]),
   request_id: z.nullable(z.string()),
   status_code: z.int(),
