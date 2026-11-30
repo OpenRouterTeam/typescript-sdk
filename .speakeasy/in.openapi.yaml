@@ -34728,6 +34728,15 @@ components:
               - 'coral'
         type: 'speech'
       properties:
+        languages:
+          description: 'BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.'
+          example:
+            - 'en'
+            - 'fr'
+            - 'hi'
+          items:
+            type: 'string'
+          type: 'array'
         supported_parameters:
           $ref: '#/components/schemas/SpeechSupportedParameters'
         type:
