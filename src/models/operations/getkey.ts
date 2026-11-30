@@ -61,7 +61,7 @@ export type GetKeyRequest = {
  */
 export type GetKeyData = {
   /**
-   * Total external BYOK usage (in USD) for the API key
+   * Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
    */
   byokUsage: number;
   /**
@@ -69,7 +69,7 @@ export type GetKeyData = {
    */
   byokUsageDaily: number;
   /**
-   * External BYOK usage (in USD) for current UTC month
+   * External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
    */
   byokUsageMonthly: number;
   /**
@@ -101,7 +101,7 @@ export type GetKeyData = {
    */
   hash: string;
   /**
-   * Whether to include external BYOK usage in the credit limit
+   * Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
    */
   includeByokInLimit: boolean;
   /**
@@ -117,7 +117,7 @@ export type GetKeyData = {
    */
   limit: number | null;
   /**
-   * Remaining spending limit in USD
+   * Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
    */
   limitRemaining: number | null;
   /**
@@ -133,19 +133,19 @@ export type GetKeyData = {
    */
   updatedAt: string | null;
   /**
-   * Total OpenRouter credit usage (in USD) for the API key
+   * Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
    */
   usage: number;
   /**
-   * OpenRouter credit usage (in USD) for the current UTC day
+   * OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
    */
   usageDaily: number;
   /**
-   * OpenRouter credit usage (in USD) for the current UTC month
+   * OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
    */
   usageMonthly: number;
   /**
-   * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+   * OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
    */
   usageWeekly: number;
   /**
