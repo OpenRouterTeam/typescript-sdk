@@ -30202,7 +30202,7 @@ components:
           description: 'Price in USD per token for prompt (input) processing'
           type: 'string'
         request:
-          description: 'Price in USD per request'
+          description: 'Price in USD per request. For rerank models, price in USD per search unit: one query over up to 100 documents, so a call with more documents costs a multiple of this rate'
           type: 'string'
         web_search:
           description: 'Price in USD per web search'
@@ -32228,7 +32228,7 @@ components:
           description: 'Price in USD per token for prompt (input) processing'
           type: 'string'
         request:
-          description: 'Price in USD per request'
+          description: 'Price in USD per request. For rerank models, price in USD per search unit: one query over up to 100 documents, so a call with more documents costs a multiple of this rate'
           type: 'string'
         web_search:
           description: 'Price in USD per web search'
