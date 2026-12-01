@@ -26,6 +26,11 @@ let value: ImageModelsListResponse = {
       id: "bytedance-seed/seedream-4.5",
       name: "Seedream 4.5",
       supportedParameters: {
+        "input_references": {
+          max: 14,
+          min: 0,
+          type: "range",
+        },
         "resolution": {
           type: "enum",
           values: [
@@ -33,6 +38,9 @@ let value: ImageModelsListResponse = {
             "2K",
             "4K",
           ],
+        },
+        "seed": {
+          type: "boolean",
         },
       },
       supportsStreaming: false,

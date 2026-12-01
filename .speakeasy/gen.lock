@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: c8c9325457878bc563ff73b16ab589a3
+  docChecksum: eef84168aea23ba34ae501d7b1c1872d
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.152
-  configChecksum: 2b79e2cec0d3b18c338e09072edf9eeb
+  releaseVersion: 1.5.153
+  configChecksum: b5251b781dd860cbe96291de3fa9eb44
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3867,6 +3867,7 @@ trackedFiles:
   docs/models/decisionsusageinputtokensdetails.mdx:
     id: 0deaf195cabb
     pristine_git_object: 19160e5ebcccaf8cb51920feac763e6f0a0473b1
+  docs/models/default.mdx: {}
   docs/models/defaulteffort.md:
     id: 1b40c6f49171
     last_write_checksum: sha1:2bbc2d01da4f08c8b704e0fe37364dbe2e3a4078
@@ -3951,6 +3952,7 @@ trackedFiles:
   docs/models/deleteworkspaceresponse.mdx:
     id: 2923e2bbb1df
     pristine_git_object: b2e3d68124df39d9a56526f81dfe75b34de4d741
+  docs/models/detaillevels.mdx: {}
   docs/models/easyinputmessage.md:
     id: 7c507bc95e89
     last_write_checksum: sha1:185990dbdfc02f48f4cf08b5ea5e6bef6754497a
@@ -5538,6 +5540,7 @@ trackedFiles:
   docs/models/imagepricingentry.mdx:
     id: cc9724253f1c
     pristine_git_object: 8e889937d032006ad8f30e2264095b4e7d174a21
+  docs/models/imagepricingentryunit.mdx: {}
   docs/models/imagestreamingresponse.md:
     id: ff4855989854
     last_write_checksum: sha1:08aaf582f11c37559c8650f96003f3b414cd9989
@@ -6251,6 +6254,21 @@ trackedFiles:
   docs/models/match.mdx:
     id: 8299faf7c057
     pristine_git_object: 1d6cfe5ba3fd799ab15d48d8a2e011480884e5af
+  docs/models/maxcontentsizebytes1.mdx: {}
+  docs/models/maxcontentsizebytes2.mdx: {}
+  docs/models/maxcontentsizebytes3.mdx: {}
+  docs/models/maxcontentsizebytes4.mdx: {}
+  docs/models/maxcontentsizebytesunit1.mdx: {}
+  docs/models/maxcontentsizebytesunit2.mdx: {}
+  docs/models/maxcontentsizebytesunit3.mdx: {}
+  docs/models/maxcontentsizebytesunit4.mdx: {}
+  docs/models/maxcontextlength.mdx: {}
+  docs/models/maxcontextlengthunit.mdx: {}
+  docs/models/maxdurationseconds1.mdx: {}
+  docs/models/maxdurationseconds2.mdx: {}
+  docs/models/maxdurationsecondsunit1.mdx: {}
+  docs/models/maxdurationsecondsunit2.mdx: {}
+  docs/models/maxlength.mdx: {}
   docs/models/maxprice.md:
     id: 7c7c9e7845a0
     last_write_checksum: sha1:41f27034d453b56df8d89e75f43e0585320f7aa7
@@ -6259,6 +6277,8 @@ trackedFiles:
   docs/models/maxprice.mdx:
     id: 3eec5c664217
     pristine_git_object: 97f834634ef9a48c3e87983937473371a5796224
+  docs/models/maxpromptlength.mdx: {}
+  docs/models/maxpromptlengthunit.mdx: {}
   docs/models/mcpapprovalrequestitem.md:
     id: 2c88c9f4d7dc
     last_write_checksum: sha1:8f4b006482550cf40216991898ef3aee19f1183e
@@ -6828,6 +6848,24 @@ trackedFiles:
   docs/models/modelgroup.mdx:
     id: b539fb514518
     pristine_git_object: 52a1d320a3b8ac23d826ddba63b9207f470f2bcb
+  docs/models/modelinputmodalityv2.mdx: {}
+  docs/models/modelinputmodalityv2audio.mdx: {}
+  docs/models/modelinputmodalityv2file.mdx: {}
+  docs/models/modelinputmodalityv2formats1.mdx: {}
+  docs/models/modelinputmodalityv2formats2.mdx: {}
+  docs/models/modelinputmodalityv2formats3.mdx: {}
+  docs/models/modelinputmodalityv2formats4.mdx: {}
+  docs/models/modelinputmodalityv2image.mdx: {}
+  docs/models/modelinputmodalityv2references1.mdx: {}
+  docs/models/modelinputmodalityv2references2.mdx: {}
+  docs/models/modelinputmodalityv2role.mdx: {}
+  docs/models/modelinputmodalityv2supportedinputs1.mdx: {}
+  docs/models/modelinputmodalityv2supportedinputs2.mdx: {}
+  docs/models/modelinputmodalityv2supportedinputs3.mdx: {}
+  docs/models/modelinputmodalityv2supportedinputs4.mdx: {}
+  docs/models/modelinputmodalityv2supportedinputs5.mdx: {}
+  docs/models/modelinputmodalityv2text.mdx: {}
+  docs/models/modelinputmodalityv2video.mdx: {}
   docs/models/modellinks.md:
     id: c1a81919d772
     last_write_checksum: sha1:8e3c5086cc05069ab69d345756c9252083d8df94
@@ -6836,6 +6874,17 @@ trackedFiles:
   docs/models/modellinks.mdx:
     id: 0c8b109e68a0
     pristine_git_object: 85faf75e7fb225f4ed08d76c8301b2b9df7fd20a
+  docs/models/modeloutputmodalityv2.mdx: {}
+  docs/models/modeloutputmodalityv2audio.mdx: {}
+  docs/models/modeloutputmodalityv2decisions.mdx: {}
+  docs/models/modeloutputmodalityv2embeddings.mdx: {}
+  docs/models/modeloutputmodalityv2image.mdx: {}
+  docs/models/modeloutputmodalityv2rerank.mdx: {}
+  docs/models/modeloutputmodalityv2speech.mdx: {}
+  docs/models/modeloutputmodalityv2text.mdx: {}
+  docs/models/modeloutputmodalityv2transcription.mdx: {}
+  docs/models/modeloutputmodalityv2unit.mdx: {}
+  docs/models/modeloutputmodalityv2video.mdx: {}
   docs/models/modelreasoning.md:
     id: "832494311749"
     last_write_checksum: sha1:c5baf538f79a73b4b428283e6bab20c998411241
@@ -11065,6 +11114,10 @@ trackedFiles:
   docs/models/parameter.mdx:
     id: 1d5fef196137
     pristine_git_object: 1ce050ee80ac4cccddc384f0f27ecc18520ad305
+  docs/models/parameterdescriptor.mdx: {}
+  docs/models/parameterdescriptortype.mdx: {}
+  docs/models/parameterdescriptorunit.mdx: {}
+  docs/models/parameterdescriptorvalue.mdx: {}
   docs/models/parameters1.mdx:
     id: 3eb78bb2abdc
     pristine_git_object: 624d8cdc20c8a7724509d733491d5325f5e2167c
@@ -11734,7 +11787,7 @@ trackedFiles:
   docs/models/reasoningtextcontenttype.mdx:
     id: 450315b2c045
     pristine_git_object: ff3e1c81a8982cbed6b1fabe651920ed3097ec55
-  docs/models/references.mdx: {}
+  docs/models/referencesenum.mdx: {}
   docs/models/refusal.mdx:
     id: 61ec67c5c83f
     pristine_git_object: b6ec06116e68118816047485c9549edfc2348810
@@ -12343,6 +12396,10 @@ trackedFiles:
     last_write_checksum: sha1:52d603a8d646f5101c78d0b54787593eac5f0e11
     pristine_git_object: 2d8287fd5b24a5c3079141547bbdaa421b3f28fd
     deleted: true
+  docs/models/sources1.mdx: {}
+  docs/models/sources2.mdx: {}
+  docs/models/sources3.mdx: {}
+  docs/models/sources4.mdx: {}
   docs/models/sourceurl.md:
     id: d1991075045c
     last_write_checksum: sha1:23010c0d3928a963f8e240d593d777529b2ac5d5
@@ -12356,6 +12413,8 @@ trackedFiles:
   docs/models/speechinputmodality.mdx: {}
   docs/models/speechinputmodalityaudio.mdx: {}
   docs/models/speechinputmodalityimage.mdx: {}
+  docs/models/speechinputmodalitysupportedinputs1.mdx: {}
+  docs/models/speechinputmodalitysupportedinputs2.mdx: {}
   docs/models/speechinputmodalitytext.mdx: {}
   docs/models/speechinputreference.mdx:
     id: 185904811fc6
@@ -12744,8 +12803,12 @@ trackedFiles:
   docs/models/supportedframeimage.mdx:
     id: 8cd3d284373c
     pristine_git_object: e0369168b0abfea971ae8119bec1de1245202299
-  docs/models/supportedinputs1.mdx: {}
-  docs/models/supportedinputs2.mdx: {}
+  docs/models/supportedinputstype1.mdx: {}
+  docs/models/supportedinputstype2.mdx: {}
+  docs/models/supportedinputstype3.mdx: {}
+  docs/models/supportedinputstype4.mdx: {}
+  docs/models/supportedinputstypeinteger1.mdx: {}
+  docs/models/supportedinputstypeinteger2.mdx: {}
   docs/models/supportedresolution.md:
     id: cb5130f8b15d
     last_write_checksum: sha1:8378d85b04f6e0f7b0371dab83be60df120c8ff9
@@ -13430,9 +13493,8 @@ trackedFiles:
     last_write_checksum: sha1:ec2501b320ef7c861791a95024fe1cef4166dae0
     pristine_git_object: 98c806d6dd29f049f4be5b1ad1dc14d9a338aeb4
     deleted: true
-  docs/models/unit.mdx:
-    id: de2fcd94fb33
-    pristine_git_object: 2110ba1accc7085734993648ef76df2b7e8bf879
+  docs/models/unitinteger1.mdx: {}
+  docs/models/unitinteger2.mdx: {}
   docs/models/unknown.mdx:
     id: 1c22221de7b7
     pristine_git_object: e44d15070fba1b89d7543fec95a07bd2fc607594
@@ -13632,6 +13694,16 @@ trackedFiles:
     last_write_checksum: sha1:6a308cb36ac4093c71db9b30b0dacb56e9a69d45
     pristine_git_object: bc3d57a239e953ecbf8db811e906c50c38d7fd60
     deleted: true
+  docs/models/valueenum1.mdx: {}
+  docs/models/valueenum10.mdx: {}
+  docs/models/valueenum2.mdx: {}
+  docs/models/valueenum3.mdx: {}
+  docs/models/valueenum4.mdx: {}
+  docs/models/valueenum5.mdx: {}
+  docs/models/valueenum6.mdx: {}
+  docs/models/valueenum7.mdx: {}
+  docs/models/valueenum8.mdx: {}
+  docs/models/valueenum9.mdx: {}
   docs/models/valuetype.mdx:
     id: ffb080f756a4
     pristine_git_object: 09557ff706cae5cb5c834a7996bab7822cc86127
@@ -16641,9 +16713,11 @@ trackedFiles:
   src/models/modelgroup.ts:
     id: b65482ec4223
     pristine_git_object: c34631d385472d015d0f285112fc489d8abf62e2
+  src/models/modelinputmodalityv2.ts: {}
   src/models/modellinks.ts:
     id: 965b10bc40c4
     pristine_git_object: dd5fb55709969dd04f6f1f562bf3057b680c95fd
+  src/models/modeloutputmodalityv2.ts: {}
   src/models/modelreasoning.ts:
     id: c7312e55417d
     pristine_git_object: 51568c0209fd84f3546c2a8c4ed19b61a8611c2a
@@ -17530,6 +17604,7 @@ trackedFiles:
   src/models/parameter.ts:
     id: 066287ded212
     pristine_git_object: 3c2d97ede748b25d69f9161361dfb7a5181fa81f
+  src/models/parameterdescriptor.ts: {}
   src/models/paretorouterplugin.ts:
     id: 4e557119b1dd
     pristine_git_object: bb27e50e332ef3b11902401dc6bebb7eb853e6a7
@@ -19246,7 +19321,7 @@ examples:
           limit: 50
       responses:
         "200":
-          application/json: {"data": [{"email": "jane.doe@example.com", "first_name": "Jane", "id": "user_2dHFtVWx2n56w6HkM0000000000", "last_name": "Doe", "role": "org:member"}], "total_count": 25}
+          application/json: {"data": [{"email": "jane.doe@example.com", "external_id": "scim_usr_3J9P6a5UiLQcpRMGx4bdOVrKceF", "first_name": "Jane", "id": "user_2dHFtVWx2n56w6HkM0000000000", "last_name": "Doe", "role": "org:member"}], "total_count": 25}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -20309,7 +20384,7 @@ examples:
     speakeasy-default-list-image-models:
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "output_modalities": ["image"]}, "created": 1692901234, "description": "A text-to-image model.", "endpoints": "/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints", "id": "bytedance-seed/seedream-4.5", "name": "Seedream 4.5", "supported_parameters": {"resolution": {"type": "enum", "values": ["1K", "2K", "4K"]}}, "supports_streaming": false}]}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "output_modalities": ["image"]}, "created": 1692901234, "description": "A text-to-image model.", "endpoints": "/api/v1/images/models/bytedance-seed/seedream-4.5/endpoints", "id": "bytedance-seed/seedream-4.5", "name": "Seedream 4.5", "supported_parameters": {"input_references": {"max": 14, "min": 0, "type": "range"}, "resolution": {"type": "enum", "values": ["1K", "2K", "4K"]}, "seed": {"type": "boolean"}}, "supports_streaming": false}]}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
   listImageModelEndpoints:
@@ -20320,7 +20395,7 @@ examples:
           slug: "seedream-4.5"
       responses:
         "200":
-          application/json: {"endpoints": [{"allowed_passthrough_parameters": [], "pricing": [{"billable": "output_image", "cost_usd": 0.05, "unit": "image"}], "provider_name": "Bytedance", "provider_slug": "bytedance", "provider_tag": "bytedance", "supported_parameters": {"resolution": {"type": "enum", "values": ["1K", "2K", "4K"]}}, "supports_streaming": false}], "id": "bytedance-seed/seedream-4.5"}
+          application/json: {"endpoints": [{"allowed_passthrough_parameters": [], "pricing": [{"billable": "output_image", "cost_usd": 0.05, "unit": "image"}], "provider_name": "Bytedance", "provider_slug": "bytedance", "provider_tag": "bytedance", "supported_parameters": {"input_references": {"max": 14, "min": 0, "type": "range"}, "resolution": {"type": "enum", "values": ["1K", "2K", "4K"]}, "seed": {"type": "boolean"}}, "supports_streaming": false}], "id": "bytedance-seed/seedream-4.5"}
         "404":
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
@@ -23684,4 +23759,9 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(class (0)).choices[].message.reasoningDetails[].union(reasoning.summary).format.enum(bedrockAmazonResponsesV1)` **Added**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(class (0)).choices[].message.reasoningDetails[].union(reasoning.encrypted).format.enum(bedrockAmazonResponsesV1)` **Added**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(class (0)).choices[].message.reasoningDetails[].union(reasoning.summary).format.enum(bedrockAmazonResponsesV1)` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.messages[].union(assistant).reasoningDetails[].union(reasoning.text).format.enum(bedrockAmazonResponsesV1)` **Added**\n  *  `response` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.messages[].union(assistant).reasoningDetails[].union(reasoning.summary).format.enum(bedrockAmazonResponsesV1)` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(ReasoningItem).format.enum(bedrockAmazonResponsesV1)` **Added**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(class (8)).format.enum(bedrockAmazonResponsesV1)` **Added**\n  *  `response` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(ReasoningItem).format.enum(bedrockAmazonResponsesV1)` **Added**\n  *  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.images.listModels()`:  `response.data[]` **Changed**
+  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[]` **Changed**
+  * `openrouter.organization.listMembers()`:  `response.data[].externalId` **Added**
+  * `openrouter.videoGeneration.listVideosModels()`:  `response.data[]` **Changed**

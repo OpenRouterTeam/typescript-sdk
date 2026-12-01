@@ -1,0 +1,23 @@
+---
+title: "ModelOutputModalityV2Audio"
+---
+
+## Example Usage
+
+```typescript
+import { ModelOutputModalityV2Audio } from "@openrouter/sdk/models";
+
+let value: ModelOutputModalityV2Audio = {
+  supportedParameters: {},
+  type: "audio",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `passthroughParameters`                                                        | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ➖                                                             | N/A                                                                            |
+| `streaming`                                                                    | *boolean*                                                                      | ➖                                                             | N/A                                                                            |
+| `supportedParameters`                                                          | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ✔️                                                             | N/A                                                                            |
+| `type`                                                                         | *"audio"*                                                                      | ✔️                                                             | N/A                                                                            |

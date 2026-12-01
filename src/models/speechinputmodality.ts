@@ -28,7 +28,7 @@ export const AudioEnum = {
  */
 export type AudioEnum = OpenEnum<typeof AudioEnum>;
 
-export type SupportedInputs2 = {
+export type SpeechInputModalitySupportedInputs2 = {
   /**
    * `required`: an image reference is accepted only together with an audio reference. `excluded`: only without one. Absent: either.
    */
@@ -37,14 +37,14 @@ export type SupportedInputs2 = {
 };
 
 export type SpeechInputModalityImage = {
-  supportedInputs: SupportedInputs2;
+  supportedInputs: SpeechInputModalitySupportedInputs2;
   type: "image";
 };
 
 /**
  * `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
  */
-export type SupportedInputs1 = {
+export type SpeechInputModalitySupportedInputs1 = {
   references: SpeechReferenceCount;
 };
 
@@ -52,7 +52,7 @@ export type SpeechInputModalityAudio = {
   /**
    * `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
    */
-  supportedInputs: SupportedInputs1;
+  supportedInputs: SpeechInputModalitySupportedInputs1;
   type: "audio";
 };
 
@@ -93,21 +93,22 @@ export const AudioEnum$inboundSchema: z.ZodType<AudioEnum, unknown> = openEnums
   .inboundSchema(AudioEnum);
 
 /** @internal */
-export const SupportedInputs2$inboundSchema: z.ZodType<
-  SupportedInputs2,
+export const SpeechInputModalitySupportedInputs2$inboundSchema: z.ZodType<
+  SpeechInputModalitySupportedInputs2,
   unknown
 > = z.object({
   audio: AudioEnum$inboundSchema.optional(),
   references: SpeechReferenceCount$inboundSchema,
 });
 
-export function supportedInputs2FromJSON(
+export function speechInputModalitySupportedInputs2FromJSON(
   jsonString: string,
-): SafeParseResult<SupportedInputs2, SDKValidationError> {
+): SafeParseResult<SpeechInputModalitySupportedInputs2, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => SupportedInputs2$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'SupportedInputs2' from JSON`,
+    (x) =>
+      SpeechInputModalitySupportedInputs2$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SpeechInputModalitySupportedInputs2' from JSON`,
   );
 }
 
@@ -116,7 +117,9 @@ export const SpeechInputModalityImage$inboundSchema: z.ZodType<
   SpeechInputModalityImage,
   unknown
 > = z.object({
-  supported_inputs: z.lazy(() => SupportedInputs2$inboundSchema),
+  supported_inputs: z.lazy(() =>
+    SpeechInputModalitySupportedInputs2$inboundSchema
+  ),
   type: z.literal("image"),
 }).transform((v) => {
   return remap$(v, {
@@ -135,20 +138,21 @@ export function speechInputModalityImageFromJSON(
 }
 
 /** @internal */
-export const SupportedInputs1$inboundSchema: z.ZodType<
-  SupportedInputs1,
+export const SpeechInputModalitySupportedInputs1$inboundSchema: z.ZodType<
+  SpeechInputModalitySupportedInputs1,
   unknown
 > = z.object({
   references: SpeechReferenceCount$inboundSchema,
 });
 
-export function supportedInputs1FromJSON(
+export function speechInputModalitySupportedInputs1FromJSON(
   jsonString: string,
-): SafeParseResult<SupportedInputs1, SDKValidationError> {
+): SafeParseResult<SpeechInputModalitySupportedInputs1, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => SupportedInputs1$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'SupportedInputs1' from JSON`,
+    (x) =>
+      SpeechInputModalitySupportedInputs1$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SpeechInputModalitySupportedInputs1' from JSON`,
   );
 }
 
@@ -157,7 +161,9 @@ export const SpeechInputModalityAudio$inboundSchema: z.ZodType<
   SpeechInputModalityAudio,
   unknown
 > = z.object({
-  supported_inputs: z.lazy(() => SupportedInputs1$inboundSchema),
+  supported_inputs: z.lazy(() =>
+    SpeechInputModalitySupportedInputs1$inboundSchema
+  ),
   type: z.literal("audio"),
 }).transform((v) => {
   return remap$(v, {

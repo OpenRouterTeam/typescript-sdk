@@ -15,6 +15,14 @@ import {
   ImageModelArchitecture,
   ImageModelArchitecture$inboundSchema,
 } from "./imagemodelarchitecture.js";
+import {
+  ModelInputModalityV2,
+  ModelInputModalityV2$inboundSchema,
+} from "./modelinputmodalityv2.js";
+import {
+  ModelOutputModalityV2,
+  ModelOutputModalityV2$inboundSchema,
+} from "./modeloutputmodalityv2.js";
 
 /**
  * A single image model in the discovery listing.
@@ -35,9 +43,17 @@ export type ImageModelListItem = {
    */
   id: string;
   /**
+   * Typed inputs the model accepts, following the Models API V2 document.
+   */
+  inputModalities?: Array<ModelInputModalityV2> | undefined;
+  /**
    * Display name
    */
   name: string;
+  /**
+   * Typed outputs with the request fields each accepts, following the Models API V2 document.
+   */
+  outputModalities?: Array<ModelOutputModalityV2> | undefined;
   /**
    * Union of supported parameters across every endpoint of this model. Coarse discovery aid; the definitive per-endpoint set is behind the endpoints URL.
    */
@@ -58,7 +74,9 @@ export const ImageModelListItem$inboundSchema: z.ZodType<
   description: z.string(),
   endpoints: z.string(),
   id: z.string(),
+  input_modalities: z.array(ModelInputModalityV2$inboundSchema).optional(),
   name: z.string(),
+  output_modalities: z.array(ModelOutputModalityV2$inboundSchema).optional(),
   supported_parameters: z.record(
     z.string(),
     CapabilityDescriptor$inboundSchema,
@@ -66,6 +84,8 @@ export const ImageModelListItem$inboundSchema: z.ZodType<
   supports_streaming: z.boolean(),
 }).transform((v) => {
   return remap$(v, {
+    "input_modalities": "inputModalities",
+    "output_modalities": "outputModalities",
     "supported_parameters": "supportedParameters",
     "supports_streaming": "supportsStreaming",
   });

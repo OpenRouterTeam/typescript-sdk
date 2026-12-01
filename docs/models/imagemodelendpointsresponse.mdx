@@ -24,6 +24,11 @@ let value: ImageModelEndpointsResponse = {
       providerSlug: "bytedance",
       providerTag: "bytedance",
       supportedParameters: {
+        "input_references": {
+          max: 14,
+          min: 0,
+          type: "range",
+        },
         "resolution": {
           type: "enum",
           values: [
@@ -31,6 +36,9 @@ let value: ImageModelEndpointsResponse = {
             "2K",
             "4K",
           ],
+        },
+        "seed": {
+          type: "boolean",
         },
       },
       supportsStreaming: false,

@@ -1,0 +1,27 @@
+---
+title: "ModelOutputModalityV2Video"
+---
+
+## Example Usage
+
+```typescript
+import { ModelOutputModalityV2Video } from "@openrouter/sdk/models";
+
+let value: ModelOutputModalityV2Video = {
+  supportedParameters: {
+    "key": {
+      type: "enum",
+    },
+  },
+  type: "video",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `passthroughParameters`                                                        | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ➖                                                             | N/A                                                                            |
+| `streaming`                                                                    | *boolean*                                                                      | ➖                                                             | N/A                                                                            |
+| `supportedParameters`                                                          | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ✔️                                                             | N/A                                                                            |
+| `type`                                                                         | *"video"*                                                                      | ✔️                                                             | N/A                                                                            |

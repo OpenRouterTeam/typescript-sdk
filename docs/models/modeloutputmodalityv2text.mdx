@@ -1,0 +1,28 @@
+---
+title: "ModelOutputModalityV2Text"
+---
+
+## Example Usage
+
+```typescript
+import { ModelOutputModalityV2Text } from "@openrouter/sdk/models";
+
+let value: ModelOutputModalityV2Text = {
+  supportedParameters: {
+    "key": {
+      type: "enum",
+    },
+  },
+  type: "text",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `maxLength`                                                                    | [models.MaxLength](../models/maxlength.mdx)                                     | ➖                                                             | N/A                                                                            |
+| `passthroughParameters`                                                        | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ➖                                                             | N/A                                                                            |
+| `streaming`                                                                    | *boolean*                                                                      | ➖                                                             | N/A                                                                            |
+| `supportedParameters`                                                          | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ✔️                                                             | N/A                                                                            |
+| `type`                                                                         | *"text"*                                                                       | ✔️                                                             | N/A                                                                            |

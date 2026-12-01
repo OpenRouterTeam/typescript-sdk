@@ -1,0 +1,28 @@
+---
+title: "ModelOutputModalityV2Decisions"
+---
+
+## Example Usage
+
+```typescript
+import { ModelOutputModalityV2Decisions } from "@openrouter/sdk/models";
+
+let value: ModelOutputModalityV2Decisions = {
+  supportedParameters: {
+    "key": {
+      type: "enum",
+    },
+  },
+  type: "decisions",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `maxChoiceOptions`                                                             | *number*                                                                       | ➖                                                             | N/A                                                                            |
+| `maxScoreLevels`                                                               | *number*                                                                       | ➖                                                             | N/A                                                                            |
+| `passthroughParameters`                                                        | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ➖                                                             | N/A                                                                            |
+| `supportedParameters`                                                          | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ✔️                                                             | N/A                                                                            |
+| `type`                                                                         | *"decisions"*                                                                  | ✔️                                                             | N/A                                                                            |

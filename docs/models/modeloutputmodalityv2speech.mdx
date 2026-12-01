@@ -1,0 +1,27 @@
+---
+title: "ModelOutputModalityV2Speech"
+---
+
+## Example Usage
+
+```typescript
+import { ModelOutputModalityV2Speech } from "@openrouter/sdk/models";
+
+let value: ModelOutputModalityV2Speech = {
+  supportedParameters: {
+    "key": {
+      type: "enum",
+    },
+  },
+  type: "speech",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `passthroughParameters`                                                        | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ➖                                                             | N/A                                                                            |
+| `streaming`                                                                    | *boolean*                                                                      | ➖                                                             | N/A                                                                            |
+| `supportedParameters`                                                          | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ✔️                                                             | N/A                                                                            |
+| `type`                                                                         | *"speech"*                                                                     | ✔️                                                             | N/A                                                                            |
