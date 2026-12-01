@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 8fa2e68fc708714757da71b0b3a1d484
+  docChecksum: 7de0242b85b7395476cd54c63c1b1889
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.156
-  configChecksum: 735be683b95c5847df4aca98e1e1e7ab
+  releaseVersion: 1.5.157
+  configChecksum: 1f31f96c9c9d00e2117d21bffbf7cf00
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3591,6 +3591,9 @@ trackedFiles:
   docs/models/createscimgroupmappingresponse.mdx:
     id: ce774c659526
     pristine_git_object: e4f111e74fc72e50b0052eaa073a828dc8900d9c
+  docs/models/createscimorganizationrolemappingrequest.mdx: {}
+  docs/models/createscimorganizationrolemappingrequestrole.mdx: {}
+  docs/models/createscimorganizationrolemappingresponse.mdx: {}
   docs/models/createscimsyncjobresponse.mdx:
     id: 9b5f284ac7eb
     pristine_git_object: cc3a131d8b1b9d9db3904a84575d761ede84ce5d
@@ -3936,6 +3939,7 @@ trackedFiles:
   docs/models/deletescimgroupmappingresponse.mdx:
     id: 1c9494165922
     pristine_git_object: 03bacb6268d3df8258a7f2c1f34fe1e594fab8d6
+  docs/models/deletescimorganizationrolemappingresponse.mdx: {}
   docs/models/deleteworkspacebudgetresponse.md:
     id: 3f9e0c7bda7e
     last_write_checksum: sha1:4e5e504602df23c0d6321efc19451fdcaa9fb8a7
@@ -6164,6 +6168,7 @@ trackedFiles:
   docs/models/listscimgroupsresponse.mdx:
     id: 00c0d0c56555
     pristine_git_object: 6b8a94bd34042af4dd07ddb913923e0fef93a843
+  docs/models/listscimorganizationrolemappingsresponse.mdx: {}
   docs/models/listtoolsresponse.mdx:
     id: 5e4b02e4e15f
     pristine_git_object: 7a48825fd5882c908052e8ca7c9846d65525bc44
@@ -8226,6 +8231,8 @@ trackedFiles:
   docs/models/operations/createscimgroupmappingrequest.mdx:
     id: a7e4ecedbca6
     pristine_git_object: 4301f24fec4b5d69ecb1dcb5835e2ed35de56583
+  docs/models/operations/createscimorganizationrolemappingglobals.mdx: {}
+  docs/models/operations/createscimorganizationrolemappingrequest.mdx: {}
   docs/models/operations/createscimsyncjobglobals.mdx:
     id: 0e136a2581b6
     pristine_git_object: 48a37bcd01257f3a8cb4ba1e62ff346a6a14185b
@@ -8431,6 +8438,8 @@ trackedFiles:
   docs/models/operations/deletescimgroupmappingrequest.mdx:
     id: fd975a641213
     pristine_git_object: 16646d62dd9066fcc3381bc7b5020a484c272f1e
+  docs/models/operations/deletescimorganizationrolemappingglobals.mdx: {}
+  docs/models/operations/deletescimorganizationrolemappingrequest.mdx: {}
   docs/models/operations/deletevaultsecretglobals.mdx:
     id: 86f37fc451c3
     pristine_git_object: cfab57a4a7dea08e79d87caa3a911b8e92f4db0e
@@ -9566,6 +9575,8 @@ trackedFiles:
   docs/models/operations/listscimgroupsresponse.mdx:
     id: 061ed874493a
     pristine_git_object: bfd3f13fb3b8fc020f0172d2676c6b42d80e1101
+  docs/models/operations/listscimorganizationrolemappingsglobals.mdx: {}
+  docs/models/operations/listscimorganizationrolemappingsrequest.mdx: {}
   docs/models/operations/listspeechmodelsglobals.mdx: {}
   docs/models/operations/listspeechmodelsrequest.mdx: {}
   docs/models/operations/listtoolsglobals.mdx:
@@ -12112,6 +12123,8 @@ trackedFiles:
   docs/models/scimgroupmappingrole.mdx:
     id: 277a61c893a8
     pristine_git_object: b0e19d2967a61bc0ca4d798f80229165ef22364b
+  docs/models/scimorganizationrolemapping.mdx: {}
+  docs/models/scimorganizationrolemappingrole.mdx: {}
   docs/models/scimsyncjob.mdx:
     id: aea737fccca9
     pristine_git_object: fdf6f41fb415f871f9f0b25501daf7648e1a0425
@@ -14745,12 +14758,14 @@ trackedFiles:
   src/funcs/scimCreate.ts:
     id: a8ea14125a34
     pristine_git_object: c64a624a3d745c4797e379456bec87453d924d45
+  src/funcs/scimCreateOrganizationRoleMapping.ts: {}
   src/funcs/scimCreateSyncJob.ts:
     id: e5a91c340b44
     pristine_git_object: 5793144cb085171c71b055ffe106a83ec8675435
   src/funcs/scimDelete.ts:
     id: 441ae3f88a98
     pristine_git_object: 126ca4804a41eee2461155daee07b38eeabfa13d
+  src/funcs/scimDeleteOrganizationRoleMapping.ts: {}
   src/funcs/scimGetSyncJob.ts:
     id: 95876bc94c5c
     pristine_git_object: 18c87ed2b4101f54c2f77d59528936327909c399
@@ -14760,6 +14775,7 @@ trackedFiles:
   src/funcs/scimListMappings.ts:
     id: 5c9fe26dc2ff
     pristine_git_object: 829409eac21adc870d8e97f460cc4f5b87de08b1
+  src/funcs/scimListOrganizationRoleMappings.ts: {}
   src/funcs/scimRead.ts:
     id: 71d46eb8edca
     pristine_git_object: 7f23f34c300ef3a7181a9502c02545856b4f84dc
@@ -15856,6 +15872,8 @@ trackedFiles:
   src/models/createscimgroupmappingresponse.ts:
     id: b3723e0973bc
     pristine_git_object: a6e1bde4814431bc17d0260f23dd4b79bfea3a89
+  src/models/createscimorganizationrolemappingrequest.ts: {}
+  src/models/createscimorganizationrolemappingresponse.ts: {}
   src/models/createscimsyncjobresponse.ts:
     id: cbd527ad55e4
     pristine_git_object: 0f81d8c1e34b62759ab8d1b92ceb94675a577ebb
@@ -15976,6 +15994,7 @@ trackedFiles:
   src/models/deletescimgroupmappingresponse.ts:
     id: 6773f6e7c59d
     pristine_git_object: d4c542e500cb2b05dd7a3c95e91ddb1ca8f7173b
+  src/models/deletescimorganizationrolemappingresponse.ts: {}
   src/models/deleteworkspacebudgetresponse.ts:
     id: abfb4f8daac9
     pristine_git_object: 2e1f60a91eab9082fb13b33fa2abc69c1f94a564
@@ -16575,6 +16594,7 @@ trackedFiles:
   src/models/listscimgroupsresponse.ts:
     id: d3fac2f94e20
     pristine_git_object: 5b63973a8724442c77527f11a557dfc84d5ea409
+  src/models/listscimorganizationrolemappingsresponse.ts: {}
   src/models/listtoolsresponse.ts:
     id: d36b0fe12aa7
     pristine_git_object: 0efff11ce4fa652d75b3ea5cc862f434f048f4a6
@@ -17045,6 +17065,7 @@ trackedFiles:
   src/models/operations/createscimgroupmapping.ts:
     id: c5875c4ab24d
     pristine_git_object: 98b1062e237236013090bc0069786cc8ad13953a
+  src/models/operations/createscimorganizationrolemapping.ts: {}
   src/models/operations/createscimsyncjob.ts:
     id: ebd7800a291d
     pristine_git_object: 38b8d8511d4503a767e6483091e00d06047cb276
@@ -17105,6 +17126,7 @@ trackedFiles:
   src/models/operations/deletescimgroupmapping.ts:
     id: 28528c6c5f62
     pristine_git_object: 45d7fdf9e103ebc9c1f0e1f955fdfa1adb80f277
+  src/models/operations/deletescimorganizationrolemapping.ts: {}
   src/models/operations/deletevaultsecret.ts:
     id: 8a4e4d594e51
     pristine_git_object: 06bdb0c92646f7055ed19cbc6df50aed02077ece
@@ -17352,6 +17374,7 @@ trackedFiles:
   src/models/operations/listscimgroups.ts:
     id: f6a6cc9a951f
     pristine_git_object: 76f7457be38af733c73dd7de01d8a24bf6305b79
+  src/models/operations/listscimorganizationrolemappings.ts: {}
   src/models/operations/listspeechmodels.ts: {}
   src/models/operations/listtools.ts:
     id: 42a61de0bc0f
@@ -17928,6 +17951,7 @@ trackedFiles:
   src/models/scimgroupmapping.ts:
     id: 851ea3a51b22
     pristine_git_object: 062b2385af8e875bd872a8dfe1377ce60e084a6b
+  src/models/scimorganizationrolemapping.ts: {}
   src/models/scimsyncjob.ts:
     id: c04d52fe7194
     pristine_git_object: 7601217a1f6d41110833d0c38e62ee52432df006
@@ -23828,9 +23852,61 @@ examples:
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listScimOrganizationRoleMappings:
+    speakeasy-default-list-scim-organization-role-mappings:
+      responses:
+        "200":
+          application/json: {"data": [{"created_at": "2025-08-24T10:30:00.000Z", "id": "scimgrm_2abc123", "precedence": 1, "role": "member", "scim_group_display_name": "Engineering", "scim_group_id": "550e8400-e29b-41d4-a716-446655440000", "updated_at": "2025-08-24T10:30:00.000Z"}], "role_mapping_enabled": true, "total_count": 604343}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createScimOrganizationRoleMapping:
+    speakeasy-default-create-scim-organization-role-mapping:
+      requestBody:
+        application/json: {"role": "member", "scim_group_id": "d8ef171b-bf4a-489e-9ae2-36debb7b72b2"}
+      responses:
+        "201":
+          application/json: {"data": {"created_at": "2025-08-24T10:30:00.000Z", "id": "scimgrm_2abc123", "precedence": 1, "role": "member", "scim_group_display_name": "Engineering", "scim_group_id": "550e8400-e29b-41d4-a716-446655440000", "updated_at": "2025-08-24T10:30:00.000Z"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteScimOrganizationRoleMapping:
+    speakeasy-default-delete-scim-organization-role-mapping:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"deleted": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.batch.createBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse).id` **Added**
-  * `openrouter.batch.getBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse).id` **Added**
-  * `openrouter.batch.getResults()`:  `response.data[].response.body.union(BatchImageGenerationResponse).id` **Added**
+  * `openrouter.scim.listOrganizationRoleMappings()`: **Added**
+  * `openrouter.scim.createOrganizationRoleMapping()`: **Added**
+  * `openrouter.scim.deleteOrganizationRoleMapping()`: **Added**
