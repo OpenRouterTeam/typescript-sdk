@@ -1,0 +1,70 @@
+---
+title: "RerankModelsListResponse"
+---
+
+List of available rerank models
+
+## Example Usage
+
+```typescript
+import { RerankModelsListResponse } from "@openrouter/sdk/models";
+
+let value: RerankModelsListResponse = {
+  data: [
+    {
+      architecture: {
+        inputModalities: [
+          "text",
+        ],
+        modality: "text->text",
+        outputModalities: [
+          "text",
+        ],
+      },
+      canonicalSlug: "openai/gpt-4",
+      contextLength: 8192,
+      created: 1692901234,
+      defaultParameters: null,
+      endpoints: [
+        "/api/v1/chat/completions",
+        "/api/v1/completions",
+        "/api/v1/messages",
+        "/api/v1/responses",
+      ],
+      id: "openai/gpt-4",
+      links: {
+        details: "/api/v1/models/openai/gpt-4/endpoints",
+      },
+      name: "GPT-4",
+      perRequestLimits: null,
+      pricing: {
+        completion: "0.00006",
+        prompt: "0.00003",
+      },
+      supportedParameters: [
+        "temperature",
+        "top_p",
+        "max_tokens",
+        "frequency_penalty",
+        "presence_penalty",
+      ],
+      supportedVoices: null,
+      topProvider: {
+        isModerated: true,
+      },
+    },
+  ],
+  links: {
+    next: "/api/v1/models?offset=500&limit=500",
+  },
+  totalCount: 150,
+};
+```
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        | Example                                                                            |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `data`                                                                             | [models.RerankModel](../models/rerankmodel.mdx)[]                                   | ✔️                                                                 | List of available rerank models                                                    |                                                                                    |
+| `links`                                                                            | [models.RerankModelsListResponseLinks](../models/rerankmodelslistresponselinks.mdx) | ✔️                                                                 | Pagination links                                                                   |                                                                                    |
+| `totalCount`                                                                       | *number*                                                                           | ✔️                                                                 | Total number of models matching the query                                          | 150                                                                                |

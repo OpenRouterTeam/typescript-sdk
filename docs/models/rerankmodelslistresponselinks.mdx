@@ -1,0 +1,21 @@
+---
+title: "RerankModelsListResponseLinks"
+---
+
+Pagination links
+
+## Example Usage
+
+```typescript
+import { RerankModelsListResponseLinks } from "@openrouter/sdk/models";
+
+let value: RerankModelsListResponseLinks = {
+  next: "/api/v1/models?offset=500&limit=500",
+};
+```
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        | Example                                                            |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `next`                                                             | *string*                                                           | ✔️                                                 | URL for the next page of results, or null if this is the last page | /api/v1/models?offset=500&limit=500                                |
