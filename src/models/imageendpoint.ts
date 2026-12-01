@@ -15,6 +15,14 @@ import {
   ImagePricingEntry,
   ImagePricingEntry$inboundSchema,
 } from "./imagepricingentry.js";
+import {
+  ModelInputModalityV2,
+  ModelInputModalityV2$inboundSchema,
+} from "./modelinputmodalityv2.js";
+import {
+  ModelOutputModalityV2,
+  ModelOutputModalityV2$inboundSchema,
+} from "./modeloutputmodalityv2.js";
 
 /**
  * An endpoint that serves a given image model.
@@ -24,6 +32,14 @@ export type ImageEndpoint = {
    * Provider-specific options accepted under provider.options[provider_slug].
    */
   allowedPassthroughParameters: Array<string>;
+  /**
+   * Typed inputs the model accepts, following the Models API V2 document.
+   */
+  inputModalities?: Array<ModelInputModalityV2> | undefined;
+  /**
+   * Typed outputs with the request fields each accepts, following the Models API V2 document.
+   */
+  outputModalities?: Array<ModelOutputModalityV2> | undefined;
   /**
    * Billable pricing lines for this endpoint.
    */
@@ -51,6 +67,8 @@ export type ImageEndpoint = {
 export const ImageEndpoint$inboundSchema: z.ZodType<ImageEndpoint, unknown> = z
   .object({
     allowed_passthrough_parameters: z.array(z.string()),
+    input_modalities: z.array(ModelInputModalityV2$inboundSchema).optional(),
+    output_modalities: z.array(ModelOutputModalityV2$inboundSchema).optional(),
     pricing: z.array(ImagePricingEntry$inboundSchema),
     provider_name: z.string(),
     provider_slug: z.string(),
@@ -63,6 +81,8 @@ export const ImageEndpoint$inboundSchema: z.ZodType<ImageEndpoint, unknown> = z
   }).transform((v) => {
     return remap$(v, {
       "allowed_passthrough_parameters": "allowedPassthroughParameters",
+      "input_modalities": "inputModalities",
+      "output_modalities": "outputModalities",
       "provider_name": "providerName",
       "provider_slug": "providerSlug",
       "provider_tag": "providerTag",

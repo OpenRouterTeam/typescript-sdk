@@ -1,0 +1,23 @@
+---
+title: "ModelOutputModalityV2Transcription"
+---
+
+## Example Usage
+
+```typescript
+import { ModelOutputModalityV2Transcription } from "@openrouter/sdk/models";
+
+let value: ModelOutputModalityV2Transcription = {
+  supportedParameters: {},
+  type: "transcription",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `passthroughParameters`                                                        | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ➖                                                             | N/A                                                                            |
+| `streaming`                                                                    | *boolean*                                                                      | ➖                                                             | N/A                                                                            |
+| `supportedParameters`                                                          | Record\<string, [models.ParameterDescriptor](../models/parameterdescriptor.mdx)> | ✔️                                                             | N/A                                                                            |
+| `type`                                                                         | *"transcription"*                                                              | ✔️                                                             | N/A                                                                            |

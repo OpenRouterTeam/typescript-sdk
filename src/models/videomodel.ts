@@ -9,6 +9,14 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+import {
+  ModelInputModalityV2,
+  ModelInputModalityV2$inboundSchema,
+} from "./modelinputmodalityv2.js";
+import {
+  ModelOutputModalityV2,
+  ModelOutputModalityV2$inboundSchema,
+} from "./modeloutputmodalityv2.js";
 
 export const SupportedAspectRatio = {
   OneHundredAndSixtyNine: "16:9",
@@ -176,9 +184,17 @@ export type VideoModel = {
    */
   id: string;
   /**
+   * Typed inputs the model accepts, following the Models API V2 document. An image input lists the frame roles it may take.
+   */
+  inputModalities?: Array<ModelInputModalityV2> | undefined;
+  /**
    * Display name of the model
    */
   name: string;
+  /**
+   * Typed outputs with the request fields each accepts, following the Models API V2 document. Pricing stays in `pricing_skus`.
+   */
+  outputModalities?: Array<ModelOutputModalityV2> | undefined;
   /**
    * Pricing SKUs with provider prefix stripped, values as strings
    */
@@ -263,7 +279,9 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
     generate_audio: z.nullable(z.boolean()),
     hugging_face_id: z.nullable(z.string()).optional(),
     id: z.string(),
+    input_modalities: z.array(ModelInputModalityV2$inboundSchema).optional(),
     name: z.string(),
+    output_modalities: z.array(ModelOutputModalityV2$inboundSchema).optional(),
     pricing_skus: z.nullable(z.record(z.string(), z.string())).optional(),
     seed: z.nullable(z.boolean()),
     supported_aspect_ratios: z.nullable(
@@ -284,6 +302,8 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
       "canonical_slug": "canonicalSlug",
       "generate_audio": "generateAudio",
       "hugging_face_id": "huggingFaceId",
+      "input_modalities": "inputModalities",
+      "output_modalities": "outputModalities",
       "pricing_skus": "pricingSkus",
       "supported_aspect_ratios": "supportedAspectRatios",
       "supported_durations": "supportedDurations",

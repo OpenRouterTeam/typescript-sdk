@@ -12,13 +12,13 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 /**
  * `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
  */
-export const References = {
+export const ReferencesEnum = {
   Excluded: "excluded",
 } as const;
 /**
  * `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
  */
-export type References = ClosedEnum<typeof References>;
+export type ReferencesEnum = ClosedEnum<typeof ReferencesEnum>;
 
 export const SpeechVoiceParameterType = {
   Enum: "enum",
@@ -35,15 +35,14 @@ export type SpeechVoiceParameter = {
   /**
    * `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
    */
-  references?: References | undefined;
+  references?: ReferencesEnum | undefined;
   type: SpeechVoiceParameterType;
   values?: Array<string> | undefined;
 };
 
 /** @internal */
-export const References$inboundSchema: z.ZodEnum<typeof References> = z.enum(
-  References,
-);
+export const ReferencesEnum$inboundSchema: z.ZodEnum<typeof ReferencesEnum> = z
+  .enum(ReferencesEnum);
 
 /** @internal */
 export const SpeechVoiceParameterType$inboundSchema: z.ZodType<
@@ -56,7 +55,7 @@ export const SpeechVoiceParameter$inboundSchema: z.ZodType<
   SpeechVoiceParameter,
   unknown
 > = z.object({
-  references: References$inboundSchema.optional(),
+  references: ReferencesEnum$inboundSchema.optional(),
   type: SpeechVoiceParameterType$inboundSchema,
   values: z.array(z.string()).optional(),
 });

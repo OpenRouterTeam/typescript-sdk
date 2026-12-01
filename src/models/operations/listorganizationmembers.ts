@@ -81,6 +81,10 @@ export type ListOrganizationMembersData = {
    */
   email: string;
   /**
+   * The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
+   */
+  externalId: string | null;
+  /**
    * First name of the member
    */
   firstName: string | null;
@@ -161,12 +165,14 @@ export const ListOrganizationMembersData$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   email: z.string(),
+  external_id: z.nullable(z.string()),
   first_name: z.nullable(z.string()),
   id: z.string(),
   last_name: z.nullable(z.string()),
   role: Role$inboundSchema,
 }).transform((v) => {
   return remap$(v, {
+    "external_id": "externalId",
     "first_name": "firstName",
     "last_name": "lastName",
   });

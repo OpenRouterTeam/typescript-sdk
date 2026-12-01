@@ -19,13 +19,13 @@ export const Billable = {
 } as const;
 export type Billable = OpenEnum<typeof Billable>;
 
-export const Unit = {
+export const ImagePricingEntryUnit = {
   Request: "request",
   Image: "image",
   Megapixel: "megapixel",
   Token: "token",
 } as const;
-export type Unit = OpenEnum<typeof Unit>;
+export type ImagePricingEntryUnit = OpenEnum<typeof ImagePricingEntryUnit>;
 
 /**
  * One billable pricing line for an image provider.
@@ -33,7 +33,7 @@ export type Unit = OpenEnum<typeof Unit>;
 export type ImagePricingEntry = {
   billable: Billable;
   costUsd: number;
-  unit: Unit;
+  unit: ImagePricingEntryUnit;
   variant?: string | undefined;
 };
 
@@ -42,8 +42,10 @@ export const Billable$inboundSchema: z.ZodType<Billable, unknown> = openEnums
   .inboundSchema(Billable);
 
 /** @internal */
-export const Unit$inboundSchema: z.ZodType<Unit, unknown> = openEnums
-  .inboundSchema(Unit);
+export const ImagePricingEntryUnit$inboundSchema: z.ZodType<
+  ImagePricingEntryUnit,
+  unknown
+> = openEnums.inboundSchema(ImagePricingEntryUnit);
 
 /** @internal */
 export const ImagePricingEntry$inboundSchema: z.ZodType<
@@ -52,7 +54,7 @@ export const ImagePricingEntry$inboundSchema: z.ZodType<
 > = z.object({
   billable: Billable$inboundSchema,
   cost_usd: z.number(),
-  unit: Unit$inboundSchema,
+  unit: ImagePricingEntryUnit$inboundSchema,
   variant: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
