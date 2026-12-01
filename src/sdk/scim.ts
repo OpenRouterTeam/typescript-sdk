@@ -3,11 +3,14 @@
  */
 
 import { scimCreate } from "../funcs/scimCreate.js";
+import { scimCreateOrganizationRoleMapping } from "../funcs/scimCreateOrganizationRoleMapping.js";
 import { scimCreateSyncJob } from "../funcs/scimCreateSyncJob.js";
 import { scimDelete } from "../funcs/scimDelete.js";
+import { scimDeleteOrganizationRoleMapping } from "../funcs/scimDeleteOrganizationRoleMapping.js";
 import { scimGetSyncJob } from "../funcs/scimGetSyncJob.js";
 import { scimListGroups } from "../funcs/scimListGroups.js";
 import { scimListMappings } from "../funcs/scimListMappings.js";
+import { scimListOrganizationRoleMappings } from "../funcs/scimListOrganizationRoleMappings.js";
 import { scimRead } from "../funcs/scimRead.js";
 import { scimUpdate } from "../funcs/scimUpdate.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
@@ -117,6 +120,57 @@ export class Scim extends ClientSDK {
     PageIterator<operations.ListScimGroupsResponse, { offset: number }>
   > {
     return unwrapResultIterator(scimListGroups(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List SCIM organization role mappings
+   *
+   * @remarks
+   * List the SCIM group-to-organization-role mappings for the organization, and whether organization role mapping is enabled. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async listOrganizationRoleMappings(
+    request?: operations.ListScimOrganizationRoleMappingsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<models.ListScimOrganizationRoleMappingsResponse> {
+    return unwrapAsync(scimListOrganizationRoleMappings(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a SCIM organization role mapping
+   *
+   * @remarks
+   * Map a SCIM group to an organization role (`admin` or `member`). Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard; otherwise writes return `409`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async createOrganizationRoleMapping(
+    request: operations.CreateScimOrganizationRoleMappingRequest,
+    options?: RequestOptions,
+  ): Promise<models.CreateScimOrganizationRoleMappingResponse> {
+    return unwrapAsync(scimCreateOrganizationRoleMapping(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a SCIM organization role mapping
+   *
+   * @remarks
+   * Delete a SCIM group-to-organization-role mapping. Deleting the last `admin` mapping returns `409`. Organization role mapping must be enabled for the SCIM directory in the dashboard; otherwise writes return `409`. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async deleteOrganizationRoleMapping(
+    request: operations.DeleteScimOrganizationRoleMappingRequest,
+    options?: RequestOptions,
+  ): Promise<models.DeleteScimOrganizationRoleMappingResponse> {
+    return unwrapAsync(scimDeleteOrganizationRoleMapping(
       this,
       request,
       options,

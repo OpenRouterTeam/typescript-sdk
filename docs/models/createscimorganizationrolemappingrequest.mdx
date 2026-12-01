@@ -1,0 +1,21 @@
+---
+title: "CreateScimOrganizationRoleMappingRequest"
+---
+
+## Example Usage
+
+```typescript
+import { CreateScimOrganizationRoleMappingRequest } from "@openrouter/sdk/models";
+
+let value: CreateScimOrganizationRoleMappingRequest = {
+  role: "member",
+  scimGroupId: "b34a5503-9849-4639-82d5-d8d458a1daa9",
+};
+```
+
+## Fields
+
+| Field                                                                                                            | Type                                                                                                             | Required                                                                                                         | Description                                                                                                      | Example                                                                                                          |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `role`                                                                                                           | [models.CreateScimOrganizationRoleMappingRequestRole](../models/createscimorganizationrolemappingrequestrole.mdx) | ✔️                                                                                               | Organization role granted to members of the mapped SCIM group.                                                   | member                                                                                                           |
+| `scimGroupId`                                                                                                    | *string*                                                                                                         | ✔️                                                                                               | N/A                                                                                                              |                                                                                                                  |

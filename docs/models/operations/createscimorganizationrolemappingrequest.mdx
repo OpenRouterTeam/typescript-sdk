@@ -1,0 +1,25 @@
+---
+title: "CreateScimOrganizationRoleMappingRequest"
+---
+
+## Example Usage
+
+```typescript
+import { CreateScimOrganizationRoleMappingRequest } from "@openrouter/sdk/models/operations";
+
+let value: CreateScimOrganizationRoleMappingRequest = {
+  createScimOrganizationRoleMappingRequest: {
+    role: "member",
+    scimGroupId: "b34a5503-9849-4639-82d5-d8d458a1daa9",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                             | Type                                                                                                                                              | Required                                                                                                                                          | Description                                                                                                                                       |
+| ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `httpReferer`                                                                                                                                     | *string*                                                                                                                                          | ➖                                                                                                                                | The app identifier should be your app's URL and is used as the primary identifier for rankings.<br/>This is used to track API usage per application.<br/> |
+| `appTitle`                                                                                                                                        | *string*                                                                                                                                          | ➖                                                                                                                                | The app display name allows you to customize how your app appears in OpenRouter's dashboard.<br/>                                                 |
+| `appCategories`                                                                                                                                   | *string*                                                                                                                                          | ➖                                                                                                                                | Comma-separated list of app categories (e.g. "cli-agent,cloud-agent"). Used for marketplace rankings.<br/>                                        |
+| `createScimOrganizationRoleMappingRequest`                                                                                                        | [models.CreateScimOrganizationRoleMappingRequest](../../models/createscimorganizationrolemappingrequest.mdx)                                       | ✔️                                                                                                                                | N/A                                                                                                                                               |
