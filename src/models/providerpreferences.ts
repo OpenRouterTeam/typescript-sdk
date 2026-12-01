@@ -155,6 +155,10 @@ export type ProviderPreferences = {
    */
   sort?: ProviderSort | ProviderSortConfig | null | undefined;
   /**
+   * Whether to restrict routing to TEE endpoints, where the request is encrypted to a key held inside the provider enclave. When true, only TEE endpoints will be used.
+   */
+  tee?: boolean | null | undefined;
+  /**
    * Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
    */
   zdr?: boolean | null | undefined;
@@ -272,6 +276,7 @@ export type ProviderPreferences$Outbound = {
   quantizations?: Array<string> | null | undefined;
   require_parameters?: boolean | null | undefined;
   sort?: string | ProviderSortConfig$Outbound | null | undefined;
+  tee?: boolean | null | undefined;
   zdr?: boolean | null | undefined;
 };
 
@@ -301,6 +306,7 @@ export const ProviderPreferences$outboundSchema: z.ZodType<
   sort: z.nullable(
     z.union([ProviderSort$outboundSchema, ProviderSortConfig$outboundSchema]),
   ).optional(),
+  tee: z.nullable(z.boolean()).optional(),
   zdr: z.nullable(z.boolean()).optional(),
 }).transform((v) => {
   return remap$(v, {

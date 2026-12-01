@@ -62,7 +62,7 @@ export type ListEmbeddingsModelsRequest = {
 };
 
 export type ListEmbeddingsModelsResponse = {
-  result: models.ModelsListResponse;
+  result: models.EmbeddingsModelsListResponse;
 };
 
 /** @internal */
@@ -105,7 +105,7 @@ export const ListEmbeddingsModelsResponse$inboundSchema: z.ZodType<
   ListEmbeddingsModelsResponse,
   unknown
 > = z.object({
-  Result: models.ModelsListResponse$inboundSchema,
+  Result: models.EmbeddingsModelsListResponse$inboundSchema,
 }).transform((v) => {
   return remap$(v, {
     "Result": "result",

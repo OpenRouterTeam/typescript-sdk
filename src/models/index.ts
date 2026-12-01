@@ -362,6 +362,8 @@ export * from "./deleteworkspaceresponse.js";
 export * from "./easyinputmessage.js";
 export * from "./edgenetworktimeoutresponseerrordata.js";
 export * from "./embeddings.js";
+export * from "./embeddingsmodel.js";
+export * from "./embeddingsmodelslistresponse.js";
 export * from "./endpointinfo.js";
 export * from "./endpointsmetadata.js";
 export * from "./endpointstatus.js";
