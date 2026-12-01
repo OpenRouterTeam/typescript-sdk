@@ -30,6 +30,10 @@ export type BatchImageGenerationResponse = {
    */
   expiresAt: number;
   /**
+   * Generation ID of this request. Look up its cost and details with `GET /api/v1/generation?id=<id>`.
+   */
+  id?: string | undefined;
+  /**
    * Token and cost usage for the image generation request, when available
    */
   usage?: ImageGenerationUsage | undefined;
@@ -43,6 +47,7 @@ export const BatchImageGenerationResponse$inboundSchema: z.ZodType<
   created: z.int(),
   data: z.array(BatchImageGenerationImage$inboundSchema),
   expires_at: z.int(),
+  id: z.string().optional(),
   usage: ImageGenerationUsage$inboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {

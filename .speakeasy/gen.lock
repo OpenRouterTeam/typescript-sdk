@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: f7b8d04075c2bb5c04bedec2b123a8d5
+  docChecksum: 8fa2e68fc708714757da71b0b3a1d484
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.155
-  configChecksum: 91d0fd00b25594012af408da0499bd7e
+  releaseVersion: 1.5.156
+  configChecksum: 735be683b95c5847df4aca98e1e1e7ab
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -23831,6 +23831,6 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.stt.listModels()`: **Added**
-  * `openrouter.stt.getModel()`: **Added**
-  * `openrouter.rerank.listModels()`: **Added**
+  * `openrouter.batch.createBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse).id` **Added**
+  * `openrouter.batch.getBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse).id` **Added**
+  * `openrouter.batch.getResults()`:  `response.data[].response.body.union(BatchImageGenerationResponse).id` **Added**
