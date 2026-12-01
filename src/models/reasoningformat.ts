@@ -10,6 +10,7 @@ export const ReasoningFormat = {
   Unknown: "unknown",
   OpenaiResponsesV1: "openai-responses-v1",
   AzureOpenaiResponsesV1: "azure-openai-responses-v1",
+  BedrockAmazonResponsesV1: "bedrock-amazon-responses-v1",
   BedrockOpenaiResponsesV1: "bedrock-openai-responses-v1",
   BedrockXaiResponsesV1: "bedrock-xai-responses-v1",
   XaiResponsesV1: "xai-responses-v1",
