@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: a156493037adec2e2f2b2d73608885b0
+  docChecksum: f7b8d04075c2bb5c04bedec2b123a8d5
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.154
-  configChecksum: 98302e9ebb6392d368899a7c9baf230e
+  releaseVersion: 1.5.155
+  configChecksum: 91d0fd00b25594012af408da0499bd7e
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -9024,6 +9024,8 @@ trackedFiles:
   docs/models/operations/gettoolsecurity.mdx:
     id: d91c16fd247e
     pristine_git_object: b85ee5eee1733b0fab15d0e871918f8351bf4c51
+  docs/models/operations/gettranscriptionmodelglobals.mdx: {}
+  docs/models/operations/gettranscriptionmodelrequest.mdx: {}
   docs/models/operations/getuseractivityglobals.mdx:
     id: c31f07d6c741
     pristine_git_object: 5fd218c89e192b104497ba812b78bd6eca7bce86
@@ -9537,6 +9539,9 @@ trackedFiles:
   docs/models/operations/listrequest.mdx:
     id: dd2bb74c6178
     pristine_git_object: 830d4020b2f6b027d0ac1bbec6c1c31b6c476d36
+  docs/models/operations/listrerankmodelsglobals.mdx: {}
+  docs/models/operations/listrerankmodelsrequest.mdx: {}
+  docs/models/operations/listrerankmodelsresponse.mdx: {}
   docs/models/operations/listresponse.mdx:
     id: 46ed19423815
     pristine_git_object: 273582504df6ec9cb0d961f56e580bf500f84265
@@ -9572,6 +9577,8 @@ trackedFiles:
   docs/models/operations/listtoolssecurity.mdx:
     id: c10a0d9fd934
     pristine_git_object: 595bf946bb2d6e4e6a1b04a4765756221ad4d90a
+  docs/models/operations/listtranscriptionmodelsglobals.mdx: {}
+  docs/models/operations/listtranscriptionmodelsrequest.mdx: {}
   docs/models/operations/listvaultsecretsglobals.mdx:
     id: b1d464228c32
     pristine_git_object: e131f3f14dda106e84d54f18889c270f9006bba7
@@ -11853,6 +11860,9 @@ trackedFiles:
   docs/models/rerank.mdx:
     id: e10cfeb90440
     pristine_git_object: 93fc6dcfb253f3b82f4c578728a26c996217a63e
+  docs/models/rerankmodel.mdx: {}
+  docs/models/rerankmodelslistresponse.mdx: {}
+  docs/models/rerankmodelslistresponselinks.mdx: {}
   docs/models/resetinterval.md:
     id: f9bdd1bc3c89
     last_write_checksum: sha1:236a00ce12bf0deafcd7d7c65771b262e9b13263
@@ -13251,6 +13261,9 @@ trackedFiles:
   docs/models/traceconfig.mdx:
     id: a743ba420866
     pristine_git_object: 452e7ec31f0136c1ba7167eee257fba64c0cbb57
+  docs/models/transcriptionmodel.mdx: {}
+  docs/models/transcriptionmodelendpoint.mdx: {}
+  docs/models/transcriptionmodelslistresponse.mdx: {}
   docs/models/trigger.md:
     id: 440750569a4b
     last_write_checksum: sha1:d6f7a983529457e2b946de797211be57ba6608fd
@@ -14722,6 +14735,7 @@ trackedFiles:
   src/funcs/providersList.ts:
     id: 8ad87e7210ae
     pristine_git_object: 1f476bdc4039fd2ac544c347fc8caf36274572f4
+  src/funcs/rerankListModels.ts: {}
   src/funcs/rerankRerank.ts:
     id: 915c20e147a4
     pristine_git_object: 2fdf5bea7dd9463d0ff75e3de2c3eae6d27c78d8
@@ -14758,6 +14772,8 @@ trackedFiles:
   src/funcs/sttCreateTranscriptionMultipart.ts:
     id: ec09b43036c3
     pristine_git_object: 3df166bb5c81cc060ff5e79d6d9e8c02a7b82954
+  src/funcs/sttGetModel.ts: {}
+  src/funcs/sttListModels.ts: {}
   src/funcs/systemOneCreate.ts:
     id: 446a269bb013
     pristine_git_object: 7ff9ffc17f233b69e4b603894acf1ef5a443b0d1
@@ -17211,6 +17227,7 @@ trackedFiles:
   src/models/operations/gettool.ts:
     id: 643b31a6a57a
     pristine_git_object: c68951678f3debd58428b481a18fd1d8edd0cab3
+  src/models/operations/gettranscriptionmodel.ts: {}
   src/models/operations/getuseractivity.ts:
     id: 19535b4511a4
     pristine_git_object: c121796fa578e8b08aa0e1d909fcef8b13d46b1e
@@ -17328,6 +17345,7 @@ trackedFiles:
   src/models/operations/listproviders.ts:
     id: 76a35169de06
     pristine_git_object: 055f5fcfc4ae0306608c66841752f96721b3a52c
+  src/models/operations/listrerankmodels.ts: {}
   src/models/operations/listscimgroupmappings.ts:
     id: be5b19bb327f
     pristine_git_object: 6add01a116616266282320dd471da716a35b4c2d
@@ -17338,6 +17356,7 @@ trackedFiles:
   src/models/operations/listtools.ts:
     id: 42a61de0bc0f
     pristine_git_object: 350e2ccb3955b166236b9aed66f45e12e984aaf6
+  src/models/operations/listtranscriptionmodels.ts: {}
   src/models/operations/listvaultsecrets.ts:
     id: 6485557c7ef8
     pristine_git_object: 5330435600cdb79ae6abc305b156b68330878dba
@@ -17866,6 +17885,8 @@ trackedFiles:
   src/models/rerank.ts:
     id: 2b9cb6c3de15
     pristine_git_object: db6a5f08aa0f7a20389b29987352d8295f55c860
+  src/models/rerankmodel.ts: {}
+  src/models/rerankmodelslistresponse.ts: {}
   src/models/responsehealingplugin.ts:
     id: 622c12ba88e2
     pristine_git_object: 9e40ea7f707b2bc1a1bf5b70b4e2ddc4e888ca5b
@@ -18200,6 +18221,9 @@ trackedFiles:
   src/models/traceconfig.ts:
     id: 50ce6e8a7bcd
     pristine_git_object: 448534a882380ecd5dc6b2b5a80fa357d9759df8
+  src/models/transcriptionmodel.ts: {}
+  src/models/transcriptionmodelendpoint.ts: {}
+  src/models/transcriptionmodelslistresponse.ts: {}
   src/models/truncation.ts:
     id: 8aa9a16a7a40
     pristine_git_object: 26483639719d22695028d8bc8db5643386bf9eab
@@ -23763,5 +23787,50 @@ examples:
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
+  listTranscriptionModels:
+    speakeasy-default-list-transcription-models:
+      responses:
+        "200":
+          application/json: {"data": []}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  getTranscriptionModel:
+    speakeasy-default-get-transcription-model:
+      parameters:
+        path:
+          author: "openai"
+          slug: "whisper-1"
+      responses:
+        "200":
+          application/json: {"created": 101159, "description": "pro about coincide ick blissfully gosh mmm kiddingly ack marimba", "endpoints": [{"input_modalities": [{"type": "text"}], "output_modalities": [{"supported_parameters": {}, "type": "audio"}], "provider_name": "OpenAI", "provider_slug": "openai"}], "id": "openai/whisper-1", "input_modalities": [], "name": "OpenAI: Whisper", "output_modalities": [{"supported_parameters": {}, "type": "decisions"}]}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  listRerankModels:
+    speakeasy-default-list-rerank-models:
+      parameters:
+        query:
+          offset: 0
+          limit: 500
+      responses:
+        "200":
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "modality": "text->text", "output_modalities": ["text"]}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "id": "openai/gpt-4", "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "prompt": "0.00003"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"is_moderated": true}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.provider.tee` **Added**\n* `openrouter.alpha.extractions.create()`: \n  *  `request.extractionsRequest.provider.tee` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.provider.tee` **Added**\n* `openrouter.embeddings.generate()`: \n  *  `request.requestBody.provider.tee` **Added**\n* `openrouter.embeddings.listModels()`:  `response.data[]` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.provider.tee` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.provider.tee` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.provider.tee` **Added**\n* `openrouter.rerank.rerank()`: \n  *  `request.requestBody.provider.tee` **Added**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.provider.tee` **Added**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.provider.tee` **Added**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.provider.tee` **Added**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.stt.listModels()`: **Added**
+  * `openrouter.stt.getModel()`: **Added**
+  * `openrouter.rerank.listModels()`: **Added**

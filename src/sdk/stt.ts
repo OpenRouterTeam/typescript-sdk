@@ -4,6 +4,8 @@
 
 import { sttCreateTranscription } from "../funcs/sttCreateTranscription.js";
 import { sttCreateTranscriptionMultipart } from "../funcs/sttCreateTranscriptionMultipart.js";
+import { sttGetModel } from "../funcs/sttGetModel.js";
+import { sttListModels } from "../funcs/sttListModels.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -38,6 +40,40 @@ export class STT extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.STTResponse> {
     return unwrapAsync(sttCreateTranscriptionMultipart(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List speech-to-text models
+   *
+   * @remarks
+   * Lists every speech-to-text model with its typed Models API V2 input and output members, merged across its endpoints, plus each endpoint with its own.
+   */
+  async listModels(
+    request?: operations.ListTranscriptionModelsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<models.TranscriptionModelsListResponse> {
+    return unwrapAsync(sttListModels(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a speech-to-text model
+   *
+   * @remarks
+   * Returns a speech-to-text model with each endpoint's own typed members.
+   */
+  async getModel(
+    request: operations.GetTranscriptionModelRequest,
+    options?: RequestOptions,
+  ): Promise<models.TranscriptionModel> {
+    return unwrapAsync(sttGetModel(
       this,
       request,
       options,
