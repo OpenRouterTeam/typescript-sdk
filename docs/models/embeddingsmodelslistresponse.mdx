@@ -1,0 +1,61 @@
+---
+title: "EmbeddingsModelsListResponse"
+---
+
+List of embeddings models available through the embeddings API
+
+## Example Usage
+
+```typescript
+import { EmbeddingsModelsListResponse } from "@openrouter/sdk/models";
+
+let value: EmbeddingsModelsListResponse = {
+  data: [
+    {
+      architecture: {
+        inputModalities: [
+          "text",
+        ],
+        modality: "text->embeddings",
+        outputModalities: [
+          "embeddings",
+        ],
+      },
+      canonicalSlug: "openai/text-embedding-3-small",
+      contextLength: 8192,
+      created: 1692901234,
+      defaultParameters: null,
+      endpoints: [
+        "/api/v1/embeddings",
+      ],
+      id: "openai/text-embedding-3-small",
+      links: {
+        details: "/api/v1/models/openai/text-embedding-3-small/endpoints",
+      },
+      name: "Text Embedding 3 Small",
+      perRequestLimits: null,
+      pricing: {
+        completion: "0",
+        prompt: "0.00000002",
+      },
+      supportedParameters: [],
+      supportedVoices: null,
+      topProvider: {
+        isModerated: false,
+      },
+    },
+  ],
+  links: {
+    next: null,
+  },
+  totalCount: 1,
+};
+```
+
+## Fields
+
+| Field                                                                                      | Type                                                                                       | Required                                                                                   | Description                                                                                | Example                                                                                    |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `data`                                                                                     | [models.EmbeddingsModel](../models/embeddingsmodel.mdx)[]                                   | ✔️                                                                         | List of embeddings models                                                                  |                                                                                            |
+| `links`                                                                                    | [models.EmbeddingsModelsListResponseLinks](../models/embeddingsmodelslistresponselinks.mdx) | ✔️                                                                         | Pagination links                                                                           |                                                                                            |
+| `totalCount`                                                                               | *number*                                                                                   | ✔️                                                                         | Total number of models matching the query                                                  | 150                                                                                        |
