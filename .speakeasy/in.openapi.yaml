@@ -12628,7 +12628,7 @@ components:
           minLength: 1
           type: 'string'
         interface:
-          description: 'How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode`: one `tool_code` tool that runs a short JavaScript program in which `search()` and `call()` reach the catalog, so several searches and calls complete in one tool result. Experimental.'
+          description: 'How the universal profile exposes the hidden catalog to the provider. Absent or `wrappers`: the `tool_search` and `tool_exec` tools. `code_mode` is retired and rejected with HTTP 400 (kept in the enum for schema backward compatibility).'
           enum:
             - 'wrappers'
             - 'code_mode'
@@ -17491,6 +17491,8 @@ components:
             - '1K'
             - '1.5K'
             - '2K'
+            - '2.5K'
+            - '3.5K'
             - '4K'
             - '8K'
           example: '2K'
