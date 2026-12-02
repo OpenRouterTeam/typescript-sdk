@@ -61,6 +61,7 @@ export const ProviderResponseProviderName = {
   BaseTen: "BaseTen",
   BytePlus: "BytePlus",
   BlackForestLabs: "Black Forest Labs",
+  Celeris: "Celeris",
   Cerebras: "Cerebras",
   Chutes: "Chutes",
   Cirrascale: "Cirrascale",

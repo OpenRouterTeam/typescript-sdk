@@ -102,6 +102,9 @@ export type ModelInputModalityV2File = {
 export const ValueEnum7 = {
   AudioWav: "audio/wav",
   AudioMpeg: "audio/mpeg",
+  AudioPcm: "audio/pcm",
+  AudioPcmu: "audio/pcmu",
+  AudioPcma: "audio/pcma",
 } as const;
 export type ValueEnum7 = OpenEnum<typeof ValueEnum7>;
 

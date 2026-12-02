@@ -57,6 +57,7 @@ export const Provider = {
   Baseten: "baseten",
   BlackForestLabs: "black-forest-labs",
   Byteplus: "byteplus",
+  Celeris: "celeris",
   Cerebras: "cerebras",
   Chutes: "chutes",
   Cirrascale: "cirrascale",
