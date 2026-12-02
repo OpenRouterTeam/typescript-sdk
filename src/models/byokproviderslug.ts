@@ -69,6 +69,7 @@ export const BYOKProviderSlug = {
   Ionstream: "ionstream",
   Krea: "krea",
   Kt: "kt",
+  Langchain: "langchain",
   Liquid: "liquid",
   Makora: "makora",
   Mancer: "mancer",

@@ -5967,3 +5967,13 @@ Based on:
 - [typescript v1.5.159] .
 ### Releases
 - [NPM v1.5.159] https://www.npmjs.com/package/@openrouter/sdk/v/1.5.159 - .
+
+## 2026-12-02 02:30:25
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.808.1 (2.960.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.5.160] .
+### Releases
+- [NPM v1.5.160] https://www.npmjs.com/package/@openrouter/sdk/v/1.5.160 - .
