@@ -54,6 +54,9 @@ export type VideoGenerationResponse = {
    * The video job ID, in the `gen-vid-<timestamp>-<20 alphanumerics>` generation ID format. Pass it as `previous_job_id` to continue the generation.
    */
   id: string;
+  /**
+   * Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.
+   */
   pollingUrl: string;
   /**
    * Percent complete, from 0 to 100 and possibly fractional, reported by the provider while `status_detail` is `generating`. Present only for providers that report it, and absent once the job moves to `finalizing`.
@@ -65,7 +68,7 @@ export type VideoGenerationResponse = {
    */
   statusDetail?: StatusDetail | undefined;
   /**
-   * OpenRouter content URLs for each output. They need your API key in the `Authorization` header and keep working for as long as the output is available.
+   * Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available.
    */
   unsignedUrls?: Array<string> | undefined;
   /**
