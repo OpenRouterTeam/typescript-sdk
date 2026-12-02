@@ -15615,6 +15615,7 @@ components:
                 - 'stt'
                 - 'image'
                 - 'tools_invoke'
+                - 'realtime'
                 - null
               type:
                 - 'string'
