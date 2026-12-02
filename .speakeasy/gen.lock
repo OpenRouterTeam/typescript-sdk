@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 1da07a20ce1249a56e900563184936d0
+  docChecksum: d148bb9fcca23371c04cee2b6ca57c55
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.163
-  configChecksum: 12e444b386c6afc9e6d7e474cc4be3a5
+  releaseVersion: 1.5.164
+  configChecksum: 73b00667d489cbc2c112db8607d3bc93
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -23925,4 +23925,3 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.provider` **Changed**\n* `openrouter.alpha.extractions.create()`: \n  *  `request.extractionsRequest.provider` **Changed**\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.provider` **Changed**\n* `openrouter.stt.createTranscription()`: \n  *  `request.sttRequest.provider` **Changed**\n* `openrouter.stt.listModels()`:  `response.data[].endpoints[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n* `openrouter.stt.getModel()`:  `response.endpoints[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.provider.only[].union(ProviderName).enum(celeris)` **Added**\n* `openrouter.byok.list()`: \n  *  `request.provider` **Changed**\n  *  `response.data[].provider.enum(celeris)` **Added**\n* `openrouter.byok.create()`: \n  *  `request.createByokKeyRequest.provider.enum(celeris)` **Added**\n  *  `response.data.provider.enum(celeris)` **Added**\n* `openrouter.byok.get()`:  `response.data.provider.enum(celeris)` **Added**\n* `openrouter.byok.update()`:  `response.data.provider.enum(celeris)` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.provider` **Changed**\n* `openrouter.embeddings.generate()`: \n  *  `request.requestBody.provider` **Changed**\n* `openrouter.embeddings.listModels()`:  `response.data[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n* `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].providerName.enum(celeris)` **Added**\n* `openrouter.endpoints.list()`:  `response.data.endpoints[].providerName.enum(celeris)` **Added**\n* `openrouter.generations.getGeneration()`:  `response.data.providerResponses[].providerName.enum(celeris)` **Added**\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.provider` **Changed**\n* `openrouter.images.listModels()`:  `response.data[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n* `openrouter.images.listModelEndpoints()`:  `response.endpoints[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.provider` **Changed**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.provider` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.rerank.rerank()`: \n  *  `request.requestBody.provider` **Changed**\n* `openrouter.rerank.listModels()`:  `response.data[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.provider` **Changed**\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.provider` **Changed**\n* `openrouter.videoGeneration.listVideosModels()`:  `response.data[].inputModalities[].union(audio).supportedInputs.formats.values[]` **Changed**\n"
