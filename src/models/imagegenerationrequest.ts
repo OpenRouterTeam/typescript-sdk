@@ -140,6 +140,8 @@ export const ImageGenerationRequestResolution = {
   OneK: "1K",
   OneDot5K: "1.5K",
   TwoK: "2K",
+  TwoDot5K: "2.5K",
+  ThreeDot5K: "3.5K",
   FourK: "4K",
   EightK: "8K",
 } as const;
