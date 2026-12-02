@@ -40,6 +40,7 @@ export function guardrailsGet(
 ): APIPromise<
   Result<
     models.GetGuardrailResponse,
+    | errors.BadRequestResponseError
     | errors.UnauthorizedResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
@@ -69,6 +70,7 @@ async function $do(
   [
     Result<
       models.GetGuardrailResponse,
+      | errors.BadRequestResponseError
       | errors.UnauthorizedResponseError
       | errors.ForbiddenResponseError
       | errors.NotFoundResponseError
@@ -185,6 +187,7 @@ async function $do(
 
   const [result] = await M.match<
     models.GetGuardrailResponse,
+    | errors.BadRequestResponseError
     | errors.UnauthorizedResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
@@ -199,6 +202,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, models.GetGuardrailResponse$inboundSchema),
+    M.jsonErr(400, errors.BadRequestResponseError$inboundSchema),
     M.jsonErr(401, errors.UnauthorizedResponseError$inboundSchema),
     M.jsonErr(403, errors.ForbiddenResponseError$inboundSchema),
     M.jsonErr(404, errors.NotFoundResponseError$inboundSchema),
