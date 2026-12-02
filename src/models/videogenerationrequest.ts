@@ -101,6 +101,7 @@ export type VideoGenerationRequestOptions = {
   baseten?: { [k: string]: any } | undefined;
   blackForestLabs?: { [k: string]: any } | undefined;
   byteplus?: { [k: string]: any } | undefined;
+  celeris?: { [k: string]: any } | undefined;
   centml?: { [k: string]: any } | undefined;
   cerebras?: { [k: string]: any } | undefined;
   chutes?: { [k: string]: any } | undefined;
@@ -438,6 +439,7 @@ export type VideoGenerationRequestOptions$Outbound = {
   baseten?: { [k: string]: any } | undefined;
   "black-forest-labs"?: { [k: string]: any } | undefined;
   byteplus?: { [k: string]: any } | undefined;
+  celeris?: { [k: string]: any } | undefined;
   centml?: { [k: string]: any } | undefined;
   cerebras?: { [k: string]: any } | undefined;
   chutes?: { [k: string]: any } | undefined;
@@ -604,6 +606,7 @@ export const VideoGenerationRequestOptions$outboundSchema: z.ZodType<
   baseten: z.record(z.string(), z.any()).optional(),
   blackForestLabs: z.record(z.string(), z.any()).optional(),
   byteplus: z.record(z.string(), z.any()).optional(),
+  celeris: z.record(z.string(), z.any()).optional(),
   centml: z.record(z.string(), z.any()).optional(),
   cerebras: z.record(z.string(), z.any()).optional(),
   chutes: z.record(z.string(), z.any()).optional(),

@@ -7,7 +7,7 @@ title: "ValueEnum7"
 ```typescript
 import { ValueEnum7 } from "@openrouter/sdk/models";
 
-let value: ValueEnum7 = "audio/mpeg";
+let value: ValueEnum7 = "audio/pcma";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: ValueEnum7 = "audio/mpeg";
 ## Values
 
 ```typescript
-"audio/wav" | "audio/mpeg" | Unrecognized<string>
+"audio/wav" | "audio/mpeg" | "audio/pcm" | "audio/pcmu" | "audio/pcma" | Unrecognized<string>
 ```

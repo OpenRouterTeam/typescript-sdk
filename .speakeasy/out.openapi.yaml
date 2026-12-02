@@ -7648,6 +7648,7 @@ components:
         - 'baseten'
         - 'black-forest-labs'
         - 'byteplus'
+        - 'celeris'
         - 'cerebras'
         - 'chutes'
         - 'cirrascale'
@@ -21893,6 +21894,7 @@ components:
                 - 'BaseTen'
                 - 'BytePlus'
                 - 'Black Forest Labs'
+                - 'Celeris'
                 - 'Cerebras'
                 - 'Chutes'
                 - 'Cirrascale'
@@ -23274,6 +23276,9 @@ components:
                         enum:
                           - 'audio/wav'
                           - 'audio/mpeg'
+                          - 'audio/pcm'
+                          - 'audio/pcmu'
+                          - 'audio/pcma'
                         type: 'string'
                         x-speakeasy-unknown-values: allow
                       type: 'array'
@@ -32287,6 +32292,7 @@ components:
         - 'BaseTen'
         - 'BytePlus'
         - 'Black Forest Labs'
+        - 'Celeris'
         - 'Cerebras'
         - 'Chutes'
         - 'Cirrascale'
@@ -32471,6 +32477,9 @@ components:
           additionalProperties: {}
           type: 'object'
         byteplus:
+          additionalProperties: {}
+          type: 'object'
+        celeris:
           additionalProperties: {}
           type: 'object'
         centml:
@@ -33127,6 +33136,7 @@ components:
             - 'BaseTen'
             - 'BytePlus'
             - 'Black Forest Labs'
+            - 'Celeris'
             - 'Cerebras'
             - 'Chutes'
             - 'Cirrascale'
@@ -45461,6 +45471,7 @@ paths:
               - 'baseten'
               - 'black-forest-labs'
               - 'byteplus'
+              - 'celeris'
               - 'cerebras'
               - 'chutes'
               - 'cirrascale'
