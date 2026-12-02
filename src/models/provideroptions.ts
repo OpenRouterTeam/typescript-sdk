@@ -83,6 +83,7 @@ export type ProviderOptions = {
   krea?: { [k: string]: any } | undefined;
   kt?: { [k: string]: any } | undefined;
   lambda?: { [k: string]: any } | undefined;
+  langchain?: { [k: string]: any } | undefined;
   lepton?: { [k: string]: any } | undefined;
   liquid?: { [k: string]: any } | undefined;
   lynn?: { [k: string]: any } | undefined;
@@ -245,6 +246,7 @@ export type ProviderOptions$Outbound = {
   krea?: { [k: string]: any } | undefined;
   kt?: { [k: string]: any } | undefined;
   lambda?: { [k: string]: any } | undefined;
+  langchain?: { [k: string]: any } | undefined;
   lepton?: { [k: string]: any } | undefined;
   liquid?: { [k: string]: any } | undefined;
   lynn?: { [k: string]: any } | undefined;
@@ -410,6 +412,7 @@ export const ProviderOptions$outboundSchema: z.ZodType<
   krea: z.record(z.string(), z.any()).optional(),
   kt: z.record(z.string(), z.any()).optional(),
   lambda: z.record(z.string(), z.any()).optional(),
+  langchain: z.record(z.string(), z.any()).optional(),
   lepton: z.record(z.string(), z.any()).optional(),
   liquid: z.record(z.string(), z.any()).optional(),
   lynn: z.record(z.string(), z.any()).optional(),

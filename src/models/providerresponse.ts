@@ -100,6 +100,7 @@ export const ProviderResponseProviderName = {
   InferactVLLM: "Inferact vLLM",
   Inflection: "Inflection",
   Kt: "KT",
+  LangChain: "LangChain",
   Liquid: "Liquid",
   Makora: "Makora",
   Mara: "Mara",
