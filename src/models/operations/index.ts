@@ -9,6 +9,7 @@ export * from "./bulkassignmemberstoguardrail.js";
 export * from "./bulkremoveworkspacemembers.js";
 export * from "./bulkunassignkeysfromguardrail.js";
 export * from "./bulkunassignmembersfromguardrail.js";
+export * from "./cancelbatch.js";
 export * from "./changeapikeypolicyassignment.js";
 export * from "./changememberpolicyassignment.js";
 export * from "./copyvaultsecretstointern.js";
