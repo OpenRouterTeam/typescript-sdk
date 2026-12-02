@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 7de0242b85b7395476cd54c63c1b1889
+  docChecksum: 7593d076512436ceaa5a38afbe7b5029
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.157
-  configChecksum: 1f31f96c9c9d00e2117d21bffbf7cf00
+  releaseVersion: 1.5.158
+  configChecksum: f83254604769b41c23416ab186934df1
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -19140,6 +19140,8 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
   updateGuardrail:
     speakeasy-default-update-guardrail:
       parameters:
@@ -19178,6 +19180,8 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
   listKeyAssignments:
     speakeasy-default-list-key-assignments:
       parameters:
@@ -23907,6 +23911,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.scim.listOrganizationRoleMappings()`: **Added**
-  * `openrouter.scim.createOrganizationRoleMapping()`: **Added**
-  * `openrouter.scim.deleteOrganizationRoleMapping()`: **Added**
+  * `openrouter.guardrails.delete()`:  `error.status[400]` **Added**
+  * `openrouter.guardrails.get()`:  `error.status[400]` **Added**
