@@ -28,6 +28,7 @@ export const ApiType = {
   STT: "stt",
   Image: "image",
   ToolsInvoke: "tools_invoke",
+  Realtime: "realtime",
 } as const;
 /**
  * Type of API used for the generation

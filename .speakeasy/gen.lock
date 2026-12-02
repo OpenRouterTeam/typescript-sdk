@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: d148bb9fcca23371c04cee2b6ca57c55
+  docChecksum: 801e4976adc28d200a75252dc2487287
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.164
-  configChecksum: 73b00667d489cbc2c112db8607d3bc93
+  releaseVersion: 1.5.165
+  configChecksum: 17fe289a0684eaf795f3df61e1b1cc42
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -23925,3 +23925,6 @@ examples:
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.generations.getGeneration()`:  `response.data.apiType.enum(realtime)` **Added**
