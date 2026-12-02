@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 7593d076512436ceaa5a38afbe7b5029
+  docChecksum: d42869260ca10fecc6729866724c7853
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.158
-  configChecksum: f83254604769b41c23416ab186934df1
+  releaseVersion: 1.5.159
+  configChecksum: 17478468c0820f33c39e8ecf482f9d93
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -23909,7 +23909,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.guardrails.delete()`:  `error.status[400]` **Added**
-  * `openrouter.guardrails.get()`:  `error.status[400]` **Added**

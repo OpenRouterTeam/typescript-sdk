@@ -48,7 +48,7 @@ export type KeyBudget = {
    */
   budgetId: string | null;
   /**
-   * ID of the guardrail that carries this budget; null for other scopes.
+   * ID of the budget that applies at this layer: a guardrail policy ID (look it up with `GET /api/v1/guardrails/policies`) or, for accounts still on v1 guardrails, a guardrail ID. Null for the `workspace` and `key_limit` scopes.
    */
   guardrailId: string | null;
   /**
