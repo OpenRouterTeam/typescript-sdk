@@ -1,0 +1,37 @@
+---
+title: "CapacityGuardrailPolicy"
+---
+
+## Example Usage
+
+```typescript
+import { CapacityGuardrailPolicy } from "@openrouter/sdk/models";
+
+let value: CapacityGuardrailPolicy = {
+  config: {
+    bucketBy: [
+      "member",
+      "model",
+    ],
+    limits: [
+      {
+        limit: 100000,
+        models: "all",
+        unit: "tokens",
+      },
+    ],
+  },
+  id: "550e8400-e29b-41d4-a716-446655440000",
+  name: "Engineering monthly budget",
+  policyType: "rate_limit",
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  | Example                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `config`                                                                                                     | [models.GuardrailCapacityPolicyConfig](../models/guardrailcapacitypolicyconfig.mdx)                           | ✔️                                                                                           | N/A                                                                                                          | \{<br/>"bucket_by": [<br/>"member",<br/>"model"<br/>],<br/>"limits": [<br/>\{<br/>"limit": 100000,<br/>"models": "all",<br/>"unit": "tokens"<br/>}<br/>]<br/>} |
+| `id`                                                                                                         | *string*                                                                                                     | ✔️                                                                                           | Policy ID                                                                                                    | 550e8400-e29b-41d4-a716-446655440000                                                                         |
+| `name`                                                                                                       | *string*                                                                                                     | ✔️                                                                                           | Policy name                                                                                                  | Engineering monthly budget                                                                                   |
+| `policyType`                                                                                                 | [models.CapacityGuardrailPolicyPolicyType](../models/capacityguardrailpolicypolicytype.mdx)                   | ✔️                                                                                           | N/A                                                                                                          |                                                                                                              |

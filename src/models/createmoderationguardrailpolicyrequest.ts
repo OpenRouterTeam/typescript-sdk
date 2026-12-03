@@ -33,6 +33,10 @@ export type CreateModerationGuardrailPolicyRequest = {
    */
   memberIds?: Array<string> | undefined;
   /**
+   * When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`.
+   */
+  moveExistingAssignments?: boolean | undefined;
+  /**
    * Policy name
    */
   name: string;
@@ -63,6 +67,7 @@ export type CreateModerationGuardrailPolicyRequest$Outbound = {
   config: GuardrailModerationPolicyConfig$Outbound;
   is_workspace_default?: boolean | undefined;
   member_ids?: Array<string> | undefined;
+  move_existing_assignments?: boolean | undefined;
   name: string;
   opted_out_api_key_hashes?: Array<string> | undefined;
   opted_out_member_ids?: Array<string> | undefined;
@@ -79,6 +84,7 @@ export const CreateModerationGuardrailPolicyRequest$outboundSchema: z.ZodType<
   config: GuardrailModerationPolicyConfig$outboundSchema,
   isWorkspaceDefault: z.boolean().optional(),
   memberIds: z.array(z.string()).optional(),
+  moveExistingAssignments: z.boolean().optional(),
   name: z.string(),
   optedOutApiKeyHashes: z.array(z.string()).optional(),
   optedOutMemberIds: z.array(z.string()).optional(),
@@ -89,6 +95,7 @@ export const CreateModerationGuardrailPolicyRequest$outboundSchema: z.ZodType<
     apiKeyHashes: "api_key_hashes",
     isWorkspaceDefault: "is_workspace_default",
     memberIds: "member_ids",
+    moveExistingAssignments: "move_existing_assignments",
     optedOutApiKeyHashes: "opted_out_api_key_hashes",
     optedOutMemberIds: "opted_out_member_ids",
     policyType: "policy_type",
