@@ -1,0 +1,24 @@
+---
+title: "SpeechInputModalitySupportedInputs3"
+---
+
+`references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+
+## Example Usage
+
+```typescript
+import { SpeechInputModalitySupportedInputs3 } from "@openrouter/sdk/models";
+
+let value: SpeechInputModalitySupportedInputs3 = {
+  references: {
+    min: 1,
+    type: "integer",
+  },
+};
+```
+
+## Fields
+
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      | Example                                                          |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `references`                                                     | [models.SpeechReferenceCount](../models/speechreferencecount.mdx) | ✔️                                               | N/A                                                              | \{<br/>"max": 1,<br/>"min": 1,<br/>"type": "integer"<br/>}        |

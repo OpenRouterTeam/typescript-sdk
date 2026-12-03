@@ -1,0 +1,25 @@
+---
+title: "BatchResultDeferredToolsDetails"
+---
+
+## Example Usage
+
+```typescript
+import { BatchResultDeferredToolsDetails } from "@openrouter/sdk/models";
+
+let value: BatchResultDeferredToolsDetails = {
+  completionTokens: 273070,
+  promptTokens: 254912,
+  totalTokens: 493855,
+  turns: 34338,
+};
+```
+
+## Fields
+
+| Field                                             | Type                                              | Required                                          | Description                                       |
+| ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- | ------------------------------------------------- |
+| `completionTokens`                                | *number*                                          | ✔️                                | Completion tokens summed over every upstream call |
+| `promptTokens`                                    | *number*                                          | ✔️                                | Prompt tokens summed over every upstream call     |
+| `totalTokens`                                     | *number*                                          | ✔️                                | Sum of the above two fields                       |
+| `turns`                                           | *number*                                          | ✔️                                | Upstream model calls the run made                 |

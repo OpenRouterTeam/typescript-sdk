@@ -1,0 +1,21 @@
+---
+title: "SpeechInputReferenceVideoInput"
+---
+
+Reference video input object
+
+## Example Usage
+
+```typescript
+import { SpeechInputReferenceVideoInput } from "@openrouter/sdk/models";
+
+let value: SpeechInputReferenceVideoInput = {
+  url: "https://example.com/clip.mp4",
+};
+```
+
+## Fields
+
+| Field                                                                                                                           | Type                                                                                                                            | Required                                                                                                                        | Description                                                                                                                     | Example                                                                                                                         |
+| ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| `url`                                                                                                                           | *string*                                                                                                                        | ✔️                                                                                                              | Public http(s) URL of the reference video. The provider downloads it; OpenRouter does not fetch it, and data URIs are rejected. | https://example.com/clip.mp4                                                                                                    |

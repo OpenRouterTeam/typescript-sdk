@@ -17,6 +17,21 @@ import {
 } from "./speechreferencecount.js";
 
 /**
+ * `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+ */
+export type SpeechInputModalitySupportedInputs3 = {
+  references: SpeechReferenceCount;
+};
+
+export type SpeechInputModalityVideo = {
+  /**
+   * `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+   */
+  supportedInputs: SpeechInputModalitySupportedInputs3;
+  type: "video";
+};
+
+/**
  * `required`: an image reference is accepted only together with an audio reference. `excluded`: only without one. Absent: either.
  */
 export const AudioEnum = {
@@ -80,13 +95,58 @@ export type SpeechInputModalityText = {
 };
 
 /**
- * An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design.
+ * An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.
  */
 export type SpeechInputModality =
   | SpeechInputModalityText
   | SpeechInputModalityAudio
   | SpeechInputModalityImage
+  | SpeechInputModalityVideo
   | discriminatedUnionTypes.Unknown<"type">;
+
+/** @internal */
+export const SpeechInputModalitySupportedInputs3$inboundSchema: z.ZodType<
+  SpeechInputModalitySupportedInputs3,
+  unknown
+> = z.object({
+  references: SpeechReferenceCount$inboundSchema,
+});
+
+export function speechInputModalitySupportedInputs3FromJSON(
+  jsonString: string,
+): SafeParseResult<SpeechInputModalitySupportedInputs3, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      SpeechInputModalitySupportedInputs3$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SpeechInputModalitySupportedInputs3' from JSON`,
+  );
+}
+
+/** @internal */
+export const SpeechInputModalityVideo$inboundSchema: z.ZodType<
+  SpeechInputModalityVideo,
+  unknown
+> = z.object({
+  supported_inputs: z.lazy(() =>
+    SpeechInputModalitySupportedInputs3$inboundSchema
+  ),
+  type: z.literal("video"),
+}).transform((v) => {
+  return remap$(v, {
+    "supported_inputs": "supportedInputs",
+  });
+});
+
+export function speechInputModalityVideoFromJSON(
+  jsonString: string,
+): SafeParseResult<SpeechInputModalityVideo, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SpeechInputModalityVideo$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SpeechInputModalityVideo' from JSON`,
+  );
+}
 
 /** @internal */
 export const AudioEnum$inboundSchema: z.ZodType<AudioEnum, unknown> = openEnums
@@ -212,6 +272,7 @@ export const SpeechInputModality$inboundSchema: z.ZodType<
   text: z.lazy(() => SpeechInputModalityText$inboundSchema),
   audio: z.lazy(() => SpeechInputModalityAudio$inboundSchema),
   image: z.lazy(() => SpeechInputModalityImage$inboundSchema),
+  video: z.lazy(() => SpeechInputModalityVideo$inboundSchema),
 });
 
 export function speechInputModalityFromJSON(

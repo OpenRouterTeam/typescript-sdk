@@ -101,15 +101,23 @@ const value: models.BodyMessage = {
   stopSequence: "<value>",
   type: "message",
   usage: {
-    cacheCreation: null,
-    cacheCreationInputTokens: null,
-    cacheReadInputTokens: null,
-    inferenceGeo: null,
-    inputTokens: 100,
-    outputTokens: 50,
-    outputTokensDetails: null,
-    serverToolUse: null,
-    serviceTier: "standard",
+    cacheCreation: {
+      ephemeral1hInputTokens: 0,
+      ephemeral5mInputTokens: 100,
+    },
+    cacheCreationInputTokens: 754297,
+    cacheReadInputTokens: 208650,
+    inferenceGeo: "<value>",
+    inputTokens: 58012,
+    outputTokens: 327115,
+    outputTokensDetails: {
+      thinkingTokens: 0,
+    },
+    serverToolUse: {
+      webFetchRequests: 0,
+      webSearchRequests: 0,
+    },
+    serviceTier: "<value>",
   },
 };
 ```

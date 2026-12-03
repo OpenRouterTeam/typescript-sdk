@@ -8,31 +8,37 @@ import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
-export type AnthropicServerToolUsage = {
+export type ORAnthropicServerToolUsage = {
+  toolCallsExecuted?: number | undefined;
+  toolCallsRequested?: number | undefined;
   webFetchRequests: number;
   webSearchRequests: number;
 };
 
 /** @internal */
-export const AnthropicServerToolUsage$inboundSchema: z.ZodType<
-  AnthropicServerToolUsage,
+export const ORAnthropicServerToolUsage$inboundSchema: z.ZodType<
+  ORAnthropicServerToolUsage,
   unknown
 > = z.object({
+  tool_calls_executed: z.int().optional(),
+  tool_calls_requested: z.int().optional(),
   web_fetch_requests: z.int(),
   web_search_requests: z.int(),
 }).transform((v) => {
   return remap$(v, {
+    "tool_calls_executed": "toolCallsExecuted",
+    "tool_calls_requested": "toolCallsRequested",
     "web_fetch_requests": "webFetchRequests",
     "web_search_requests": "webSearchRequests",
   });
 });
 
-export function anthropicServerToolUsageFromJSON(
+export function orAnthropicServerToolUsageFromJSON(
   jsonString: string,
-): SafeParseResult<AnthropicServerToolUsage, SDKValidationError> {
+): SafeParseResult<ORAnthropicServerToolUsage, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => AnthropicServerToolUsage$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'AnthropicServerToolUsage' from JSON`,
+    (x) => ORAnthropicServerToolUsage$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ORAnthropicServerToolUsage' from JSON`,
   );
 }

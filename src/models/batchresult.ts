@@ -35,13 +35,9 @@ import {
   AnthropicRefusalStopDetails$inboundSchema,
 } from "./anthropicrefusalstopdetails.js";
 import {
-  AnthropicServerToolUsage,
-  AnthropicServerToolUsage$inboundSchema,
-} from "./anthropicservertoolusage.js";
-import {
-  AnthropicServiceTier,
-  AnthropicServiceTier$inboundSchema,
-} from "./anthropicservicetier.js";
+  AnthropicSafeguardResult,
+  AnthropicSafeguardResult$inboundSchema,
+} from "./anthropicsafeguardresult.js";
 import {
   AnthropicSpeed,
   AnthropicSpeed$inboundSchema,
@@ -78,6 +74,10 @@ import {
   ORAnthropicContentBlock,
   ORAnthropicContentBlock$inboundSchema,
 } from "./oranthropiccontentblock.js";
+import {
+  ORAnthropicServerToolUsage,
+  ORAnthropicServerToolUsage$inboundSchema,
+} from "./oranthropicservertoolusage.js";
 import {
   ORAnthropicStopReason,
   ORAnthropicStopReason$inboundSchema,
@@ -272,6 +272,15 @@ export type BodyList = {
   usage?: BatchResultUsage3 | undefined;
 };
 
+export type AppliedEdit = {
+  type: string;
+  additionalProperties?: { [k: string]: any } | undefined;
+};
+
+export type BatchResultContextManagement = {
+  appliedEdits: Array<AppliedEdit>;
+};
+
 export const BatchResultRole = {
   Assistant: "assistant",
 } as const;
@@ -282,27 +291,57 @@ export const BatchResultTypeMessage = {
 } as const;
 export type BatchResultTypeMessage = ClosedEnum<typeof BatchResultTypeMessage>;
 
+export type BatchResultDeferredToolsDetails = {
+  /**
+   * Completion tokens summed over every upstream call
+   */
+  completionTokens: number;
+  /**
+   * Prompt tokens summed over every upstream call
+   */
+  promptTokens: number;
+  /**
+   * Sum of the above two fields
+   */
+  totalTokens: number;
+  /**
+   * Upstream model calls the run made
+   */
+  turns: number;
+};
+
 export type BatchResultUsage2 = {
   cacheCreation: AnthropicCacheCreation | null;
   cacheCreationInputTokens: number | null;
   cacheReadInputTokens: number | null;
+  cost?: number | null | undefined;
+  /**
+   * Breakdown of upstream inference costs
+   */
+  costDetails?: CostDetails | null | undefined;
+  deferredToolsDetails?: BatchResultDeferredToolsDetails | undefined;
   inferenceGeo: string | null;
   inputTokens: number;
+  isByok?: boolean | undefined;
+  iterations?: Array<AnthropicUsageIteration> | undefined;
   outputTokens: number;
   outputTokensDetails: AnthropicOutputTokensDetails | null;
-  serverToolUse: AnthropicServerToolUsage | null;
-  serviceTier: AnthropicServiceTier | null;
-  iterations?: Array<AnthropicUsageIteration> | undefined;
+  serverToolUse: ORAnthropicServerToolUsage | null;
+  serviceTier: string | null;
   speed?: AnthropicSpeed | null | undefined;
 };
 
 export type BodyMessage = {
   container: AnthropicContainer | null;
   content: Array<ORAnthropicContentBlock>;
+  contextManagement?: BatchResultContextManagement | null | undefined;
   id: string;
   inputTransformations?: Array<AnthropicInputTransformation> | null | undefined;
   model: string;
+  openrouterMetadata?: OpenRouterMetadata | undefined;
+  provider?: string | undefined;
   role: BatchResultRole;
+  safeguardResults?: Array<AnthropicSafeguardResult> | null | undefined;
   /**
    * Structured information about a refusal
    */
@@ -889,6 +928,48 @@ export function bodyListFromJSON(
 }
 
 /** @internal */
+export const AppliedEdit$inboundSchema: z.ZodType<AppliedEdit, unknown> =
+  collectExtraKeys$(
+    z.object({
+      type: z.string(),
+    }).catchall(z.any()),
+    "additionalProperties",
+    true,
+  );
+
+export function appliedEditFromJSON(
+  jsonString: string,
+): SafeParseResult<AppliedEdit, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => AppliedEdit$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'AppliedEdit' from JSON`,
+  );
+}
+
+/** @internal */
+export const BatchResultContextManagement$inboundSchema: z.ZodType<
+  BatchResultContextManagement,
+  unknown
+> = z.object({
+  applied_edits: z.array(z.lazy(() => AppliedEdit$inboundSchema)),
+}).transform((v) => {
+  return remap$(v, {
+    "applied_edits": "appliedEdits",
+  });
+});
+
+export function batchResultContextManagementFromJSON(
+  jsonString: string,
+): SafeParseResult<BatchResultContextManagement, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => BatchResultContextManagement$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'BatchResultContextManagement' from JSON`,
+  );
+}
+
+/** @internal */
 export const BatchResultRole$inboundSchema: z.ZodEnum<typeof BatchResultRole> =
   z.enum(BatchResultRole);
 
@@ -898,6 +979,33 @@ export const BatchResultTypeMessage$inboundSchema: z.ZodEnum<
 > = z.enum(BatchResultTypeMessage);
 
 /** @internal */
+export const BatchResultDeferredToolsDetails$inboundSchema: z.ZodType<
+  BatchResultDeferredToolsDetails,
+  unknown
+> = z.object({
+  completion_tokens: z.int(),
+  prompt_tokens: z.int(),
+  total_tokens: z.int(),
+  turns: z.int(),
+}).transform((v) => {
+  return remap$(v, {
+    "completion_tokens": "completionTokens",
+    "prompt_tokens": "promptTokens",
+    "total_tokens": "totalTokens",
+  });
+});
+
+export function batchResultDeferredToolsDetailsFromJSON(
+  jsonString: string,
+): SafeParseResult<BatchResultDeferredToolsDetails, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => BatchResultDeferredToolsDetails$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'BatchResultDeferredToolsDetails' from JSON`,
+  );
+}
+
+/** @internal */
 export const BatchResultUsage2$inboundSchema: z.ZodType<
   BatchResultUsage2,
   unknown
@@ -905,21 +1013,30 @@ export const BatchResultUsage2$inboundSchema: z.ZodType<
   cache_creation: z.nullable(AnthropicCacheCreation$inboundSchema),
   cache_creation_input_tokens: z.nullable(z.int()),
   cache_read_input_tokens: z.nullable(z.int()),
+  cost: z.nullable(z.number()).optional(),
+  cost_details: z.nullable(CostDetails$inboundSchema).optional(),
+  deferred_tools_details: z.lazy(() =>
+    BatchResultDeferredToolsDetails$inboundSchema
+  ).optional(),
   inference_geo: z.nullable(z.string()),
   input_tokens: z.int(),
+  is_byok: z.boolean().optional(),
+  iterations: z.array(AnthropicUsageIteration$inboundSchema).optional(),
   output_tokens: z.int(),
   output_tokens_details: z.nullable(AnthropicOutputTokensDetails$inboundSchema),
-  server_tool_use: z.nullable(AnthropicServerToolUsage$inboundSchema),
-  service_tier: z.nullable(AnthropicServiceTier$inboundSchema),
-  iterations: z.array(AnthropicUsageIteration$inboundSchema).optional(),
+  server_tool_use: z.nullable(ORAnthropicServerToolUsage$inboundSchema),
+  service_tier: z.nullable(z.string()),
   speed: z.nullable(AnthropicSpeed$inboundSchema).optional(),
 }).transform((v) => {
   return remap$(v, {
     "cache_creation": "cacheCreation",
     "cache_creation_input_tokens": "cacheCreationInputTokens",
     "cache_read_input_tokens": "cacheReadInputTokens",
+    "cost_details": "costDetails",
+    "deferred_tools_details": "deferredToolsDetails",
     "inference_geo": "inferenceGeo",
     "input_tokens": "inputTokens",
+    "is_byok": "isByok",
     "output_tokens": "outputTokens",
     "output_tokens_details": "outputTokensDetails",
     "server_tool_use": "serverToolUse",
@@ -942,12 +1059,20 @@ export const BodyMessage$inboundSchema: z.ZodType<BodyMessage, unknown> = z
   .object({
     container: z.nullable(AnthropicContainer$inboundSchema),
     content: z.array(ORAnthropicContentBlock$inboundSchema),
+    context_management: z.nullable(
+      z.lazy(() => BatchResultContextManagement$inboundSchema),
+    ).optional(),
     id: z.string(),
     input_transformations: z.nullable(
       z.array(AnthropicInputTransformation$inboundSchema),
     ).optional(),
     model: z.string(),
+    openrouter_metadata: OpenRouterMetadata$inboundSchema.optional(),
+    provider: z.string().optional(),
     role: BatchResultRole$inboundSchema,
+    safeguard_results: z.nullable(
+      z.array(AnthropicSafeguardResult$inboundSchema),
+    ).optional(),
     stop_details: z.nullable(AnthropicRefusalStopDetails$inboundSchema),
     stop_reason: z.nullable(ORAnthropicStopReason$inboundSchema),
     stop_sequence: z.nullable(z.string()),
@@ -955,7 +1080,10 @@ export const BodyMessage$inboundSchema: z.ZodType<BodyMessage, unknown> = z
     usage: z.lazy(() => BatchResultUsage2$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
+      "context_management": "contextManagement",
       "input_transformations": "inputTransformations",
+      "openrouter_metadata": "openrouterMetadata",
+      "safeguard_results": "safeguardResults",
       "stop_details": "stopDetails",
       "stop_reason": "stopReason",
       "stop_sequence": "stopSequence",

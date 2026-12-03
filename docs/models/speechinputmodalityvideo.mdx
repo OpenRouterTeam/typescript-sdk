@@ -1,0 +1,26 @@
+---
+title: "SpeechInputModalityVideo"
+---
+
+## Example Usage
+
+```typescript
+import { SpeechInputModalityVideo } from "@openrouter/sdk/models";
+
+let value: SpeechInputModalityVideo = {
+  supportedInputs: {
+    references: {
+      min: 1,
+      type: "integer",
+    },
+  },
+  type: "video",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                    | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `supportedInputs`                                                                                                                                        | [models.SpeechInputModalitySupportedInputs3](../models/speechinputmodalitysupportedinputs3.mdx)                                                           | ✔️                                                                                                                                       | `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate. |
+| `type`                                                                                                                                                   | *"video"*                                                                                                                                                | ✔️                                                                                                                                       | N/A                                                                                                                                                      |
