@@ -29,14 +29,14 @@ import {
 } from "./traceconfig.js";
 
 /**
- * `stream` (default) streams the audio bytes directly in the response body. `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type`. The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. Falls back to streaming raw audio bytes when a URL cannot be issued because zero-data-retention applies (account settings, guardrails, `provider.zdr`, or a ZDR endpoint) or the request has no workspace.
+ * `stream` (default) streams the audio bytes directly in the response body (or returns inline base64 JSON when `timestamp_granularities` is nonempty). `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type` (plus `words` and/or `characters` when `timestamp_granularities` is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, `provider.zdr`, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (`{audio, media_type, words?, characters?}`) with no `url`.
  */
 export const OutputDelivery = {
   Stream: "stream",
   Url: "url",
 } as const;
 /**
- * `stream` (default) streams the audio bytes directly in the response body. `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type`. The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. Falls back to streaming raw audio bytes when a URL cannot be issued because zero-data-retention applies (account settings, guardrails, `provider.zdr`, or a ZDR endpoint) or the request has no workspace.
+ * `stream` (default) streams the audio bytes directly in the response body (or returns inline base64 JSON when `timestamp_granularities` is nonempty). `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type` (plus `words` and/or `characters` when `timestamp_granularities` is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, `provider.zdr`, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (`{audio, media_type, words?, characters?}`) with no `url`.
  */
 export type OutputDelivery = OpenEnum<typeof OutputDelivery>;
 
@@ -128,6 +128,12 @@ export type SpeechRequestResponseFormat = OpenEnum<
   typeof SpeechRequestResponseFormat
 >;
 
+export const TimestampGranularity = {
+  Word: "word",
+  Character: "character",
+} as const;
+export type TimestampGranularity = OpenEnum<typeof TimestampGranularity>;
+
 /**
  * Text-to-speech request input
  */
@@ -149,7 +155,7 @@ export type SpeechRequest = {
    */
   model: string;
   /**
-   * `stream` (default) streams the audio bytes directly in the response body. `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type`. The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. Falls back to streaming raw audio bytes when a URL cannot be issued because zero-data-retention applies (account settings, guardrails, `provider.zdr`, or a ZDR endpoint) or the request has no workspace.
+   * `stream` (default) streams the audio bytes directly in the response body (or returns inline base64 JSON when `timestamp_granularities` is nonempty). `url` stores the generated audio in OpenRouter storage and returns a JSON response with a signed download `url`, `expires_at`, and `media_type` (plus `words` and/or `characters` when `timestamp_granularities` is nonempty). The URL is a bearer link: anyone holding it can download the audio until it expires, up to 24 hours after the audio was stored (use `expires_at`); the stored copy is deleted by the storage lifecycle within the following day. When a URL cannot be issued (zero-data-retention via account settings, guardrails, `provider.zdr`, or a ZDR endpoint; no workspace; or storage failure), untimed requests fall back to streaming raw audio bytes (except on a storage failure for responses larger than 10 MiB, which returns an error), and timed requests fall back to inline base64 JSON (`{audio, media_type, words?, characters?}`) with no `url`.
    */
   outputDelivery?: OutputDelivery | undefined;
   /**
@@ -168,6 +174,10 @@ export type SpeechRequest = {
    * Playback speed multiplier. Honored by models that support it (e.g. OpenAI TTS). Other providers either ignore it or return a 400 for a non-default value when the model has no speed control.
    */
   speed?: number | undefined;
+  /**
+   * Timings to return with the audio. When nonempty, the response is JSON instead of raw audio bytes: `{audio, media_type, words?, characters?}` with base64 audio, or `{url, expires_at, media_type, words?, characters?}` when `output_delivery` is `url`. If a signed URL cannot be issued (ZDR, no workspace, or storage failure), timed `url` requests fall back to the inline `{audio, media_type, ...}` envelope with no `url`. Each timing entry is `{text, start, end}` in seconds. Only routed to endpoints that support every requested granularity (`supported_parameters.timestamp_granularities` on the speech models list). A timed response is sent once the whole audio is generated, not streamed, and is capped at 10 MiB of decoded audio for both inline and `url` delivery (the provider timed response, including its alignment data, is capped too); longer outputs return an error, so use a shorter input or a smaller audio format. Generated SDKs still type the 200 response as binary audio for compatibility; call the HTTP endpoint directly and parse the JSON response when using `timestamp_granularities`. An empty array is treated as no timings.
+   */
+  timestampGranularities?: Array<TimestampGranularity> | undefined;
   /**
    * Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.
    */
@@ -293,6 +303,12 @@ export const SpeechRequestResponseFormat$outboundSchema: z.ZodType<
 > = openEnums.outboundSchema(SpeechRequestResponseFormat);
 
 /** @internal */
+export const TimestampGranularity$outboundSchema: z.ZodType<
+  string,
+  TimestampGranularity
+> = openEnums.outboundSchema(TimestampGranularity);
+
+/** @internal */
 export type SpeechRequest$Outbound = {
   input: SpeechInput$Outbound;
   input_references?: Array<SpeechInputReference$Outbound> | undefined;
@@ -303,6 +319,7 @@ export type SpeechRequest$Outbound = {
   response_format: string;
   session_id?: string | undefined;
   speed?: number | undefined;
+  timestamp_granularities?: Array<string> | undefined;
   trace?: TraceConfig$Outbound | undefined;
   user?: string | undefined;
   voice?: string | undefined;
@@ -322,6 +339,8 @@ export const SpeechRequest$outboundSchema: z.ZodType<
   responseFormat: SpeechRequestResponseFormat$outboundSchema.default("pcm"),
   sessionId: z.string().optional(),
   speed: z.number().optional(),
+  timestampGranularities: z.array(TimestampGranularity$outboundSchema)
+    .optional(),
   trace: TraceConfig$outboundSchema.optional(),
   user: z.string().optional(),
   voice: z.string().optional(),
@@ -331,6 +350,7 @@ export const SpeechRequest$outboundSchema: z.ZodType<
     outputDelivery: "output_delivery",
     responseFormat: "response_format",
     sessionId: "session_id",
+    timestampGranularities: "timestamp_granularities",
   });
 });
 

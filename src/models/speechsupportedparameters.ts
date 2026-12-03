@@ -31,6 +31,7 @@ export type SpeechSupportedParameters = {
    * The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.
    */
   speed?: SpeechRangeParameter | undefined;
+  timestampGranularities?: SpeechEnumParameter | undefined;
   /**
    * `enum` lists the documented voices in `values`; some providers also accept voice IDs not listed there (custom or cloned voices). `unknown` means the field is accepted but no voices are listed.
    */
@@ -45,10 +46,12 @@ export const SpeechSupportedParameters$inboundSchema: z.ZodType<
   instructions: SpeechUnknownParameter$inboundSchema.optional(),
   response_format: SpeechEnumParameter$inboundSchema.optional(),
   speed: SpeechRangeParameter$inboundSchema.optional(),
+  timestamp_granularities: SpeechEnumParameter$inboundSchema.optional(),
   voice: SpeechVoiceParameter$inboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
     "response_format": "responseFormat",
+    "timestamp_granularities": "timestampGranularities",
   });
 });
 
