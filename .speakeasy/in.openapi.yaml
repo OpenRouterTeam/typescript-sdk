@@ -12775,6 +12775,14 @@ components:
       required:
         - 'deleted'
       type: 'object'
+    DeleteScimGroupOptOutResponse:
+      properties:
+        deleted:
+          const: true
+          type: 'boolean'
+      required:
+        - 'deleted'
+      type: 'object'
     DeleteScimOrganizationRoleMappingResponse:
       properties:
         deleted:
@@ -19384,6 +19392,24 @@ components:
       required:
         - 'data'
         - 'total_count'
+      type: 'object'
+    ListScimGroupOptOutsResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/ScimGroupOptOut'
+          type: 'array'
+      required:
+        - 'data'
+      type: 'object'
+    ListScimGroupPolicyAssignmentsResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/ScimGroupPolicyAssignment'
+          type: 'array'
+      required:
+        - 'data'
       type: 'object'
     ListScimGroupsResponse:
       properties:
@@ -34723,6 +34749,78 @@ components:
         - 'created_at'
         - 'updated_at'
       type: 'object'
+    ScimGroupOptOut:
+      properties:
+        policy_type:
+          enum:
+            - 'budget'
+            - 'model_availability'
+            - 'moderation'
+            - 'rate_limit'
+          type: 'string'
+        user_id:
+          description: 'Member who opted out of the group policy.'
+          type: 'string'
+      required:
+        - 'user_id'
+        - 'policy_type'
+      type: 'object'
+    ScimGroupPolicyAssignment:
+      description: 'Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).'
+      example:
+        budget: '6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f'
+        model_availability: null
+        moderation: null
+        rate_limit: null
+        scim_group_id: '2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e'
+        scim_group_mapping_id: '3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f'
+        workspace_id: '1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d'
+      properties:
+        budget:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        model_availability:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        moderation:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        rate_limit:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        scim_group_id:
+          format: 'uuid'
+          type: 'string'
+        scim_group_mapping_id:
+          format: 'uuid'
+          type: 'string'
+        workspace_id:
+          format: 'uuid'
+          type: 'string'
+      required:
+        - 'scim_group_mapping_id'
+        - 'scim_group_id'
+        - 'workspace_id'
+        - 'budget'
+        - 'moderation'
+        - 'model_availability'
+        - 'rate_limit'
+      type: 'object'
+    ScimGroupPolicyAssignmentResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/ScimGroupPolicyAssignment'
+      required:
+        - 'data'
+      type: 'object'
     ScimOrganizationRoleMapping:
       example:
         created_at: '2025-08-24T10:30:00.000Z'
@@ -39715,6 +39813,34 @@ components:
           $ref: '#/components/schemas/ScimGroupMapping'
       required:
         - 'data'
+      type: 'object'
+    UpdateScimGroupPolicyAssignmentRequest:
+      additionalProperties: false
+      description: 'Merges per policy type: a policy ID attaches that policy, `null` removes the type, and an omitted type is unchanged; an unknown type is rejected. Every type is validated before any is written.'
+      example:
+        budget: '6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f'
+        moderation: null
+      properties:
+        budget:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        model_availability:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        moderation:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        rate_limit:
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
       type: 'object'
     UpdateWorkspaceRequest:
       example:
@@ -51467,6 +51593,425 @@ paths:
       tags:
         - 'Guardrail Policies'
       x-speakeasy-name-override: 'changeMemberPolicyAssignment'
+  /guardrails/policies/assignments/scim-groups:
+    get:
+      description: 'List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'listScimGroupPolicyAssignments'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListScimGroupPolicyAssignmentsResponse'
+          description: 'Policy assignments for every SCIM group mapping'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List SCIM group policy assignments'
+      tags:
+        - 'Guardrail Policies'
+  /guardrails/policies/assignments/scim-groups/{mapping_id}:
+    get:
+      description: 'Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'getScimGroupPolicyAssignment'
+      parameters:
+        - in: 'path'
+          name: 'mapping_id'
+          required: true
+          schema:
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScimGroupPolicyAssignmentResponse'
+          description: 'Policy assignment for the SCIM group mapping'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Get a SCIM group policy assignment'
+      tags:
+        - 'Guardrail Policies'
+    patch:
+      description: 'Attach or remove guardrail policies on one SCIM group mapping, then update its members'' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'updateScimGroupPolicyAssignment'
+      parameters:
+        - in: 'path'
+          name: 'mapping_id'
+          required: true
+          schema:
+            format: 'uuid'
+            type: 'string'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateScimGroupPolicyAssignmentRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScimGroupPolicyAssignmentResponse'
+          description: 'Updated policy assignment'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Update a SCIM group policy assignment'
+      tags:
+        - 'Guardrail Policies'
+  /guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs:
+    delete:
+      description: 'Remove a member''s opt-out for one policy type, so the member receives their groups'' policy again right away. The member must be in the mapping''s group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'deleteScimGroupPolicyOptOut'
+      parameters:
+        - in: 'path'
+          name: 'mapping_id'
+          required: true
+          schema:
+            format: 'uuid'
+            type: 'string'
+        - in: 'query'
+          name: 'user_id'
+          required: true
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+        - in: 'query'
+          name: 'policy_type'
+          required: true
+          schema:
+            enum:
+              - 'budget'
+              - 'model_availability'
+              - 'moderation'
+              - 'rate_limit'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteScimGroupOptOutResponse'
+          description: 'Opt-out removed'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Restore a member to a SCIM group policy'
+      tags:
+        - 'Guardrail Policies'
+    get:
+      description: 'List the group''s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'listScimGroupPolicyOptOuts'
+      parameters:
+        - in: 'path'
+          name: 'mapping_id'
+          required: true
+          schema:
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListScimGroupOptOutsResponse'
+          description: 'Opt-outs from the group policies'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List opt-outs from a SCIM group policy assignment'
+      tags:
+        - 'Guardrail Policies'
   /guardrails/policies/budget:
     get:
       description: 'List the budget policies in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
