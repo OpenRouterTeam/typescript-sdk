@@ -6,18 +6,16 @@ import * as z from "zod/v4";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
-import {
-  ReasoningFormat,
-  ReasoningFormat$inboundSchema,
-  ReasoningFormat$outboundSchema,
-} from "./reasoningformat.js";
 
 /**
  * Reasoning detail encrypted schema
  */
 export type ReasoningDetailEncrypted = {
   data: string;
-  format?: ReasoningFormat | null | undefined;
+  /**
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  format?: string | null | undefined;
   id?: string | null | undefined;
   index?: number | undefined;
   type: "reasoning.encrypted";
@@ -29,7 +27,7 @@ export const ReasoningDetailEncrypted$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   data: z.string(),
-  format: z.nullable(ReasoningFormat$inboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   id: z.nullable(z.string()).optional(),
   index: z.int().optional(),
   type: z.literal("reasoning.encrypted"),
@@ -49,7 +47,7 @@ export const ReasoningDetailEncrypted$outboundSchema: z.ZodType<
   ReasoningDetailEncrypted
 > = z.object({
   data: z.string(),
-  format: z.nullable(ReasoningFormat$outboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   id: z.nullable(z.string()).optional(),
   index: z.int().optional(),
   type: z.literal("reasoning.encrypted"),

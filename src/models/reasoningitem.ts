@@ -6,10 +6,6 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import { ClosedEnum } from "../types/enums.js";
 import {
-  ReasoningFormat,
-  ReasoningFormat$outboundSchema,
-} from "./reasoningformat.js";
-import {
   ReasoningSummaryText,
   ReasoningSummaryText$Outbound,
   ReasoningSummaryText$outboundSchema,
@@ -52,7 +48,7 @@ export const ReasoningItemType = {
 export type ReasoningItemType = ClosedEnum<typeof ReasoningItemType>;
 
 /**
- * Reasoning output item with signature and format extensions
+ * Reasoning output item with signature extension
  */
 export type ReasoningItem = {
   content?: Array<ReasoningTextContent> | null | undefined;
@@ -65,7 +61,10 @@ export type ReasoningItem = {
     | undefined;
   summary: Array<ReasoningSummaryText>;
   type: ReasoningItemType;
-  format?: ReasoningFormat | null | undefined;
+  /**
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  format?: string | null | undefined;
   signature?: string | null | undefined;
 };
 
@@ -137,7 +136,7 @@ export const ReasoningItem$outboundSchema: z.ZodType<
   ]).optional(),
   summary: z.array(ReasoningSummaryText$outboundSchema),
   type: ReasoningItemType$outboundSchema,
-  format: z.nullable(ReasoningFormat$outboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   signature: z.nullable(z.string()).optional(),
 }).transform((v) => {
   return remap$(v, {

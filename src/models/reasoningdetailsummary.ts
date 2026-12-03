@@ -6,17 +6,15 @@ import * as z from "zod/v4";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
-import {
-  ReasoningFormat,
-  ReasoningFormat$inboundSchema,
-  ReasoningFormat$outboundSchema,
-} from "./reasoningformat.js";
 
 /**
  * Reasoning detail summary schema
  */
 export type ReasoningDetailSummary = {
-  format?: ReasoningFormat | null | undefined;
+  /**
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  format?: string | null | undefined;
   id?: string | null | undefined;
   index?: number | undefined;
   summary: string;
@@ -28,7 +26,7 @@ export const ReasoningDetailSummary$inboundSchema: z.ZodType<
   ReasoningDetailSummary,
   unknown
 > = z.object({
-  format: z.nullable(ReasoningFormat$inboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   id: z.nullable(z.string()).optional(),
   index: z.int().optional(),
   summary: z.string(),
@@ -48,7 +46,7 @@ export const ReasoningDetailSummary$outboundSchema: z.ZodType<
   ReasoningDetailSummary$Outbound,
   ReasoningDetailSummary
 > = z.object({
-  format: z.nullable(ReasoningFormat$outboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   id: z.nullable(z.string()).optional(),
   index: z.int().optional(),
   summary: z.string(),
