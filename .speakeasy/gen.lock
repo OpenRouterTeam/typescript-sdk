@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: e082caf3723ab1e222f73325c2ef3e49
+  docChecksum: 2c831a797619337ab7c5a3c81a0a5f84
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.170
-  configChecksum: 42293044358dde5d13b2f633f5b58c5d
+  releaseVersion: 1.5.171
+  configChecksum: 208880cb93f8e9dc086876a1045e3dbb
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -13061,6 +13061,7 @@ trackedFiles:
   docs/models/thinkingenabled.mdx:
     id: 03cfcb6908ac
     pristine_git_object: 42ab67d0f0d7fcdfe02685b1b706fd0517adc513
+  docs/models/timestampgranularity.mdx: {}
   docs/models/timings.md:
     id: eb749976982c
     last_write_checksum: sha1:43ecebedd106bbffffaaa1d7d7656a4ec6a58b95
@@ -19792,6 +19793,8 @@ examples:
           application/json: {"error": {"code": 413, "message": "Request payload too large"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "504":
+          application/json: {"error": {"code": 504, "message": "The operation was aborted due to timeout"}}
   createAudioTranscriptions:
     speakeasy-default-create-audio-transcriptions:
       requestBody:
@@ -24208,10 +24211,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.embeddings.listModels()`:  `response.data[].isOpenWeight` **Added**
-  * `openrouter.models.get()`:  `response.data.isOpenWeight` **Added**
-  * `openrouter.models.list()`:  `response.data[].isOpenWeight` **Added**
-  * `openrouter.models.listForUser()`:  `response.data[].isOpenWeight` **Added**
-  * `openrouter.rerank.listModels()`:  `response.data[].isOpenWeight` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.timestampGranularities` **Added**\n  *  `error.status[504]` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].outputModalities[].supportedParameters.timestampGranularities` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].outputModalities[].supportedParameters.timestampGranularities` **Added**\n"
