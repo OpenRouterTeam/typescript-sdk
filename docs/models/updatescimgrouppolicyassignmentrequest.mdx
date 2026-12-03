@@ -1,0 +1,22 @@
+---
+title: "UpdateScimGroupPolicyAssignmentRequest"
+---
+
+Merges per policy type: a policy ID attaches that policy, `null` removes the type, and an omitted type is unchanged; an unknown type is rejected. Every type is validated before any is written.
+
+## Example Usage
+
+```typescript
+import { UpdateScimGroupPolicyAssignmentRequest } from "@openrouter/sdk/models";
+
+let value: UpdateScimGroupPolicyAssignmentRequest = {};
+```
+
+## Fields
+
+| Field               | Type                | Required            | Description         |
+| ------------------- | ------------------- | ------------------- | ------------------- |
+| `budget`            | *string*            | ➖  | N/A                 |
+| `modelAvailability` | *string*            | ➖  | N/A                 |
+| `moderation`        | *string*            | ➖  | N/A                 |
+| `rateLimit`         | *string*            | ➖  | N/A                 |
