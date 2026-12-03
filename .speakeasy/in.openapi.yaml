@@ -7694,6 +7694,185 @@ components:
         - $ref: '#/components/schemas/EnumCapability'
         - $ref: '#/components/schemas/RangeCapability'
         - $ref: '#/components/schemas/BooleanCapability'
+    CapacityGuardrailPolicy:
+      properties:
+        config:
+          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+        id:
+          description: 'Policy ID'
+          example: '550e8400-e29b-41d4-a716-446655440000'
+          format: 'uuid'
+          type: 'string'
+        name:
+          description: 'Policy name'
+          example: 'Engineering monthly budget'
+          maxLength: 255
+          minLength: 1
+          type: 'string'
+        policy_type:
+          enum:
+            - 'rate_limit'
+          type: 'string'
+      required:
+        - 'id'
+        - 'name'
+        - 'policy_type'
+        - 'config'
+      type: 'object'
+    CapacityGuardrailPolicyDetail:
+      properties:
+        api_key_hashes:
+          description: 'API key hashes'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        config:
+          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+        id:
+          description: 'Policy ID'
+          example: '550e8400-e29b-41d4-a716-446655440000'
+          format: 'uuid'
+          type: 'string'
+        is_workspace_default:
+          type: 'boolean'
+        member_ids:
+          description: 'Organization member user IDs'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        name:
+          description: 'Policy name'
+          example: 'Engineering monthly budget'
+          maxLength: 255
+          minLength: 1
+          type: 'string'
+        opted_out_api_key_hashes:
+          description: 'API key hashes'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        opted_out_member_ids:
+          description: 'Organization member user IDs'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        overridden_api_key_hashes:
+          description: 'API keys that have a different policy of this type assigned directly'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        overridden_member_ids:
+          description: 'Members that have a different policy of this type assigned directly'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        policy_type:
+          enum:
+            - 'rate_limit'
+          type: 'string'
+        reference:
+          default: null
+          description: '`legacy_mapping` when the policy is synced from a v1 guardrail, `account_default` when it is an account-wide default, otherwise `null`'
+          enum:
+            - 'legacy_mapping'
+            - 'account_default'
+            - null
+          type:
+            - 'string'
+            - 'null'
+        updated_at:
+          type:
+            - 'string'
+            - 'null'
+      required:
+        - 'id'
+        - 'name'
+        - 'policy_type'
+        - 'config'
+        - 'updated_at'
+        - 'member_ids'
+        - 'api_key_hashes'
+        - 'opted_out_api_key_hashes'
+        - 'overridden_api_key_hashes'
+      type: 'object'
+    CapacityGuardrailPolicyDetailResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/CapacityGuardrailPolicyDetail'
+      required:
+        - 'data'
+      type: 'object'
+    CapacityGuardrailPolicyResponse:
+      properties:
+        data:
+          $ref: '#/components/schemas/CapacityGuardrailPolicy'
+      required:
+        - 'data'
+      type: 'object'
+    CapacityGuardrailPolicySummary:
+      properties:
+        api_key_count:
+          minimum: 0
+          type: 'integer'
+        config:
+          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+        id:
+          description: 'Policy ID'
+          example: '550e8400-e29b-41d4-a716-446655440000'
+          format: 'uuid'
+          type: 'string'
+        is_workspace_default:
+          type: 'boolean'
+        member_count:
+          minimum: 0
+          type: 'integer'
+        name:
+          description: 'Policy name'
+          example: 'Engineering monthly budget'
+          maxLength: 255
+          minLength: 1
+          type: 'string'
+        policy_type:
+          enum:
+            - 'rate_limit'
+          type: 'string'
+        updated_at:
+          type:
+            - 'string'
+            - 'null'
+      required:
+        - 'id'
+        - 'name'
+        - 'policy_type'
+        - 'config'
+        - 'updated_at'
+        - 'member_count'
+        - 'api_key_count'
+      type: 'object'
     ChangeGuardrailPolicyAssignmentRequest:
       properties:
         assigned:
@@ -7710,7 +7889,7 @@ components:
           format: 'uuid'
           type: 'string'
         policy_type:
-          description: 'Policy type the assignment is read or changed for'
+          description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
           enum:
             - 'budget'
             - 'model_availability'
@@ -10637,6 +10816,9 @@ components:
             minLength: 1
             type: 'string'
           type: 'array'
+        move_existing_assignments:
+          description: 'When creating a new workspace default, also move the replaced default policy''s explicit member and API key assignments onto this policy. Defaults to `false`.'
+          type: 'boolean'
         name:
           description: 'Policy name'
           example: 'Engineering monthly budget'
@@ -10798,6 +10980,73 @@ components:
             - description: 'The created BYOK credential.'
       required:
         - 'data'
+      type: 'object'
+    CreateCapacityGuardrailPolicyRequest:
+      properties:
+        api_key_hashes:
+          description: 'API key hashes'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        config:
+          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+        is_workspace_default:
+          description: 'Make this the workspace default for its policy type. Defaults to `false`.'
+          type: 'boolean'
+        member_ids:
+          description: 'Organization member user IDs'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        move_existing_assignments:
+          description: 'When creating a new workspace default, also move the replaced default policy''s explicit member and API key assignments onto this policy. Defaults to `false`.'
+          type: 'boolean'
+        name:
+          description: 'Policy name'
+          example: 'Engineering monthly budget'
+          maxLength: 255
+          minLength: 1
+          type: 'string'
+        opted_out_api_key_hashes:
+          description: 'API keys that should not inherit the policy when it is the workspace default'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        opted_out_member_ids:
+          description: 'Members that should not inherit the policy when it is the workspace default'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        policy_type:
+          enum:
+            - 'rate_limit'
+          type: 'string'
+        workspace_id:
+          description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          example: '0df9e665-d932-5740-b2c7-b52af166bc11'
+          format: 'uuid'
+          type: 'string'
+      required:
+        - 'name'
+        - 'policy_type'
+        - 'config'
+        - 'workspace_id'
       type: 'object'
     CreateCreditPurchaseRequest:
       properties:
@@ -11145,6 +11394,9 @@ components:
             minLength: 1
             type: 'string'
           type: 'array'
+        move_existing_assignments:
+          description: 'When creating a new workspace default, also move the replaced default policy''s explicit member and API key assignments onto this policy. Defaults to `false`.'
+          type: 'boolean'
         name:
           description: 'Policy name'
           example: 'Engineering monthly budget'
@@ -11208,6 +11460,9 @@ components:
             minLength: 1
             type: 'string'
           type: 'array'
+        move_existing_assignments:
+          description: 'When creating a new workspace default, also move the replaced default policy''s explicit member and API key assignments onto this policy. Defaults to `false`.'
+          type: 'boolean'
         name:
           description: 'Policy name'
           example: 'Engineering monthly budget'
@@ -16487,6 +16742,79 @@ components:
         reset_interval:
           $ref: '#/components/schemas/GuardrailInterval'
       type: 'object'
+    GuardrailCapacityLimit:
+      additionalProperties: false
+      properties:
+        limit:
+          description: 'Bucket capacity and per-minute refill rate.'
+          example: 100000
+          minimum: 1
+          type: 'integer'
+        models:
+          anyOf:
+            - description: 'Apply this limit to every model.'
+              enum:
+                - 'all'
+              type: 'string'
+            - description: 'Exact model slugs covered by this limit (wildcards are not supported).'
+              example:
+                - 'openai/gpt-4o'
+              items:
+                maxLength: 255
+                minLength: 1
+                type: 'string'
+              minItems: 1
+              type: 'array'
+          description: 'Either `"all"` to cover every model or a non-empty list of exact model slugs.'
+          example: 'all'
+        unit:
+          description: 'Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).'
+          enum:
+            - 'tokens'
+            - 'requests'
+          example: 'tokens'
+          type: 'string'
+      required:
+        - 'unit'
+        - 'limit'
+        - 'models'
+      type: 'object'
+    GuardrailCapacityPolicyConfig:
+      additionalProperties: false
+      example:
+        bucket_by:
+          - 'member'
+          - 'model'
+        limits:
+          - limit: 100000
+            models: 'all'
+            unit: 'tokens'
+      properties:
+        bucket_by:
+          description: 'Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.'
+          example:
+            - 'member'
+            - 'model'
+          items:
+            enum:
+              - 'workspace'
+              - 'member'
+              - 'api_key'
+              - 'model'
+            type: 'string'
+          minItems: 1
+          type: 'array'
+        limits:
+          description: 'One or more per-minute token or request limits (up to 200 entries and 200 listed models total).'
+          items:
+            $ref: '#/components/schemas/GuardrailCapacityLimit'
+          maxItems: 200
+          minItems: 1
+          type: 'array'
+      required:
+        - 'bucket_by'
+        - 'limits'
+      type: 'object'
     GuardrailDataRegion:
       description: 'An OpenRouter data region: `global` (https://openrouter.ai), `europe` (https://eu.openrouter.ai), or `us` (https://us.openrouter.ai)'
       enum:
@@ -19013,6 +19341,21 @@ components:
         total_count:
           description: 'Total number of BYOK credentials matching the filters.'
           example: 1
+          type: 'integer'
+      required:
+        - 'data'
+        - 'total_count'
+      type: 'object'
+    ListCapacityGuardrailPoliciesResponse:
+      properties:
+        data:
+          items:
+            $ref: '#/components/schemas/CapacityGuardrailPolicySummary'
+          type: 'array'
+        total_count:
+          description: 'Total number of policies'
+          example: 1
+          minimum: 0
           type: 'integer'
       required:
         - 'data'
@@ -39119,6 +39462,65 @@ components:
       required:
         - 'data'
       type: 'object'
+    UpdateCapacityGuardrailPolicyRequest:
+      properties:
+        api_key_hashes:
+          description: 'Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments.'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        config:
+          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+        is_workspace_default:
+          description: 'Omit to keep the stored default status; `false` unsets the policy as the workspace default.'
+          type: 'boolean'
+        member_ids:
+          description: 'Complete new list of assigned members. Send together with `api_key_hashes`, or omit both to keep the stored assignments.'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        name:
+          description: 'Policy name'
+          example: 'Engineering monthly budget'
+          maxLength: 255
+          minLength: 1
+          type: 'string'
+        opted_out_api_key_hashes:
+          description: 'API key hashes'
+          example:
+            - 'c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        opted_out_member_ids:
+          description: 'Organization member user IDs'
+          example:
+            - 'user_2abcDEFghiJKLmnoPQRstu'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          type: 'array'
+        workspace_id:
+          description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          example: '0df9e665-d932-5740-b2c7-b52af166bc11'
+          format: 'uuid'
+          type: 'string'
+      required:
+        - 'name'
+        - 'config'
+        - 'workspace_id'
+      type: 'object'
     UpdateExternalUserRequest:
       additionalProperties: false
       example:
@@ -51242,12 +51644,12 @@ paths:
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
-        - description: 'Policy type the assignment is read or changed for'
+        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
           in: 'query'
           name: 'policy_type'
           required: true
           schema:
-            description: 'Policy type the assignment is read or changed for'
+            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
             enum:
               - 'budget'
               - 'model_availability'
@@ -51429,12 +51831,12 @@ paths:
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
-        - description: 'Policy type the assignment is read or changed for'
+        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
           in: 'query'
           name: 'policy_type'
           required: true
           schema:
-            description: 'Policy type the assignment is read or changed for'
+            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
             enum:
               - 'budget'
               - 'model_availability'
@@ -52464,6 +52866,458 @@ paths:
       tags:
         - 'Guardrail Policies'
       x-speakeasy-name-override: 'updateBudgetPolicy'
+  /guardrails/policies/capacity:
+    get:
+      description: 'List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'listCapacityPolicies'
+      parameters:
+        - description: 'Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned'
+          in: 'query'
+          name: 'offset'
+          required: false
+          schema:
+            description: 'Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned'
+            example: 0
+            minimum: 0
+            type: 'integer'
+        - description: 'Maximum number of records to return (max 100). When both offset and limit are omitted, the full list is returned'
+          in: 'query'
+          name: 'limit'
+          required: false
+          schema:
+            description: 'Maximum number of records to return (max 100). When both offset and limit are omitted, the full list is returned'
+            example: 50
+            maximum: 100
+            minimum: 1
+            type: 'integer'
+        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          in: 'query'
+          name: 'workspace_id'
+          required: true
+          schema:
+            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            example: '0df9e665-d932-5740-b2c7-b52af166bc11'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCapacityGuardrailPoliciesResponse'
+          description: 'List of capacity policies'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List capacity policies'
+      tags:
+        - 'Guardrail Policies'
+      x-speakeasy-name-override: 'listCapacityPolicies'
+      x-speakeasy-pagination:
+        inputs:
+          - in: 'parameters'
+            name: 'offset'
+            type: 'offset'
+          - in: 'parameters'
+            name: 'limit'
+            type: 'limit'
+        outputs:
+          results: '$.data'
+        type: 'offsetLimit'
+    post:
+      description: 'Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'createCapacityPolicy'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCapacityGuardrailPolicyRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapacityGuardrailPolicyResponse'
+          description: 'capacity policy created'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Create a capacity policy'
+      tags:
+        - 'Guardrail Policies'
+      x-speakeasy-name-override: 'createCapacityPolicy'
+  /guardrails/policies/capacity/{id}:
+    delete:
+      description: 'Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'deleteCapacityPolicy'
+      parameters:
+        - description: 'Policy ID'
+          in: 'path'
+          name: 'id'
+          required: true
+          schema:
+            description: 'Policy ID'
+            example: '550e8400-e29b-41d4-a716-446655440000'
+            format: 'uuid'
+            type: 'string'
+        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          in: 'query'
+          name: 'workspace_id'
+          required: true
+          schema:
+            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            example: '0df9e665-d932-5740-b2c7-b52af166bc11'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeleteGuardrailPolicyResponse'
+          description: 'capacity policy deleted'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Delete a capacity policy'
+      tags:
+        - 'Guardrail Policies'
+      x-speakeasy-name-override: 'deleteCapacityPolicy'
+    get:
+      description: 'Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'getCapacityPolicy'
+      parameters:
+        - description: 'Policy ID'
+          in: 'path'
+          name: 'id'
+          required: true
+          schema:
+            description: 'Policy ID'
+            example: '550e8400-e29b-41d4-a716-446655440000'
+            format: 'uuid'
+            type: 'string'
+        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          in: 'query'
+          name: 'workspace_id'
+          required: true
+          schema:
+            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            example: '0df9e665-d932-5740-b2c7-b52af166bc11'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapacityGuardrailPolicyDetailResponse'
+          description: 'capacity policy details'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Get a capacity policy'
+      tags:
+        - 'Guardrail Policies'
+      x-speakeasy-name-override: 'getCapacityPolicy'
+    put:
+      description: 'Replace a capacity policy''s name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'updateCapacityPolicy'
+      parameters:
+        - description: 'Policy ID'
+          in: 'path'
+          name: 'id'
+          required: true
+          schema:
+            description: 'Policy ID'
+            example: '550e8400-e29b-41d4-a716-446655440000'
+            format: 'uuid'
+            type: 'string'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCapacityGuardrailPolicyRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CapacityGuardrailPolicyResponse'
+          description: 'capacity policy updated'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Update a capacity policy'
+      tags:
+        - 'Guardrail Policies'
+      x-speakeasy-name-override: 'updateCapacityPolicy'
   /guardrails/policies/model-availability:
     get:
       description: 'List the model availability policies in a workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
@@ -59055,7 +59909,7 @@ paths:
         - 'Private Endpoints'
       x-speakeasy-name-override: 'list'
     post:
-      description: 'Create a private endpoint as a draft. Drafts are not routable: validate one with `POST /private-endpoints/{id}/validate`, then activate it with `POST /private-endpoints/{id}/activate`. Pass `activate` to do all three in one call; if validation fails the draft is kept and returned with the failed checks. Custom management keys with `private_endpoints:create` can only create drafts; passing `activate` requires a full organization Read/write management key and otherwise returns 403. Send an `Idempotency-Key` header to make retries safe: a repeated key with the same request returns the endpoint the first request created; reusing it with different fields returns 422 `idempotency_key_reused`. Returns 400 `parameters_invalid` when `tool_choice` is declared without `tools`. The response does not echo `declared_parameters` or `tested_parameters`; read them with `GET /private-endpoints/{id}`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Create a private endpoint as a draft. Drafts are not routable: validate one with `POST /private-endpoints/{id}/validate`, then activate it with `POST /private-endpoints/{id}/activate`. Pass `activate` to do all three in one call; if validation fails the draft is kept and returned with the failed checks. Custom management keys with `private_endpoints:write` can create drafts; passing `activate` also requires `byok:write` (or a full organization Read/write management key) and otherwise returns 403. Send an `Idempotency-Key` header to make retries safe: a repeated key with the same request returns the endpoint the first request created; reusing it with different fields returns 422 `idempotency_key_reused`. Returns 400 `parameters_invalid` when `tool_choice` is declared without `tools`. The response does not echo `declared_parameters` or `tested_parameters`; read them with `GET /private-endpoints/{id}`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'createPrivateEndpoint'
       parameters:
         - description: 'Retry-safe create: a repeated create with the same key from the same organization returns the endpoint the first request created instead of creating another. The endpoint is returned as it is now. Reusing a key with a different request body (model, provider, base URL, upstream model ID, declared ZDR or region, pricing, or declared parameters) is rejected with 422 `idempotency_key_reused`. Declared parameters are compared as a set, so a retry that reorders or repeats a name replays the endpoint. `activate` and `settings` are not compared, and later edits to the endpoint do not affect the comparison. `settings` is still validated before the replay, so a retry with invalid settings returns 400 `settings_invalid` instead of the endpoint.'
@@ -59831,7 +60685,7 @@ paths:
       x-speakeasy-name-override: 'enable'
   /private-endpoints/{id}/validate:
     post:
-      description: 'Send a live test request to the draft endpoint using the given workspace''s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Send a live test request to the draft endpoint using the given workspace''s BYOK credential for its provider. A passing validation is required before activation. Failed checks return 200 with `passed: false`. Custom management keys require both `private_endpoints:write` and `byok:write`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'validatePrivateEndpoint'
       parameters:
         - description: 'Stable identifier of the private endpoint.'
