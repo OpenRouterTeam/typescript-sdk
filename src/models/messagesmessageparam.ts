@@ -56,6 +56,16 @@ import {
   MessagesBashToolResultBlock$outboundSchema,
 } from "./messagesbashtoolresultblock.js";
 import {
+  MessagesMcpToolResultBlock,
+  MessagesMcpToolResultBlock$Outbound,
+  MessagesMcpToolResultBlock$outboundSchema,
+} from "./messagesmcptoolresultblock.js";
+import {
+  MessagesMcpToolUseBlock,
+  MessagesMcpToolUseBlock$Outbound,
+  MessagesMcpToolUseBlock$outboundSchema,
+} from "./messagesmcptooluseblock.js";
+import {
   MessagesShellToolResultBlock,
   MessagesShellToolResultBlock$Outbound,
   MessagesShellToolResultBlock$outboundSchema,
@@ -224,7 +234,9 @@ export type MessagesMessageParamContentUnion4 =
   | MessagesShellToolResultBlock
   | MessagesBashToolResultBlock
   | ORAnthropicToolSearchResultParam
-  | MessagesToolSearchToolResultBlock;
+  | MessagesToolSearchToolResultBlock
+  | MessagesMcpToolUseBlock
+  | MessagesMcpToolResultBlock;
 
 export type MessagesMessageParamContentUnion5 =
   | string
@@ -247,6 +259,8 @@ export type MessagesMessageParamContentUnion5 =
     | MessagesBashToolResultBlock
     | ORAnthropicToolSearchResultParam
     | MessagesToolSearchToolResultBlock
+    | MessagesMcpToolUseBlock
+    | MessagesMcpToolResultBlock
   >;
 
 export const MessagesMessageParamRole = {
@@ -284,6 +298,8 @@ export type MessagesMessageParam = {
       | MessagesBashToolResultBlock
       | ORAnthropicToolSearchResultParam
       | MessagesToolSearchToolResultBlock
+      | MessagesMcpToolUseBlock
+      | MessagesMcpToolResultBlock
     >;
   outputConfig?: AnthropicMessageOutputConfig | null | undefined;
   role: MessagesMessageParamRole;
@@ -700,7 +716,9 @@ export type MessagesMessageParamContentUnion4$Outbound =
   | MessagesShellToolResultBlock$Outbound
   | MessagesBashToolResultBlock$Outbound
   | ORAnthropicToolSearchResultParam$Outbound
-  | MessagesToolSearchToolResultBlock$Outbound;
+  | MessagesToolSearchToolResultBlock$Outbound
+  | MessagesMcpToolUseBlock$Outbound
+  | MessagesMcpToolResultBlock$Outbound;
 
 /** @internal */
 export const MessagesMessageParamContentUnion4$outboundSchema: z.ZodType<
@@ -725,6 +743,8 @@ export const MessagesMessageParamContentUnion4$outboundSchema: z.ZodType<
   MessagesBashToolResultBlock$outboundSchema,
   ORAnthropicToolSearchResultParam$outboundSchema,
   MessagesToolSearchToolResultBlock$outboundSchema,
+  MessagesMcpToolUseBlock$outboundSchema,
+  MessagesMcpToolResultBlock$outboundSchema,
 ]);
 
 export function messagesMessageParamContentUnion4ToJSON(
@@ -759,6 +779,8 @@ export type MessagesMessageParamContentUnion5$Outbound =
     | MessagesBashToolResultBlock$Outbound
     | ORAnthropicToolSearchResultParam$Outbound
     | MessagesToolSearchToolResultBlock$Outbound
+    | MessagesMcpToolUseBlock$Outbound
+    | MessagesMcpToolResultBlock$Outbound
   >;
 
 /** @internal */
@@ -787,6 +809,8 @@ export const MessagesMessageParamContentUnion5$outboundSchema: z.ZodType<
       MessagesBashToolResultBlock$outboundSchema,
       ORAnthropicToolSearchResultParam$outboundSchema,
       MessagesToolSearchToolResultBlock$outboundSchema,
+      MessagesMcpToolUseBlock$outboundSchema,
+      MessagesMcpToolResultBlock$outboundSchema,
     ]),
   ),
 ]);
@@ -831,6 +855,8 @@ export type MessagesMessageParam$Outbound = {
       | MessagesBashToolResultBlock$Outbound
       | ORAnthropicToolSearchResultParam$Outbound
       | MessagesToolSearchToolResultBlock$Outbound
+      | MessagesMcpToolUseBlock$Outbound
+      | MessagesMcpToolResultBlock$Outbound
     >;
   output_config?: AnthropicMessageOutputConfig$Outbound | null | undefined;
   role: string;
@@ -864,6 +890,8 @@ export const MessagesMessageParam$outboundSchema: z.ZodType<
         MessagesBashToolResultBlock$outboundSchema,
         ORAnthropicToolSearchResultParam$outboundSchema,
         MessagesToolSearchToolResultBlock$outboundSchema,
+        MessagesMcpToolUseBlock$outboundSchema,
+        MessagesMcpToolResultBlock$outboundSchema,
       ]),
     ),
   ]),

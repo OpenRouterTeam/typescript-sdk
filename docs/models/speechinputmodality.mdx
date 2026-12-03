@@ -2,7 +2,7 @@
 title: "SpeechInputModality"
 ---
 
-An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design.
+An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.
 
 
 ## Supported Types
@@ -40,6 +40,20 @@ const value: models.SpeechInputModalityImage = {
     },
   },
   type: "image",
+};
+```
+
+### `models.SpeechInputModalityVideo`
+
+```typescript
+const value: models.SpeechInputModalityVideo = {
+  supportedInputs: {
+    references: {
+      min: 1,
+      type: "integer",
+    },
+  },
+  type: "video",
 };
 ```
 

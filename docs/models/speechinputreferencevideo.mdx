@@ -1,0 +1,25 @@
+---
+title: "SpeechInputReferenceVideo"
+---
+
+Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). Must be the only part in `input_references`. Only routed to endpoints that support video references, which bill at their video rate.
+
+## Example Usage
+
+```typescript
+import { SpeechInputReferenceVideo } from "@openrouter/sdk/models";
+
+let value: SpeechInputReferenceVideo = {
+  type: "video_url",
+  videoUrl: {
+    url: "https://example.com/clip.mp4",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          | Example                                                                              |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `type`                                                                               | *"video_url"*                                                                        | ✔️                                                                   | N/A                                                                                  |                                                                                      |
+| `videoUrl`                                                                           | [models.SpeechInputReferenceVideoInput](../models/speechinputreferencevideoinput.mdx) | ✔️                                                                   | Reference video input object                                                         | \{<br/>"url": "https://example.com/clip.mp4"<br/>}                                    |

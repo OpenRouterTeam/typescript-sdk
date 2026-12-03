@@ -18,6 +18,11 @@ import {
   SpeechInputReferenceText$Outbound,
   SpeechInputReferenceText$outboundSchema,
 } from "./speechinputreferencetext.js";
+import {
+  SpeechInputReferenceVideo,
+  SpeechInputReferenceVideo$Outbound,
+  SpeechInputReferenceVideo$outboundSchema,
+} from "./speechinputreferencevideo.js";
 
 /**
  * Reference content part for stateless voice cloning or voice design
@@ -25,13 +30,15 @@ import {
 export type SpeechInputReference =
   | SpeechInputReferenceImage
   | SpeechInputReferenceAudio
-  | SpeechInputReferenceText;
+  | SpeechInputReferenceText
+  | SpeechInputReferenceVideo;
 
 /** @internal */
 export type SpeechInputReference$Outbound =
   | SpeechInputReferenceImage$Outbound
   | SpeechInputReferenceAudio$Outbound
-  | SpeechInputReferenceText$Outbound;
+  | SpeechInputReferenceText$Outbound
+  | SpeechInputReferenceVideo$Outbound;
 
 /** @internal */
 export const SpeechInputReference$outboundSchema: z.ZodType<
@@ -41,6 +48,7 @@ export const SpeechInputReference$outboundSchema: z.ZodType<
   SpeechInputReferenceImage$outboundSchema,
   SpeechInputReferenceAudio$outboundSchema,
   SpeechInputReferenceText$outboundSchema,
+  SpeechInputReferenceVideo$outboundSchema,
 ]);
 
 export function speechInputReferenceToJSON(

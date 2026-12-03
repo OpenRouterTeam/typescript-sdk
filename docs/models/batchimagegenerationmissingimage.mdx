@@ -1,0 +1,23 @@
+---
+title: "BatchImageGenerationMissingImage"
+---
+
+An image the provider returned that OpenRouter could not store. It is not billed.
+
+## Example Usage
+
+```typescript
+import { BatchImageGenerationMissingImage } from "@openrouter/sdk/models";
+
+let value: BatchImageGenerationMissingImage = {
+  index: 1,
+  message: "The provider returned this image without readable image data.",
+};
+```
+
+## Fields
+
+| Field                                                                    | Type                                                                     | Required                                                                 | Description                                                              | Example                                                                  |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ | ------------------------------------------------------------------------ |
+| `index`                                                                  | *number*                                                                 | ✔️                                                       | Position of the image among the images returned for this request, from 0 | 1                                                                        |
+| `message`                                                                | *string*                                                                 | ✔️                                                       | Why the image is missing                                                 | The provider returned this image without readable image data.            |

@@ -1,0 +1,26 @@
+---
+title: "AnthropicSafeguardResult"
+---
+
+The outcome of a server-side safeguard, keyed by tool-use id where applicable
+
+## Example Usage
+
+```typescript
+import { AnthropicSafeguardResult } from "@openrouter/sdk/models";
+
+let value: AnthropicSafeguardResult = {
+  status: {
+    type: "available",
+  },
+  type: "dangerous_tool_use",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                  | Type                                                                                                                                                   | Required                                                                                                                                               | Description                                                                                                                                            | Example                                                                                                                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `status`                                                                                                                                               | [models.AnthropicSafeguardResultStatus](../models/anthropicsafeguardresultstatus.mdx)                                                                   | ✔️                                                                                                                                     | N/A                                                                                                                                                    |                                                                                                                                                        |
+| `type`                                                                                                                                                 | *string*                                                                                                                                               | ✔️                                                                                                                                     | N/A                                                                                                                                                    |                                                                                                                                                        |
+| `additionalProperties`                                                                                                                                 | Record\<string, *any*>                                                                                                                                  | ➖                                                                                                                                     | N/A                                                                                                                                                    | \{<br/>"status": \{<br/>"tool_uses": \{<br/>"toolu_01ABC": \{<br/>"outcome": "not_flagged",<br/>"type": "evaluated"<br/>}<br/>},<br/>"type": "available"<br/>},<br/>"type": "dangerous_tool_use"<br/>} |

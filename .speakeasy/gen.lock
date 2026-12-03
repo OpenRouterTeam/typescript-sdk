@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: abba447baf75e1b380e7ddbd8d38d743
+  docChecksum: e26c66479d55a5a19e09be187f7d9204
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.172
-  configChecksum: de5f13cd327926c693b86bf74a3eb383
+  releaseVersion: 1.5.173
+  configChecksum: 15231fa597f3732aab1703bacac3f13c
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -740,6 +740,8 @@ trackedFiles:
   docs/models/anthropicsafeguard.mdx:
     id: dcadd086658f
     pristine_git_object: ec79cebd11d834da605ea4104f47ae8e65867ded
+  docs/models/anthropicsafeguardresult.mdx: {}
+  docs/models/anthropicsafeguardresultstatus.mdx: {}
   docs/models/anthropicsearchresultblockparam.md:
     id: a92917e679e6
     last_write_checksum: sha1:57d97bb2f0e982633c75abb54a0ecb7026f3bdd9
@@ -759,12 +761,6 @@ trackedFiles:
   docs/models/anthropicservertoolerrorcode.mdx:
     id: bcc937766e1c
     pristine_git_object: acf46df623ca3563ccc489e95e935cc08c47b1c9
-  docs/models/anthropicservertoolusage.mdx:
-    id: 9c710dc37072
-    pristine_git_object: 4a6e65e4732f67bd01f3d8dbebda99abd38c46cf
-  docs/models/anthropicservicetier.mdx:
-    id: 8fef0965080c
-    pristine_git_object: 6a3e1664add5de188ee4b03599bf29f609c4b61b
   docs/models/anthropicspeed.md:
     id: 017b6766d56b
     last_write_checksum: sha1:2622bacc9bd808f2bdf3d918bbd66795f833617c
@@ -1071,6 +1067,7 @@ trackedFiles:
   docs/models/app.mdx:
     id: a6f931f688d3
     pristine_git_object: a26eb5f93532c4fdb17748e4eefde4d978a4e819
+  docs/models/appliededit.mdx: {}
   docs/models/applypatchcallitem.md:
     id: 2a6981624708
     last_write_checksum: sha1:6bc50333036438f2aa9d413cb012648d85b5e5a1
@@ -1625,6 +1622,7 @@ trackedFiles:
     id: 2a1312a38f2a
     pristine_git_object: 52a0d7ef7034b3b4b077b4d91aaf33af18a53117
   docs/models/batchimagegenerationimage.mdx: {}
+  docs/models/batchimagegenerationmissingimage.mdx: {}
   docs/models/batchimagegenerationresponse.mdx: {}
   docs/models/batchinputreference.mdx:
     id: c3be424a4ad9
@@ -1735,8 +1733,10 @@ trackedFiles:
   docs/models/batchresult.mdx: {}
   docs/models/batchresultcompletiontokensdetails.mdx: {}
   docs/models/batchresultcontent.mdx: {}
+  docs/models/batchresultcontextmanagement.mdx: {}
   docs/models/batchresultdata.mdx: {}
   docs/models/batchresultdebug.mdx: {}
+  docs/models/batchresultdeferredtoolsdetails.mdx: {}
   docs/models/batchresulterror.mdx: {}
   docs/models/batchresultevent.mdx: {}
   docs/models/batchresultformat1.mdx: {}
@@ -3472,9 +3472,6 @@ trackedFiles:
     last_write_checksum: sha1:c3abb433ff5aa232abf246e95042af3f4dfc3621
     pristine_git_object: 9efd4bba306cab4b000c979e756c44fb51142964
     deleted: true
-  docs/models/contextmanagement.mdx:
-    id: 27503f058aca
-    pristine_git_object: 0469e96c41afeba1cc86014f88ee137632aa7f11
   docs/models/contradiction.md:
     id: "486232227559"
     last_write_checksum: sha1:027f5016c331b0648a37e0d35c272a32ed699150
@@ -6547,6 +6544,9 @@ trackedFiles:
   docs/models/messagesfallbackparam.mdx:
     id: 2d2424e617b4
     pristine_git_object: cd366aaebeff06f2859e104b97956c027b6e33ba
+  docs/models/messagesmcptoolresultblock.mdx: {}
+  docs/models/messagesmcptoolresultblockcontent.mdx: {}
+  docs/models/messagesmcptooluseblock.mdx: {}
   docs/models/messagesmessageparam.md:
     id: 21340f0c144a
     last_write_checksum: sha1:6d8d049dc1daa4fd15fc1e84deed88ee7a072ae6
@@ -6649,6 +6649,7 @@ trackedFiles:
   docs/models/messagesrequest.mdx:
     id: d4992135326b
     pristine_git_object: 74004521ba7555219477922a75af2d8e51f393da
+  docs/models/messagesrequestcontextmanagement.mdx: {}
   docs/models/messagesrequestinputschema.mdx:
     id: 876e9267c984
     pristine_git_object: 3379198ee0bd155671183125963ca005927de016
@@ -10217,6 +10218,7 @@ trackedFiles:
   docs/models/oranthropicnullablecaller.mdx:
     id: f2253c04c59b
     pristine_git_object: baa587da661a8fda6a1591ed29a2b98528e8a83d
+  docs/models/oranthropicservertoolusage.mdx: {}
   docs/models/oranthropicservertooluseblock.mdx:
     id: 852dea9c6933
     pristine_git_object: d51d208efa88635bb893eea264fd0f89ccc597f0
@@ -12487,7 +12489,9 @@ trackedFiles:
   docs/models/speechinputmodalityimage.mdx: {}
   docs/models/speechinputmodalitysupportedinputs1.mdx: {}
   docs/models/speechinputmodalitysupportedinputs2.mdx: {}
+  docs/models/speechinputmodalitysupportedinputs3.mdx: {}
   docs/models/speechinputmodalitytext.mdx: {}
+  docs/models/speechinputmodalityvideo.mdx: {}
   docs/models/speechinputreference.mdx:
     id: 185904811fc6
     pristine_git_object: a03f5f3401eba71192d69dc880a7c376240b2725
@@ -12506,6 +12510,8 @@ trackedFiles:
   docs/models/speechinputreferencetext.mdx:
     id: a8fcc50d87e3
     pristine_git_object: 256d90a6ce469dcf1f5627b29b78aca8afcd5a76
+  docs/models/speechinputreferencevideo.mdx: {}
+  docs/models/speechinputreferencevideoinput.mdx: {}
   docs/models/speechmodelendpoint.mdx: {}
   docs/models/speechmodelresponse.mdx: {}
   docs/models/speechmodelslistresponse.mdx: {}
@@ -15258,18 +15264,13 @@ trackedFiles:
   src/models/anthropicsafeguard.ts:
     id: "607549785460"
     pristine_git_object: 2af0853379e5267846e031a92447f6d42eefa95c
+  src/models/anthropicsafeguardresult.ts: {}
   src/models/anthropicsearchresultblockparam.ts:
     id: db204b792de1
     pristine_git_object: 1d40e36058c0c921469c19ae047d6ccf057833eb
   src/models/anthropicservertoolerrorcode.ts:
     id: 822c5d079562
     pristine_git_object: d00ed9ffc537aa244467307ef498b41e8d93c516
-  src/models/anthropicservertoolusage.ts:
-    id: 71a8b24aad61
-    pristine_git_object: a31b99473ab175d03d4e62bbaab8b2e1bc271c2b
-  src/models/anthropicservicetier.ts:
-    id: 414847377bd6
-    pristine_git_object: f3d2f0c4f2ea7ad78fa556e8475528c6ac2f38ee
   src/models/anthropicspeed.ts:
     id: 8c545705b9ae
     pristine_git_object: 59606eec154e5ef8c56070a0de101237e710dd95
@@ -15496,6 +15497,7 @@ trackedFiles:
     id: 61c415402d74
     pristine_git_object: 1b8bf7795089ff1d8333b03619792739db4bbce5
   src/models/batchimagegenerationimage.ts: {}
+  src/models/batchimagegenerationmissingimage.ts: {}
   src/models/batchimagegenerationresponse.ts: {}
   src/models/batchinputreference.ts:
     id: 28a8897d1937
@@ -16760,6 +16762,8 @@ trackedFiles:
   src/models/messagesfallbackparam.ts:
     id: 990ce0f7bc03
     pristine_git_object: 73a70df30602cf12003bc64edfd5ff146c12a030
+  src/models/messagesmcptoolresultblock.ts: {}
+  src/models/messagesmcptooluseblock.ts: {}
   src/models/messagesmessageparam.ts:
     id: 0a3ea5a7e049
     pristine_git_object: 899edb8c7ef1f2669ac9cbfb8bbe29805a728032
@@ -17565,6 +17569,7 @@ trackedFiles:
   src/models/oranthropicnullablecaller.ts:
     id: ecf0849a25c1
     pristine_git_object: 8a6fc4654f5198cc427bb9546bca2143ece6b153
+  src/models/oranthropicservertoolusage.ts: {}
   src/models/oranthropicservertooluseblock.ts:
     id: 6dab967e4db6
     pristine_git_object: 9234a171c4fb12b62e6fee7cd460acc1e38edf74
@@ -18151,6 +18156,8 @@ trackedFiles:
   src/models/speechinputreferencetext.ts:
     id: 88f12d1ebfa6
     pristine_git_object: 9736271f1eca14fc2be3d7281472b25fc79fec3e
+  src/models/speechinputreferencevideo.ts: {}
+  src/models/speechinputreferencevideoinput.ts: {}
   src/models/speechmodelendpoint.ts: {}
   src/models/speechmodelresponse.ts: {}
   src/models/speechmodelslistresponse.ts: {}
@@ -24211,3 +24218,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.inputReferences[].union(video_url)` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].inputModalities[].union(video)` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].inputModalities[].union(video)` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.messages[].content.union(Array<>)[]` **Changed**\n"

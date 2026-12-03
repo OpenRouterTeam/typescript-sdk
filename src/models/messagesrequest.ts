@@ -276,7 +276,7 @@ export type Edit =
   | EditClearThinking20251015
   | EditCompact20260112;
 
-export type ContextManagement = {
+export type MessagesRequestContextManagement = {
   edits?:
     | Array<
       | EditClearToolUses20250919
@@ -553,7 +553,7 @@ export type MessagesRequest = {
    * Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching — OpenRouter converts them to the provider's native format.
    */
   cacheControl?: AnthropicCacheControlDirective | undefined;
-  contextManagement?: ContextManagement | null | undefined;
+  contextManagement?: MessagesRequestContextManagement | null | undefined;
   /**
    * Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.
    */
@@ -883,7 +883,7 @@ export function editToJSON(edit: Edit): string {
 }
 
 /** @internal */
-export type ContextManagement$Outbound = {
+export type MessagesRequestContextManagement$Outbound = {
   edits?:
     | Array<
       | EditClearToolUses20250919$Outbound
@@ -894,9 +894,9 @@ export type ContextManagement$Outbound = {
 };
 
 /** @internal */
-export const ContextManagement$outboundSchema: z.ZodType<
-  ContextManagement$Outbound,
-  ContextManagement
+export const MessagesRequestContextManagement$outboundSchema: z.ZodType<
+  MessagesRequestContextManagement$Outbound,
+  MessagesRequestContextManagement
 > = z.object({
   edits: z.array(
     z.union([
@@ -907,11 +907,13 @@ export const ContextManagement$outboundSchema: z.ZodType<
   ).optional(),
 });
 
-export function contextManagementToJSON(
-  contextManagement: ContextManagement,
+export function messagesRequestContextManagementToJSON(
+  messagesRequestContextManagement: MessagesRequestContextManagement,
 ): string {
   return JSON.stringify(
-    ContextManagement$outboundSchema.parse(contextManagement),
+    MessagesRequestContextManagement$outboundSchema.parse(
+      messagesRequestContextManagement,
+    ),
   );
 }
 
@@ -1635,7 +1637,10 @@ export function messagesRequestToolUnionToJSON(
 /** @internal */
 export type MessagesRequest$Outbound = {
   cache_control?: AnthropicCacheControlDirective$Outbound | undefined;
-  context_management?: ContextManagement$Outbound | null | undefined;
+  context_management?:
+    | MessagesRequestContextManagement$Outbound
+    | null
+    | undefined;
   deferred_tools?: DeferredToolsControl$Outbound | undefined;
   fallbacks?: Array<MessagesFallbackParam$Outbound> | null | undefined;
   max_tokens?: number | undefined;
@@ -1719,8 +1724,9 @@ export const MessagesRequest$outboundSchema: z.ZodType<
   MessagesRequest
 > = z.object({
   cacheControl: AnthropicCacheControlDirective$outboundSchema.optional(),
-  contextManagement: z.nullable(z.lazy(() => ContextManagement$outboundSchema))
-    .optional(),
+  contextManagement: z.nullable(
+    z.lazy(() => MessagesRequestContextManagement$outboundSchema),
+  ).optional(),
   deferredTools: DeferredToolsControl$outboundSchema.optional(),
   fallbacks: z.nullable(z.array(MessagesFallbackParam$outboundSchema))
     .optional(),

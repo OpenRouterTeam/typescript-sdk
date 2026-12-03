@@ -10,6 +10,10 @@ import {
   BatchImageGenerationImage,
   BatchImageGenerationImage$inboundSchema,
 } from "./batchimagegenerationimage.js";
+import {
+  BatchImageGenerationMissingImage,
+  BatchImageGenerationMissingImage$inboundSchema,
+} from "./batchimagegenerationmissingimage.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
   ImageGenerationUsage,
@@ -34,6 +38,10 @@ export type BatchImageGenerationResponse = {
    */
   id?: string | undefined;
   /**
+   * Images the provider returned without usable image data. Present only when some images of the request are missing; `data` lists the rest.
+   */
+  missingImages?: Array<BatchImageGenerationMissingImage> | undefined;
+  /**
    * Token and cost usage for the image generation request, when available
    */
   usage?: ImageGenerationUsage | undefined;
@@ -48,10 +56,13 @@ export const BatchImageGenerationResponse$inboundSchema: z.ZodType<
   data: z.array(BatchImageGenerationImage$inboundSchema),
   expires_at: z.int(),
   id: z.string().optional(),
+  missing_images: z.array(BatchImageGenerationMissingImage$inboundSchema)
+    .optional(),
   usage: ImageGenerationUsage$inboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
     "expires_at": "expiresAt",
+    "missing_images": "missingImages",
   });
 });
 
