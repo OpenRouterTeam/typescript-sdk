@@ -12,19 +12,24 @@ import { guardrailPoliciesDeleteAccountPolicy } from "../funcs/guardrailPolicies
 import { guardrailPoliciesDeleteBudgetPolicy } from "../funcs/guardrailPoliciesDeleteBudgetPolicy.js";
 import { guardrailPoliciesDeleteModelAvailabilityPolicy } from "../funcs/guardrailPoliciesDeleteModelAvailabilityPolicy.js";
 import { guardrailPoliciesDeleteModerationPolicy } from "../funcs/guardrailPoliciesDeleteModerationPolicy.js";
+import { guardrailPoliciesDeleteScimGroupPolicyOptOut } from "../funcs/guardrailPoliciesDeleteScimGroupPolicyOptOut.js";
 import { guardrailPoliciesGetApiKeyPolicyAssignment } from "../funcs/guardrailPoliciesGetApiKeyPolicyAssignment.js";
 import { guardrailPoliciesGetBudgetPolicy } from "../funcs/guardrailPoliciesGetBudgetPolicy.js";
 import { guardrailPoliciesGetMemberPolicyAssignment } from "../funcs/guardrailPoliciesGetMemberPolicyAssignment.js";
 import { guardrailPoliciesGetModelAvailabilityPolicy } from "../funcs/guardrailPoliciesGetModelAvailabilityPolicy.js";
 import { guardrailPoliciesGetModerationPolicy } from "../funcs/guardrailPoliciesGetModerationPolicy.js";
+import { guardrailPoliciesGetScimGroupPolicyAssignment } from "../funcs/guardrailPoliciesGetScimGroupPolicyAssignment.js";
 import { guardrailPoliciesListAccountPolicies } from "../funcs/guardrailPoliciesListAccountPolicies.js";
 import { guardrailPoliciesListBudgetPolicies } from "../funcs/guardrailPoliciesListBudgetPolicies.js";
 import { guardrailPoliciesListModelAvailabilityPolicies } from "../funcs/guardrailPoliciesListModelAvailabilityPolicies.js";
 import { guardrailPoliciesListModerationPolicies } from "../funcs/guardrailPoliciesListModerationPolicies.js";
+import { guardrailPoliciesListScimGroupPolicyAssignments } from "../funcs/guardrailPoliciesListScimGroupPolicyAssignments.js";
+import { guardrailPoliciesListScimGroupPolicyOptOuts } from "../funcs/guardrailPoliciesListScimGroupPolicyOptOuts.js";
 import { guardrailPoliciesUpdateAccountPolicy } from "../funcs/guardrailPoliciesUpdateAccountPolicy.js";
 import { guardrailPoliciesUpdateBudgetPolicy } from "../funcs/guardrailPoliciesUpdateBudgetPolicy.js";
 import { guardrailPoliciesUpdateModelAvailabilityPolicy } from "../funcs/guardrailPoliciesUpdateModelAvailabilityPolicy.js";
 import { guardrailPoliciesUpdateModerationPolicy } from "../funcs/guardrailPoliciesUpdateModerationPolicy.js";
+import { guardrailPoliciesUpdateScimGroupPolicyAssignment } from "../funcs/guardrailPoliciesUpdateScimGroupPolicyAssignment.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
@@ -164,6 +169,91 @@ export class GuardrailPolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.ChangeGuardrailPolicyAssignmentResponse> {
     return unwrapAsync(guardrailPoliciesChangeMemberPolicyAssignment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List SCIM group policy assignments
+   *
+   * @remarks
+   * List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async listScimGroupPolicyAssignments(
+    request?: operations.ListScimGroupPolicyAssignmentsRequest | undefined,
+    options?: RequestOptions,
+  ): Promise<models.ListScimGroupPolicyAssignmentsResponse> {
+    return unwrapAsync(guardrailPoliciesListScimGroupPolicyAssignments(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a SCIM group policy assignment
+   *
+   * @remarks
+   * Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async getScimGroupPolicyAssignment(
+    request: operations.GetScimGroupPolicyAssignmentRequest,
+    options?: RequestOptions,
+  ): Promise<models.ScimGroupPolicyAssignmentResponse> {
+    return unwrapAsync(guardrailPoliciesGetScimGroupPolicyAssignment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a SCIM group policy assignment
+   *
+   * @remarks
+   * Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async updateScimGroupPolicyAssignment(
+    request: operations.UpdateScimGroupPolicyAssignmentRequest,
+    options?: RequestOptions,
+  ): Promise<models.ScimGroupPolicyAssignmentResponse> {
+    return unwrapAsync(guardrailPoliciesUpdateScimGroupPolicyAssignment(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Restore a member to a SCIM group policy
+   *
+   * @remarks
+   * Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async deleteScimGroupPolicyOptOut(
+    request: operations.DeleteScimGroupPolicyOptOutRequest,
+    options?: RequestOptions,
+  ): Promise<models.DeleteScimGroupOptOutResponse> {
+    return unwrapAsync(guardrailPoliciesDeleteScimGroupPolicyOptOut(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List opt-outs from a SCIM group policy assignment
+   *
+   * @remarks
+   * List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async listScimGroupPolicyOptOuts(
+    request: operations.ListScimGroupPolicyOptOutsRequest,
+    options?: RequestOptions,
+  ): Promise<models.ListScimGroupOptOutsResponse> {
+    return unwrapAsync(guardrailPoliciesListScimGroupPolicyOptOuts(
       this,
       request,
       options,

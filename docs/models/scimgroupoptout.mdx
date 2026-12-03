@@ -1,0 +1,21 @@
+---
+title: "ScimGroupOptOut"
+---
+
+## Example Usage
+
+```typescript
+import { ScimGroupOptOut } from "@openrouter/sdk/models";
+
+let value: ScimGroupOptOut = {
+  policyType: "rate_limit",
+  userId: "<id>",
+};
+```
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `policyType`                                                               | [models.ScimGroupOptOutPolicyType](../models/scimgroupoptoutpolicytype.mdx) | ✔️                                                         | N/A                                                                        |
+| `userId`                                                                   | *string*                                                                   | ✔️                                                         | Member who opted out of the group policy.                                  |
