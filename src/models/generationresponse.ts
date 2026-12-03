@@ -63,6 +63,10 @@ export type GenerationResponseData = {
    */
   appId: number | null;
   /**
+   * Billed duration in milliseconds for duration-metered generations, or null if not applicable
+   */
+  billedDurationMs?: number | null | undefined;
+  /**
    * Discount applied due to caching
    */
   cacheDiscount: number | null;
@@ -263,6 +267,7 @@ export const GenerationResponseData$inboundSchema: z.ZodType<
 > = z.object({
   api_type: z.nullable(ApiType$inboundSchema),
   app_id: z.nullable(z.int()),
+  billed_duration_ms: z.nullable(z.int()).optional(),
   cache_discount: z.nullable(z.number()),
   cancelled: z.nullable(z.boolean()),
   created_at: z.string(),
@@ -310,6 +315,7 @@ export const GenerationResponseData$inboundSchema: z.ZodType<
   return remap$(v, {
     "api_type": "apiType",
     "app_id": "appId",
+    "billed_duration_ms": "billedDurationMs",
     "cache_discount": "cacheDiscount",
     "created_at": "createdAt",
     "data_region": "dataRegion",

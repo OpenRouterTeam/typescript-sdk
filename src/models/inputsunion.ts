@@ -236,10 +236,6 @@ import {
   OutputWebSearchServerToolItem$outboundSchema,
 } from "./outputwebsearchservertoolitem.js";
 import {
-  ReasoningFormat,
-  ReasoningFormat$outboundSchema,
-} from "./reasoningformat.js";
-import {
   ReasoningItem,
   ReasoningItem$Outbound,
   ReasoningItem$outboundSchema,
@@ -323,11 +319,14 @@ export type InputsReasoning = {
     | undefined;
   summary: Array<ReasoningSummaryText> | null;
   type: InputsTypeReasoning;
-  format?: ReasoningFormat | null | undefined;
   /**
    * A signature for the reasoning content, used for verification
    */
   signature?: string | null | undefined;
+  /**
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  format?: string | null | undefined;
 };
 
 export type InputsContent1 = ResponseOutputText | OpenAIResponsesRefusalContent;
@@ -570,8 +569,8 @@ export type InputsReasoning$Outbound = {
   status?: string | string | string | undefined;
   summary: Array<ReasoningSummaryText$Outbound> | null;
   type: string;
-  format?: string | null | undefined;
   signature?: string | null | undefined;
+  format?: string | null | undefined;
 };
 
 /** @internal */
@@ -589,8 +588,8 @@ export const InputsReasoning$outboundSchema: z.ZodType<
   ]).optional(),
   summary: z.nullable(z.array(ReasoningSummaryText$outboundSchema)),
   type: InputsTypeReasoning$outboundSchema,
-  format: z.nullable(ReasoningFormat$outboundSchema).optional(),
   signature: z.nullable(z.string()).optional(),
+  format: z.nullable(z.string()).optional(),
 }).transform((v) => {
   return remap$(v, {
     encryptedContent: "encrypted_content",

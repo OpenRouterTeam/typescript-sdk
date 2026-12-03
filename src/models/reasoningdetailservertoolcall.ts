@@ -7,18 +7,16 @@ import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
-import {
-  ReasoningFormat,
-  ReasoningFormat$inboundSchema,
-  ReasoningFormat$outboundSchema,
-} from "./reasoningformat.js";
 
 /**
  * Record of an OpenRouter server-tool invocation (e.g. openrouter:fusion), carried in reasoning_details so a prior tool call can be rehydrated into a later turn of the same conversation.
  */
 export type ReasoningDetailServerToolCall = {
   arguments: string;
-  format?: ReasoningFormat | null | undefined;
+  /**
+   * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
+   */
+  format?: string | null | undefined;
   id?: string | null | undefined;
   index?: number | undefined;
   result: string;
@@ -33,7 +31,7 @@ export const ReasoningDetailServerToolCall$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   arguments: z.string(),
-  format: z.nullable(ReasoningFormat$inboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   id: z.nullable(z.string()).optional(),
   index: z.int().optional(),
   result: z.string(),
@@ -64,7 +62,7 @@ export const ReasoningDetailServerToolCall$outboundSchema: z.ZodType<
   ReasoningDetailServerToolCall
 > = z.object({
   arguments: z.string(),
-  format: z.nullable(ReasoningFormat$outboundSchema).optional(),
+  format: z.nullable(z.string()).optional(),
   id: z.nullable(z.string()).optional(),
   index: z.int().optional(),
   result: z.string(),

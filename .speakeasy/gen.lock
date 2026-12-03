@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 7355ca8d820d1af33337c0cd907c51e3
+  docChecksum: a58fc69a5070955b9069a4a9a9a3272b
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.168
-  configChecksum: 3888ae92124fa56020ca40bfa0016cc1
+  releaseVersion: 1.5.169
+  configChecksum: 892c45ab56059588e786efb0c79ed16d
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -11737,9 +11737,6 @@ trackedFiles:
     last_write_checksum: sha1:194ac047f4416700e8103f8d2c4f88b6533392d0
     pristine_git_object: a50737cfc4d272805d4f7d347eb1556a841694ac
     deleted: true
-  docs/models/reasoningformat.mdx:
-    id: 6fea0bfce246
-    pristine_git_object: abca82a95e5375cb801d9a394ca283be957587ce
   docs/models/reasoningitem.md:
     id: 9b64e42a341c
     last_write_checksum: sha1:aedd52e8b127921fb38f25c4181cf8a74c02e822
@@ -17951,9 +17948,6 @@ trackedFiles:
   src/models/reasoningeffort.ts:
     id: dd747014f9d3
     pristine_git_object: e9e0767ea0bbd131be060f3f8f4375309a271748
-  src/models/reasoningformat.ts:
-    id: b523cf757168
-    pristine_git_object: b08027614cf696b87e4de951a59eba49b16e7ac6
   src/models/reasoningitem.ts:
     id: 347a000c48b1
     pristine_git_object: 02743fed8539ee24a8abc97508a44f7aaa991958
@@ -24214,4 +24208,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrailPolicies.listCapacityPolicies()`: **Added**\n* `openrouter.guardrailPolicies.createCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.deleteCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.getCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.updateCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.createBudgetPolicy()`: \n  *  `request.createBudgetGuardrailPolicyRequest.moveExistingAssignments` **Added**\n* `openrouter.guardrailPolicies.createModelAvailabilityPolicy()`: \n  *  `request.createModelAvailabilityGuardrailPolicyRequest.moveExistingAssignments` **Added**\n* `openrouter.guardrailPolicies.createModerationPolicy()`: \n  *  `request.createModerationGuardrailPolicyRequest.moveExistingAssignments` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.messages[].union(assistant).reasoningDetails[]` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.messages[].union(assistant).reasoningDetails[]` **Changed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.input.union(Array<>)[]` **Changed** (Breaking ⚠️)\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[]` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[]` **Changed** (Breaking ⚠️)\n  *  `response` **Changed** (Breaking ⚠️)\n* `openrouter.generations.getGeneration()`:  `response.data.billedDurationMs` **Added**\n"

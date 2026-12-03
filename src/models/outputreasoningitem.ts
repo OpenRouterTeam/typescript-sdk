@@ -9,10 +9,6 @@ import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
-  ReasoningFormat,
-  ReasoningFormat$inboundSchema,
-} from "./reasoningformat.js";
-import {
   ReasoningSummaryText,
   ReasoningSummaryText$inboundSchema,
 } from "./reasoningsummarytext.js";
@@ -61,7 +57,6 @@ export type OutputReasoningItem = {
     | undefined;
   summary: Array<ReasoningSummaryText>;
   type: "reasoning";
-  format?: ReasoningFormat | null | undefined;
   /**
    * A signature for the reasoning content, used for verification
    */
@@ -118,7 +113,6 @@ export const OutputReasoningItem$inboundSchema: z.ZodType<
   ]).optional(),
   summary: z.array(ReasoningSummaryText$inboundSchema),
   type: z.literal("reasoning"),
-  format: z.nullable(ReasoningFormat$inboundSchema).optional(),
   signature: z.nullable(z.string()).optional(),
 }).transform((v) => {
   return remap$(v, {
