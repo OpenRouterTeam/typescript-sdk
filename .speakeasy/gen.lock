@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 2c831a797619337ab7c5a3c81a0a5f84
+  docChecksum: abba447baf75e1b380e7ddbd8d38d743
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.171
-  configChecksum: 208880cb93f8e9dc086876a1045e3dbb
+  releaseVersion: 1.5.172
+  configChecksum: de5f13cd327926c693b86bf74a3eb383
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24211,4 +24211,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.timestampGranularities` **Added**\n  *  `error.status[504]` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].outputModalities[].supportedParameters.timestampGranularities` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].outputModalities[].supportedParameters.timestampGranularities` **Added**\n"
