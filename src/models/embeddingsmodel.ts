@@ -100,6 +100,10 @@ export type EmbeddingsModel = {
    */
   id: string;
   /**
+   * Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
+   */
+  isOpenWeight?: boolean | undefined;
+  /**
    * The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
    */
   knowledgeCutoff?: string | null | undefined;
@@ -162,6 +166,7 @@ export const EmbeddingsModel$inboundSchema: z.ZodType<
   expiration_date: z.nullable(z.string()).optional(),
   hugging_face_id: z.nullable(z.string()).optional(),
   id: z.string(),
+  is_open_weight: z.boolean().optional(),
   knowledge_cutoff: z.nullable(z.string()).optional(),
   links: ModelLinks$inboundSchema,
   name: z.string(),
@@ -181,6 +186,7 @@ export const EmbeddingsModel$inboundSchema: z.ZodType<
     "default_parameters": "defaultParameters",
     "expiration_date": "expirationDate",
     "hugging_face_id": "huggingFaceId",
+    "is_open_weight": "isOpenWeight",
     "knowledge_cutoff": "knowledgeCutoff",
     "per_request_limits": "perRequestLimits",
     "supported_parameters": "supportedParameters",
