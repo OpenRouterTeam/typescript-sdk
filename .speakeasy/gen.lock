@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 4f788aa6e5dc1ba741d875efae921dd0
+  docChecksum: 7355ca8d820d1af33337c0cd907c51e3
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.167
-  configChecksum: 7368315b9109499da3cb67c43ec385a8
+  releaseVersion: 1.5.168
+  configChecksum: 3888ae92124fa56020ca40bfa0016cc1
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1864,6 +1864,7 @@ trackedFiles:
   docs/models/box.mdx:
     id: 60189ae274d6
     pristine_git_object: 55fa409925b0e7e3d4b2450df703c101f67a3d0d
+  docs/models/bucketby.mdx: {}
   docs/models/budgetaccountguardrailpolicy.mdx:
     id: 298ff31bc409
     pristine_git_object: 85cd4adb90e4471fbeb6035f4700a5ecb9c3dfd6
@@ -2039,6 +2040,15 @@ trackedFiles:
   docs/models/capabilitydescriptor.mdx:
     id: 9300b066dc6b
     pristine_git_object: 9caa6e69bb99158cb99c2c3f49dc562bc9a55617
+  docs/models/capacityguardrailpolicy.mdx: {}
+  docs/models/capacityguardrailpolicydetail.mdx: {}
+  docs/models/capacityguardrailpolicydetailpolicytype.mdx: {}
+  docs/models/capacityguardrailpolicydetailreference.mdx: {}
+  docs/models/capacityguardrailpolicydetailresponse.mdx: {}
+  docs/models/capacityguardrailpolicypolicytype.mdx: {}
+  docs/models/capacityguardrailpolicyresponse.mdx: {}
+  docs/models/capacityguardrailpolicysummary.mdx: {}
+  docs/models/capacityguardrailpolicysummarypolicytype.mdx: {}
   docs/models/cascademode.mdx:
     id: 25f8cafe9058
     pristine_git_object: df9dc488c82508addcacbddc4883e0f544d155d6
@@ -3504,6 +3514,8 @@ trackedFiles:
   docs/models/createbyokkeyresponse.mdx:
     id: 8548d8738625
     pristine_git_object: 5ebb548b4dc421bf35e55cb76d3efa2d58af69d7
+  docs/models/createcapacityguardrailpolicyrequest.mdx: {}
+  docs/models/createcapacityguardrailpolicyrequestpolicytype.mdx: {}
   docs/models/createexternaluserrequest.mdx:
     id: 56b13a9e4f18
     pristine_git_object: 95696766cf0d9fa3b7b0c0b497457a24e2004d91
@@ -5144,6 +5156,9 @@ trackedFiles:
   docs/models/guardrailbudgetpolicyconfig.mdx:
     id: 24366aa6d86d
     pristine_git_object: 186835a3aa3f19ae5f41e772545555ecdb47e4a6
+  docs/models/guardrailcapacitylimit.mdx: {}
+  docs/models/guardrailcapacitylimitunit.mdx: {}
+  docs/models/guardrailcapacitypolicyconfig.mdx: {}
   docs/models/guardraildataregion.mdx:
     id: 3cac5d56218f
     pristine_git_object: 4d893b87c579a77f076856e1751b78fba195fa3f
@@ -6100,6 +6115,7 @@ trackedFiles:
   docs/models/listbyokkeysresponse.mdx:
     id: 3e4531beaf95
     pristine_git_object: 56c04219d3ace77780ab1962f5c91ff116377399
+  docs/models/listcapacityguardrailpoliciesresponse.mdx: {}
   docs/models/listendpointsresponse.mdx:
     id: 67f685fdc519
     pristine_git_object: 80ac049e255d02178810d3a362d37a4170bf00a7
@@ -6912,6 +6928,7 @@ trackedFiles:
   docs/models/modelresponse.mdx:
     id: b41c751b5708
     pristine_git_object: ceca43a5e0d19729f5320b7b47e2dec9f1420af4
+  docs/models/models.mdx: {}
   docs/models/modelscountresponse.mdx:
     id: 9ce251dc48fa
     pristine_git_object: c7bd6b349663b873261d53e4cbd632ad114bb1de
@@ -6923,6 +6940,7 @@ trackedFiles:
   docs/models/modelscountresponsedata.mdx:
     id: 35e5d2aa9065
     pristine_git_object: d7dff46eef5200f916f309d3dbb9ec88287b2ff3
+  docs/models/modelsenum.mdx: {}
   docs/models/modelslistresponse.mdx:
     id: e4fca550ce24
     pristine_git_object: 2a14e36bfe5ee3c0e09a04f3b055bbede5dcee51
@@ -7996,6 +8014,8 @@ trackedFiles:
   docs/models/operations/createbyokkeyrequest.mdx:
     id: 316288b88ec0
     pristine_git_object: 34f0a3cd9330f97b2520ac54b011c0a26457a7f9
+  docs/models/operations/createcapacitypolicyglobals.mdx: {}
+  docs/models/operations/createcapacitypolicyrequest.mdx: {}
   docs/models/operations/createembeddingsdata.mdx:
     id: 4603e7c2f657
     pristine_git_object: 5278f3c7abf4df51bed5f540df8ec18a98b8d61a
@@ -8342,6 +8362,8 @@ trackedFiles:
   docs/models/operations/deletebyokkeyrequest.mdx:
     id: 93e1a6557e28
     pristine_git_object: bafc9e5c3e4f62b0f0a89c40b3bf3da5c6a72eb6
+  docs/models/operations/deletecapacitypolicyglobals.mdx: {}
+  docs/models/operations/deletecapacitypolicyrequest.mdx: {}
   docs/models/operations/deleteexternaluserglobals.mdx:
     id: 833b789dcc62
     pristine_git_object: 396b66171f5930d9be5b1bc1100c4a4dd7831f42
@@ -8761,6 +8783,8 @@ trackedFiles:
   docs/models/operations/getbyokkeyrequest.mdx:
     id: 9c447e3ec71d
     pristine_git_object: 2191dc6223bb6b7a2c3017df7f5ecb203753eb06
+  docs/models/operations/getcapacitypolicyglobals.mdx: {}
+  docs/models/operations/getcapacitypolicyrequest.mdx: {}
   docs/models/operations/getcontainerfileglobals.mdx:
     id: 3a47255ef558
     pristine_git_object: 3f8d84c999f2289634674c34b89f14f7155aa4b0
@@ -9182,6 +9206,9 @@ trackedFiles:
   docs/models/operations/listbyokkeysresponse.mdx:
     id: 23158c88a16c
     pristine_git_object: f04309122b3000cdc6469669c58722c30de2fbd8
+  docs/models/operations/listcapacitypoliciesglobals.mdx: {}
+  docs/models/operations/listcapacitypoliciesrequest.mdx: {}
+  docs/models/operations/listcapacitypoliciesresponse.mdx: {}
   docs/models/operations/listcontainerfilesglobals.mdx:
     id: b92d7b513ebf
     pristine_git_object: 56541561d7b0b4d6312ca6fa2456d877591fa755
@@ -9960,6 +9987,8 @@ trackedFiles:
   docs/models/operations/updatebyokkeyrequest.mdx:
     id: 6dd63623997d
     pristine_git_object: ad4d572f3510a505d39f6f2bac2f07501f40e2ad
+  docs/models/operations/updatecapacitypolicyglobals.mdx: {}
+  docs/models/operations/updatecapacitypolicyrequest.mdx: {}
   docs/models/operations/updateexternaluserglobals.mdx:
     id: d1fae9cfe0ab
     pristine_git_object: adc796e4c12329a1b16ba32c72987a0b71627038
@@ -13572,6 +13601,7 @@ trackedFiles:
   docs/models/updatebyokkeyresponse.mdx:
     id: 3ad646ddc662
     pristine_git_object: aeaeda620c3b61782b802fdd3bac843f71f32425
+  docs/models/updatecapacityguardrailpolicyrequest.mdx: {}
   docs/models/updateexternaluserrequest.mdx:
     id: 1ad256fed067
     pristine_git_object: 05ae49ce32b10736190f923d3ede3e0bc7ff7570
@@ -14545,6 +14575,7 @@ trackedFiles:
   src/funcs/guardrailPoliciesCreateBudgetPolicy.ts:
     id: a79f5af4c5c2
     pristine_git_object: a73df413e828d8a43bbc63f2e9a675518a979fc3
+  src/funcs/guardrailPoliciesCreateCapacityPolicy.ts: {}
   src/funcs/guardrailPoliciesCreateModelAvailabilityPolicy.ts:
     id: 2b979a2c959f
     pristine_git_object: 00d405f42b1f479491e6b0d83021b5bdcd754676
@@ -14557,6 +14588,7 @@ trackedFiles:
   src/funcs/guardrailPoliciesDeleteBudgetPolicy.ts:
     id: d1f10f2a06c4
     pristine_git_object: fa7cec93f9b684da20443431e245bf10cd378a15
+  src/funcs/guardrailPoliciesDeleteCapacityPolicy.ts: {}
   src/funcs/guardrailPoliciesDeleteModelAvailabilityPolicy.ts:
     id: 1e732901786e
     pristine_git_object: 7d21116a1c116c56b343b604b21ee6d326dd82e7
@@ -14570,6 +14602,7 @@ trackedFiles:
   src/funcs/guardrailPoliciesGetBudgetPolicy.ts:
     id: 4c260766198d
     pristine_git_object: fe37cdc7b6332932c5949099840d546c4b18ff30
+  src/funcs/guardrailPoliciesGetCapacityPolicy.ts: {}
   src/funcs/guardrailPoliciesGetMemberPolicyAssignment.ts:
     id: 3ed3be5b3d94
     pristine_git_object: cd8d1b187cc0db0ea598c8a8b2cbcc0ef9b2545a
@@ -14586,6 +14619,7 @@ trackedFiles:
   src/funcs/guardrailPoliciesListBudgetPolicies.ts:
     id: 0dcf7b8d8c03
     pristine_git_object: 3ec4e4c94f9178bfece85d03a90930d98e9d6582
+  src/funcs/guardrailPoliciesListCapacityPolicies.ts: {}
   src/funcs/guardrailPoliciesListModelAvailabilityPolicies.ts:
     id: 9b475003fe34
     pristine_git_object: 524949acba02229f590bf83754c9f330a652f286
@@ -14600,6 +14634,7 @@ trackedFiles:
   src/funcs/guardrailPoliciesUpdateBudgetPolicy.ts:
     id: 04a2340f871e
     pristine_git_object: 21babad90ee5a2eeb741e2085676d84263eed300
+  src/funcs/guardrailPoliciesUpdateCapacityPolicy.ts: {}
   src/funcs/guardrailPoliciesUpdateModelAvailabilityPolicy.ts:
     id: b441ba2c4612
     pristine_git_object: fa0d3076c6dddfbb823524430c6429c82022d881
@@ -15562,6 +15597,11 @@ trackedFiles:
   src/models/capabilitydescriptor.ts:
     id: 867d654ac8ab
     pristine_git_object: 610154ca320e7a61495ca159dfddc205355ad68e
+  src/models/capacityguardrailpolicy.ts: {}
+  src/models/capacityguardrailpolicydetail.ts: {}
+  src/models/capacityguardrailpolicydetailresponse.ts: {}
+  src/models/capacityguardrailpolicyresponse.ts: {}
+  src/models/capacityguardrailpolicysummary.ts: {}
   src/models/changeguardrailpolicyassignmentrequest.ts:
     id: 4b85db36d2ce
     pristine_git_object: e9df0c38ee28f047f866414570a09bac9e496a2f
@@ -15860,6 +15900,7 @@ trackedFiles:
   src/models/createbyokkeyresponse.ts:
     id: 93fb8363303b
     pristine_git_object: db7f7476736a5d486bcbfe50c06b5c80c6e2883e
+  src/models/createcapacityguardrailpolicyrequest.ts: {}
   src/models/createexternaluserrequest.ts:
     id: dabbf073ef0b
     pristine_git_object: ff23af8082b911c16d061e83c3ff26202e52de6b
@@ -16397,6 +16438,8 @@ trackedFiles:
   src/models/guardrailbudgetpolicyconfig.ts:
     id: a7c9ca00225f
     pristine_git_object: b04f3df95563c88ba8f8c962e5e9e94694c4aa17
+  src/models/guardrailcapacitylimit.ts: {}
+  src/models/guardrailcapacitypolicyconfig.ts: {}
   src/models/guardraildataregion.ts:
     id: 5e2e4801b177
     pristine_git_object: 55553bde303e154cc4bd311a5515ae437b824a64
@@ -16583,6 +16626,7 @@ trackedFiles:
   src/models/listbyokkeysresponse.ts:
     id: 58b401d42307
     pristine_git_object: c7d5a689bff9507370850473760b9d9e8ac4e3bf
+  src/models/listcapacityguardrailpoliciesresponse.ts: {}
   src/models/listendpointsresponse.ts:
     id: 5178e92a44ba
     pristine_git_object: 71cf52aa220abd1f2e4de769b679815bc1c1ee7d
@@ -17045,6 +17089,7 @@ trackedFiles:
   src/models/operations/createbyokkey.ts:
     id: 1725e1bba8d8
     pristine_git_object: 536c37a011550df4f81508b09ac6790233bf92c6
+  src/models/operations/createcapacitypolicy.ts: {}
   src/models/operations/createembeddings.ts:
     id: 7c210337fdff
     pristine_git_object: 5828a573a05d7616dbf99139eb3f2384c5f7e837
@@ -17121,6 +17166,7 @@ trackedFiles:
   src/models/operations/deletebyokkey.ts:
     id: 948bcb0fbfc1
     pristine_git_object: 2bd54f48f0c362b36d41cccf37e6366629b7e39e
+  src/models/operations/deletecapacitypolicy.ts: {}
   src/models/operations/deleteexternaluser.ts:
     id: a152c674057b
     pristine_git_object: f074f9d3ac031b3af905aeab7c7e1a387efc304e
@@ -17205,6 +17251,7 @@ trackedFiles:
   src/models/operations/getbyokkey.ts:
     id: 883c19bd90fb
     pristine_git_object: aa4ea52ed70e6c58a92930f9a6d9724603fa65a1
+  src/models/operations/getcapacitypolicy.ts: {}
   src/models/operations/getcontainerfile.ts:
     id: 2fb4120bb6ff
     pristine_git_object: 6b728bfd12fa8d2d55a58e8d85097aea7923299b
@@ -17313,6 +17360,7 @@ trackedFiles:
   src/models/operations/listbyokkeys.ts:
     id: 953de50b8d0e
     pristine_git_object: e27003be602bd31c1f802ee9ed98193585a51044
+  src/models/operations/listcapacitypolicies.ts: {}
   src/models/operations/listcontainerfiles.ts:
     id: 833ac1772f55
     pristine_git_object: cd8b9ec3151136cd984fb48af161ca264099bb15
@@ -17463,6 +17511,7 @@ trackedFiles:
   src/models/operations/updatebyokkey.ts:
     id: e302ae3fa539
     pristine_git_object: e0cc22e58b768818ff68f4273c1323513115a1a4
+  src/models/operations/updatecapacitypolicy.ts: {}
   src/models/operations/updateexternaluser.ts:
     id: 89e743bb6fb7
     pristine_git_object: 7a41351217e3138e790b857027a4b9d8e62540b3
@@ -18335,6 +18384,7 @@ trackedFiles:
   src/models/updatebyokkeyresponse.ts:
     id: 016842b2461b
     pristine_git_object: c14691083fe55e6bc7f5b5204fadbcafcf3c726b
+  src/models/updatecapacityguardrailpolicyrequest.ts: {}
   src/models/updateexternaluserrequest.ts:
     id: 61f141e8739a
     pristine_git_object: 555bb0924165ad829d977424a215b9f890252f7f
@@ -24062,11 +24112,106 @@ examples:
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listCapacityPolicies:
+    speakeasy-default-list-capacity-policies:
+      parameters:
+        query:
+          workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
+      responses:
+        "200":
+          application/json: {"data": [], "total_count": 1}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createCapacityPolicy:
+    speakeasy-default-create-capacity-policy:
+      requestBody:
+        application/json: {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "name": "Engineering monthly budget", "policy_type": "rate_limit", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}
+      responses:
+        "201":
+          application/json: {"data": {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "name": "Engineering monthly budget", "policy_type": "rate_limit"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteCapacityPolicy:
+    speakeasy-default-delete-capacity-policy:
+      parameters:
+        path:
+          id: "550e8400-e29b-41d4-a716-446655440000"
+        query:
+          workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
+      responses:
+        "200":
+          application/json: {"data": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getCapacityPolicy:
+    speakeasy-default-get-capacity-policy:
+      parameters:
+        path:
+          id: "550e8400-e29b-41d4-a716-446655440000"
+        query:
+          workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
+      responses:
+        "200":
+          application/json: {"data": {"api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "name": "Engineering monthly budget", "opted_out_api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "overridden_api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "policy_type": "rate_limit", "reference": null, "updated_at": "1735660473092"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateCapacityPolicy:
+    speakeasy-default-update-capacity-policy:
+      parameters:
+        path:
+          id: "550e8400-e29b-41d4-a716-446655440000"
+      requestBody:
+        application/json: {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "name": "Engineering monthly budget", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}
+      responses:
+        "200":
+          application/json: {"data": {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "name": "Engineering monthly budget", "policy_type": "rate_limit"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.guardrailPolicies.listScimGroupPolicyAssignments()`: **Added**
-  * `openrouter.guardrailPolicies.getScimGroupPolicyAssignment()`: **Added**
-  * `openrouter.guardrailPolicies.updateScimGroupPolicyAssignment()`: **Added**
-  * `openrouter.guardrailPolicies.deleteScimGroupPolicyOptOut()`: **Added**
-  * `openrouter.guardrailPolicies.listScimGroupPolicyOptOuts()`: **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrailPolicies.listCapacityPolicies()`: **Added**\n* `openrouter.guardrailPolicies.createCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.deleteCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.getCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.updateCapacityPolicy()`: **Added**\n* `openrouter.guardrailPolicies.createBudgetPolicy()`: \n  *  `request.createBudgetGuardrailPolicyRequest.moveExistingAssignments` **Added**\n* `openrouter.guardrailPolicies.createModelAvailabilityPolicy()`: \n  *  `request.createModelAvailabilityGuardrailPolicyRequest.moveExistingAssignments` **Added**\n* `openrouter.guardrailPolicies.createModerationPolicy()`: \n  *  `request.createModerationGuardrailPolicyRequest.moveExistingAssignments` **Added**\n"

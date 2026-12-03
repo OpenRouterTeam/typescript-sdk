@@ -30,7 +30,7 @@ export type GetApiKeyPolicyAssignmentGlobals = {
 };
 
 /**
- * Policy type the assignment is read or changed for
+ * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.
  */
 export const GetApiKeyPolicyAssignmentPolicyType = {
   Budget: "budget",
@@ -39,7 +39,7 @@ export const GetApiKeyPolicyAssignmentPolicyType = {
   RateLimit: "rate_limit",
 } as const;
 /**
- * Policy type the assignment is read or changed for
+ * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.
  */
 export type GetApiKeyPolicyAssignmentPolicyType = OpenEnum<
   typeof GetApiKeyPolicyAssignmentPolicyType
@@ -74,7 +74,7 @@ export type GetApiKeyPolicyAssignmentRequest = {
    */
   workspaceId?: string | undefined;
   /**
-   * Policy type the assignment is read or changed for
+   * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.
    */
   policyType: GetApiKeyPolicyAssignmentPolicyType;
 };

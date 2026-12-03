@@ -6,27 +6,32 @@ import { guardrailPoliciesChangeApiKeyPolicyAssignment } from "../funcs/guardrai
 import { guardrailPoliciesChangeMemberPolicyAssignment } from "../funcs/guardrailPoliciesChangeMemberPolicyAssignment.js";
 import { guardrailPoliciesCreateAccountPolicy } from "../funcs/guardrailPoliciesCreateAccountPolicy.js";
 import { guardrailPoliciesCreateBudgetPolicy } from "../funcs/guardrailPoliciesCreateBudgetPolicy.js";
+import { guardrailPoliciesCreateCapacityPolicy } from "../funcs/guardrailPoliciesCreateCapacityPolicy.js";
 import { guardrailPoliciesCreateModelAvailabilityPolicy } from "../funcs/guardrailPoliciesCreateModelAvailabilityPolicy.js";
 import { guardrailPoliciesCreateModerationPolicy } from "../funcs/guardrailPoliciesCreateModerationPolicy.js";
 import { guardrailPoliciesDeleteAccountPolicy } from "../funcs/guardrailPoliciesDeleteAccountPolicy.js";
 import { guardrailPoliciesDeleteBudgetPolicy } from "../funcs/guardrailPoliciesDeleteBudgetPolicy.js";
+import { guardrailPoliciesDeleteCapacityPolicy } from "../funcs/guardrailPoliciesDeleteCapacityPolicy.js";
 import { guardrailPoliciesDeleteModelAvailabilityPolicy } from "../funcs/guardrailPoliciesDeleteModelAvailabilityPolicy.js";
 import { guardrailPoliciesDeleteModerationPolicy } from "../funcs/guardrailPoliciesDeleteModerationPolicy.js";
 import { guardrailPoliciesDeleteScimGroupPolicyOptOut } from "../funcs/guardrailPoliciesDeleteScimGroupPolicyOptOut.js";
 import { guardrailPoliciesGetApiKeyPolicyAssignment } from "../funcs/guardrailPoliciesGetApiKeyPolicyAssignment.js";
 import { guardrailPoliciesGetBudgetPolicy } from "../funcs/guardrailPoliciesGetBudgetPolicy.js";
+import { guardrailPoliciesGetCapacityPolicy } from "../funcs/guardrailPoliciesGetCapacityPolicy.js";
 import { guardrailPoliciesGetMemberPolicyAssignment } from "../funcs/guardrailPoliciesGetMemberPolicyAssignment.js";
 import { guardrailPoliciesGetModelAvailabilityPolicy } from "../funcs/guardrailPoliciesGetModelAvailabilityPolicy.js";
 import { guardrailPoliciesGetModerationPolicy } from "../funcs/guardrailPoliciesGetModerationPolicy.js";
 import { guardrailPoliciesGetScimGroupPolicyAssignment } from "../funcs/guardrailPoliciesGetScimGroupPolicyAssignment.js";
 import { guardrailPoliciesListAccountPolicies } from "../funcs/guardrailPoliciesListAccountPolicies.js";
 import { guardrailPoliciesListBudgetPolicies } from "../funcs/guardrailPoliciesListBudgetPolicies.js";
+import { guardrailPoliciesListCapacityPolicies } from "../funcs/guardrailPoliciesListCapacityPolicies.js";
 import { guardrailPoliciesListModelAvailabilityPolicies } from "../funcs/guardrailPoliciesListModelAvailabilityPolicies.js";
 import { guardrailPoliciesListModerationPolicies } from "../funcs/guardrailPoliciesListModerationPolicies.js";
 import { guardrailPoliciesListScimGroupPolicyAssignments } from "../funcs/guardrailPoliciesListScimGroupPolicyAssignments.js";
 import { guardrailPoliciesListScimGroupPolicyOptOuts } from "../funcs/guardrailPoliciesListScimGroupPolicyOptOuts.js";
 import { guardrailPoliciesUpdateAccountPolicy } from "../funcs/guardrailPoliciesUpdateAccountPolicy.js";
 import { guardrailPoliciesUpdateBudgetPolicy } from "../funcs/guardrailPoliciesUpdateBudgetPolicy.js";
+import { guardrailPoliciesUpdateCapacityPolicy } from "../funcs/guardrailPoliciesUpdateCapacityPolicy.js";
 import { guardrailPoliciesUpdateModelAvailabilityPolicy } from "../funcs/guardrailPoliciesUpdateModelAvailabilityPolicy.js";
 import { guardrailPoliciesUpdateModerationPolicy } from "../funcs/guardrailPoliciesUpdateModerationPolicy.js";
 import { guardrailPoliciesUpdateScimGroupPolicyAssignment } from "../funcs/guardrailPoliciesUpdateScimGroupPolicyAssignment.js";
@@ -341,6 +346,93 @@ export class GuardrailPolicies extends ClientSDK {
     options?: RequestOptions,
   ): Promise<models.BudgetGuardrailPolicyResponse> {
     return unwrapAsync(guardrailPoliciesUpdateBudgetPolicy(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * List capacity policies
+   *
+   * @remarks
+   * List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async listCapacityPolicies(
+    request: operations.ListCapacityPoliciesRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<operations.ListCapacityPoliciesResponse, { offset: number }>
+  > {
+    return unwrapResultIterator(guardrailPoliciesListCapacityPolicies(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a capacity policy
+   *
+   * @remarks
+   * Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async createCapacityPolicy(
+    request: operations.CreateCapacityPolicyRequest,
+    options?: RequestOptions,
+  ): Promise<models.CapacityGuardrailPolicyResponse> {
+    return unwrapAsync(guardrailPoliciesCreateCapacityPolicy(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Delete a capacity policy
+   *
+   * @remarks
+   * Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async deleteCapacityPolicy(
+    request: operations.DeleteCapacityPolicyRequest,
+    options?: RequestOptions,
+  ): Promise<models.DeleteGuardrailPolicyResponse> {
+    return unwrapAsync(guardrailPoliciesDeleteCapacityPolicy(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get a capacity policy
+   *
+   * @remarks
+   * Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async getCapacityPolicy(
+    request: operations.GetCapacityPolicyRequest,
+    options?: RequestOptions,
+  ): Promise<models.CapacityGuardrailPolicyDetailResponse> {
+    return unwrapAsync(guardrailPoliciesGetCapacityPolicy(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update a capacity policy
+   *
+   * @remarks
+   * Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   */
+  async updateCapacityPolicy(
+    request: operations.UpdateCapacityPolicyRequest,
+    options?: RequestOptions,
+  ): Promise<models.CapacityGuardrailPolicyResponse> {
+    return unwrapAsync(guardrailPoliciesUpdateCapacityPolicy(
       this,
       request,
       options,

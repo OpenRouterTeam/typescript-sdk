@@ -1,0 +1,23 @@
+---
+title: "GuardrailCapacityLimit"
+---
+
+## Example Usage
+
+```typescript
+import { GuardrailCapacityLimit } from "@openrouter/sdk/models";
+
+let value: GuardrailCapacityLimit = {
+  limit: 100000,
+  models: "all",
+  unit: "tokens",
+};
+```
+
+## Fields
+
+| Field                                                                         | Type                                                                          | Required                                                                      | Description                                                                   | Example                                                                       |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `limit`                                                                       | *number*                                                                      | ✔️                                                            | Bucket capacity and per-minute refill rate.                                   | 100000                                                                        |
+| `models`                                                                      | *models.Models*                                                               | ✔️                                                            | Either `"all"` to cover every model or a non-empty list of exact model slugs. | all                                                                           |
+| `unit`                                                                        | [models.GuardrailCapacityLimitUnit](../models/guardrailcapacitylimitunit.mdx)  | ✔️                                                            | Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).       | tokens                                                                        |
