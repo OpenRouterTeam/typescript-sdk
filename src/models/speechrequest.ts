@@ -316,7 +316,7 @@ export type SpeechRequest$Outbound = {
   model: string;
   output_delivery?: string | undefined;
   provider?: SpeechRequestProvider$Outbound | undefined;
-  response_format: string;
+  response_format?: string | undefined;
   session_id?: string | undefined;
   speed?: number | undefined;
   timestamp_granularities?: Array<string> | undefined;
@@ -336,7 +336,7 @@ export const SpeechRequest$outboundSchema: z.ZodType<
   model: z.string(),
   outputDelivery: OutputDelivery$outboundSchema.optional(),
   provider: z.lazy(() => SpeechRequestProvider$outboundSchema).optional(),
-  responseFormat: SpeechRequestResponseFormat$outboundSchema.default("pcm"),
+  responseFormat: SpeechRequestResponseFormat$outboundSchema.optional(),
   sessionId: z.string().optional(),
   speed: z.number().optional(),
   timestampGranularities: z.array(TimestampGranularity$outboundSchema)
