@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: e26c66479d55a5a19e09be187f7d9204
+  docChecksum: 07fbb79d51250e334f820b313eb992cb
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.173
-  configChecksum: 15231fa597f3732aab1703bacac3f13c
+  releaseVersion: 1.5.174
+  configChecksum: afe6af6ec10a534ea1b8b05215e5633a
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24218,4 +24218,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed** (Breaking ⚠️)\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.inputReferences[].union(video_url)` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].inputModalities[].union(video)` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].inputModalities[].union(video)` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.messages[].content.union(Array<>)[]` **Changed**\n"
