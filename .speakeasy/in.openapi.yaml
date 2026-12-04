@@ -17465,6 +17465,13 @@ components:
           items:
             type: 'string'
           type: 'array'
+        input_image_role:
+          description: 'How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.'
+          enum:
+            - 'edit'
+            - 'reference'
+          example: 'edit'
+          type: 'string'
         input_modalities:
           description: 'Typed inputs the model accepts, following the Models API V2 document.'
           items:
