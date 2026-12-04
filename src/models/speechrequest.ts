@@ -179,6 +179,10 @@ export type SpeechRequest = {
    */
   responseFormat?: SpeechRequestResponseFormat | undefined;
   /**
+   * Split one existing audio clip into separate tracks (speech, sound effects, background music) instead of generating speech. Requires exactly one `input_audio` part in `input_references` and no other parts, `voice` or `timestamp_granularities`, and `speed` omitted or `1`; `input` describes how to split the clip (for example "all speech in one track, background music in one track, all sound effects in one track"). The response is always JSON (`SpeechSeparatedTracksResponse`): `{tracks: [{type, description, audio, media_type}]}` with base64 audio, or `url` and `expires_at` per track when `output_delivery` is `url`. The audio defaults to `mp3` unless `response_format` is set. The whole output is buffered and capped at 10 MiB of decoded audio across all tracks inline, or 32 MiB with `url` delivery. With `output_delivery: "url"`, tracks fall back to inline base64 `audio` (no `url`) under the 10 MiB inline cap when a signed URL cannot be issued (zero-data-retention, missing workspace, or storage failure), so the 32 MiB cap only applies when storage is available. Only routed to endpoints that price track separation (`supported_parameters.separate_tracks` on the speech models list). Generated SDKs type the 200 response as binary audio; call the HTTP endpoint directly and parse the JSON.
+   */
+  separateTracks?: boolean | undefined;
+  /**
    * A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
    */
   sessionId?: string | undefined;
@@ -337,6 +341,7 @@ export type SpeechRequest$Outbound = {
   output_delivery?: string | undefined;
   provider?: SpeechRequestProvider$Outbound | undefined;
   response_format?: string | undefined;
+  separate_tracks?: boolean | undefined;
   session_id?: string | undefined;
   speed?: number | undefined;
   stream_format?: string | undefined;
@@ -358,6 +363,7 @@ export const SpeechRequest$outboundSchema: z.ZodType<
   outputDelivery: OutputDelivery$outboundSchema.optional(),
   provider: z.lazy(() => SpeechRequestProvider$outboundSchema).optional(),
   responseFormat: SpeechRequestResponseFormat$outboundSchema.optional(),
+  separateTracks: z.boolean().optional(),
   sessionId: z.string().optional(),
   speed: z.number().optional(),
   streamFormat: StreamFormat$outboundSchema.optional(),
@@ -371,6 +377,7 @@ export const SpeechRequest$outboundSchema: z.ZodType<
     inputReferences: "input_references",
     outputDelivery: "output_delivery",
     responseFormat: "response_format",
+    separateTracks: "separate_tracks",
     sessionId: "session_id",
     streamFormat: "stream_format",
     timestampGranularities: "timestamp_granularities",

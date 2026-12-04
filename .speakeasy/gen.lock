@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: ee22093311cc0f37ed22037cfb77fcf3
+  docChecksum: 0398b8e6329ef1de43f607a43c3279a7
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.179
-  configChecksum: 1b7d457d4b504d3af05b2ade3c4b4e4b
+  releaseVersion: 1.5.180
+  configChecksum: 155fe12ade558f31fea82c0c6b0bcf90
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24220,4 +24220,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.streamFormat` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].outputModalities[].supportedParameters.streamFormat` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].outputModalities[].supportedParameters.streamFormat` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.separateTracks` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].outputModalities[].supportedParameters.separateTracks` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].outputModalities[].supportedParameters.separateTracks` **Added**\n* `openrouter.images.listModels()`:  `response.data[].supportedParameters.Map<CapabilityDescriptor>.union(range)` **Changed**\n* `openrouter.images.listModelEndpoints()`:  `response.endpoints[].supportedParameters.Map<CapabilityDescriptor>.union(range)` **Changed**\n"
