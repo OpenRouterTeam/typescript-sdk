@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 5221786825510ab2ed2fb6753a3f7938
+  docChecksum: 93dc429cea259bac51d2deba56b57427
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.177
-  configChecksum: 77a2df0fea0b66aa9241821d55f3b0cf
+  releaseVersion: 1.5.178
+  configChecksum: 3832af9ac11724251b9ec645a5d768de
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -19773,7 +19773,7 @@ examples:
   createAudioSpeech:
     speakeasy-default-create-audio-speech:
       requestBody:
-        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603", "response_format": "pcm"}
+        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603"}
       responses:
         "200":
           audio/*: "<binary audio data>"
@@ -24219,6 +24219,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[].inputImageRole` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.responseFormat` **Changed**\n"
