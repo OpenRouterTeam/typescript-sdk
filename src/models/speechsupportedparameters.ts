@@ -27,6 +27,7 @@ import {
 export type SpeechSupportedParameters = {
   instructions?: SpeechUnknownParameter | undefined;
   responseFormat?: SpeechEnumParameter | undefined;
+  separateTracks?: SpeechUnknownParameter | undefined;
   /**
    * The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.
    */
@@ -46,6 +47,7 @@ export const SpeechSupportedParameters$inboundSchema: z.ZodType<
 > = z.object({
   instructions: SpeechUnknownParameter$inboundSchema.optional(),
   response_format: SpeechEnumParameter$inboundSchema.optional(),
+  separate_tracks: SpeechUnknownParameter$inboundSchema.optional(),
   speed: SpeechRangeParameter$inboundSchema.optional(),
   stream_format: SpeechEnumParameter$inboundSchema.optional(),
   timestamp_granularities: SpeechEnumParameter$inboundSchema.optional(),
@@ -53,6 +55,7 @@ export const SpeechSupportedParameters$inboundSchema: z.ZodType<
 }).transform((v) => {
   return remap$(v, {
     "response_format": "responseFormat",
+    "separate_tracks": "separateTracks",
     "stream_format": "streamFormat",
     "timestamp_granularities": "timestampGranularities",
   });

@@ -3,6 +3,7 @@
  */
 
 import * as z from "zod/v4";
+import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
@@ -12,7 +13,15 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
  */
 export type RangeCapability = {
   max: number;
+  /**
+   * `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
+   */
+  maxPixels?: number | undefined;
   min: number;
+  /**
+   * `input_references` only: smallest accepted shorter side of each reference image, in pixels. Absent when none is declared.
+   */
+  minEdge?: number | undefined;
   type: "range";
 };
 
@@ -22,8 +31,15 @@ export const RangeCapability$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   max: z.number(),
+  max_pixels: z.int().optional(),
   min: z.number(),
+  min_edge: z.int().optional(),
   type: z.literal("range"),
+}).transform((v) => {
+  return remap$(v, {
+    "max_pixels": "maxPixels",
+    "min_edge": "minEdge",
+  });
 });
 
 export function rangeCapabilityFromJSON(

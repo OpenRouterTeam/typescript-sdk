@@ -57,7 +57,7 @@ export type SpeechInputModalityImage = {
 };
 
 /**
- * `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+ * `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder. An endpoint may accept a clip only for voice cloning, only for `separate_tracks`, or both: check `supported_parameters` for `separate_tracks` and `voice` before cloning a voice.
  */
 export type SpeechInputModalitySupportedInputs1 = {
   references: SpeechReferenceCount;
@@ -65,7 +65,7 @@ export type SpeechInputModalitySupportedInputs1 = {
 
 export type SpeechInputModalityAudio = {
   /**
-   * `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+   * `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder. An endpoint may accept a clip only for voice cloning, only for `separate_tracks`, or both: check `supported_parameters` for `separate_tracks` and `voice` before cloning a voice.
    */
   supportedInputs: SpeechInputModalitySupportedInputs1;
   type: "audio";
@@ -95,7 +95,7 @@ export type SpeechInputModalityText = {
 };
 
 /**
- * An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.
+ * An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design, and `audio` is also the clip `separate_tracks` splits; `video` is a reference video the generated audio is made for.
  */
 export type SpeechInputModality =
   | SpeechInputModalityText
