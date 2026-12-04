@@ -59,6 +59,11 @@ export const CreateKeysLimitReset = {
  */
 export type CreateKeysLimitReset = OpenEnum<typeof CreateKeysLimitReset>;
 
+export type CreateKeysTagRequest = {
+  key: string;
+  value?: string | null | undefined;
+};
+
 export type CreateKeysRequestBody = {
   /**
    * Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.
@@ -89,6 +94,10 @@ export type CreateKeysRequestBody = {
    */
   name: string;
   /**
+   * Custom key-value tags for the API key (at most 5, each tag key at most once). Keys are 1-32 characters of letters, numbers, spaces and - _ . /; the optional value is 1-64 characters and may also contain ':'. Matching is case-insensitive. Your plan limits how many distinct tag keys your account uses and how many distinct values each key has.
+   */
+  tags?: Array<CreateKeysTagRequest> | undefined;
+  /**
    * The workspace to create the API key in. Defaults to the default workspace for an organization-scoped management key, or to the management key's own workspace for a workspace-scoped one, which cannot create keys elsewhere.
    */
   workspaceId?: string | undefined;
@@ -115,6 +124,17 @@ export type CreateKeysRequest = {
    */
   appCategories?: string | undefined;
   requestBody: CreateKeysRequestBody;
+};
+
+export type CreateKeysTagResponse = {
+  /**
+   * Tag key, as it was entered.
+   */
+  key: string;
+  /**
+   * Tag value, as it was entered, or null when the tag is just a key.
+   */
+  value: string | null;
 };
 
 /**
@@ -190,6 +210,10 @@ export type CreateKeysData = {
    */
   name: string;
   /**
+   * Custom key-value tags attached to this API key.
+   */
+  tags: Array<CreateKeysTagResponse>;
+  /**
    * ISO 8601 timestamp of when the API key was last updated
    */
   updatedAt: string | null;
@@ -257,6 +281,29 @@ export const CreateKeysLimitReset$outboundSchema: z.ZodType<
 > = openEnums.outboundSchema(CreateKeysLimitReset);
 
 /** @internal */
+export type CreateKeysTagRequest$Outbound = {
+  key: string;
+  value?: string | null | undefined;
+};
+
+/** @internal */
+export const CreateKeysTagRequest$outboundSchema: z.ZodType<
+  CreateKeysTagRequest$Outbound,
+  CreateKeysTagRequest
+> = z.object({
+  key: z.string(),
+  value: z.nullable(z.string()).optional(),
+});
+
+export function createKeysTagRequestToJSON(
+  createKeysTagRequest: CreateKeysTagRequest,
+): string {
+  return JSON.stringify(
+    CreateKeysTagRequest$outboundSchema.parse(createKeysTagRequest),
+  );
+}
+
+/** @internal */
 export type CreateKeysRequestBody$Outbound = {
   creator_user_id?: string | null | undefined;
   expires_at?: string | null | undefined;
@@ -265,6 +312,7 @@ export type CreateKeysRequestBody$Outbound = {
   limit?: number | null | undefined;
   limit_reset?: string | null | undefined;
   name: string;
+  tags?: Array<CreateKeysTagRequest$Outbound> | undefined;
   workspace_id?: string | undefined;
 };
 
@@ -280,6 +328,7 @@ export const CreateKeysRequestBody$outboundSchema: z.ZodType<
   limit: z.nullable(z.number()).optional(),
   limitReset: z.nullable(CreateKeysLimitReset$outboundSchema).optional(),
   name: z.string(),
+  tags: z.array(z.lazy(() => CreateKeysTagRequest$outboundSchema)).optional(),
   workspaceId: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
@@ -332,6 +381,25 @@ export function createKeysRequestToJSON(
 }
 
 /** @internal */
+export const CreateKeysTagResponse$inboundSchema: z.ZodType<
+  CreateKeysTagResponse,
+  unknown
+> = z.object({
+  key: z.string(),
+  value: z.nullable(z.string()),
+});
+
+export function createKeysTagResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<CreateKeysTagResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CreateKeysTagResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CreateKeysTagResponse' from JSON`,
+  );
+}
+
+/** @internal */
 export const CreateKeysData$inboundSchema: z.ZodType<CreateKeysData, unknown> =
   z.object({
     byok_usage: z.number(),
@@ -355,6 +423,7 @@ export const CreateKeysData$inboundSchema: z.ZodType<CreateKeysData, unknown> =
     limit_remaining: z.nullable(z.number()),
     limit_reset: z.nullable(z.string()),
     name: z.string(),
+    tags: z.array(z.lazy(() => CreateKeysTagResponse$inboundSchema)),
     updated_at: z.nullable(z.string()),
     usage: z.number(),
     usage_daily: z.number(),

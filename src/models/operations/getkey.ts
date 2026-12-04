@@ -56,6 +56,17 @@ export type GetKeyRequest = {
   hash: string;
 };
 
+export type GetKeyTag = {
+  /**
+   * Tag key, as it was entered.
+   */
+  key: string;
+  /**
+   * Tag value, as it was entered, or null when the tag is just a key.
+   */
+  value: string | null;
+};
+
 /**
  * The API key information
  */
@@ -129,6 +140,10 @@ export type GetKeyData = {
    */
   name: string;
   /**
+   * Custom key-value tags attached to this API key.
+   */
+  tags: Array<GetKeyTag>;
+  /**
    * ISO 8601 timestamp of when the API key was last updated
    */
   updatedAt: string | null;
@@ -192,6 +207,22 @@ export function getKeyRequestToJSON(getKeyRequest: GetKeyRequest): string {
 }
 
 /** @internal */
+export const GetKeyTag$inboundSchema: z.ZodType<GetKeyTag, unknown> = z.object({
+  key: z.string(),
+  value: z.nullable(z.string()),
+});
+
+export function getKeyTagFromJSON(
+  jsonString: string,
+): SafeParseResult<GetKeyTag, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => GetKeyTag$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GetKeyTag' from JSON`,
+  );
+}
+
+/** @internal */
 export const GetKeyData$inboundSchema: z.ZodType<GetKeyData, unknown> = z
   .object({
     byok_usage: z.number(),
@@ -215,6 +246,7 @@ export const GetKeyData$inboundSchema: z.ZodType<GetKeyData, unknown> = z
     limit_remaining: z.nullable(z.number()),
     limit_reset: z.nullable(z.string()),
     name: z.string(),
+    tags: z.array(z.lazy(() => GetKeyTag$inboundSchema)),
     updated_at: z.nullable(z.string()),
     usage: z.number(),
     usage_daily: z.number(),
