@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 78cda80193a326d2864d2cc849dd3ca6
+  docChecksum: e70e2accb15789ed1d8188205e9e99f4
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.175
-  configChecksum: 6d4acdd3418ee4723460d590d2a14555
+  releaseVersion: 1.5.176
+  configChecksum: 0f8dc3176c4649e784bfde212a52b8a9
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24218,4 +24218,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.prompt` **Changed**\n"
