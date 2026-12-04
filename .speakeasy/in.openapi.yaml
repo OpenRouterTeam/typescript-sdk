@@ -36737,7 +36737,7 @@ components:
             $ref: '#/components/schemas/SpeechInputReference'
           type: 'array'
         instructions:
-          description: 'Delivery instructions for the whole request, such as tone, pacing, or emotion. Supported by OpenAI gpt-4o-mini-tts, Gemini TTS, and Fish Audio models. Ignored by other providers.'
+          description: 'Delivery instructions for the whole request, such as tone, pacing, or emotion. For the selected endpoint in the [Speech Models API](https://openrouter.ai/docs/guides/overview/multimodal/tts#via-the-speech-models-api), look for `supported_parameters.instructions` in the `output_modalities` entry with `type: speech`.'
           example: 'Speak in a warm and friendly tone.'
           type: 'string'
         model:
