@@ -211,9 +211,9 @@ export type ImageGenerationRequest = {
    */
   outputFormat?: ImageGenerationRequestOutputFormat | undefined;
   /**
-   * Text description of the desired image
+   * Text description of the desired image. Required by every model except image-only tools such as background removal, which reject requests without an input image instead.
    */
-  prompt: string;
+  prompt?: string | undefined;
   /**
    * Provider routing preferences and provider-specific passthrough configuration.
    */
@@ -353,7 +353,7 @@ export type ImageGenerationRequest$Outbound = {
   n?: number | undefined;
   output_compression?: number | undefined;
   output_format?: string | undefined;
-  prompt: string;
+  prompt?: string | undefined;
   provider?: ImageGenerationProviderPreferences$Outbound | undefined;
   quality?: string | undefined;
   resolution?: string | undefined;
@@ -381,7 +381,7 @@ export const ImageGenerationRequest$outboundSchema: z.ZodType<
   n: z.int().optional(),
   outputCompression: z.int().optional(),
   outputFormat: ImageGenerationRequestOutputFormat$outboundSchema.optional(),
-  prompt: z.string(),
+  prompt: z.string().optional(),
   provider: ImageGenerationProviderPreferences$outboundSchema.optional(),
   quality: ImageGenerationRequestQuality$outboundSchema.optional(),
   resolution: ImageGenerationRequestResolution$outboundSchema.optional(),
