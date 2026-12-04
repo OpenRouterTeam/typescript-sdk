@@ -118,6 +118,7 @@ async function $do(
     "include_disabled": payload?.include_disabled,
     "include_expired": payload?.include_expired,
     "offset": payload?.offset,
+    "tag": payload?.tag,
     "workspace_id": payload?.workspace_id,
   });
 

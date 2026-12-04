@@ -1,0 +1,21 @@
+---
+title: "GetKeyTag"
+---
+
+## Example Usage
+
+```typescript
+import { GetKeyTag } from "@openrouter/sdk/models/operations";
+
+let value: GetKeyTag = {
+  key: "team",
+  value: "billing",
+};
+```
+
+## Fields
+
+| Field                                                             | Type                                                              | Required                                                          | Description                                                       | Example                                                           |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `key`                                                             | *string*                                                          | ✔️                                                | Tag key, as it was entered.                                       | team                                                              |
+| `value`                                                           | *string*                                                          | ✔️                                                | Tag value, as it was entered, or null when the tag is just a key. | billing                                                           |

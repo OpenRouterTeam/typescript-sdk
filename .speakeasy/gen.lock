@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 0398b8e6329ef1de43f607a43c3279a7
+  docChecksum: 7bce7d8a2da7e11efd1293f527f1e472
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.180
-  configChecksum: 155fe12ade558f31fea82c0c6b0bcf90
+  releaseVersion: 1.5.181
+  configChecksum: 576437db3437ab6890073cfd00a5e763
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -8098,6 +8098,8 @@ trackedFiles:
   docs/models/operations/createkeysresponse.mdx:
     id: 5135de195ccb
     pristine_git_object: 228bc9504bea0ebaffe589f50b4697ff55d0b140
+  docs/models/operations/createkeystagrequest.mdx: {}
+  docs/models/operations/createkeystagresponse.mdx: {}
   docs/models/operations/createmodelavailabilitypolicyglobals.mdx:
     id: 8b4d0b9ee305
     pristine_git_object: 0c673b33073a7a893469dee4b75173d0936c8fa8
@@ -8863,6 +8865,7 @@ trackedFiles:
   docs/models/operations/getkeyresponse.mdx:
     id: 30188f9f0a06
     pristine_git_object: 122004d771bbd8cb95a4500afb910dfb5cfdbad2
+  docs/models/operations/getkeytag.mdx: {}
   docs/models/operations/getmemberpolicyassignmentglobals.mdx:
     id: 3bd0e9042ae6
     pristine_git_object: a520de3b043cbead52b86e4154688b30290f697c
@@ -9622,6 +9625,7 @@ trackedFiles:
   docs/models/operations/listscimorganizationrolemappingsrequest.mdx: {}
   docs/models/operations/listspeechmodelsglobals.mdx: {}
   docs/models/operations/listspeechmodelsrequest.mdx: {}
+  docs/models/operations/listtag.mdx: {}
   docs/models/operations/listtoolsglobals.mdx:
     id: 0514ca3a4bc5
     pristine_git_object: 4e12d844e4b851e0549f31ad2d18e03a28f51436
@@ -10021,6 +10025,8 @@ trackedFiles:
   docs/models/operations/updatekeysresponse.mdx:
     id: 3d4ab9b1b401
     pristine_git_object: bcd94fb4a94f6330c9e26d613bbf3ba7cc8ffbbb
+  docs/models/operations/updatekeystagrequest.mdx: {}
+  docs/models/operations/updatekeystagresponse.mdx: {}
   docs/models/operations/updatemodelavailabilitypolicyglobals.mdx:
     id: d9364237ec19
     pristine_git_object: 169bbc74239e037d834b80ee9781b3dbcb3f5919
@@ -19069,7 +19075,7 @@ examples:
     speakeasy-default-list:
       responses:
         "200":
-          application/json: {"data": [{"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}]}
+          application/json: {"data": [{"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}]}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "429":
@@ -19088,7 +19094,7 @@ examples:
         application/json: {"name": "My New API Key"}
       responses:
         "201":
-          application/json: {"data": {"byok_usage": 0, "byok_usage_daily": 0, "byok_usage_monthly": 0, "byok_usage_weekly": 0, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "My New API Key", "last_used_at": null, "limit": 50, "limit_remaining": 50, "limit_reset": "monthly", "name": "My New API Key", "updated_at": null, "usage": 0, "usage_daily": 0, "usage_monthly": 0, "usage_weekly": 0, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}, "key": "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"}
+          application/json: {"data": {"byok_usage": 0, "byok_usage_daily": 0, "byok_usage_monthly": 0, "byok_usage_weekly": 0, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "My New API Key", "last_used_at": null, "limit": 50, "limit_remaining": 50, "limit_reset": "monthly", "name": "My New API Key", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": null, "usage": 0, "usage_daily": 0, "usage_monthly": 0, "usage_weekly": 0, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}, "key": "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"}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -19108,7 +19114,7 @@ examples:
         application/json: {}
       responses:
         "200":
-          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "Updated API Key Name", "last_used_at": "2026-09-15T15:45:00Z", "limit": 75, "limit_remaining": 32.12, "limit_reset": "daily", "name": "Updated API Key Name", "updated_at": "2025-08-24T16:00:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
+          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "Updated API Key Name", "last_used_at": "2026-09-15T15:45:00Z", "limit": 75, "limit_remaining": 32.12, "limit_reset": "daily", "name": "Updated API Key Name", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": "2025-08-24T16:00:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -19166,7 +19172,7 @@ examples:
           hash: "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
       responses:
         "200":
-          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
+          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -24220,4 +24226,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.separateTracks` **Added**\n* `openrouter.tts.listModels()`:  `response.data[].endpoints[].outputModalities[].supportedParameters.separateTracks` **Added**\n* `openrouter.tts.getModel()`:  `response.endpoints[].outputModalities[].supportedParameters.separateTracks` **Added**\n* `openrouter.images.listModels()`:  `response.data[].supportedParameters.Map<CapabilityDescriptor>.union(range)` **Changed**\n* `openrouter.images.listModelEndpoints()`:  `response.endpoints[].supportedParameters.Map<CapabilityDescriptor>.union(range)` **Changed**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.analytics.queryAnalytics()`: \n  *  `request.requestBody.apiKeyTagKey` **Added**\n* `openrouter.apiKeys.list()`: \n  *  `request.tag` **Added**\n  *  `response.data[].tags` **Added**\n* `openrouter.apiKeys.create()`: \n  *  `request.requestBody.tags` **Added**\n  *  `response.data.tags` **Added**\n* `openrouter.apiKeys.get()`:  `response.data.tags` **Added**\n* `openrouter.apiKeys.update()`: \n  *  `request.requestBody.tags` **Added**\n  *  `response.data.tags` **Added**\n"

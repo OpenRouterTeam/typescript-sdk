@@ -67,9 +67,24 @@ export type ListRequest = {
    */
   workspaceId?: string | undefined;
   /**
+   * Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).
+   */
+  tag?: string | undefined;
+  /**
    * Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.
    */
   creatorUserId?: string | undefined;
+};
+
+export type ListTag = {
+  /**
+   * Tag key, as it was entered.
+   */
+  key: string;
+  /**
+   * Tag value, as it was entered, or null when the tag is just a key.
+   */
+  value: string | null;
 };
 
 export type ListData = {
@@ -142,6 +157,10 @@ export type ListData = {
    */
   name: string;
   /**
+   * Custom key-value tags attached to this API key.
+   */
+  tags: Array<ListTag>;
+  /**
    * ISO 8601 timestamp of when the API key was last updated
    */
   updatedAt: string | null;
@@ -190,6 +209,7 @@ export type ListRequest$Outbound = {
   include_expired?: boolean | undefined;
   offset?: number | null | undefined;
   workspace_id?: string | undefined;
+  tag?: string | undefined;
   creator_user_id?: string | undefined;
 };
 
@@ -205,6 +225,7 @@ export const ListRequest$outboundSchema: z.ZodType<
   includeExpired: z.boolean().optional(),
   offset: z.nullable(z.int()).optional(),
   workspaceId: z.string().optional(),
+  tag: z.string().optional(),
   creatorUserId: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
@@ -218,6 +239,22 @@ export const ListRequest$outboundSchema: z.ZodType<
 
 export function listRequestToJSON(listRequest: ListRequest): string {
   return JSON.stringify(ListRequest$outboundSchema.parse(listRequest));
+}
+
+/** @internal */
+export const ListTag$inboundSchema: z.ZodType<ListTag, unknown> = z.object({
+  key: z.string(),
+  value: z.nullable(z.string()),
+});
+
+export function listTagFromJSON(
+  jsonString: string,
+): SafeParseResult<ListTag, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListTag$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListTag' from JSON`,
+  );
 }
 
 /** @internal */
@@ -243,6 +280,7 @@ export const ListData$inboundSchema: z.ZodType<ListData, unknown> = z.object({
   limit_remaining: z.nullable(z.number()),
   limit_reset: z.nullable(z.string()),
   name: z.string(),
+  tags: z.array(z.lazy(() => ListTag$inboundSchema)),
   updated_at: z.nullable(z.string()),
   usage: z.number(),
   usage_daily: z.number(),

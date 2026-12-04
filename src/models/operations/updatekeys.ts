@@ -45,6 +45,11 @@ export const UpdateKeysLimitReset = {
  */
 export type UpdateKeysLimitReset = OpenEnum<typeof UpdateKeysLimitReset>;
 
+export type UpdateKeysTagRequest = {
+  key: string;
+  value?: string | null | undefined;
+};
+
 export type UpdateKeysRequestBody = {
   /**
    * Whether to disable the API key
@@ -66,6 +71,10 @@ export type UpdateKeysRequestBody = {
    * New name for the API key
    */
   name?: string | undefined;
+  /**
+   * Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+   */
+  tags?: Array<UpdateKeysTagRequest> | undefined;
   /**
    * Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
    */
@@ -97,6 +106,17 @@ export type UpdateKeysRequest = {
    */
   hash: string;
   requestBody: UpdateKeysRequestBody;
+};
+
+export type UpdateKeysTagResponse = {
+  /**
+   * Tag key, as it was entered.
+   */
+  key: string;
+  /**
+   * Tag value, as it was entered, or null when the tag is just a key.
+   */
+  value: string | null;
 };
 
 /**
@@ -172,6 +192,10 @@ export type UpdateKeysData = {
    */
   name: string;
   /**
+   * Custom key-value tags attached to this API key.
+   */
+  tags: Array<UpdateKeysTagResponse>;
+  /**
    * ISO 8601 timestamp of when the API key was last updated
    */
   updatedAt: string | null;
@@ -214,12 +238,36 @@ export const UpdateKeysLimitReset$outboundSchema: z.ZodType<
 > = openEnums.outboundSchema(UpdateKeysLimitReset);
 
 /** @internal */
+export type UpdateKeysTagRequest$Outbound = {
+  key: string;
+  value?: string | null | undefined;
+};
+
+/** @internal */
+export const UpdateKeysTagRequest$outboundSchema: z.ZodType<
+  UpdateKeysTagRequest$Outbound,
+  UpdateKeysTagRequest
+> = z.object({
+  key: z.string(),
+  value: z.nullable(z.string()).optional(),
+});
+
+export function updateKeysTagRequestToJSON(
+  updateKeysTagRequest: UpdateKeysTagRequest,
+): string {
+  return JSON.stringify(
+    UpdateKeysTagRequest$outboundSchema.parse(updateKeysTagRequest),
+  );
+}
+
+/** @internal */
 export type UpdateKeysRequestBody$Outbound = {
   disabled?: boolean | undefined;
   include_byok_in_limit?: boolean | undefined;
   limit?: number | null | undefined;
   limit_reset?: string | null | undefined;
   name?: string | undefined;
+  tags?: Array<UpdateKeysTagRequest$Outbound> | undefined;
   workspace_id?: string | undefined;
 };
 
@@ -233,6 +281,7 @@ export const UpdateKeysRequestBody$outboundSchema: z.ZodType<
   limit: z.nullable(z.number()).optional(),
   limitReset: z.nullable(UpdateKeysLimitReset$outboundSchema).optional(),
   name: z.string().optional(),
+  tags: z.array(z.lazy(() => UpdateKeysTagRequest$outboundSchema)).optional(),
   workspaceId: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
@@ -285,6 +334,25 @@ export function updateKeysRequestToJSON(
 }
 
 /** @internal */
+export const UpdateKeysTagResponse$inboundSchema: z.ZodType<
+  UpdateKeysTagResponse,
+  unknown
+> = z.object({
+  key: z.string(),
+  value: z.nullable(z.string()),
+});
+
+export function updateKeysTagResponseFromJSON(
+  jsonString: string,
+): SafeParseResult<UpdateKeysTagResponse, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => UpdateKeysTagResponse$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'UpdateKeysTagResponse' from JSON`,
+  );
+}
+
+/** @internal */
 export const UpdateKeysData$inboundSchema: z.ZodType<UpdateKeysData, unknown> =
   z.object({
     byok_usage: z.number(),
@@ -308,6 +376,7 @@ export const UpdateKeysData$inboundSchema: z.ZodType<UpdateKeysData, unknown> =
     limit_remaining: z.nullable(z.number()),
     limit_reset: z.nullable(z.string()),
     name: z.string(),
+    tags: z.array(z.lazy(() => UpdateKeysTagResponse$inboundSchema)),
     updated_at: z.nullable(z.string()),
     usage: z.number(),
     usage_daily: z.number(),

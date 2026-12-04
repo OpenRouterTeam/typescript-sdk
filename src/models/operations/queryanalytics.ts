@@ -86,6 +86,10 @@ export type TimeRange = {
 
 export type QueryAnalyticsRequestBody = {
   /**
+   * Tag key to group by when `dimensions` includes `api_key_tag`, e.g. `team`. Each API key has at most one value per tag key, so groups do not overlap: keys with the tag group under its value, and keys with the tag but no value under the key name. Keys without the tag are left out of the results. Without this field, each `key:value` tag is its own group and a key with several tags counts toward each.
+   */
+  apiKeyTagKey?: string | undefined;
+  /**
    * Group results by custom classifier tags, breaking down metrics by the specified dimension values. Requires an active classifier on the workspace.
    */
   classifierDimensions?: ClassifierDimensions | undefined;
@@ -263,6 +267,7 @@ export function timeRangeToJSON(timeRange: TimeRange): string {
 
 /** @internal */
 export type QueryAnalyticsRequestBody$Outbound = {
+  api_key_tag_key?: string | undefined;
   classifier_dimensions?: ClassifierDimensions$Outbound | undefined;
   classifier_filters?: ClassifierFilters$Outbound | undefined;
   dimensions?: Array<string> | undefined;
@@ -280,6 +285,7 @@ export const QueryAnalyticsRequestBody$outboundSchema: z.ZodType<
   QueryAnalyticsRequestBody$Outbound,
   QueryAnalyticsRequestBody
 > = z.object({
+  apiKeyTagKey: z.string().optional(),
   classifierDimensions: z.lazy(() => ClassifierDimensions$outboundSchema)
     .optional(),
   classifierFilters: z.lazy(() => ClassifierFilters$outboundSchema).optional(),
@@ -293,6 +299,7 @@ export const QueryAnalyticsRequestBody$outboundSchema: z.ZodType<
   timeRange: z.lazy(() => TimeRange$outboundSchema).optional(),
 }).transform((v) => {
   return remap$(v, {
+    apiKeyTagKey: "api_key_tag_key",
     classifierDimensions: "classifier_dimensions",
     classifierFilters: "classifier_filters",
     groupLimit: "group_limit",
