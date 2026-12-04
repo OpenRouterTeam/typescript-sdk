@@ -36823,7 +36823,6 @@ components:
                 - 'null'
           type: 'object'
         response_format:
-          default: 'pcm'
           description: 'Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.'
           enum:
             - 'mp3'
