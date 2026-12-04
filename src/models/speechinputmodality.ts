@@ -17,7 +17,7 @@ import {
 } from "./speechreferencecount.js";
 
 /**
- * `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+ * `references` is how many `video_url` parts a request may send. A video may come with `input_audio` clips, never with an image, but only on an endpoint that accepts both itself: the model lists each modality from any endpoint, so check the endpoint's own `audio` modality for its clip limit; and the request bills at the endpoint's video rate.
  */
 export type SpeechInputModalitySupportedInputs3 = {
   references: SpeechReferenceCount;
@@ -25,7 +25,7 @@ export type SpeechInputModalitySupportedInputs3 = {
 
 export type SpeechInputModalityVideo = {
   /**
-   * `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+   * `references` is how many `video_url` parts a request may send. A video may come with `input_audio` clips, never with an image, but only on an endpoint that accepts both itself: the model lists each modality from any endpoint, so check the endpoint's own `audio` modality for its clip limit; and the request bills at the endpoint's video rate.
    */
   supportedInputs: SpeechInputModalitySupportedInputs3;
   type: "video";

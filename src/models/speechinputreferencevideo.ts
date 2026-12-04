@@ -11,7 +11,7 @@ import {
 } from "./speechinputreferencevideoinput.js";
 
 /**
- * Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). Must be the only part in `input_references`. Only routed to endpoints that support video references, which bill at their video rate.
+ * Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). At most one per request; it may come with one to three `input_audio` parts (voices for the footage, with `input` giving the words they speak) but never with an `image_url` part. Only routed to endpoints that support video references, which bill at their video rate.
  */
 export type SpeechInputReferenceVideo = {
   type: "video_url";
