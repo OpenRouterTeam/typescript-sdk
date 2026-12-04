@@ -5,6 +5,8 @@
 import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import {
   CapabilityDescriptor,
@@ -25,6 +27,18 @@ import {
 } from "./modeloutputmodalityv2.js";
 
 /**
+ * How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+ */
+export const InputImageRole = {
+  Edit: "edit",
+  Reference: "reference",
+} as const;
+/**
+ * How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+ */
+export type InputImageRole = OpenEnum<typeof InputImageRole>;
+
+/**
  * An endpoint that serves a given image model.
  */
 export type ImageEndpoint = {
@@ -32,6 +46,10 @@ export type ImageEndpoint = {
    * Provider-specific options accepted under provider.options[provider_slug].
    */
   allowedPassthroughParameters: Array<string>;
+  /**
+   * How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+   */
+  inputImageRole?: InputImageRole | undefined;
   /**
    * Typed inputs the model accepts, following the Models API V2 document.
    */
@@ -64,9 +82,14 @@ export type ImageEndpoint = {
 };
 
 /** @internal */
+export const InputImageRole$inboundSchema: z.ZodType<InputImageRole, unknown> =
+  openEnums.inboundSchema(InputImageRole);
+
+/** @internal */
 export const ImageEndpoint$inboundSchema: z.ZodType<ImageEndpoint, unknown> = z
   .object({
     allowed_passthrough_parameters: z.array(z.string()),
+    input_image_role: InputImageRole$inboundSchema.optional(),
     input_modalities: z.array(ModelInputModalityV2$inboundSchema).optional(),
     output_modalities: z.array(ModelOutputModalityV2$inboundSchema).optional(),
     pricing: z.array(ImagePricingEntry$inboundSchema),
@@ -81,6 +104,7 @@ export const ImageEndpoint$inboundSchema: z.ZodType<ImageEndpoint, unknown> = z
   }).transform((v) => {
     return remap$(v, {
       "allowed_passthrough_parameters": "allowedPassthroughParameters",
+      "input_image_role": "inputImageRole",
       "input_modalities": "inputModalities",
       "output_modalities": "outputModalities",
       "provider_name": "providerName",
