@@ -53380,7 +53380,7 @@ paths:
       x-speakeasy-name-override: 'updateBudgetPolicy'
   /guardrails/policies/capacity:
     get:
-      description: 'List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'listCapacityPolicies'
       parameters:
         - description: 'Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned'
@@ -53444,10 +53444,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53484,7 +53484,7 @@ paths:
           results: '$.data'
         type: 'offsetLimit'
     post:
-      description: 'Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'createCapacityPolicy'
       requestBody:
         content:
@@ -53525,10 +53525,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53565,7 +53565,7 @@ paths:
       x-speakeasy-name-override: 'createCapacityPolicy'
   /guardrails/policies/capacity/{id}:
     delete:
-      description: 'Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'deleteCapacityPolicy'
       parameters:
         - description: 'Policy ID'
@@ -53619,10 +53619,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53658,7 +53658,7 @@ paths:
         - 'Guardrail Policies'
       x-speakeasy-name-override: 'deleteCapacityPolicy'
     get:
-      description: 'Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'getCapacityPolicy'
       parameters:
         - description: 'Policy ID'
@@ -53712,10 +53712,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53741,7 +53741,7 @@ paths:
         - 'Guardrail Policies'
       x-speakeasy-name-override: 'getCapacityPolicy'
     put:
-      description: 'Replace a capacity policy''s name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Replace a capacity policy''s name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'updateCapacityPolicy'
       parameters:
         - description: 'Policy ID'
@@ -53792,10 +53792,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
