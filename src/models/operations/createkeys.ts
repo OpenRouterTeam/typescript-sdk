@@ -37,10 +37,6 @@ export type CreateKeysGlobals = {
  */
 export type External = {
   /**
-   * Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned.
-   */
-  apiKey?: string | undefined;
-  /**
    * Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it.
    */
   user: string;
@@ -255,19 +251,13 @@ export type CreateKeysResponse = {
 
 /** @internal */
 export type External$Outbound = {
-  api_key?: string | undefined;
   user: string;
 };
 
 /** @internal */
 export const External$outboundSchema: z.ZodType<External$Outbound, External> = z
   .object({
-    apiKey: z.string().optional(),
     user: z.string(),
-  }).transform((v) => {
-    return remap$(v, {
-      apiKey: "api_key",
-    });
   });
 
 export function externalToJSON(external: External): string {
