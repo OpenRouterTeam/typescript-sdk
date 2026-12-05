@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Delete a capacity policy
  *
  * @remarks
- * Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  */
 export function guardrailPoliciesDeleteCapacityPolicy(
   client: OpenRouterCore,

@@ -356,7 +356,7 @@ export class GuardrailPolicies extends ClientSDK {
    * List capacity policies
    *
    * @remarks
-   * List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async listCapacityPolicies(
     request: operations.ListCapacityPoliciesRequest,
@@ -375,7 +375,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Create a capacity policy
    *
    * @remarks
-   * Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async createCapacityPolicy(
     request: operations.CreateCapacityPolicyRequest,
@@ -392,7 +392,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Delete a capacity policy
    *
    * @remarks
-   * Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async deleteCapacityPolicy(
     request: operations.DeleteCapacityPolicyRequest,
@@ -409,7 +409,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Get a capacity policy
    *
    * @remarks
-   * Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async getCapacityPolicy(
     request: operations.GetCapacityPolicyRequest,
@@ -426,7 +426,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Update a capacity policy
    *
    * @remarks
-   * Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async updateCapacityPolicy(
     request: operations.UpdateCapacityPolicyRequest,

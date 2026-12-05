@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Update a capacity policy
  *
  * @remarks
- * Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * Replace a capacity policy's name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  */
 export function guardrailPoliciesUpdateCapacityPolicy(
   client: OpenRouterCore,

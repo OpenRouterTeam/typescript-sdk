@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Get a capacity policy
  *
  * @remarks
- * Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  */
 export function guardrailPoliciesGetCapacityPolicy(
   client: OpenRouterCore,
