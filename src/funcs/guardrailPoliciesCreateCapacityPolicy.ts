@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Create a capacity policy
  *
  * @remarks
- * Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  */
 export function guardrailPoliciesCreateCapacityPolicy(
   client: OpenRouterCore,
