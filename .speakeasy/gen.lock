@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 1840e64a57dcda1a2741b1a44d3bd29d
+  docChecksum: c1e5e95671fc650d1c21f32cb2e8d68b
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.184
-  configChecksum: da41b44feff48feb9cb97f586de8478a
+  releaseVersion: 1.5.185
+  configChecksum: 2f33abfd8e780be109b79afa14bf9a0d
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24226,4 +24226,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.apiKeys.create()`: \n  *  `request.requestBody.external.apiKey` **Removed** (Breaking ⚠️)\n"
