@@ -6610,8 +6610,7 @@ components:
                               type: 'integer'
                             turns:
                               description: 'Upstream model calls the run made'
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                           required:
                             - 'turns'
@@ -6805,8 +6804,7 @@ components:
                                 - 16
                               type: 'number'
                             channels:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             data:
                               description: 'Base64-encoded PCM16 audio in the format the sibling fields give.'
@@ -6817,8 +6815,7 @@ components:
                                 - 'pcm'
                               type: 'string'
                             sample_rate:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                           required:
                             - 'format'
@@ -6834,20 +6831,17 @@ components:
                                 - 16
                               type: 'number'
                             byte_length:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             channels:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             format:
                               enum:
                                 - 'pcm'
                               type: 'string'
                             sample_rate:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             sha256:
                               pattern: '^[0-9a-f]{64}$'
@@ -13060,8 +13054,7 @@ components:
           type: 'integer'
         turns:
           description: 'Upstream model calls the run made'
-          exclusiveMinimum: true
-          minimum: 0
+          exclusiveMinimum: 0
           type: 'integer'
       required:
         - 'turns'
@@ -22043,8 +22036,7 @@ components:
                           type: 'integer'
                         turns:
                           description: 'Upstream model calls the run made'
-                          exclusiveMinimum: true
-                          minimum: 0
+                          exclusiveMinimum: 0
                           type: 'integer'
                       required:
                         - 'turns'
@@ -41754,9 +41746,8 @@ components:
         upscale_factor:
           description: 'Upscale factor for video upscaling models only. This parameter is not supported by video generation models.'
           example: 2
-          exclusiveMinimum: true
+          exclusiveMinimum: 0
           format: 'double'
-          minimum: 0
           type: 'number'
         user:
           description: 'A unique identifier representing your end-user. Forwarded to Broadcast and private logging as the end-user id; never sent to the provider.'
