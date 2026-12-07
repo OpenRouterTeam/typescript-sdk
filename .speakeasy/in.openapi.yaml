@@ -33,7 +33,7 @@ components:
         healthcare_and_medical_index: 56.9
         intelligence_index: 71.4
         legal_index: 52.3
-        multilingual_index: 0.82
+        multilingual_index: 82
         openness_index: 33.3
         strategy_and_ops_index: 61.7
       properties:
@@ -110,8 +110,8 @@ components:
             - 'number'
             - 'null'
         multilingual_index:
-          description: 'Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model''s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.'
-          example: 0.82
+          description: 'Artificial Analysis Multilingual Index score, on a 0-100 scale: the model''s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.'
+          example: 82
           format: 'double'
           type:
             - 'number'
@@ -23280,7 +23280,7 @@ components:
           healthcare_and_medical_index: 56.9
           intelligence_index: 71.4
           legal_index: 52.3
-          multilingual_index: 0.82
+          multilingual_index: 82
           openness_index: 33.3
           strategy_and_ops_index: 61.7
         design_arena:
@@ -39186,7 +39186,7 @@ components:
         intelligence_index: 71.4
         legal_index: 52.3
         model_permaslug: 'openai/gpt-4o'
-        multilingual_index: 0.82
+        multilingual_index: 82
         openness_index: 33.3
         pricing:
           completion: '0.00001'
@@ -39275,8 +39275,8 @@ components:
           example: 'openai/gpt-4o'
           type: 'string'
         multilingual_index:
-          description: 'Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model''s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.'
-          example: 0.82
+          description: 'Artificial Analysis Multilingual Index score, on a 0-100 scale: the model''s best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.'
+          example: 82
           format: 'double'
           type:
             - 'number'
@@ -39567,7 +39567,7 @@ components:
             intelligence_index: 71.4
             legal_index: 52.3
             model_permaslug: 'openai/gpt-4o'
-            multilingual_index: 0.82
+            multilingual_index: 82
             openness_index: 33.3
             pricing:
               completion: '0.00001'
@@ -45913,7 +45913,7 @@ paths:
                     intelligence_index: 71.4
                     legal_index: 52.3
                     model_permaslug: 'openai/gpt-4o'
-                    multilingual_index: 0.82
+                    multilingual_index: 82
                     openness_index: 33.3
                     pricing:
                       completion: '0.00001'
@@ -57846,26 +57846,24 @@ paths:
             type:
               - 'number'
               - 'null'
-        - description: 'Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.'
+        - description: 'Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.'
           in: 'query'
           name: 'min_multilingual_index'
           required: false
           schema:
-            description: 'Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.'
-            example: 0.5
-            maximum: 1
+            description: 'Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.'
+            example: 50
             minimum: 0
             type:
               - 'number'
               - 'null'
-        - description: 'Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.'
+        - description: 'Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.'
           in: 'query'
           name: 'max_multilingual_index'
           required: false
           schema:
-            description: 'Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.'
-            example: 1
-            maximum: 1
+            description: 'Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.'
+            example: 100
             minimum: 0
             type:
               - 'number'
