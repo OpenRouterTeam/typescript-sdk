@@ -18,6 +18,14 @@ import {
   ModelOutputModalityV2$inboundSchema,
 } from "./modeloutputmodalityv2.js";
 
+export const RequiredInputModality = {
+  Text: "text",
+  Image: "image",
+  Audio: "audio",
+  Video: "video",
+} as const;
+export type RequiredInputModality = OpenEnum<typeof RequiredInputModality>;
+
 export const SupportedAspectRatio = {
   OneHundredAndSixtyNine: "16:9",
   NineHundredAndSixteen: "9:16",
@@ -200,6 +208,10 @@ export type VideoModel = {
    */
   pricingSkus?: { [k: string]: string } | null | undefined;
   /**
+   * Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).
+   */
+  requiredInputModalities: Array<RequiredInputModality>;
+  /**
    * Whether the model supports deterministic generation via seed parameter
    */
   seed: boolean | null;
@@ -228,6 +240,12 @@ export type VideoModel = {
    */
   upscaleFactor: UpscaleFactor | null;
 };
+
+/** @internal */
+export const RequiredInputModality$inboundSchema: z.ZodType<
+  RequiredInputModality,
+  unknown
+> = openEnums.inboundSchema(RequiredInputModality);
 
 /** @internal */
 export const SupportedAspectRatio$inboundSchema: z.ZodType<
@@ -283,6 +301,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
     name: z.string(),
     output_modalities: z.array(ModelOutputModalityV2$inboundSchema).optional(),
     pricing_skus: z.nullable(z.record(z.string(), z.string())).optional(),
+    required_input_modalities: z.array(RequiredInputModality$inboundSchema),
     seed: z.nullable(z.boolean()),
     supported_aspect_ratios: z.nullable(
       z.array(SupportedAspectRatio$inboundSchema),
@@ -305,6 +324,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
       "input_modalities": "inputModalities",
       "output_modalities": "outputModalities",
       "pricing_skus": "pricingSkus",
+      "required_input_modalities": "requiredInputModalities",
       "supported_aspect_ratios": "supportedAspectRatios",
       "supported_durations": "supportedDurations",
       "supported_frame_images": "supportedFrameImages",
