@@ -327,11 +327,11 @@ export type GetModelsRequest = {
    */
   maxOpennessIndex?: number | null | undefined;
   /**
-   * Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.
+   * Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.
    */
   minMultilingualIndex?: number | null | undefined;
   /**
-   * Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.
+   * Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.
    */
   maxMultilingualIndex?: number | null | undefined;
   /**
