@@ -87,6 +87,7 @@ export const Provider = {
   GoogleVertex: "google-vertex",
   Groq: "groq",
   Heygen: "heygen",
+  Hyperbolic: "hyperbolic",
   Inception: "inception",
   Inceptron: "inceptron",
   InferactVllm: "inferact-vllm",

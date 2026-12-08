@@ -47,6 +47,12 @@ export const SupportedFrameImage = {
 } as const;
 export type SupportedFrameImage = OpenEnum<typeof SupportedFrameImage>;
 
+export const SupportedQuality = {
+  Low: "low",
+  High: "high",
+} as const;
+export type SupportedQuality = OpenEnum<typeof SupportedQuality>;
+
 export const SupportedResolution = {
   ThreeHundredAndSixtyp: "360p",
   FourHundredAndEightyp: "480p",
@@ -235,6 +241,10 @@ export type VideoModel = {
    */
   supportedFrameImages: Array<SupportedFrameImage> | null;
   /**
+   * Supported rendering quality tiers (e.g. low, high)
+   */
+  supportedQualities: Array<SupportedQuality> | null;
+  /**
    * Supported output resolutions
    */
   supportedResolutions: Array<SupportedResolution> | null;
@@ -269,6 +279,12 @@ export const SupportedFrameImage$inboundSchema: z.ZodType<
   SupportedFrameImage,
   unknown
 > = openEnums.inboundSchema(SupportedFrameImage);
+
+/** @internal */
+export const SupportedQuality$inboundSchema: z.ZodType<
+  SupportedQuality,
+  unknown
+> = openEnums.inboundSchema(SupportedQuality);
 
 /** @internal */
 export const SupportedResolution$inboundSchema: z.ZodType<
@@ -325,6 +341,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
     supported_frame_images: z.nullable(
       z.array(SupportedFrameImage$inboundSchema),
     ),
+    supported_qualities: z.nullable(z.array(SupportedQuality$inboundSchema)),
     supported_resolutions: z.nullable(
       z.array(SupportedResolution$inboundSchema),
     ),
@@ -344,6 +361,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
       "supported_aspect_ratios": "supportedAspectRatios",
       "supported_durations": "supportedDurations",
       "supported_frame_images": "supportedFrameImages",
+      "supported_qualities": "supportedQualities",
       "supported_resolutions": "supportedResolutions",
       "supported_sizes": "supportedSizes",
       "supported_tasks": "supportedTasks",

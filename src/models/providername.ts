@@ -7,6 +7,7 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
 export const ProviderName = {
+  Hyperbolic: "Hyperbolic",
   Modal: "Modal",
   AkashML: "AkashML",
   Ai21: "AI21",

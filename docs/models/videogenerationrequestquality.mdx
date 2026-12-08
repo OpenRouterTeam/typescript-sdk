@@ -1,0 +1,21 @@
+---
+title: "VideoGenerationRequestQuality"
+---
+
+Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+
+## Example Usage
+
+```typescript
+import { VideoGenerationRequestQuality } from "@openrouter/sdk/models";
+
+let value: VideoGenerationRequestQuality = "high";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"low" | "high" | Unrecognized<string>
+```
