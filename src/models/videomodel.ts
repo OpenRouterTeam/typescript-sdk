@@ -150,6 +150,13 @@ export const SupportedSize = {
 } as const;
 export type SupportedSize = OpenEnum<typeof SupportedSize>;
 
+export const SupportedTask = {
+  Generate: "generate",
+  Edit: "edit",
+  Extend: "extend",
+} as const;
+export type SupportedTask = OpenEnum<typeof SupportedTask>;
+
 /**
  * Supported upscale factor range for video upscaling models
  */
@@ -236,6 +243,10 @@ export type VideoModel = {
    */
   supportedSizes: Array<SupportedSize> | null;
   /**
+   * Request task values the model accepts (generate, edit, extend). Null means generate only.
+   */
+  supportedTasks: Array<SupportedTask> | null;
+  /**
    * Supported upscale factor range for video upscaling models
    */
   upscaleFactor: UpscaleFactor | null;
@@ -268,6 +279,10 @@ export const SupportedResolution$inboundSchema: z.ZodType<
 /** @internal */
 export const SupportedSize$inboundSchema: z.ZodType<SupportedSize, unknown> =
   openEnums.inboundSchema(SupportedSize);
+
+/** @internal */
+export const SupportedTask$inboundSchema: z.ZodType<SupportedTask, unknown> =
+  openEnums.inboundSchema(SupportedTask);
 
 /** @internal */
 export const UpscaleFactor$inboundSchema: z.ZodType<UpscaleFactor, unknown> = z
@@ -314,6 +329,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
       z.array(SupportedResolution$inboundSchema),
     ),
     supported_sizes: z.nullable(z.array(SupportedSize$inboundSchema)),
+    supported_tasks: z.nullable(z.array(SupportedTask$inboundSchema)),
     upscale_factor: z.nullable(z.lazy(() => UpscaleFactor$inboundSchema)),
   }).transform((v) => {
     return remap$(v, {
@@ -330,6 +346,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
       "supported_frame_images": "supportedFrameImages",
       "supported_resolutions": "supportedResolutions",
       "supported_sizes": "supportedSizes",
+      "supported_tasks": "supportedTasks",
       "upscale_factor": "upscaleFactor",
     });
   });

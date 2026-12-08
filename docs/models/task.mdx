@@ -1,0 +1,21 @@
+---
+title: "Task"
+---
+
+What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+
+## Example Usage
+
+```typescript
+import { Task } from "@openrouter/sdk/models";
+
+let value: Task = "edit";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"generate" | "edit" | "extend" | Unrecognized<string>
+```
