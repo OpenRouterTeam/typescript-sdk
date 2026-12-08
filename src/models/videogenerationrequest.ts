@@ -275,6 +275,20 @@ export type VideoGenerationRequestProvider = {
 };
 
 /**
+ * Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+ */
+export const VideoGenerationRequestQuality = {
+  Low: "low",
+  High: "high",
+} as const;
+/**
+ * Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+ */
+export type VideoGenerationRequestQuality = OpenEnum<
+  typeof VideoGenerationRequestQuality
+>;
+
+/**
  * Resolution of the generated video
  */
 export const VideoGenerationRequestResolution = {
@@ -349,6 +363,10 @@ export type VideoGenerationRequest = {
    * Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
    */
   provider?: VideoGenerationRequestProvider | undefined;
+  /**
+   * Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+   */
+  quality?: VideoGenerationRequestQuality | undefined;
   /**
    * Resolution of the generated video
    */
@@ -873,6 +891,12 @@ export function videoGenerationRequestProviderToJSON(
 }
 
 /** @internal */
+export const VideoGenerationRequestQuality$outboundSchema: z.ZodType<
+  string,
+  VideoGenerationRequestQuality
+> = openEnums.outboundSchema(VideoGenerationRequestQuality);
+
+/** @internal */
 export const VideoGenerationRequestResolution$outboundSchema: z.ZodType<
   string,
   VideoGenerationRequestResolution
@@ -895,6 +919,7 @@ export type VideoGenerationRequest$Outbound = {
   previous_job_id?: string | undefined;
   prompt?: string | undefined;
   provider?: VideoGenerationRequestProvider$Outbound | undefined;
+  quality?: string | undefined;
   resolution?: string | undefined;
   seed?: number | undefined;
   session_id?: string | undefined;
@@ -922,6 +947,7 @@ export const VideoGenerationRequest$outboundSchema: z.ZodType<
   prompt: z.string().optional(),
   provider: z.lazy(() => VideoGenerationRequestProvider$outboundSchema)
     .optional(),
+  quality: VideoGenerationRequestQuality$outboundSchema.optional(),
   resolution: VideoGenerationRequestResolution$outboundSchema.optional(),
   seed: z.int().optional(),
   sessionId: z.string().optional(),

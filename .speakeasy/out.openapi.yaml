@@ -7793,6 +7793,7 @@ components:
         - 'google-vertex'
         - 'groq'
         - 'heygen'
+        - 'hyperbolic'
         - 'inception'
         - 'inceptron'
         - 'inferact-vllm'
@@ -32909,6 +32910,7 @@ components:
       x-speakeasy-unknown-values: allow
     ProviderName:
       enum:
+        - 'Hyperbolic'
         - 'Modal'
         - 'AkashML'
         - 'AI21'
@@ -42142,6 +42144,14 @@ components:
                 - 'boolean'
                 - 'null'
           type: 'object'
+        quality:
+          description: 'Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.'
+          enum:
+            - 'low'
+            - 'high'
+          example: 'high'
+          type: 'string'
+          x-speakeasy-unknown-values: allow
         resolution:
           description: 'Resolution of the generated video'
           enum:
@@ -42349,6 +42359,7 @@ components:
         supported_frame_images:
           - 'first_frame'
           - 'last_frame'
+        supported_qualities: null
         supported_resolutions:
           - '720p'
           - '1080p'
@@ -42474,6 +42485,17 @@ components:
             enum:
               - 'first_frame'
               - 'last_frame'
+            type: 'string'
+            x-speakeasy-unknown-values: allow
+          type:
+            - 'array'
+            - 'null'
+        supported_qualities:
+          description: 'Supported rendering quality tiers (e.g. low, high)'
+          items:
+            enum:
+              - 'low'
+              - 'high'
             type: 'string'
             x-speakeasy-unknown-values: allow
           type:
@@ -42626,6 +42648,7 @@ components:
         - 'name'
         - 'created'
         - 'supported_resolutions'
+        - 'supported_qualities'
         - 'supported_aspect_ratios'
         - 'supported_sizes'
         - 'supported_durations'
@@ -42715,6 +42738,7 @@ components:
             supported_frame_images:
               - 'first_frame'
               - 'last_frame'
+            supported_qualities: null
             supported_resolutions:
               - '720p'
               - '1080p'
@@ -46643,6 +46667,7 @@ paths:
               - 'google-vertex'
               - 'groq'
               - 'heygen'
+              - 'hyperbolic'
               - 'inception'
               - 'inceptron'
               - 'inferact-vllm'
@@ -67804,6 +67829,7 @@ paths:
                     supported_frame_images:
                       - 'first_frame'
                       - 'last_frame'
+                    supported_qualities: null
                     supported_resolutions:
                       - '720p'
                       - '1080p'
