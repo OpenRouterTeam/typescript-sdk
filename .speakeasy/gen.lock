@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 3fc4437ba762ae66c19827b526998f2b
+  docChecksum: 990c5b8e001c90ccba11d9510a4d347d
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.197
-  configChecksum: a84363b643346ba3ff3ba23ddb40028e
+  releaseVersion: 1.5.198
+  configChecksum: 85a45395120f4b68266f8975c821e807
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -7938,6 +7938,8 @@ trackedFiles:
   docs/models/operations/createaudiospeechglobals.mdx:
     id: 82c41601d021
     pristine_git_object: 0a195ff7393dd5b6ea08a66f77be2d8483d510da
+  docs/models/operations/createaudiospeechjobsglobals.mdx: {}
+  docs/models/operations/createaudiospeechjobsrequest.mdx: {}
   docs/models/operations/createaudiospeechrequest.md:
     id: 8460f92f6829
     last_write_checksum: sha1:fc8a1c59acbffd709b5a2d40bd0e98e96837031e
@@ -9175,6 +9177,8 @@ trackedFiles:
   docs/models/operations/listaccountpoliciesresponse.mdx:
     id: bd30571753f9
     pristine_git_object: 1aa9bb080ac1db6cb8c30b5637c0873d617a689b
+  docs/models/operations/listaudiospeechjobsglobals.mdx: {}
+  docs/models/operations/listaudiospeechjobsrequest.mdx: {}
   docs/models/operations/listbatchesglobals.mdx:
     id: fabce200b4ff
     pristine_git_object: efa6d2a9f5a6fa62b5f464055151fbbb5caf77a0
@@ -12497,6 +12501,8 @@ trackedFiles:
     deleted: true
   docs/models/speechenumparameter.mdx: {}
   docs/models/speechenumparametertype.mdx: {}
+  docs/models/speechgenerationjobresponse.mdx: {}
+  docs/models/speechgenerationjobresponsestatus.mdx: {}
   docs/models/speechinput.mdx:
     id: f78b8ca9fd6f
     pristine_git_object: 110dad757c632c74ea544ce343f987c8b1d0a983
@@ -14893,7 +14899,9 @@ trackedFiles:
   src/funcs/ttsCreateSpeech.ts:
     id: ed304f5d6ad8
     pristine_git_object: 4cea6cce545cae422b69b0bab5ecd02faa79a840
+  src/funcs/ttsCreateSpeechJob.ts: {}
   src/funcs/ttsGetModel.ts: {}
+  src/funcs/ttsGetSpeechJob.ts: {}
   src/funcs/ttsListModels.ts: {}
   src/funcs/vaultCopyVaultSecretsToIntern.ts:
     id: 5f2c033bee20
@@ -17100,6 +17108,7 @@ trackedFiles:
   src/models/operations/createaudiospeech.ts:
     id: 70089adf9736
     pristine_git_object: 1f24c6fa2ebc4459e94905da533b9b02a514b1f3
+  src/models/operations/createaudiospeechjobs.ts: {}
   src/models/operations/createaudiotranscriptions.ts:
     id: cfb0e2ed254b
     pristine_git_object: 680fccc1542fed95993d96651f175c345bb4c687
@@ -17381,6 +17390,7 @@ trackedFiles:
   src/models/operations/listaccountpolicies.ts:
     id: 753aeb9db492
     pristine_git_object: f034d6cc2fe9982615360bac981ee89b41e97ab5
+  src/models/operations/listaudiospeechjobs.ts: {}
   src/models/operations/listbatches.ts:
     id: ed6b34dc34af
     pristine_git_object: 981cefda65db2b82e4e44cea315f6af1a3491547
@@ -18163,6 +18173,7 @@ trackedFiles:
     id: 6619f9fcf764
     pristine_git_object: b7e831da0a7045eea3f87f9135d9e68af797df11
   src/models/speechenumparameter.ts: {}
+  src/models/speechgenerationjobresponse.ts: {}
   src/models/speechinput.ts:
     id: 40afc7088e49
     pristine_git_object: e03cafee00d0e2ebf58fc441da742dd9d3420797
@@ -24292,5 +24303,43 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createAudioSpeechJobs:
+    speakeasy-default-create-audio-speech-jobs:
+      requestBody:
+        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603"}
+      responses:
+        "202":
+          application/json: {"generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listAudioSpeechJobs:
+    speakeasy-default-list-audio-speech-jobs:
+      parameters:
+        path:
+          jobId: "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+      responses:
+        "200":
+          application/json: {"generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.alpha.extractions.create()`: \n  *  `request.extractionsRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.stt.createTranscription()`: \n  *  `request.sttRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.provider.only[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.byok.list()`: \n  *  `request.provider` **Changed**\n  *  `response.data[].provider.enum(anyscale)` **Added**\n* `openrouter.byok.create()`: \n  *  `request.createByokKeyRequest.provider.enum(anyscale)` **Added**\n  *  `response.data.provider.enum(anyscale)` **Added**\n* `openrouter.byok.get()`:  `response.data.provider.enum(anyscale)` **Added**\n* `openrouter.byok.update()`:  `response.data.provider.enum(anyscale)` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.embeddings.generate()`: \n  *  `request.requestBody.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].providerName.enum(anyScale)` **Added**\n* `openrouter.endpoints.list()`:  `response.data.endpoints[].providerName.enum(anyScale)` **Added**\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.images.createJob()`: \n  *  `request.imageGenerationRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.rerank.rerank()`: \n  *  `request.requestBody.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.tts.createSpeechJob()`: **Added**
+  * `openrouter.tts.getSpeechJob()`: **Added**

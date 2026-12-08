@@ -3,7 +3,9 @@
  */
 
 import { ttsCreateSpeech } from "../funcs/ttsCreateSpeech.js";
+import { ttsCreateSpeechJob } from "../funcs/ttsCreateSpeechJob.js";
 import { ttsGetModel } from "../funcs/ttsGetModel.js";
+import { ttsGetSpeechJob } from "../funcs/ttsGetSpeechJob.js";
 import { ttsListModels } from "../funcs/ttsListModels.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
 import * as models from "../models/index.js";
@@ -22,6 +24,40 @@ export class TTS extends ClientSDK {
     options?: RequestOptions,
   ): Promise<ReadableStream<Uint8Array>> {
     return unwrapAsync(ttsCreateSpeech(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Create a speech generation job
+   *
+   * @remarks
+   * Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
+   */
+  async createSpeechJob(
+    request: operations.CreateAudioSpeechJobsRequest,
+    options?: RequestOptions,
+  ): Promise<models.SpeechGenerationJobResponse> {
+    return unwrapAsync(ttsCreateSpeechJob(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Poll a speech generation job
+   *
+   * @remarks
+   * Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once it has completed
+   */
+  async getSpeechJob(
+    request: operations.ListAudioSpeechJobsRequest,
+    options?: RequestOptions,
+  ): Promise<models.SpeechGenerationJobResponse> {
+    return unwrapAsync(ttsGetSpeechJob(
       this,
       request,
       options,
