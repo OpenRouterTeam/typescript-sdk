@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 004647b3fed82c3d517eec579a4ab560
+  docChecksum: d97a7fb4b10db58b1dfb98e6923ce9b9
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.194
-  configChecksum: 1e0159d5d5d612169eaf6ee4294a8220
+  releaseVersion: 1.5.195
+  configChecksum: 8d8f9c579cdebb3f0cc048077243e25b
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -5267,6 +5267,8 @@ trackedFiles:
   docs/models/imagegeneration.mdx:
     id: 4487f08c5465
     pristine_git_object: 06ab7666659af6f791f5a4d09bd2d2c109ee620b
+  docs/models/imagegenerationjobresponse.mdx: {}
+  docs/models/imagegenerationjobresponsestatus.mdx: {}
   docs/models/imagegenerationlayer.mdx:
     id: d1a68db028d0
     pristine_git_object: 9254612d9f1a699882cd6d20098a67e76a657c34
@@ -8066,6 +8068,8 @@ trackedFiles:
   docs/models/operations/createimagesglobals.mdx:
     id: 934d5a8a18cb
     pristine_git_object: 4a72a076b7c9ef7d70b317cd40041b829706208c
+  docs/models/operations/createimagesjobsglobals.mdx: {}
+  docs/models/operations/createimagesjobsrequest.mdx: {}
   docs/models/operations/createimagesrequest.md:
     id: 0f46b4aced36
     last_write_checksum: sha1:3a3cb959a39b37487aeb8cffbc19950be98e1964
@@ -9363,6 +9367,8 @@ trackedFiles:
   docs/models/operations/listimagemodelsrequest.mdx:
     id: 9ad03ead3ab8
     pristine_git_object: ffb33fbfdbe0db730d32f59028898b4277807aa8
+  docs/models/operations/listimagesjobsglobals.mdx: {}
+  docs/models/operations/listimagesjobsrequest.mdx: {}
   docs/models/operations/listinternconnectionsdata.mdx:
     id: f3908fef1b44
     pristine_git_object: acd0bed0f9792147450510b67f07964d04eae196
@@ -14701,9 +14707,11 @@ trackedFiles:
   src/funcs/guardrailsUpdate.ts:
     id: f8685ead7098
     pristine_git_object: 27942abc7b66022c833894c3cacbd415f493cd12
+  src/funcs/imagesCreateJob.ts: {}
   src/funcs/imagesGenerate.ts:
     id: 5e770eb62f14
     pristine_git_object: 8a2758017ab97ef7a67f421baa71233516c3a279
+  src/funcs/imagesGetJob.ts: {}
   src/funcs/imagesListModelEndpoints.ts:
     id: 3ea7b12b2160
     pristine_git_object: 8a9202cdaa58b8baef1d894526c50d7997890007
@@ -16501,6 +16509,7 @@ trackedFiles:
   src/models/imagegeneration.ts:
     id: a157e2a02f24
     pristine_git_object: 99b4113103adb9598a3bd88f555231fe55b3c43d
+  src/models/imagegenerationjobresponse.ts: {}
   src/models/imagegenerationlayer.ts:
     id: e2d60a7c2586
     pristine_git_object: 361ec4c12a0f026c7482525e0663e0991b8e748e
@@ -17121,6 +17130,7 @@ trackedFiles:
   src/models/operations/createimages.ts:
     id: 0a478467f700
     pristine_git_object: 0a2ca2582247b2b60db1b464933ef5e599e430b8
+  src/models/operations/createimagesjobs.ts: {}
   src/models/operations/createkeys.ts:
     id: e7a250c8b7bb
     pristine_git_object: 7cdbad68768cb65488c8ed919dc988ec8ffc9d86
@@ -17416,6 +17426,7 @@ trackedFiles:
   src/models/operations/listimagemodels.ts:
     id: 439d3eed4cf3
     pristine_git_object: 53af57ce4fbd45ca669919b1e55d41052b43bb74
+  src/models/operations/listimagesjobs.ts: {}
   src/models/operations/listinternconnections.ts:
     id: b86a8732f4cd
     pristine_git_object: 027e9d17602bb4fef4bca092b5cfe4eef9a34019
@@ -24234,5 +24245,53 @@ examples:
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createImagesJobs:
+    speakeasy-default-create-images-jobs:
+      requestBody:
+        application/json: {"model": "bytedance-seed/seedream-4.5"}
+      responses:
+        "202":
+          application/json: {"id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "413":
+          application/json: {"error": {"code": 413, "message": "Request payload too large"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "502":
+          application/json: {"error": {"code": 502, "message": "Provider returned error"}}
+        "524":
+          application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
+        "529":
+          application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+  listImagesJobs:
+    speakeasy-default-list-images-jobs:
+      parameters:
+        path:
+          jobId: "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+      responses:
+        "200":
+          application/json: {"id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.provider` **Changed**\n* `openrouter.alpha.extractions.create()`: \n  *  `request.extractionsRequest.provider` **Changed**\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.provider` **Changed**\n* `openrouter.stt.createTranscription()`: \n  *  `request.sttRequest.provider` **Changed**\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.provider.only[].union(ProviderName).enum(fal)` **Added**\n* `openrouter.byok.list()`: \n  *  `request.provider` **Changed**\n  *  `response.data[].provider.enum(fal)` **Added**\n* `openrouter.byok.create()`: \n  *  `request.createByokKeyRequest.provider.enum(fal)` **Added**\n  *  `response.data.provider.enum(fal)` **Added**\n* `openrouter.byok.get()`:  `response.data.provider.enum(fal)` **Added**\n* `openrouter.byok.update()`:  `response.data.provider.enum(fal)` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.provider` **Changed**\n* `openrouter.embeddings.generate()`: \n  *  `request.requestBody.provider` **Changed**\n* `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].providerName.enum(fal)` **Added**\n* `openrouter.endpoints.list()`:  `response.data.endpoints[].providerName.enum(fal)` **Added**\n* `openrouter.generations.getGeneration()`:  `response.data.providerResponses[].providerName.enum(fal)` **Added**\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.provider` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.provider` **Changed**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.provider` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.rerank.rerank()`: \n  *  `request.requestBody.provider` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.provider` **Changed**\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.provider` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.images.createJob()`: **Added**
+  * `openrouter.images.getJob()`: **Added**
