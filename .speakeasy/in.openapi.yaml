@@ -43098,7 +43098,7 @@ openapi: '3.1.0'
 paths:
   /activity:
     get:
-      description: 'Returns user activity data grouped by endpoint for the last 30 (completed) UTC days. Pass `workspace_id` to scope the response to a single workspace. Pass `group_by=workspace` to split each row per workspace and include `workspace_id` on every item; by default rows are aggregated across workspaces and `workspace_id` is not returned. Activity recorded before workspace resolution existed is permanently attributed to the account default workspace (no backfill is possible). A workspace-scoped management key needs `activity:view_all` on its own workspace and reads only that workspace: an omitted `workspace_id` defaults to it, a `workspace_id` naming any other workspace returns 403, `api_key_hash` and `user_id` resolve only keys and members of that workspace, and legacy activity with no workspace is excluded (including for the default workspace). For Custom keys, `api_key_hash` also requires `api_keys:view_all` and does not resolve deleted keys, and organization-scoped Custom keys supplying `workspace_id` also require `workspace:view`. For `user_id`, non-default workspace-scoped Custom keys require `workspace_members:view` (whether or not `workspace_id` is passed), default-workspace Custom keys cannot use `user_id`, and organization-scoped Custom keys require `org_members:view` even when filtering by `workspace_id`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Returns user activity data grouped by endpoint for the last 30 (completed) UTC days. Pass `workspace_id` to scope the response to a single workspace. Pass `group_by=workspace` to split each row per workspace and include `workspace_id` on every item; by default rows are aggregated across workspaces and `workspace_id` is not returned. Activity recorded before workspace resolution existed is permanently attributed to the account default workspace (no backfill is possible). A workspace-scoped management key needs `activity:read` (or Read only / Read/write access) on its own workspace and reads only that workspace: an omitted `workspace_id` defaults to it, a `workspace_id` naming any other workspace returns 403, `api_key_hash` and `user_id` resolve only keys and members of that workspace, and legacy activity with no workspace is excluded (including for the default workspace). For Custom keys, `api_key_hash` also requires `api_keys:read` and does not resolve deleted keys, and organization-scoped Custom keys supplying `workspace_id` also require `workspace:read`. For `user_id`, non-default workspace-scoped Custom keys require `workspace_members:read` (whether or not `workspace_id` is passed), default-workspace Custom keys cannot use `user_id`, and organization-scoped Custom keys require `org_members:read` even when filtering by `workspace_id`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'getUserActivity'
       parameters:
         - description: 'Filter by a single UTC date in the last 30 days (YYYY-MM-DD format).'
@@ -43220,7 +43220,7 @@ paths:
       x-speakeasy-max-method-params: 5
   /analytics/meta:
     get:
-      description: 'Returns the available metrics, dimensions, filter operators, and granularities for the analytics query endpoint. Custom access requires an organization-scoped key with `analytics:view`. Workspace-scoped keys with base Read Only or Read Write access are also accepted. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Returns the available metrics, dimensions, filter operators, and granularities for the analytics query endpoint. Custom access requires an organization-scoped key with `analytics:read`. Workspace-scoped keys with base Read Only or Read Write access are also accepted. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'getAnalyticsMeta'
       responses:
         '200':
@@ -43364,7 +43364,7 @@ paths:
         - 'Analytics'
   /analytics/query:
     post:
-      description: 'Execute an analytics query with specified metrics, dimensions, filters, and time range. Custom access requires an organization-scoped key with `analytics:view`; grouping or filtering by `api_key_id` or `api_key_tag` also requires `api_keys:view_all`, and by `user` requires `org_members:view`. Key hash filters resolve only non-deleted ordinary keys. Workspace-scoped keys with base Read Only or Read Write access can query only their own workspace: a `workspace` filter naming another workspace is refused, legacy rows with no workspace are excluded (including for the default workspace), and possible-cache metrics such as `possible_cached_tokens` return 400. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Execute an analytics query with specified metrics, dimensions, filters, and time range. Custom access requires an organization-scoped key with `analytics:read`; grouping or filtering by `api_key_id` or `api_key_tag` also requires `api_keys:read`, and by `user` requires `org_members:read` for organization accounts. Key hash filters resolve only non-deleted ordinary keys. Workspace-scoped keys with base Read Only or Read Write access can query only their own workspace: a `workspace` filter naming another workspace is refused, legacy rows with no workspace are excluded (including for the default workspace), and possible-cache metrics such as `possible_cached_tokens` return 400. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'queryAnalytics'
       requestBody:
         content:
@@ -52576,7 +52576,7 @@ paths:
       x-speakeasy-name-override: 'changeMemberPolicyAssignment'
   /guardrails/policies/assignments/scim-groups:
     get:
-      description: 'List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'List the guardrail policies attached to each SCIM group mapping in the organization. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'listScimGroupPolicyAssignments'
       responses:
         '200':
@@ -52650,7 +52650,7 @@ paths:
         - 'Guardrail Policies'
   /guardrails/policies/assignments/scim-groups/{mapping_id}:
     get:
-      description: 'Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Get the guardrail policies attached to one SCIM group mapping. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'getScimGroupPolicyAssignment'
       parameters:
         - in: 'path'
@@ -52730,7 +52730,7 @@ paths:
       tags:
         - 'Guardrail Policies'
     patch:
-      description: 'Attach or remove guardrail policies on one SCIM group mapping, then update its members'' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Attach or remove guardrail policies on one SCIM group mapping, then update its members'' policies. Every type in the request is applied, or none is. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'updateScimGroupPolicyAssignment'
       parameters:
         - in: 'path'
@@ -52817,7 +52817,7 @@ paths:
         - 'Guardrail Policies'
   /guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs:
     delete:
-      description: 'Remove a member''s opt-out for one policy type, so the member receives their groups'' policy again right away. The member must be in the mapping''s group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Remove a member''s opt-out for one policy type, so the member receives their groups'' policy again right away. The member must be in the mapping''s group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'deleteScimGroupPolicyOptOut'
       parameters:
         - in: 'path'
@@ -52914,7 +52914,7 @@ paths:
       tags:
         - 'Guardrail Policies'
     get:
-      description: 'List the group''s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'List the group''s members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'listScimGroupPolicyOptOuts'
       parameters:
         - in: 'path'
