@@ -36426,6 +36426,48 @@ components:
         - 'type'
         - 'values'
       type: 'object'
+    SpeechGenerationJobResponse:
+      description: 'An asynchronous speech generation job'
+      example:
+        generation_id: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+        id: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+        polling_url: 'https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+        status: 'pending'
+      properties:
+        error:
+          description: 'Why the job failed. Present once `status` is `failed`.'
+          type: 'string'
+        expires_at:
+          description: 'Unix timestamp in seconds when `url` expires. Present once `status` is `completed`.'
+          type: 'integer'
+        generation_id:
+          description: 'The generation ID of the speech request the job runs; the same value as `id`. Look up its cost with `GET /generation`.'
+          type: 'string'
+        id:
+          description: 'The speech job ID, in the `gen-tts-<timestamp>-<20 alphanumerics>` generation ID format.'
+          type: 'string'
+        media_type:
+          description: 'MIME type of the generated audio (for example `audio/mpeg`). Present once `status` is `completed`.'
+          type: 'string'
+        polling_url:
+          description: 'Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.'
+          type: 'string'
+        status:
+          enum:
+            - 'pending'
+            - 'in_progress'
+            - 'completed'
+            - 'failed'
+          type: 'string'
+        url:
+          description: 'Signed download URL for OpenRouter''s stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed`.'
+          type: 'string'
+      required:
+        - 'id'
+        - 'generation_id'
+        - 'polling_url'
+        - 'status'
+      type: 'object'
     SpeechInput:
       anyOf:
         - type: 'string'
@@ -44294,6 +44336,168 @@ paths:
         - 'TTS'
       x-speakeasy-max-method-params: 1
       x-speakeasy-name-override: 'createSpeech'
+  /audio/speech/jobs:
+    post:
+      description: 'Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.'
+      operationId: 'createAudioSpeechJobs'
+      requestBody:
+        content:
+          application/json:
+            example:
+              input: 'Hello! This is a test of the speech API.'
+              model: 'openai/gpt-4o-mini-tts'
+              response_format: 'mp3'
+              voice: 'alloy'
+            schema:
+              $ref: '#/components/schemas/SpeechRequest'
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              example:
+                generation_id: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                id: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                polling_url: 'https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                status: 'pending'
+              schema:
+                $ref: '#/components/schemas/SpeechGenerationJobResponse'
+          description: 'Speech generation job accepted'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '402':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 402
+                  message: 'Insufficient credits. Add more using https://openrouter.ai/credits'
+              schema:
+                $ref: '#/components/schemas/PaymentRequiredResponse'
+          description: 'Payment Required - Insufficient credits or quota to complete request'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Create a speech generation job'
+      tags:
+        - 'TTS'
+      x-speakeasy-name-override: 'createSpeechJob'
+  /audio/speech/jobs/{jobId}:
+    get:
+      description: 'Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once it has completed'
+      operationId: 'listAudioSpeechJobs'
+      parameters:
+        - in: 'path'
+          name: 'jobId'
+          required: true
+          schema:
+            example: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                expires_at: 1748458800
+                generation_id: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                id: 'gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                media_type: 'audio/mpeg'
+                polling_url: 'https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                status: 'completed'
+                url: 'https://openrouter.ai/api/v1/audio/speech/media/abcdefghijklmnopqrstuvwxyz0123456789abcdefg'
+              schema:
+                $ref: '#/components/schemas/SpeechGenerationJobResponse'
+          description: 'Speech generation job status'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Poll a speech generation job'
+      tags:
+        - 'TTS'
+      x-speakeasy-name-override: 'getSpeechJob'
   /audio/speech/models:
     get:
       description: 'Lists every text-to-speech model with the inputs it accepts and its speech output parameters, merged across its endpoints, plus each endpoint with its own.'
