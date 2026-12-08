@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Get a SCIM group policy assignment
  *
  * @remarks
- * Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * Get the guardrail policies attached to one SCIM group mapping. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  */
 export function guardrailPoliciesGetScimGroupPolicyAssignment(
   client: OpenRouterCore,
