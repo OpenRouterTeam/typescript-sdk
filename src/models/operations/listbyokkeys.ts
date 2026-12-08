@@ -48,6 +48,7 @@ export const Provider = {
   Antdigital: "antdigital",
   Anthropic: "anthropic",
   Anthropic2: "anthropic/2",
+  Anyscale: "anyscale",
   ArceeAi: "arcee-ai",
   Assemblyai: "assemblyai",
   AtlasCloud: "atlas-cloud",

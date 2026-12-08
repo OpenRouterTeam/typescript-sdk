@@ -14,7 +14,6 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
  * Name of the provider
  */
 export const ProviderResponseProviderName = {
-  AnyScale: "AnyScale",
   Atoma: "Atoma",
   CentML: "Cent-ML",
   CrofAI: "CrofAI",
@@ -53,6 +52,7 @@ export const ProviderResponseProviderName = {
   AmazonBedrock: "Amazon Bedrock",
   AmazonNova: "Amazon Nova",
   Anthropic: "Anthropic",
+  AnyScale: "AnyScale",
   ArceeAI: "Arcee AI",
   AssemblyAI: "AssemblyAI",
   AtlasCloud: "AtlasCloud",
