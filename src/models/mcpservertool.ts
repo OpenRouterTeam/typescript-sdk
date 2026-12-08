@@ -70,6 +70,10 @@ export type McpServerToolType = ClosedEnum<typeof McpServerToolType>;
 export type McpServerTool = {
   allowedTools?: Array<string> | McpServerToolAllowedTools | null | undefined;
   authorization?: string | undefined;
+  /**
+   * ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
+   */
+  connectionId?: string | null | undefined;
   connectorId?: string | undefined;
   headers?: { [k: string]: string } | null | undefined;
   requireApproval?:
@@ -441,6 +445,7 @@ export const McpServerTool$inboundSchema: z.ZodType<McpServerTool, unknown> =
         z.lazy(() => McpServerToolAllowedTools$inboundSchema),
       ])).optional(),
       authorization: z.string().optional(),
+      connection_id: z.nullable(z.string()).optional(),
       connector_id: z.string().optional(),
       headers: z.nullable(z.record(z.string(), z.string())).optional(),
       require_approval: z.nullable(z.union([
@@ -458,6 +463,7 @@ export const McpServerTool$inboundSchema: z.ZodType<McpServerTool, unknown> =
   ).transform((v) => {
     return remap$(v, {
       "allowed_tools": "allowedTools",
+      "connection_id": "connectionId",
       "connector_id": "connectorId",
       "require_approval": "requireApproval",
       "server_description": "serverDescription",
@@ -473,6 +479,7 @@ export type McpServerTool$Outbound = {
     | null
     | undefined;
   authorization?: string | undefined;
+  connection_id?: string | null | undefined;
   connector_id?: string | undefined;
   headers?: { [k: string]: string } | null | undefined;
   require_approval?:
@@ -500,6 +507,7 @@ export const McpServerTool$outboundSchema: z.ZodType<
     ]),
   ).optional(),
   authorization: z.string().optional(),
+  connectionId: z.nullable(z.string()).optional(),
   connectorId: z.string().optional(),
   headers: z.nullable(z.record(z.string(), z.string())).optional(),
   requireApproval: z.nullable(
@@ -519,6 +527,7 @@ export const McpServerTool$outboundSchema: z.ZodType<
     ...v.additionalProperties,
     ...remap$(v, {
       allowedTools: "allowed_tools",
+      connectionId: "connection_id",
       connectorId: "connector_id",
       requireApproval: "require_approval",
       serverDescription: "server_description",
