@@ -6389,9 +6389,11 @@ components:
                         - 'string'
                         - 'null'
                     safeguard_results:
-                      description: 'OpenRouter Armor''s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
+                      description: 'The safeguard verdict for each client tool call of this response: OpenRouter Armor''s, or the provider''s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
                       items:
-                        $ref: '#/components/schemas/ArmorSafeguardResult'
+                        anyOf:
+                          - $ref: '#/components/schemas/AnthropicSafeguardResult'
+                          - $ref: '#/components/schemas/ArmorSafeguardResult'
                       type: 'array'
                     service_tier:
                       type:
@@ -9139,9 +9141,11 @@ components:
         openrouter_metadata:
           $ref: '#/components/schemas/OpenRouterMetadata'
         safeguard_results:
-          description: 'OpenRouter Armor''s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
+          description: 'The safeguard verdict for each client tool call of this response: OpenRouter Armor''s, or the provider''s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
           items:
-            $ref: '#/components/schemas/ArmorSafeguardResult'
+            anyOf:
+              - $ref: '#/components/schemas/AnthropicSafeguardResult'
+              - $ref: '#/components/schemas/ArmorSafeguardResult'
           type: 'array'
         service_tier:
           description: 'The service tier used by the upstream provider for this request'
@@ -9292,9 +9296,11 @@ components:
         openrouter_metadata:
           $ref: '#/components/schemas/OpenRouterMetadata'
         safeguard_results:
-          description: 'OpenRouter Armor''s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
+          description: 'The safeguard verdict for each client tool call of this response: OpenRouter Armor''s, or the provider''s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
           items:
-            $ref: '#/components/schemas/ArmorSafeguardResult'
+            anyOf:
+              - $ref: '#/components/schemas/AnthropicSafeguardResult'
+              - $ref: '#/components/schemas/ArmorSafeguardResult'
           type: 'array'
         service_tier:
           description: 'The service tier used by the upstream provider for this request'
@@ -28490,9 +28496,11 @@ components:
                 $ref: '#/components/schemas/OutputItems'
               type: 'array'
             safeguard_results:
-              description: 'OpenRouter Armor''s verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
+              description: 'The safeguard verdict for each client tool call of this response: OpenRouter Armor''s, or the provider''s own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.'
               items:
-                $ref: '#/components/schemas/ArmorSafeguardResult'
+                anyOf:
+                  - $ref: '#/components/schemas/AnthropicSafeguardResult'
+                  - $ref: '#/components/schemas/ArmorSafeguardResult'
               type: 'array'
             service_tier:
               type:
