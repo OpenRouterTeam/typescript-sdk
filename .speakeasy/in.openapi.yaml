@@ -41802,6 +41802,14 @@ components:
           description: 'Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.'
           example: '1280x720'
           type: 'string'
+        task:
+          description: 'What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model''s earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.'
+          enum:
+            - 'generate'
+            - 'edit'
+            - 'extend'
+          example: 'edit'
+          type: 'string'
         trace:
           $ref: '#/components/schemas/TraceConfig'
         upscale_factor:
@@ -41983,6 +41991,7 @@ components:
           - '720x1280'
           - '3840x2160'
           - '2160x3840'
+        supported_tasks: null
         upscale_factor: null
       properties:
         allowed_passthrough_parameters:
@@ -42209,6 +42218,17 @@ components:
           type:
             - 'array'
             - 'null'
+        supported_tasks:
+          description: 'Request task values the model accepts (generate, edit, extend). Null means generate only.'
+          items:
+            enum:
+              - 'generate'
+              - 'edit'
+              - 'extend'
+            type: 'string'
+          type:
+            - 'array'
+            - 'null'
         upscale_factor:
           description: 'Supported upscale factor range for video upscaling models'
           properties:
@@ -42235,6 +42255,7 @@ components:
         - 'supported_sizes'
         - 'supported_durations'
         - 'supported_frame_images'
+        - 'supported_tasks'
         - 'upscale_factor'
         - 'creativity'
         - 'generate_audio'
@@ -42330,6 +42351,7 @@ components:
               - '720x1280'
               - '3840x2160'
               - '2160x3840'
+            supported_tasks: null
             upscale_factor: null
       properties:
         data:
@@ -66879,6 +66901,7 @@ paths:
                       - '720x1280'
                       - '3840x2160'
                       - '2160x3840'
+                    supported_tasks: null
                     upscale_factor: null
               schema:
                 $ref: '#/components/schemas/VideoModelsListResponse'
