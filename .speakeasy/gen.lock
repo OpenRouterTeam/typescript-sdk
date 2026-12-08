@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: d97a7fb4b10db58b1dfb98e6923ce9b9
+  docChecksum: 593988384582026de6cb9083c3137e4c
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.195
-  configChecksum: 8d8f9c579cdebb3f0cc048077243e25b
+  releaseVersion: 1.5.196
+  configChecksum: f62403a4fcbe26b7d663083e585baec0
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -13087,6 +13087,7 @@ trackedFiles:
   docs/models/thinkingenabled.mdx:
     id: 03cfcb6908ac
     pristine_git_object: 42ab67d0f0d7fcdfe02685b1b706fd0517adc513
+  docs/models/threedgeneration.mdx: {}
   docs/models/timestampgranularity.mdx: {}
   docs/models/timings.md:
     id: eb749976982c
@@ -18324,6 +18325,7 @@ trackedFiles:
   src/models/textgeneration.ts:
     id: 077e723dcb01
     pristine_git_object: d31e2888a6ac4decb89f392b82560a1b44391961
+  src/models/threedgeneration.ts: {}
   src/models/tokenexchangerequest.ts:
     id: 27152e05f952
     pristine_git_object: 4dd9a93c00724a65dfbd21047ea5e1eedcb2597a
@@ -24293,5 +24295,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.images.createJob()`: **Added**
-  * `openrouter.images.getJob()`: **Added**
+  * `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].perfLast30mByWorkload.3dGeneration` **Added**
+  * `openrouter.endpoints.list()`:  `response.data.endpoints[].perfLast30mByWorkload.3dGeneration` **Added**

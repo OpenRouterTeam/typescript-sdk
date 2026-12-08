@@ -2,7 +2,7 @@
 title: "PerfLast30mByWorkload"
 ---
 
-Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
 
 ## Example Usage
 
@@ -14,15 +14,16 @@ let value: PerfLast30mByWorkload = {};
 
 ## Fields
 
-| Field                                                  | Type                                                   | Required                                               | Description                                            |
-| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
-| `decisions`                                            | [models.Decisions](../models/decisions.mdx)             | ➖                                     | N/A                                                    |
-| `embeddings`                                           | [models.Embeddings](../models/embeddings.mdx)           | ➖                                     | N/A                                                    |
-| `extractions`                                          | [models.Extractions](../models/extractions.mdx)         | ➖                                     | N/A                                                    |
-| `imageGeneration`                                      | [models.ImageGeneration](../models/imagegeneration.mdx) | ➖                                     | N/A                                                    |
-| `rerank`                                               | [models.Rerank](../models/rerank.mdx)                   | ➖                                     | N/A                                                    |
-| `stt`                                                  | [models.STT](../models/stt.mdx)                         | ➖                                     | N/A                                                    |
-| `textGeneration`                                       | [models.TextGeneration](../models/textgeneration.mdx)   | ➖                                     | N/A                                                    |
-| `tts`                                                  | [models.TTS](../models/tts.mdx)                         | ➖                                     | N/A                                                    |
-| `unknown`                                              | [models.Unknown](../models/unknown.mdx)                 | ➖                                     | N/A                                                    |
-| `videoGeneration`                                      | [models.VideoGeneration](../models/videogeneration.mdx) | ➖                                     | N/A                                                    |
+| Field                                                    | Type                                                     | Required                                                 | Description                                              |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `threedGeneration`                                       | [models.ThreeDGeneration](../models/threedgeneration.mdx) | ➖                                       | N/A                                                      |
+| `decisions`                                              | [models.Decisions](../models/decisions.mdx)               | ➖                                       | N/A                                                      |
+| `embeddings`                                             | [models.Embeddings](../models/embeddings.mdx)             | ➖                                       | N/A                                                      |
+| `extractions`                                            | [models.Extractions](../models/extractions.mdx)           | ➖                                       | N/A                                                      |
+| `imageGeneration`                                        | [models.ImageGeneration](../models/imagegeneration.mdx)   | ➖                                       | N/A                                                      |
+| `rerank`                                                 | [models.Rerank](../models/rerank.mdx)                     | ➖                                       | N/A                                                      |
+| `stt`                                                    | [models.STT](../models/stt.mdx)                           | ➖                                       | N/A                                                      |
+| `textGeneration`                                         | [models.TextGeneration](../models/textgeneration.mdx)     | ➖                                       | N/A                                                      |
+| `tts`                                                    | [models.TTS](../models/tts.mdx)                           | ➖                                       | N/A                                                      |
+| `unknown`                                                | [models.Unknown](../models/unknown.mdx)                   | ➖                                       | N/A                                                      |
+| `videoGeneration`                                        | [models.VideoGeneration](../models/videogeneration.mdx)   | ➖                                       | N/A                                                      |
