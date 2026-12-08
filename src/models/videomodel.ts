@@ -187,7 +187,7 @@ export type VideoModel = {
    */
   description?: string | undefined;
   /**
-   * Whether the model supports generating audio alongside video
+   * Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
    */
   generateAudio: boolean | null;
   /**
