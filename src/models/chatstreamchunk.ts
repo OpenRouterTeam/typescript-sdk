@@ -8,6 +8,10 @@ import { safeParse } from "../lib/schemas.js";
 import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { Alignment, Alignment$inboundSchema } from "./alignment.js";
+import {
+  AnthropicSafeguardResult,
+  AnthropicSafeguardResult$inboundSchema,
+} from "./anthropicsafeguardresult.js";
 import { ApiErrorType, ApiErrorType$inboundSchema } from "./apierrortype.js";
 import {
   ArmorSafeguardResult,
@@ -61,6 +65,10 @@ export const ChatStreamChunkObject = {
 } as const;
 export type ChatStreamChunkObject = ClosedEnum<typeof ChatStreamChunkObject>;
 
+export type ChatStreamChunkSafeguardResult =
+  | AnthropicSafeguardResult
+  | ArmorSafeguardResult;
+
 /**
  * Streaming chat completion chunk
  */
@@ -89,9 +97,11 @@ export type ChatStreamChunk = {
   object: ChatStreamChunkObject;
   openrouterMetadata?: OpenRouterMetadata | undefined;
   /**
-   * OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+   * The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
    */
-  safeguardResults?: Array<ArmorSafeguardResult> | undefined;
+  safeguardResults?:
+    | Array<AnthropicSafeguardResult | ArmorSafeguardResult>
+    | undefined;
   /**
    * The service tier used by the upstream provider for this request
    */
@@ -156,6 +166,25 @@ export const ChatStreamChunkObject$inboundSchema: z.ZodEnum<
 > = z.enum(ChatStreamChunkObject);
 
 /** @internal */
+export const ChatStreamChunkSafeguardResult$inboundSchema: z.ZodType<
+  ChatStreamChunkSafeguardResult,
+  unknown
+> = z.union([
+  AnthropicSafeguardResult$inboundSchema,
+  ArmorSafeguardResult$inboundSchema,
+]);
+
+export function chatStreamChunkSafeguardResultFromJSON(
+  jsonString: string,
+): SafeParseResult<ChatStreamChunkSafeguardResult, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ChatStreamChunkSafeguardResult$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ChatStreamChunkSafeguardResult' from JSON`,
+  );
+}
+
+/** @internal */
 export const ChatStreamChunk$inboundSchema: z.ZodType<
   ChatStreamChunk,
   unknown
@@ -168,7 +197,12 @@ export const ChatStreamChunk$inboundSchema: z.ZodType<
   model: z.string(),
   object: ChatStreamChunkObject$inboundSchema,
   openrouter_metadata: OpenRouterMetadata$inboundSchema.optional(),
-  safeguard_results: z.array(ArmorSafeguardResult$inboundSchema).optional(),
+  safeguard_results: z.array(
+    z.union([
+      AnthropicSafeguardResult$inboundSchema,
+      ArmorSafeguardResult$inboundSchema,
+    ]),
+  ).optional(),
   service_tier: z.nullable(z.string()).optional(),
   system_fingerprint: z.string().optional(),
   usage: ChatUsage$inboundSchema.optional(),

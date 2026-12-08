@@ -9,6 +9,10 @@ import { ClosedEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { Alignment, Alignment$inboundSchema } from "./alignment.js";
 import {
+  AnthropicSafeguardResult,
+  AnthropicSafeguardResult$inboundSchema,
+} from "./anthropicsafeguardresult.js";
+import {
   ArmorSafeguardResult,
   ArmorSafeguardResult$inboundSchema,
 } from "./armorsafeguardresult.js";
@@ -24,6 +28,10 @@ export const ChatResultObject = {
   ChatCompletion: "chat.completion",
 } as const;
 export type ChatResultObject = ClosedEnum<typeof ChatResultObject>;
+
+export type ChatResultSafeguardResult =
+  | AnthropicSafeguardResult
+  | ArmorSafeguardResult;
 
 /**
  * Chat completion response
@@ -52,9 +60,11 @@ export type ChatResult = {
   object: ChatResultObject;
   openrouterMetadata?: OpenRouterMetadata | undefined;
   /**
-   * OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+   * The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
    */
-  safeguardResults?: Array<ArmorSafeguardResult> | undefined;
+  safeguardResults?:
+    | Array<AnthropicSafeguardResult | ArmorSafeguardResult>
+    | undefined;
   /**
    * The service tier used by the upstream provider for this request
    */
@@ -75,6 +85,25 @@ export const ChatResultObject$inboundSchema: z.ZodEnum<
 > = z.enum(ChatResultObject);
 
 /** @internal */
+export const ChatResultSafeguardResult$inboundSchema: z.ZodType<
+  ChatResultSafeguardResult,
+  unknown
+> = z.union([
+  AnthropicSafeguardResult$inboundSchema,
+  ArmorSafeguardResult$inboundSchema,
+]);
+
+export function chatResultSafeguardResultFromJSON(
+  jsonString: string,
+): SafeParseResult<ChatResultSafeguardResult, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ChatResultSafeguardResult$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ChatResultSafeguardResult' from JSON`,
+  );
+}
+
+/** @internal */
 export const ChatResult$inboundSchema: z.ZodType<ChatResult, unknown> = z
   .object({
     alignment: Alignment$inboundSchema.optional(),
@@ -84,7 +113,12 @@ export const ChatResult$inboundSchema: z.ZodType<ChatResult, unknown> = z
     model: z.string(),
     object: ChatResultObject$inboundSchema,
     openrouter_metadata: OpenRouterMetadata$inboundSchema.optional(),
-    safeguard_results: z.array(ArmorSafeguardResult$inboundSchema).optional(),
+    safeguard_results: z.array(
+      z.union([
+        AnthropicSafeguardResult$inboundSchema,
+        ArmorSafeguardResult$inboundSchema,
+      ]),
+    ).optional(),
     service_tier: z.nullable(z.string()).optional(),
     system_fingerprint: z.nullable(z.string()),
     usage: ChatUsage$inboundSchema.optional(),

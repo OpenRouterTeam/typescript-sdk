@@ -1,0 +1,38 @@
+---
+title: "BatchResultSafeguardResult"
+---
+
+## Supported Types
+
+### `models.AnthropicSafeguardResult`
+
+```typescript
+const value: models.AnthropicSafeguardResult = {
+  status: {
+    type: "available",
+  },
+  type: "dangerous_tool_use",
+};
+```
+
+### `models.ArmorSafeguardResult`
+
+```typescript
+const value: models.ArmorSafeguardResult = {
+  status: {
+    toolUses: {
+      "call_abc": {
+        outcome: "flagged",
+        type: "evaluated",
+      },
+      "call_def": {
+        outcome: "not_flagged",
+        type: "evaluated",
+      },
+    },
+    type: "available",
+  },
+  type: "dangerous_tool_use",
+};
+```
+
