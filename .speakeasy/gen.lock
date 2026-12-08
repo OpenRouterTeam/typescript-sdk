@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 88f80f9cc6f19f4334eca302a4d803bd
+  docChecksum: 451a5ca5850470547eec0d3c0b217e7c
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.189
-  configChecksum: 1544809cf2e912c7ef89ad5b270c5d85
+  releaseVersion: 1.5.190
+  configChecksum: 1e097121c7a994e7fe54f90510383dca
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24231,4 +24231,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult).tools[].union(mcp).connectionId` **Added**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult).tools[].union(mcp).connectionId` **Added**\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(OpenResponsesResult).tools[].union(mcp).connectionId` **Added**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult).tools[].union(mcp).connectionId` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.mcpServers` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(ToolSearchOutputItem).tools[]` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(ToolSearchOutputItem).tools[]` **Changed**\n  *  `response` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(AdditionalToolsItem).tools[]` **Changed**\n  *  `response` **Changed**\n"

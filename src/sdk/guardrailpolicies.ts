@@ -184,7 +184,7 @@ export class GuardrailPolicies extends ClientSDK {
    * List SCIM group policy assignments
    *
    * @remarks
-   * List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * List the guardrail policies attached to each SCIM group mapping in the organization. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async listScimGroupPolicyAssignments(
     request?: operations.ListScimGroupPolicyAssignmentsRequest | undefined,
@@ -201,7 +201,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Get a SCIM group policy assignment
    *
    * @remarks
-   * Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Get the guardrail policies attached to one SCIM group mapping. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async getScimGroupPolicyAssignment(
     request: operations.GetScimGroupPolicyAssignmentRequest,
@@ -218,7 +218,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Update a SCIM group policy assignment
    *
    * @remarks
-   * Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async updateScimGroupPolicyAssignment(
     request: operations.UpdateScimGroupPolicyAssignmentRequest,
@@ -235,7 +235,7 @@ export class GuardrailPolicies extends ClientSDK {
    * Restore a member to a SCIM group policy
    *
    * @remarks
-   * Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async deleteScimGroupPolicyOptOut(
     request: operations.DeleteScimGroupPolicyOptOutRequest,
@@ -252,7 +252,7 @@ export class GuardrailPolicies extends ClientSDK {
    * List opt-outs from a SCIM group policy assignment
    *
    * @remarks
-   * List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async listScimGroupPolicyOptOuts(
     request: operations.ListScimGroupPolicyOptOutsRequest,

@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Restore a member to a SCIM group policy
  *
  * @remarks
- * Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+ * Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
  */
 export function guardrailPoliciesDeleteScimGroupPolicyOptOut(
   client: OpenRouterCore,
