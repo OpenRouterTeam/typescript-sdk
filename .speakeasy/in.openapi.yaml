@@ -42019,7 +42019,7 @@ components:
           example: 'GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.'
           type: 'string'
         generate_audio:
-          description: 'Whether the model supports generating audio alongside video'
+          description: 'Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)'
           type:
             - 'boolean'
             - 'null'
