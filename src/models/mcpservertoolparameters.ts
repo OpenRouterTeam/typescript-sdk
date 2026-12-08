@@ -76,6 +76,10 @@ export type McpServerToolParameters = {
    */
   authorization?: string | undefined;
   /**
+   * ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
+   */
+  connectionId?: string | null | undefined;
+  /**
    * Provider-defined connector identifier, forwarded as written to providers that run MCP themselves.
    */
   connectorId?: string | undefined;
@@ -322,6 +326,7 @@ export type McpServerToolParameters$Outbound = {
     | null
     | undefined;
   authorization?: string | undefined;
+  connection_id?: string | null | undefined;
   connector_id?: string | undefined;
   headers?: { [k: string]: string } | null | undefined;
   require_approval?:
@@ -347,6 +352,7 @@ export const McpServerToolParameters$outboundSchema: z.ZodType<
     ]),
   ).optional(),
   authorization: z.string().optional(),
+  connectionId: z.nullable(z.string()).optional(),
   connectorId: z.string().optional(),
   headers: z.nullable(z.record(z.string(), z.string())).optional(),
   requireApproval: z.nullable(
@@ -362,6 +368,7 @@ export const McpServerToolParameters$outboundSchema: z.ZodType<
 }).transform((v) => {
   return remap$(v, {
     allowedTools: "allowed_tools",
+    connectionId: "connection_id",
     connectorId: "connector_id",
     requireApproval: "require_approval",
     serverDescription: "server_description",

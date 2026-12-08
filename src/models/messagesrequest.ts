@@ -140,6 +140,11 @@ import {
   MessagesFallbackParam$outboundSchema,
 } from "./messagesfallbackparam.js";
 import {
+  MessagesMcpServer,
+  MessagesMcpServer$Outbound,
+  MessagesMcpServer$outboundSchema,
+} from "./messagesmcpserver.js";
+import {
   MessagesMessageParam,
   MessagesMessageParam$Outbound,
   MessagesMessageParam$outboundSchema,
@@ -563,6 +568,10 @@ export type MessagesRequest = {
    */
   fallbacks?: Array<MessagesFallbackParam> | null | undefined;
   maxTokens?: number | undefined;
+  /**
+   * MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.
+   */
+  mcpServers?: Array<MessagesMcpServer> | undefined;
   messages: Array<MessagesMessageParam> | null;
   metadata?: MessagesRequestMetadata | undefined;
   model: string;
@@ -1644,6 +1653,7 @@ export type MessagesRequest$Outbound = {
   deferred_tools?: DeferredToolsControl$Outbound | undefined;
   fallbacks?: Array<MessagesFallbackParam$Outbound> | null | undefined;
   max_tokens?: number | undefined;
+  mcp_servers?: Array<MessagesMcpServer$Outbound> | undefined;
   messages: Array<MessagesMessageParam$Outbound> | null;
   metadata?: MessagesRequestMetadata$Outbound | undefined;
   model: string;
@@ -1731,6 +1741,7 @@ export const MessagesRequest$outboundSchema: z.ZodType<
   fallbacks: z.nullable(z.array(MessagesFallbackParam$outboundSchema))
     .optional(),
   maxTokens: z.int().optional(),
+  mcpServers: z.array(MessagesMcpServer$outboundSchema).optional(),
   messages: z.nullable(z.array(MessagesMessageParam$outboundSchema)),
   metadata: z.lazy(() => MessagesRequestMetadata$outboundSchema).optional(),
   model: z.string(),
@@ -1809,6 +1820,7 @@ export const MessagesRequest$outboundSchema: z.ZodType<
     contextManagement: "context_management",
     deferredTools: "deferred_tools",
     maxTokens: "max_tokens",
+    mcpServers: "mcp_servers",
     outputConfig: "output_config",
     serviceTier: "service_tier",
     sessionId: "session_id",

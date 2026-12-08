@@ -574,6 +574,7 @@ export * from "./memberassignment.js";
 export * from "./messagesadvisortoolresultblock.js";
 export * from "./messagesbashtoolresultblock.js";
 export * from "./messagesfallbackparam.js";
+export * from "./messagesmcpserver.js";
 export * from "./messagesmcptoolresultblock.js";
 export * from "./messagesmcptooluseblock.js";
 export * from "./messagesmessageparam.js";
