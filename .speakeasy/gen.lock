@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: a0e6de9a38fc779f447a12a5f4cb2df2
+  docChecksum: 07cd81e438c944901adea4390cd60697
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.191
-  configChecksum: bc2d5ae6f1a7da3744c7260567a72ebe
+  releaseVersion: 1.5.192
+  configChecksum: 5e4d479c0b922f07ed6c94fa8ac6a59b
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24233,4 +24233,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.task` **Added**\n* `openrouter.videoGeneration.listVideosModels()`:  `response.data[].supportedTasks` **Added**\n"
