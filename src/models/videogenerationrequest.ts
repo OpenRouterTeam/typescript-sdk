@@ -127,6 +127,7 @@ export type VideoGenerationRequestOptions = {
   elevenlabs?: { [k: string]: any } | undefined;
   enfer?: { [k: string]: any } | undefined;
   fakeProvider?: { [k: string]: any } | undefined;
+  fal?: { [k: string]: any } | undefined;
   featherless?: { [k: string]: any } | undefined;
   fireworks?: { [k: string]: any } | undefined;
   fishAudio?: { [k: string]: any } | undefined;
@@ -500,6 +501,7 @@ export type VideoGenerationRequestOptions$Outbound = {
   elevenlabs?: { [k: string]: any } | undefined;
   enfer?: { [k: string]: any } | undefined;
   "fake-provider"?: { [k: string]: any } | undefined;
+  fal?: { [k: string]: any } | undefined;
   featherless?: { [k: string]: any } | undefined;
   fireworks?: { [k: string]: any } | undefined;
   "fish-audio"?: { [k: string]: any } | undefined;
@@ -667,6 +669,7 @@ export const VideoGenerationRequestOptions$outboundSchema: z.ZodType<
   elevenlabs: z.record(z.string(), z.any()).optional(),
   enfer: z.record(z.string(), z.any()).optional(),
   fakeProvider: z.record(z.string(), z.any()).optional(),
+  fal: z.record(z.string(), z.any()).optional(),
   featherless: z.record(z.string(), z.any()).optional(),
   fireworks: z.record(z.string(), z.any()).optional(),
   fishAudio: z.record(z.string(), z.any()).optional(),

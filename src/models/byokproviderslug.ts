@@ -51,6 +51,7 @@ export const BYOKProviderSlug = {
   Digitalocean: "digitalocean",
   Doubleword: "doubleword",
   Elevenlabs: "elevenlabs",
+  Fal: "fal",
   Featherless: "featherless",
   Fireworks: "fireworks",
   FishAudio: "fish-audio",

@@ -49,6 +49,7 @@ export const ProviderName = {
   DigitalOcean: "DigitalOcean",
   Doubleword: "Doubleword",
   ElevenLabs: "ElevenLabs",
+  Fal: "Fal",
   Featherless: "Featherless",
   Fireworks: "Fireworks",
   FishAudio: "Fish Audio",
