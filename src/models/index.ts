@@ -480,6 +480,7 @@ export * from "./imagegencallinprogressevent.js";
 export * from "./imagegencallpartialimageevent.js";
 export * from "./imagegencompletedevent.js";
 export * from "./imagegeneration.js";
+export * from "./imagegenerationjobresponse.js";
 export * from "./imagegenerationlayer.js";
 export * from "./imagegenerationlayerboundingbox.js";
 export * from "./imagegenerationlayertextrecognition.js";
