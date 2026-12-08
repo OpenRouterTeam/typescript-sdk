@@ -11,6 +11,10 @@ import * as openEnums from "../types/enums.js";
 import { ClosedEnum, OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { Alignment, Alignment$inboundSchema } from "./alignment.js";
+import {
+  AnthropicSafeguardResult,
+  AnthropicSafeguardResult$inboundSchema,
+} from "./anthropicsafeguardresult.js";
 import { ApiErrorType, ApiErrorType$inboundSchema } from "./apierrortype.js";
 import {
   ApplyPatchServerTool,
@@ -235,6 +239,10 @@ export type OpenResponsesResultAccessPrograms = {
   cyber: OpenResponsesResultCyber;
 };
 
+export type OpenResponsesResultSafeguardResult =
+  | AnthropicSafeguardResult
+  | ArmorSafeguardResult;
+
 /**
  * Complete non-streaming response from the Responses API
  */
@@ -326,9 +334,11 @@ export type OpenResponsesResult = {
   inputTransformations?: Array<ResponsesInputTransformation> | undefined;
   openrouterMetadata?: OpenRouterMetadata | undefined;
   /**
-   * OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+   * The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
    */
-  safeguardResults?: Array<ArmorSafeguardResult> | undefined;
+  safeguardResults?:
+    | Array<AnthropicSafeguardResult | ArmorSafeguardResult>
+    | undefined;
 };
 
 /** @internal */
@@ -569,6 +579,26 @@ export function openResponsesResultAccessProgramsFromJSON(
 }
 
 /** @internal */
+export const OpenResponsesResultSafeguardResult$inboundSchema: z.ZodType<
+  OpenResponsesResultSafeguardResult,
+  unknown
+> = z.union([
+  AnthropicSafeguardResult$inboundSchema,
+  ArmorSafeguardResult$inboundSchema,
+]);
+
+export function openResponsesResultSafeguardResultFromJSON(
+  jsonString: string,
+): SafeParseResult<OpenResponsesResultSafeguardResult, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      OpenResponsesResultSafeguardResult$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'OpenResponsesResultSafeguardResult' from JSON`,
+  );
+}
+
+/** @internal */
 export const OpenResponsesResult$inboundSchema: z.ZodType<
   OpenResponsesResult,
   unknown
@@ -659,7 +689,12 @@ export const OpenResponsesResult$inboundSchema: z.ZodType<
   input_transformations: z.array(ResponsesInputTransformation$inboundSchema)
     .optional(),
   openrouter_metadata: OpenRouterMetadata$inboundSchema.optional(),
-  safeguard_results: z.array(ArmorSafeguardResult$inboundSchema).optional(),
+  safeguard_results: z.array(
+    z.union([
+      AnthropicSafeguardResult$inboundSchema,
+      ArmorSafeguardResult$inboundSchema,
+    ]),
+  ).optional(),
 }).transform((v) => {
   return remap$(v, {
     "completed_at": "completedAt",

@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 990c5b8e001c90ccba11d9510a4d347d
+  docChecksum: c21438ec98ed24bff18156e61ea4cfa8
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.198
-  configChecksum: 85a45395120f4b68266f8975c821e807
+  releaseVersion: 1.5.199
+  configChecksum: 6745d469225eeb38a7704faf5df4d0e1
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1749,6 +1749,7 @@ trackedFiles:
   docs/models/batchresultprompttokensdetails2.mdx: {}
   docs/models/batchresultresponse.mdx: {}
   docs/models/batchresultrole.mdx: {}
+  docs/models/batchresultsafeguardresult.mdx: {}
   docs/models/batchresultservertooluse.mdx: {}
   docs/models/batchresultservertoolusedetails.mdx: {}
   docs/models/batchresultspageresponse.mdx: {}
@@ -2594,6 +2595,7 @@ trackedFiles:
   docs/models/chatresultobject.mdx:
     id: 3d27b760fd46
     pristine_git_object: adc1fc5aa09d8f8a92a4550ebcc565e2a4f673e3
+  docs/models/chatresultsafeguardresult.mdx: {}
   docs/models/chatsearchmodelsservertool.md:
     id: 2a2175627463
     last_write_checksum: sha1:4bf49e5dcb1802236ef8bfa89a2db635b9056b82
@@ -2658,6 +2660,7 @@ trackedFiles:
   docs/models/chatstreamchunkobject.mdx:
     id: ff4bcfa0bdf6
     pristine_git_object: d27c0525cf35d2451c1467277d14f5808766b1a2
+  docs/models/chatstreamchunksafeguardresult.mdx: {}
   docs/models/chatstreamdelta.md:
     id: 3eee7af9ae58
     last_write_checksum: sha1:d7b6fe2f2b3252a19fa6abd992c4a6e819fa2154
@@ -7708,6 +7711,7 @@ trackedFiles:
   docs/models/openresponsesresultobject.mdx:
     id: 9837f7e2c552
     pristine_git_object: f3d175e2ebec11ca9fffb3486d52c0b076c59bcd
+  docs/models/openresponsesresultsafeguardresult.mdx: {}
   docs/models/openresponsesresulttoolfunction.md:
     id: 3e4490030851
     last_write_checksum: sha1:0832605d427ad79b2ab69a079a45222220796b17
@@ -24341,5 +24345,10 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.tts.createSpeechJob()`: **Added**
-  * `openrouter.tts.getSpeechJob()`: **Added**
+  * `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)
+  * `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)
+  * `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)
+  * `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed** (Breaking ⚠️)
+  * `openrouter.chat.send()`:  `response` **Changed** (Breaking ⚠️)
+  * `openrouter.responses.send()`:  `response` **Changed** (Breaking ⚠️)
+  * `openrouter.beta.responses.send()`:  `response` **Changed** (Breaking ⚠️)
