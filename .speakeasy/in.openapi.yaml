@@ -17625,6 +17625,48 @@ components:
         - 'throughput'
         - 'request_count'
       type: 'object'
+    ImageGenerationJobResponse:
+      description: 'An asynchronous image generation job'
+      example:
+        generation_id: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+        id: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+        polling_url: 'https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+        status: 'pending'
+      properties:
+        error:
+          description: 'Why the job failed. Present once `status` is `failed`.'
+          type: 'string'
+        expires_at:
+          description: 'Unix timestamp in seconds of the earliest expiry among `urls`. Present once `status` is `completed`.'
+          type: 'integer'
+        generation_id:
+          description: 'The generation ID associated with this image generation job.'
+          type: 'string'
+        id:
+          description: 'The image job ID, in the `gen-img-<timestamp>-<20 alphanumerics>` generation ID format.'
+          type: 'string'
+        polling_url:
+          description: 'Absolute URL on the job’s OpenRouter regional host. Use it as returned to poll the job with your API key.'
+          type: 'string'
+        status:
+          enum:
+            - 'pending'
+            - 'in_progress'
+            - 'completed'
+            - 'failed'
+          type: 'string'
+        urls:
+          description: 'Signed download URLs for OpenRouter''s stored copy of each output, in output order, usable without an API key until `expires_at`. Anyone holding a URL can download that output until it expires, so treat it like a secret. Present once `status` is `completed`.'
+          items:
+            type: 'string'
+          type: 'array'
+        usage:
+          $ref: '#/components/schemas/ImageGenerationUsage'
+      required:
+        - 'id'
+        - 'polling_url'
+        - 'status'
+      type: 'object'
     ImageGenerationLayer:
       description: 'Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).'
       example:
@@ -55009,6 +55051,221 @@ paths:
       tags:
         - 'Images'
       x-speakeasy-name-override: 'generate'
+  /images/jobs:
+    post:
+      description: 'Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.'
+      operationId: 'createImagesJobs'
+      requestBody:
+        content:
+          application/json:
+            example:
+              model: 'bytedance-seed/seedream-4.5'
+              prompt: 'a red panda astronaut floating in space, studio lighting'
+            schema:
+              $ref: '#/components/schemas/ImageGenerationRequest'
+        required: true
+      responses:
+        '202':
+          content:
+            application/json:
+              example:
+                generation_id: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                id: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                polling_url: 'https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                status: 'pending'
+              schema:
+                $ref: '#/components/schemas/ImageGenerationJobResponse'
+          description: 'Image generation job accepted'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '402':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 402
+                  message: 'Insufficient credits. Add more using https://openrouter.ai/credits'
+              schema:
+                $ref: '#/components/schemas/PaymentRequiredResponse'
+          description: 'Payment Required - Insufficient credits or quota to complete request'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '413':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 413
+                  message: 'Request payload too large'
+              schema:
+                $ref: '#/components/schemas/PayloadTooLargeResponse'
+          description: 'Payload Too Large - Request payload exceeds size limits'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+        '502':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 502
+                  message: 'Provider returned error'
+              schema:
+                $ref: '#/components/schemas/BadGatewayResponse'
+          description: 'Bad Gateway - Provider/upstream API failure'
+        '524':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 524
+                  message: 'Request timed out. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/EdgeNetworkTimeoutResponse'
+          description: 'Infrastructure Timeout - Provider request timed out at edge network'
+        '529':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 529
+                  message: 'Provider returned error'
+              schema:
+                $ref: '#/components/schemas/ProviderOverloadedResponse'
+          description: 'Provider Overloaded - Provider is temporarily overloaded'
+      summary: 'Create an image generation job'
+      tags:
+        - 'Images'
+      x-speakeasy-name-override: 'createJob'
+  /images/jobs/{jobId}:
+    get:
+      description: 'Returns the status of an asynchronous image generation job started via `POST /images/jobs`, and its signed download URLs once it has completed'
+      operationId: 'listImagesJobs'
+      parameters:
+        - in: 'path'
+          name: 'jobId'
+          required: true
+          schema:
+            example: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                expires_at: 1748458800
+                generation_id: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                id: 'gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                polling_url: 'https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt'
+                status: 'completed'
+                urls:
+                  - 'https://openrouter.ai/api/v1/images/media/...'
+                usage:
+                  completion_tokens: 4175
+                  cost: 0.04
+                  prompt_tokens: 0
+                  total_tokens: 4175
+              schema:
+                $ref: '#/components/schemas/ImageGenerationJobResponse'
+          description: 'Image generation job status'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Poll an image generation job'
+      tags:
+        - 'Images'
+      x-speakeasy-name-override: 'getJob'
   /images/models:
     get:
       description: 'Lists every image generation model with its top-level supported-parameter superset and a URL to its full per-endpoint records.'
