@@ -20,6 +20,10 @@ import {
   TextGeneration,
   TextGeneration$inboundSchema,
 } from "./textgeneration.js";
+import {
+  ThreeDGeneration,
+  ThreeDGeneration$inboundSchema,
+} from "./threedgeneration.js";
 import { TTS, TTS$inboundSchema } from "./tts.js";
 import { Unknown, Unknown$inboundSchema } from "./unknown.js";
 import {
@@ -28,9 +32,10 @@ import {
 } from "./videogeneration.js";
 
 /**
- * Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+ * Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
  */
 export type PerfLast30mByWorkload = {
+  threedGeneration?: ThreeDGeneration | undefined;
   decisions?: Decisions | undefined;
   embeddings?: Embeddings | undefined;
   extractions?: Extractions | undefined;
@@ -48,6 +53,7 @@ export const PerfLast30mByWorkload$inboundSchema: z.ZodType<
   PerfLast30mByWorkload,
   unknown
 > = z.object({
+  "3d_generation": ThreeDGeneration$inboundSchema.optional(),
   decisions: Decisions$inboundSchema.optional(),
   embeddings: Embeddings$inboundSchema.optional(),
   extractions: Extractions$inboundSchema.optional(),
@@ -60,6 +66,7 @@ export const PerfLast30mByWorkload$inboundSchema: z.ZodType<
   video_generation: VideoGeneration$inboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
+    "3d_generation": "threedGeneration",
     "image_generation": "imageGeneration",
     "text_generation": "textGeneration",
     "video_generation": "videoGeneration",

@@ -58,7 +58,7 @@ export type PublicEndpoint = {
    */
   nativeTools: { [k: string]: NativeTools };
   /**
-   * Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields; image and video generation report end-to-end latency. Only visible when authenticated with an API key or cookie.
+   * Endpoint performance over the last 30 minutes, keyed by the kind of request served (e.g. `text_generation`, `image_generation`). Additive to the legacy singular latency and throughput fields. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Only visible when authenticated with an API key or cookie.
    */
   perfLast30mByWorkload?: PerfLast30mByWorkload | undefined;
   pricing: Pricing;

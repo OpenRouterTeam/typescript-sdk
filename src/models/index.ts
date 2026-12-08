@@ -935,6 +935,7 @@ export * from "./textdeltaevent.js";
 export * from "./textdoneevent.js";
 export * from "./textextendedconfig.js";
 export * from "./textgeneration.js";
+export * from "./threedgeneration.js";
 export * from "./tokenexchangerequest.js";
 export * from "./tokenexchangeresponse.js";
 export * from "./toolcallstatus.js";
