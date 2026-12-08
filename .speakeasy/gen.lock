@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 451a5ca5850470547eec0d3c0b217e7c
+  docChecksum: a0e6de9a38fc779f447a12a5f4cb2df2
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.190
-  configChecksum: 1e097121c7a994e7fe54f90510383dca
+  releaseVersion: 1.5.191
+  configChecksum: bc2d5ae6f1a7da3744c7260567a72ebe
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -12914,6 +12914,7 @@ trackedFiles:
   docs/models/supportedsize.mdx:
     id: bcb235938132
     pristine_git_object: c1aa8fd5bdab63b44a75935f895007c47db088e6
+  docs/models/supportedtask.mdx: {}
   docs/models/switchyardrouterplugin.mdx:
     id: 58f9fabcbcf9
     pristine_git_object: 844296b5e3810f5f6efe58d1202cb02e078ed162
@@ -12933,6 +12934,7 @@ trackedFiles:
   docs/models/system.mdx:
     id: b235c8f7d7d9
     pristine_git_object: 8432c113385648bd626d39209e6d980e5aac1478
+  docs/models/task.mdx: {}
   docs/models/taskbudget.md:
     id: 6a092507735a
     last_write_checksum: sha1:8b9523fd7ab176efd18d65285e247b9a9785b688
@@ -19598,7 +19600,7 @@ examples:
     speakeasy-default-list-videos-models:
       responses:
         "200":
-          application/json: {"data": [{"allowed_passthrough_parameters": ["personGeneration", "aspectRatio", "negativePrompt", "conditioningScale", "enhancePrompt"], "canonical_slug": "google/veo-3.1-20260320", "created": 1774277148, "creativity": null, "generate_audio": true, "id": "google/veo-3.1", "name": "Google: Veo 3.1", "required_input_modalities": ["text"], "seed": true, "supported_aspect_ratios": ["16:9", "9:16"], "supported_durations": [4, 6, 8], "supported_frame_images": ["first_frame", "last_frame"], "supported_resolutions": ["720p", "1080p", "4K"], "supported_sizes": ["1280x720", "1080x1920", "1920x1080", "720x1280", "3840x2160", "2160x3840"], "upscale_factor": null}]}
+          application/json: {"data": [{"allowed_passthrough_parameters": ["personGeneration", "aspectRatio", "negativePrompt", "conditioningScale", "enhancePrompt"], "canonical_slug": "google/veo-3.1-20260320", "created": 1774277148, "creativity": null, "generate_audio": true, "id": "google/veo-3.1", "name": "Google: Veo 3.1", "required_input_modalities": ["text"], "seed": true, "supported_aspect_ratios": ["16:9", "9:16"], "supported_durations": [4, 6, 8], "supported_frame_images": ["first_frame", "last_frame"], "supported_resolutions": ["720p", "1080p", "4K"], "supported_sizes": ["1280x720", "1080x1920", "1920x1080", "720x1280", "3840x2160", "2160x3840"], "supported_tasks": null, "upscale_factor": null}]}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
@@ -24231,3 +24233,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.task` **Added**\n* `openrouter.videoGeneration.listVideosModels()`:  `response.data[].supportedTasks` **Added**\n"

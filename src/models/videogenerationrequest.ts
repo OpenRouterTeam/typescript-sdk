@@ -294,6 +294,19 @@ export type VideoGenerationRequestResolution = OpenEnum<
   typeof VideoGenerationRequestResolution
 >;
 
+/**
+ * What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+ */
+export const Task = {
+  Generate: "generate",
+  Edit: "edit",
+  Extend: "extend",
+} as const;
+/**
+ * What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+ */
+export type Task = OpenEnum<typeof Task>;
+
 export type VideoGenerationRequest = {
   /**
    * Aspect ratio of the generated video. Omit it to use the model default, which on models with adaptive aspect ratio (e.g. BytePlus Seedance) follows the input image or video.
@@ -352,6 +365,10 @@ export type VideoGenerationRequest = {
    * Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.
    */
   size?: string | undefined;
+  /**
+   * What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+   */
+  task?: Task | undefined;
   /**
    * Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.
    */
@@ -862,6 +879,10 @@ export const VideoGenerationRequestResolution$outboundSchema: z.ZodType<
 > = openEnums.outboundSchema(VideoGenerationRequestResolution);
 
 /** @internal */
+export const Task$outboundSchema: z.ZodType<string, Task> = openEnums
+  .outboundSchema(Task);
+
+/** @internal */
 export type VideoGenerationRequest$Outbound = {
   aspect_ratio?: string | undefined;
   callback_url?: string | undefined;
@@ -878,6 +899,7 @@ export type VideoGenerationRequest$Outbound = {
   seed?: number | undefined;
   session_id?: string | undefined;
   size?: string | undefined;
+  task?: string | undefined;
   trace?: TraceConfig$Outbound | undefined;
   upscale_factor?: number | undefined;
   user?: string | undefined;
@@ -904,6 +926,7 @@ export const VideoGenerationRequest$outboundSchema: z.ZodType<
   seed: z.int().optional(),
   sessionId: z.string().optional(),
   size: z.string().optional(),
+  task: Task$outboundSchema.optional(),
   trace: TraceConfig$outboundSchema.optional(),
   upscaleFactor: z.number().optional(),
   user: z.string().optional(),
