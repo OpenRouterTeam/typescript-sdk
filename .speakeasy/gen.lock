@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 593988384582026de6cb9083c3137e4c
+  docChecksum: 3fc4437ba762ae66c19827b526998f2b
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.196
-  configChecksum: f62403a4fcbe26b7d663083e585baec0
+  releaseVersion: 1.5.197
+  configChecksum: a84363b643346ba3ff3ba23ddb40028e
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24293,7 +24293,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].perfLast30mByWorkload.3dGeneration` **Added**
-  * `openrouter.endpoints.list()`:  `response.data.endpoints[].perfLast30mByWorkload.3dGeneration` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.alpha.extractions.create()`: \n  *  `request.extractionsRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.stt.createTranscription()`: \n  *  `request.sttRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.provider.only[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.byok.list()`: \n  *  `request.provider` **Changed**\n  *  `response.data[].provider.enum(anyscale)` **Added**\n* `openrouter.byok.create()`: \n  *  `request.createByokKeyRequest.provider.enum(anyscale)` **Added**\n  *  `response.data.provider.enum(anyscale)` **Added**\n* `openrouter.byok.get()`:  `response.data.provider.enum(anyscale)` **Added**\n* `openrouter.byok.update()`:  `response.data.provider.enum(anyscale)` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.embeddings.generate()`: \n  *  `request.requestBody.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].providerName.enum(anyScale)` **Added**\n* `openrouter.endpoints.list()`:  `response.data.endpoints[].providerName.enum(anyScale)` **Added**\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.images.createJob()`: \n  *  `request.imageGenerationRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.rerank.rerank()`: \n  *  `request.requestBody.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.provider.ignore[].union(ProviderName).enum(anyScale)` **Added**\n"
