@@ -1,0 +1,21 @@
+---
+title: "SpeechGenerationUsage"
+---
+
+Usage and cost information for the speech generation. Present once `status` is `completed` when available.
+
+## Example Usage
+
+```typescript
+import { SpeechGenerationUsage } from "@openrouter/sdk/models";
+
+let value: SpeechGenerationUsage = {};
+```
+
+## Fields
+
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `cost`                                                                 | *number*                                                               | ➖                                                     | The cost of the speech generation in USD.                              |
+| `inputCharacters`                                                      | *number*                                                               | ➖                                                     | The number of input characters synthesized.                            |
+| `isByok`                                                               | *boolean*                                                              | ➖                                                     | Whether the request was made using a Bring Your Own Key configuration. |

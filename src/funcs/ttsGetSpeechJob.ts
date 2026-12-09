@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Poll a speech generation job
  *
  * @remarks
- * Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once it has completed
+ * Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once completed when the caller is authorized to read the job’s generated audio content. Management keys and workspace members without content access receive status only (without `url` or `expires_at`); downloading audio requires an authorized inference key or session.
  */
 export function ttsGetSpeechJob(
   client: OpenRouterCore,

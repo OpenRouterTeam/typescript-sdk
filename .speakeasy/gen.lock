@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: c21438ec98ed24bff18156e61ea4cfa8
+  docChecksum: 15390ea629e24c2315a97a6494faf7bb
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.199
-  configChecksum: 6745d469225eeb38a7704faf5df4d0e1
+  releaseVersion: 1.5.200
+  configChecksum: 635d7ec2e2bcfacdddb1192779fdae3c
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -12507,6 +12507,7 @@ trackedFiles:
   docs/models/speechenumparametertype.mdx: {}
   docs/models/speechgenerationjobresponse.mdx: {}
   docs/models/speechgenerationjobresponsestatus.mdx: {}
+  docs/models/speechgenerationusage.mdx: {}
   docs/models/speechinput.mdx:
     id: f78b8ca9fd6f
     pristine_git_object: 110dad757c632c74ea544ce343f987c8b1d0a983
@@ -18178,6 +18179,7 @@ trackedFiles:
     pristine_git_object: b7e831da0a7045eea3f87f9135d9e68af797df11
   src/models/speechenumparameter.ts: {}
   src/models/speechgenerationjobresponse.ts: {}
+  src/models/speechgenerationusage.ts: {}
   src/models/speechinput.ts:
     id: 40afc7088e49
     pristine_git_object: e03cafee00d0e2ebf58fc441da742dd9d3420797
@@ -24326,6 +24328,8 @@ examples:
           application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
   listAudioSpeechJobs:
     speakeasy-default-list-audio-speech-jobs:
       parameters:
@@ -24343,12 +24347,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)
-  * `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)
-  * `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed** (Breaking ⚠️)
-  * `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed** (Breaking ⚠️)
-  * `openrouter.chat.send()`:  `response` **Changed** (Breaking ⚠️)
-  * `openrouter.responses.send()`:  `response` **Changed** (Breaking ⚠️)
-  * `openrouter.beta.responses.send()`:  `response` **Changed** (Breaking ⚠️)
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeechJob()`: \n  *  `response.usage` **Added**\n  *  `error.status[404]` **Added**\n* `openrouter.tts.getSpeechJob()`:  `response.usage` **Added**\n"
