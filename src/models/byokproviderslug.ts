@@ -91,6 +91,7 @@ export const BYOKProviderSlug = {
   NexAgi: "nex-agi",
   Nextbit: "nextbit",
   Novita: "novita",
+  Nscale: "nscale",
   Nvidia: "nvidia",
   Ollama: "ollama",
   OpenInference: "open-inference",

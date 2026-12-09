@@ -178,6 +178,7 @@ export type VideoGenerationRequestOptions = {
   nextbit?: { [k: string]: any } | undefined;
   nineteen?: { [k: string]: any } | undefined;
   novita?: { [k: string]: any } | undefined;
+  nscale?: { [k: string]: any } | undefined;
   nvidia?: { [k: string]: any } | undefined;
   octoai?: { [k: string]: any } | undefined;
   ollama?: { [k: string]: any } | undefined;
@@ -556,6 +557,7 @@ export type VideoGenerationRequestOptions$Outbound = {
   nextbit?: { [k: string]: any } | undefined;
   nineteen?: { [k: string]: any } | undefined;
   novita?: { [k: string]: any } | undefined;
+  nscale?: { [k: string]: any } | undefined;
   nvidia?: { [k: string]: any } | undefined;
   octoai?: { [k: string]: any } | undefined;
   ollama?: { [k: string]: any } | undefined;
@@ -724,6 +726,7 @@ export const VideoGenerationRequestOptions$outboundSchema: z.ZodType<
   nextbit: z.record(z.string(), z.any()).optional(),
   nineteen: z.record(z.string(), z.any()).optional(),
   novita: z.record(z.string(), z.any()).optional(),
+  nscale: z.record(z.string(), z.any()).optional(),
   nvidia: z.record(z.string(), z.any()).optional(),
   octoai: z.record(z.string(), z.any()).optional(),
   ollama: z.record(z.string(), z.any()).optional(),
