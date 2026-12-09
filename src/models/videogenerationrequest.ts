@@ -244,9 +244,13 @@ export type VideoGenerationRequestOptions = {
 export type VideoGenerationRequestOrder = ProviderName | string;
 
 /**
- * Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+ * Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
  */
 export type VideoGenerationRequestProvider = {
+  /**
+   * Whether to allow routing to providers outside `provider.order` when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting `false` with `provider.order` fails with a routing 404 if none of the listed providers can serve the request.
+   */
+  allowFallbacks?: boolean | null | undefined;
   /**
    * Data collection setting. If no available model provider meets the requirement, your request will return an error.
    *
@@ -361,7 +365,7 @@ export type VideoGenerationRequest = {
    */
   prompt?: string | undefined;
   /**
-   * Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+   * Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
    */
   provider?: VideoGenerationRequestProvider | undefined;
   /**
@@ -851,6 +855,7 @@ export function videoGenerationRequestOrderToJSON(
 
 /** @internal */
 export type VideoGenerationRequestProvider$Outbound = {
+  allow_fallbacks?: boolean | null | undefined;
   data_collection?: string | null | undefined;
   ignore?: Array<string | string> | null | undefined;
   only?: Array<string | string> | null | undefined;
@@ -864,6 +869,7 @@ export const VideoGenerationRequestProvider$outboundSchema: z.ZodType<
   VideoGenerationRequestProvider$Outbound,
   VideoGenerationRequestProvider
 > = z.object({
+  allowFallbacks: z.nullable(z.boolean()).optional(),
   dataCollection: z.nullable(
     VideoGenerationRequestDataCollection$outboundSchema,
   ).optional(),
@@ -879,6 +885,7 @@ export const VideoGenerationRequestProvider$outboundSchema: z.ZodType<
   zdr: z.nullable(z.boolean()).optional(),
 }).transform((v) => {
   return remap$(v, {
+    allowFallbacks: "allow_fallbacks",
     dataCollection: "data_collection",
   });
 });
