@@ -874,6 +874,7 @@ export * from "./shellservertoolenvironment.js";
 export * from "./shellservertoolopenrouter.js";
 export * from "./speechenumparameter.js";
 export * from "./speechgenerationjobresponse.js";
+export * from "./speechgenerationusage.js";
 export * from "./speechinput.js";
 export * from "./speechinputmodality.js";
 export * from "./speechinputreference.js";

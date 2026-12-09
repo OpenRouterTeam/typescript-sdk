@@ -9,6 +9,10 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+import {
+  SpeechGenerationUsage,
+  SpeechGenerationUsage$inboundSchema,
+} from "./speechgenerationusage.js";
 
 export const SpeechGenerationJobResponseStatus = {
   Pending: "pending",
@@ -29,7 +33,7 @@ export type SpeechGenerationJobResponse = {
    */
   error?: string | undefined;
   /**
-   * Unix timestamp in seconds when `url` expires. Present once `status` is `completed`.
+   * Unix timestamp in seconds when `url` expires. Present alongside `url` once `status` is `completed` for callers authorized to read the job’s audio content.
    */
   expiresAt?: number | undefined;
   /**
@@ -50,9 +54,13 @@ export type SpeechGenerationJobResponse = {
   pollingUrl: string;
   status: SpeechGenerationJobResponseStatus;
   /**
-   * Signed download URL for OpenRouter's stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed`.
+   * Signed download URL for OpenRouter's stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed` for callers authorized to read the job's audio content; omitted for status-only callers such as management keys.
    */
   url?: string | undefined;
+  /**
+   * Usage and cost information for the speech generation. Present once `status` is `completed` when available.
+   */
+  usage?: SpeechGenerationUsage | undefined;
 };
 
 /** @internal */
@@ -74,6 +82,7 @@ export const SpeechGenerationJobResponse$inboundSchema: z.ZodType<
   polling_url: z.string(),
   status: SpeechGenerationJobResponseStatus$inboundSchema,
   url: z.string().optional(),
+  usage: SpeechGenerationUsage$inboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
     "expires_at": "expiresAt",
