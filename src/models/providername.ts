@@ -87,6 +87,7 @@ export const ProviderName = {
   Nebius: "Nebius",
   NexAGI: "Nex AGI",
   NextBit: "NextBit",
+  Nscale: "Nscale",
   Novita: "Novita",
   Nvidia: "Nvidia",
   Ollama: "Ollama",

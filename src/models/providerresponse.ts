@@ -120,6 +120,7 @@ export const ProviderResponseProviderName = {
   Nebius: "Nebius",
   NexAGI: "Nex AGI",
   NextBit: "NextBit",
+  Nscale: "Nscale",
   Novita: "Novita",
   Nvidia: "Nvidia",
   Ollama: "Ollama",
