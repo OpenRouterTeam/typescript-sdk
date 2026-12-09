@@ -36446,7 +36446,7 @@ components:
           description: 'Why the job failed. Present once `status` is `failed`.'
           type: 'string'
         expires_at:
-          description: 'Unix timestamp in seconds when `url` expires. Present once `status` is `completed`.'
+          description: 'Unix timestamp in seconds when `url` expires. Present alongside `url` once `status` is `completed` for callers authorized to read the job’s audio content.'
           type: 'integer'
         generation_id:
           description: 'The generation ID of the speech request the job runs; the same value as `id`. Look up its cost with `GET /generation`.'
@@ -36468,13 +36468,35 @@ components:
             - 'failed'
           type: 'string'
         url:
-          description: 'Signed download URL for OpenRouter''s stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed`.'
+          description: 'Signed download URL for OpenRouter''s stored copy of the audio, usable without an API key until `expires_at`. Anyone holding it can download the audio until it expires, so treat it like a secret. Present once `status` is `completed` for callers authorized to read the job''s audio content; omitted for status-only callers such as management keys.'
           type: 'string'
+        usage:
+          $ref: '#/components/schemas/SpeechGenerationUsage'
       required:
         - 'id'
         - 'generation_id'
         - 'polling_url'
         - 'status'
+      type: 'object'
+    SpeechGenerationUsage:
+      description: 'Usage and cost information for the speech generation. Present once `status` is `completed` when available.'
+      example:
+        cost: 0.0005
+        input_characters: 38
+        is_byok: false
+      properties:
+        cost:
+          description: 'The cost of the speech generation in USD.'
+          format: 'double'
+          type:
+            - 'number'
+            - 'null'
+        input_characters:
+          description: 'The number of input characters synthesized.'
+          type: 'integer'
+        is_byok:
+          description: 'Whether the request was made using a Bring Your Own Key configuration.'
+          type: 'boolean'
       type: 'object'
     SpeechInput:
       anyOf:
@@ -44346,7 +44368,7 @@ paths:
       x-speakeasy-name-override: 'createSpeech'
   /audio/speech/jobs:
     post:
-      description: 'Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.'
+      description: 'Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.'
       operationId: 'createAudioSpeechJobs'
       requestBody:
         content:
@@ -44411,6 +44433,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
           description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
         '429':
           content:
             application/json:
@@ -44437,7 +44469,7 @@ paths:
       x-speakeasy-name-override: 'createSpeechJob'
   /audio/speech/jobs/{jobId}:
     get:
-      description: 'Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once it has completed'
+      description: 'Returns the status of an asynchronous speech generation job started via `POST /audio/speech/jobs`, and its signed download URL once completed when the caller is authorized to read the job’s generated audio content. Management keys and workspace members without content access receive status only (without `url` or `expires_at`); downloading audio requires an authorized inference key or session.'
       operationId: 'listAudioSpeechJobs'
       parameters:
         - in: 'path'
@@ -55290,7 +55322,7 @@ paths:
       x-speakeasy-name-override: 'generate'
   /images/jobs:
     post:
-      description: 'Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job never routes to a zero-data-retention endpoint, and fails when no other endpoint is available or the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.'
+      description: 'Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.'
       operationId: 'createImagesJobs'
       requestBody:
         content:
