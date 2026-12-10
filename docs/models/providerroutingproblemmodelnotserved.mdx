@@ -1,0 +1,25 @@
+---
+title: "ProviderRoutingProblemModelNotServed"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingProblemModelNotServed } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingProblemModelNotServed = {
+  code: "model_not_served",
+  list: {
+    level: "default",
+  },
+  model: "anthropic/claude-sonnet-4",
+};
+```
+
+## Fields
+
+| Field                                                                                               | Type                                                                                                | Required                                                                                            | Description                                                                                         | Example                                                                                             |
+| --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `code`                                                                                              | *"model_not_served"*                                                                                | ✔️                                                                                  | An allowed model in the workspace guardrail has no per-model list and no matching entry in default. |                                                                                                     |
+| `list`                                                                                              | [models.List](../models/list.mdx)                                                                    | ✔️                                                                                  | N/A                                                                                                 |                                                                                                     |
+| `model`                                                                                             | *string*                                                                                            | ✔️                                                                                  | Allowed model ID from the workspace guardrail                                                       | anthropic/claude-sonnet-4                                                                           |

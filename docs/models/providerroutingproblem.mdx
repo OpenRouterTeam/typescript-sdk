@@ -1,0 +1,75 @@
+---
+title: "ProviderRoutingProblem"
+---
+
+## Supported Types
+
+### `models.ProviderRoutingProblemProviderNotFound`
+
+```typescript
+const value: models.ProviderRoutingProblemProviderNotFound = {
+  code: "provider_not_found",
+  entry: {
+    provider: "<value>",
+    type: "onprem",
+  },
+  list: {
+    level: "default",
+  },
+};
+```
+
+### `models.ProviderRoutingProblemEndpointNotFound`
+
+```typescript
+const value: models.ProviderRoutingProblemEndpointNotFound = {
+  code: "endpoint_not_found",
+  entry: {
+    provider: "<value>",
+    type: "byok",
+  },
+  list: {
+    level: "default",
+  },
+};
+```
+
+### `models.ProviderRoutingProblemTypeNotSupported`
+
+```typescript
+const value: models.ProviderRoutingProblemTypeNotSupported = {
+  code: "type_not_supported",
+  entry: {
+    provider: "<value>",
+    type: "public",
+  },
+  list: {
+    level: "default",
+  },
+};
+```
+
+### `models.ProviderRoutingProblemModelNotFound`
+
+```typescript
+const value: models.ProviderRoutingProblemModelNotFound = {
+  code: "model_not_found",
+  list: {
+    key: "openai/gpt-4o-2024-08-06",
+    level: "model",
+  },
+};
+```
+
+### `models.ProviderRoutingProblemModelNotServed`
+
+```typescript
+const value: models.ProviderRoutingProblemModelNotServed = {
+  code: "model_not_served",
+  list: {
+    level: "default",
+  },
+  model: "anthropic/claude-sonnet-4",
+};
+```
+

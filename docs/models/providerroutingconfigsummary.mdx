@@ -1,0 +1,50 @@
+---
+title: "ProviderRoutingConfigSummary"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingConfigSummary } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingConfigSummary = {
+  createdAt: new Date("2026-04-01T12:00:00.000Z"),
+  default: [
+    {
+      split: [
+        {
+          provider: "<value>",
+          share: 359910,
+          type: "onprem",
+        },
+      ],
+    },
+  ],
+  id: "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+  models: {
+    "key": [
+      {
+        split: [],
+      },
+    ],
+  },
+  requestOverrides: {
+    defaultAction: "ignore",
+    fields: {},
+  },
+  updatedAt: new Date("2026-04-02T15:30:00.000Z"),
+  workspaceId: "550e8400-e29b-41d4-a716-446655440000",
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                | Type                                                                                                                                                                                                 | Required                                                                                                                                                                                             | Description                                                                                                                                                                                          | Example                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `createdAt`                                                                                                                                                                                          | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                                                                                                        | ✔️                                                                                                                                                                                   | ISO 8601 timestamp when the API created the configuration.                                                                                                                                           | 2026-04-01T12:00:00.000Z                                                                                                                                                                             |
+| `default`                                                                                                                                                                                            | *models.ProviderRoutingConfigSummaryDefaultUnion*[]                                                                                                                                                  | ✔️                                                                                                                                                                                   | Ordered default provider list and optional traffic splits used when no per-model list matches. Null when unset. Split shares must total 100, and every split member counts toward the 8-route limit. |                                                                                                                                                                                                      |
+| `id`                                                                                                                                                                                                 | *string*                                                                                                                                                                                             | ✔️                                                                                                                                                                                   | Unique identifier of the routing configuration                                                                                                                                                       | 7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11                                                                                                                                                                 |
+| `models`                                                                                                                                                                                             | Record\<string, *models.ProviderRoutingConfigSummaryModelUnion*[]>                                                                                                                                    | ✔️                                                                                                                                                                                   | Per-model provider lists keyed by model permaslug. Empty object when unset. Each list holds at most 8 routes (counting every split member), and split shares must total 100.                         |                                                                                                                                                                                                      |
+| `requestOverrides`                                                                                                                                                                                   | [models.ProviderRoutingConfigSummaryRequestOverrides](../models/providerroutingconfigsummaryrequestoverrides.mdx)                                                                                     | ✔️                                                                                                                                                                                   | Rules for client routing overrides (such as provider.order or provider.only) that allow, ignore, or reject each field. Null when unset.                                                              |                                                                                                                                                                                                      |
+| `updatedAt`                                                                                                                                                                                          | [Date](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date)                                                                                                        | ✔️                                                                                                                                                                                   | ISO 8601 timestamp of the last update. Send this value as updated_at on PATCH or DELETE to enforce optimistic concurrency.                                                                           | 2026-04-02T15:30:00.000Z                                                                                                                                                                             |
+| `workspaceId`                                                                                                                                                                                        | *string*                                                                                                                                                                                             | ✔️                                                                                                                                                                                   | Workspace ID for this routing configuration                                                                                                                                                          | 550e8400-e29b-41d4-a716-446655440000                                                                                                                                                                 |

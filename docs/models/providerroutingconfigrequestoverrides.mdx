@@ -1,0 +1,23 @@
+---
+title: "ProviderRoutingConfigRequestOverrides"
+---
+
+Rules for client routing overrides (such as provider.order or provider.only) that allow, ignore, or reject each field. Null when unset.
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingConfigRequestOverrides } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingConfigRequestOverrides = {
+  defaultAction: "reject",
+  fields: {},
+};
+```
+
+## Fields
+
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `defaultAction`                                                                              | [models.ProviderRoutingConfigDefaultAction](../models/providerroutingconfigdefaultaction.mdx) | ✔️                                                                           | N/A                                                                                          |
+| `fields`                                                                                     | [models.ProviderRoutingConfigFields](../models/providerroutingconfigfields.mdx)               | ✔️                                                                           | N/A                                                                                          |

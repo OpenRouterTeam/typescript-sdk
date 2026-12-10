@@ -10,7 +10,7 @@ import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
-export type Default = string | number | boolean;
+export type ParameterDescriptorDefault = string | number | boolean;
 
 export const ParameterDescriptorType = {
   Range: "range",
@@ -53,19 +53,18 @@ export type ParameterDescriptor = {
 };
 
 /** @internal */
-export const Default$inboundSchema: z.ZodType<Default, unknown> = z.union([
-  z.string(),
-  z.number(),
-  z.boolean(),
-]);
+export const ParameterDescriptorDefault$inboundSchema: z.ZodType<
+  ParameterDescriptorDefault,
+  unknown
+> = z.union([z.string(), z.number(), z.boolean()]);
 
-export function defaultFromJSON(
+export function parameterDescriptorDefaultFromJSON(
   jsonString: string,
-): SafeParseResult<Default, SDKValidationError> {
+): SafeParseResult<ParameterDescriptorDefault, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Default$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Default' from JSON`,
+    (x) => ParameterDescriptorDefault$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ParameterDescriptorDefault' from JSON`,
   );
 }
 

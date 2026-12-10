@@ -1,0 +1,24 @@
+---
+title: "ProviderRoutingProblemModelNotFound"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingProblemModelNotFound } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingProblemModelNotFound = {
+  code: "model_not_found",
+  list: {
+    key: "openai/gpt-4o-2024-08-06",
+    level: "model",
+  },
+};
+```
+
+## Fields
+
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `code`                                                           | *"model_not_found"*                                              | ✔️                                               | No live model accessible to this account matches this permaslug. |
+| `list`                                                           | *models.ProviderRoutingListRef*                                  | ✔️                                               | N/A                                                              |

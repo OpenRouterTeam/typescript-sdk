@@ -1,0 +1,28 @@
+---
+title: "ProviderRoutingProblemEndpointNotFound"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingProblemEndpointNotFound } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingProblemEndpointNotFound = {
+  code: "endpoint_not_found",
+  entry: {
+    provider: "<value>",
+    type: "byok",
+  },
+  list: {
+    level: "default",
+  },
+};
+```
+
+## Fields
+
+| Field                                                  | Type                                                   | Required                                               | Description                                            |
+| ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------ |
+| `code`                                                 | *"endpoint_not_found"*                                 | ✔️                                     | The provider has no live endpoint for this entry type. |
+| `entry`                                                | [models.Entry2](../models/entry2.mdx)                   | ✔️                                     | N/A                                                    |
+| `list`                                                 | *models.ProviderRoutingListRef*                        | ✔️                                     | N/A                                                    |
