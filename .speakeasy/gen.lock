@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: bb3801716aef8fdf245b55976884778d
+  docChecksum: 492ad239f8869b1a73d98f6f23274121
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.204
-  configChecksum: 2ec97ac349c530d921121bca36c9354e
+  releaseVersion: 1.5.205
+  configChecksum: 0946e9ca859061f696f410611cedc812
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24347,3 +24347,7 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.batch.getBatches()`:  `error.status[503]` **Added**
+  * `openrouter.batch.getResults()`:  `error.status[503]` **Added**

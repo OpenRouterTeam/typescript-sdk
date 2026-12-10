@@ -520,7 +520,7 @@ run();
 | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
 | errors.BatchPaymentRequiredResponseError | 402                                      | application/json                         |
 | errors.BatchErrorResponse                | 401, 404, 410, 429                       | application/json                         |
-| errors.BatchErrorResponse                | 500, 502                                 | application/json                         |
+| errors.BatchErrorResponse                | 500, 502, 503                            | application/json                         |
 | errors.OpenRouterDefaultError            | 4XX, 5XX                                 | \*/\*                                    |
 
 ## cancel
@@ -685,5 +685,5 @@ run();
 | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
 | errors.BatchPaymentRequiredResponseError | 402                                      | application/json                         |
 | errors.BatchErrorResponse                | 400, 401, 404, 409, 410, 413, 429        | application/json                         |
-| errors.BatchErrorResponse                | 500, 502                                 | application/json                         |
+| errors.BatchErrorResponse                | 500, 502, 503                            | application/json                         |
 | errors.OpenRouterDefaultError            | 4XX, 5XX                                 | \*/\*                                    |
