@@ -45967,6 +45967,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/BatchErrorResponse'
           description: 'The batch service is unavailable, or an upstream provider operation failed.'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Batch job batch_abc123 was just accepted and is not readable yet.'
+              schema:
+                $ref: '#/components/schemas/BatchErrorResponse'
+          description: 'The batch was just accepted and its job record is not readable yet. Retry after the number of seconds in the `Retry-After` response header.'
       summary: 'Get a batch'
       tags:
         - 'Batch'
@@ -46220,6 +46230,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/BatchErrorResponse'
           description: 'The batch service is unavailable, or an upstream provider operation failed.'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Batch job batch_abc123 was just accepted and is not readable yet.'
+              schema:
+                $ref: '#/components/schemas/BatchErrorResponse'
+          description: 'The batch was just accepted and its job record is not readable yet. Retry after the number of seconds in the `Retry-After` response header.'
       summary: 'Get batch results'
       tags:
         - 'Batch'
