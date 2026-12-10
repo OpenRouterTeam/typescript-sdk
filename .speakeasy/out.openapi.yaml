@@ -6965,6 +6965,7 @@ components:
                     - 'audio'
                     - 'usage'
                   type: 'object'
+                - $ref: '#/components/schemas/STTResponse'
                 - $ref: '#/components/schemas/BatchImageGenerationResponse'
             request_id:
               type:
@@ -7032,6 +7033,7 @@ components:
             - '/v1/messages'
             - '/v1/embeddings'
             - '/v1/audio/speech'
+            - '/v1/audio/transcriptions'
             - '/v1/images/generations'
           type: 'string'
           x-speakeasy-unknown-values: allow
@@ -42453,6 +42455,7 @@ components:
         canonical_slug: 'google/veo-3.1-20260320'
         created: 1774277148
         creativity: null
+        default_resolution: '720p'
         description: 'Google video generation model'
         generate_audio: true
         hugging_face_id: null
@@ -42483,6 +42486,7 @@ components:
               generate_audio:
                 type: 'boolean'
               resolution:
+                default: '720p'
                 type: 'enum'
                 values:
                   - '720p'
@@ -42553,6 +42557,19 @@ components:
           type:
             - 'array'
             - 'null'
+        default_resolution:
+          description: 'Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.'
+          enum:
+            - '360p'
+            - '480p'
+            - '720p'
+            - '768p'
+            - '1080p'
+            - '1K'
+            - '2K'
+            - '4K'
+          type: 'string'
+          x-speakeasy-unknown-values: allow
         description:
           description: 'Description of the model'
           example: 'GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.'
@@ -42832,6 +42849,7 @@ components:
             canonical_slug: 'google/veo-3.1-20260320'
             created: 1774277148
             creativity: null
+            default_resolution: '720p'
             description: 'Google video generation model'
             generate_audio: true
             hugging_face_id: null
@@ -42862,6 +42880,7 @@ components:
                   generate_audio:
                     type: 'boolean'
                   resolution:
+                    default: '720p'
                     type: 'enum'
                     values:
                       - '720p'
@@ -46062,7 +46081,7 @@ paths:
           results: '$.data'
         type: 'cursor'
     post:
-      description: 'Creates a batch of requests that run asynchronously against a single endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech`, `/v1/images/generations`). Returns `202` with `status: "validating"`. Poll `GET /batches/{id}` for progress and results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).'
+      description: 'Creates a batch of requests that run asynchronously against a single endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/images/generations`). Returns `202` with `status: "validating"`. Poll `GET /batches/{id}` for progress and results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).'
       operationId: 'createBatches'
       requestBody:
         content:
@@ -68349,6 +68368,7 @@ paths:
                     canonical_slug: 'google/veo-3.1-20260320'
                     created: 1774277148
                     creativity: null
+                    default_resolution: '720p'
                     description: 'Google video generation model'
                     generate_audio: true
                     hugging_face_id: null
@@ -68379,6 +68399,7 @@ paths:
                           generate_audio:
                             type: 'boolean'
                           resolution:
+                            default: '720p'
                             type: 'enum'
                             values:
                               - '720p'
