@@ -39,6 +39,7 @@
       "sdks/presets/README",
       "sdks/privateendpoints/README",
       "sdks/privateproviders/README",
+      "sdks/providerrouting/README",
       "sdks/providers/README",
       "sdks/rerank/README",
       "sdks/responses/README",
