@@ -1,0 +1,45 @@
+---
+title: "ProviderRoutingConfigResponse"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingConfigResponse } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingConfigResponse = {
+  data: {
+    createdAt: new Date("2026-04-01T12:00:00.000Z"),
+    default: [
+      {
+        provider: "<value>",
+        type: "public",
+      },
+    ],
+    id: "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11",
+    models: {},
+    requestOverrides: {
+      defaultAction: "ignore",
+      fields: {},
+    },
+    updatedAt: new Date("2026-04-02T15:30:00.000Z"),
+    workspaceId: "550e8400-e29b-41d4-a716-446655440000",
+    problems: [
+      {
+        code: "model_not_found",
+        list: {
+          key: "openai/gpt-4o-2024-08-06",
+          level: "model",
+        },
+      },
+    ],
+    problemsTruncated: false,
+  },
+};
+```
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `data`                                                             | [models.ProviderRoutingConfig](../models/providerroutingconfig.mdx) | ✔️                                                 | N/A                                                                |

@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 872e3067d588ba3667fa2f606c7787b5
+  docChecksum: 9b66d9c5228eef6950eaf1ba2bf1c773
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.206
-  configChecksum: 9c3d57807cfda32be395392e477218ff
+  releaseVersion: 1.5.207
+  configChecksum: f93d6ae2b82d0493e62857d7da24b855
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3882,7 +3882,6 @@ trackedFiles:
   docs/models/decisionsusageinputtokensdetails.mdx:
     id: 0deaf195cabb
     pristine_git_object: 19160e5ebcccaf8cb51920feac763e6f0a0473b1
-  docs/models/default.mdx: {}
   docs/models/defaulteffort.md:
     id: 1b40c6f49171
     last_write_checksum: sha1:2bbc2d01da4f08c8b704e0fe37364dbe2e3a4078
@@ -3949,6 +3948,7 @@ trackedFiles:
   docs/models/deleteprivateendpointresponsedata.mdx:
     id: c423384851c8
     pristine_git_object: abe1d63a0984ad28e2f78e7825e79ed0569b309d
+  docs/models/deleteproviderroutingconfigresponse.mdx: {}
   docs/models/deletescimgroupmappingresponse.mdx:
     id: 1c9494165922
     pristine_git_object: 03bacb6268d3df8258a7f2c1f34fe1e594fab8d6
@@ -4162,6 +4162,9 @@ trackedFiles:
   docs/models/endpointstatus.mdx:
     id: 2599f615acd8
     pristine_git_object: eb3c8bcd7a6129b6f2ccaa6e34e52233b64cd22c
+  docs/models/entry1.mdx: {}
+  docs/models/entry2.mdx: {}
+  docs/models/entry3.mdx: {}
   docs/models/enumcapability.md:
     id: 222fb367bb5a
     last_write_checksum: sha1:359b07555b89401153e08cbcb9584da9b93fa1e5
@@ -6102,9 +6105,11 @@ trackedFiles:
   docs/models/legend.mdx:
     id: 4ac2797095fd
     pristine_git_object: fe1d440797852da7d96ed2a2615032782f419109
+  docs/models/levelenum.mdx: {}
   docs/models/line.mdx:
     id: 6499db99479b
     pristine_git_object: b188d864d5b375fa31628ce45b436d5da1f5379b
+  docs/models/list.mdx: {}
   docs/models/listaccountguardrailpoliciesresponse.mdx:
     id: 0f5dbe8185d2
     pristine_git_object: 4df2c209ed97cd3d4ee01f72ae85bd86b2b29d19
@@ -6183,6 +6188,7 @@ trackedFiles:
   docs/models/listprivateendpointsresponse.mdx:
     id: 63c7373ad709
     pristine_git_object: dccdb40200ba463128ab68017f15cdc906284f90
+  docs/models/listproviderroutingconfigsresponse.mdx: {}
   docs/models/listscimgroupmappingsresponse.mdx:
     id: 3941744ebf1d
     pristine_git_object: 28c5b08848aa42e5ac0e7905d6b1fb3b04ce0d14
@@ -8476,6 +8482,8 @@ trackedFiles:
   docs/models/operations/deleteprivateproviderresponse.mdx:
     id: cee401f474f0
     pristine_git_object: 64b386c0669146c5b250c69412ab9f54f625d8c6
+  docs/models/operations/deleteproviderroutingconfigglobals.mdx: {}
+  docs/models/operations/deleteproviderroutingconfigrequest.mdx: {}
   docs/models/operations/deletescimgroupmappingglobals.mdx:
     id: 82cbe41fa51c
     pristine_git_object: 9eb08917a2cd9397511e381fa072e74700b411ac
@@ -9013,6 +9021,8 @@ trackedFiles:
   docs/models/operations/getprivateproviderresponse.mdx:
     id: 85f939b9b876
     pristine_git_object: aee0091fbe0d74c408debcde5d19e99f57577585
+  docs/models/operations/getproviderroutingconfigglobals.mdx: {}
+  docs/models/operations/getproviderroutingconfigrequest.mdx: {}
   docs/models/operations/getrankingsdailycategory.mdx:
     id: 9307256562a8
     pristine_git_object: 88afdc7242b36493796ccc3f715c50a32d2aa079
@@ -9592,6 +9602,8 @@ trackedFiles:
   docs/models/operations/listprivateprovidersresponse.mdx:
     id: fbb1a2cbd6c2
     pristine_git_object: 53a64b383228394f5099ca61c3271996824c0448
+  docs/models/operations/listproviderroutingconfigsglobals.mdx: {}
+  docs/models/operations/listproviderroutingconfigsrequest.mdx: {}
   docs/models/operations/listprovidersdata.mdx:
     id: 119e591a8eaa
     pristine_git_object: 67329832eb722238cc1014acc692af9cef45cb29
@@ -10096,6 +10108,8 @@ trackedFiles:
   docs/models/operations/updateprivateproviderresponse.mdx:
     id: 0485273f4c2d
     pristine_git_object: 27dc6daa39fb4de7b2e540875df209c18d40d3cc
+  docs/models/operations/updateproviderroutingconfigglobals.mdx: {}
+  docs/models/operations/updateproviderroutingconfigrequest.mdx: {}
   docs/models/operations/updatescimgroupmappingglobals.mdx:
     id: 402cc107fd5a
     pristine_git_object: 69404696209453e528cd2c1349f38a3eaa44302a
@@ -11207,6 +11221,7 @@ trackedFiles:
     id: 1d5fef196137
     pristine_git_object: 1ce050ee80ac4cccddc384f0f27ecc18520ad305
   docs/models/parameterdescriptor.mdx: {}
+  docs/models/parameterdescriptordefault.mdx: {}
   docs/models/parameterdescriptortype.mdx: {}
   docs/models/parameterdescriptorunit.mdx: {}
   docs/models/parameterdescriptorvalue.mdx: {}
@@ -11612,6 +11627,61 @@ trackedFiles:
   docs/models/providerresponseprovidername.mdx:
     id: b7038468a0e1
     pristine_git_object: 0e52843148918cb447d575e7c04566a28a10eea8
+  docs/models/providerroutingconfig.mdx: {}
+  docs/models/providerroutingconfigdefault1.mdx: {}
+  docs/models/providerroutingconfigdefault2.mdx: {}
+  docs/models/providerroutingconfigdefaultaction.mdx: {}
+  docs/models/providerroutingconfigdefaultsplit.mdx: {}
+  docs/models/providerroutingconfigdefaultsplittype.mdx: {}
+  docs/models/providerroutingconfigdefaulttype.mdx: {}
+  docs/models/providerroutingconfigdefaultunion.mdx: {}
+  docs/models/providerroutingconfigfields.mdx: {}
+  docs/models/providerroutingconfigmodel1.mdx: {}
+  docs/models/providerroutingconfigmodel2.mdx: {}
+  docs/models/providerroutingconfigmodelsplit.mdx: {}
+  docs/models/providerroutingconfigmodelsplittype.mdx: {}
+  docs/models/providerroutingconfigmodeltype.mdx: {}
+  docs/models/providerroutingconfigmodelunion.mdx: {}
+  docs/models/providerroutingconfigproviderallowfallbacks.mdx: {}
+  docs/models/providerroutingconfigproviderignore.mdx: {}
+  docs/models/providerroutingconfigprovideronly.mdx: {}
+  docs/models/providerroutingconfigproviderorder.mdx: {}
+  docs/models/providerroutingconfigprovidersort.mdx: {}
+  docs/models/providerroutingconfigrequestoverrides.mdx: {}
+  docs/models/providerroutingconfigresponse.mdx: {}
+  docs/models/providerroutingconfigsummary.mdx: {}
+  docs/models/providerroutingconfigsummarydefault1.mdx: {}
+  docs/models/providerroutingconfigsummarydefault2.mdx: {}
+  docs/models/providerroutingconfigsummarydefaultaction.mdx: {}
+  docs/models/providerroutingconfigsummarydefaultsplit.mdx: {}
+  docs/models/providerroutingconfigsummarydefaultsplittype.mdx: {}
+  docs/models/providerroutingconfigsummarydefaulttype.mdx: {}
+  docs/models/providerroutingconfigsummarydefaultunion.mdx: {}
+  docs/models/providerroutingconfigsummaryfields.mdx: {}
+  docs/models/providerroutingconfigsummarymodel1.mdx: {}
+  docs/models/providerroutingconfigsummarymodel2.mdx: {}
+  docs/models/providerroutingconfigsummarymodelsplit.mdx: {}
+  docs/models/providerroutingconfigsummarymodelsplittype.mdx: {}
+  docs/models/providerroutingconfigsummarymodeltype.mdx: {}
+  docs/models/providerroutingconfigsummarymodelunion.mdx: {}
+  docs/models/providerroutingconfigsummaryproviderallowfallbacks.mdx: {}
+  docs/models/providerroutingconfigsummaryproviderignore.mdx: {}
+  docs/models/providerroutingconfigsummaryprovideronly.mdx: {}
+  docs/models/providerroutingconfigsummaryproviderorder.mdx: {}
+  docs/models/providerroutingconfigsummaryprovidersort.mdx: {}
+  docs/models/providerroutingconfigsummaryrequestoverrides.mdx: {}
+  docs/models/providerroutinglistref.mdx: {}
+  docs/models/providerroutinglistrefdefault.mdx: {}
+  docs/models/providerroutinglistrefmodel.mdx: {}
+  docs/models/providerroutingproblem.mdx: {}
+  docs/models/providerroutingproblemendpointnotfound.mdx: {}
+  docs/models/providerroutingproblemmodelnotfound.mdx: {}
+  docs/models/providerroutingproblemmodelnotserved.mdx: {}
+  docs/models/providerroutingproblemprovidernotfound.mdx: {}
+  docs/models/providerroutingproblemtype1.mdx: {}
+  docs/models/providerroutingproblemtype2.mdx: {}
+  docs/models/providerroutingproblemtype3.mdx: {}
+  docs/models/providerroutingproblemtypenotsupported.mdx: {}
   docs/models/providersort.mdx:
     id: d43e77bdfc1f
     pristine_git_object: 3c956391eb71e34d0175d51d38b6116036ede83f
@@ -13712,6 +13782,27 @@ trackedFiles:
   docs/models/updateprivateproviderrequest.mdx:
     id: 67adb300f0c0
     pristine_git_object: 11aee9a0ad5b63a87f9e53d362dd0243692c6723
+  docs/models/updateproviderroutingconfigrequest.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefault1.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefault2.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefaultaction.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefaultsplit.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefaultsplittype.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefaulttype.mdx: {}
+  docs/models/updateproviderroutingconfigrequestdefaultunion.mdx: {}
+  docs/models/updateproviderroutingconfigrequestfields.mdx: {}
+  docs/models/updateproviderroutingconfigrequestmodel1.mdx: {}
+  docs/models/updateproviderroutingconfigrequestmodel2.mdx: {}
+  docs/models/updateproviderroutingconfigrequestmodelsplit.mdx: {}
+  docs/models/updateproviderroutingconfigrequestmodelsplittype.mdx: {}
+  docs/models/updateproviderroutingconfigrequestmodeltype.mdx: {}
+  docs/models/updateproviderroutingconfigrequestmodelunion.mdx: {}
+  docs/models/updateproviderroutingconfigrequestproviderallowfallbacks.mdx: {}
+  docs/models/updateproviderroutingconfigrequestproviderignore.mdx: {}
+  docs/models/updateproviderroutingconfigrequestprovideronly.mdx: {}
+  docs/models/updateproviderroutingconfigrequestproviderorder.mdx: {}
+  docs/models/updateproviderroutingconfigrequestprovidersort.mdx: {}
+  docs/models/updateproviderroutingconfigrequestrequestoverrides.mdx: {}
   docs/models/updatescimgroupmappingrequest.mdx:
     id: 59fbe6749cef
     pristine_git_object: 118c6da4496bede5f5738a28c9ea2d00f5b4f476
@@ -14371,6 +14462,7 @@ trackedFiles:
   docs/sdks/privateproviders/README.mdx:
     id: 517c31195442
     pristine_git_object: 92509bcf6b3e9e463cb7e37ff438382fe60b2fd2
+  docs/sdks/providerrouting/README.mdx: {}
   docs/sdks/providers/README.mdx:
     id: 5ea9af111324
     pristine_git_object: f42332e85b0180f4336358f59e73c2af6fc78f1f
@@ -14848,6 +14940,10 @@ trackedFiles:
   src/funcs/privateProvidersUpdate.ts:
     id: adcecc581856
     pristine_git_object: b0c5db15292257841594fcfb38218b24a4a5d2c7
+  src/funcs/providerRoutingDelete.ts: {}
+  src/funcs/providerRoutingGet.ts: {}
+  src/funcs/providerRoutingList.ts: {}
+  src/funcs/providerRoutingUpdate.ts: {}
   src/funcs/providersList.ts:
     id: 8ad87e7210ae
     pristine_git_object: 1f476bdc4039fd2ac544c347fc8caf36274572f4
@@ -16098,6 +16194,7 @@ trackedFiles:
   src/models/deleteprivateendpointresponse.ts:
     id: f98c78f263f4
     pristine_git_object: 68fc9e7c8ac736606d1190110786f1f5f96e13c9
+  src/models/deleteproviderroutingconfigresponse.ts: {}
   src/models/deletescimgroupmappingresponse.ts:
     id: 6773f6e7c59d
     pristine_git_object: d4c542e500cb2b05dd7a3c95e91ddb1ca8f7173b
@@ -16700,6 +16797,7 @@ trackedFiles:
   src/models/listprivateendpointsresponse.ts:
     id: 0f316944ddb9
     pristine_git_object: 7dee96a0b44597598370df2cae1de743b1ec870e
+  src/models/listproviderroutingconfigsresponse.ts: {}
   src/models/listscimgroupmappingsresponse.ts:
     id: c04288fe6dbf
     pristine_git_object: a503e87ce1082dbd6e58e10eef347ed439348fe8
@@ -17245,6 +17343,7 @@ trackedFiles:
   src/models/operations/deleteprivateprovider.ts:
     id: 3eecb5081a0e
     pristine_git_object: 3c326b8fe9f9ec60d15b96d10d3d47a983b7e211
+  src/models/operations/deleteproviderroutingconfig.ts: {}
   src/models/operations/deletescimgroupmapping.ts:
     id: 28528c6c5f62
     pristine_git_object: 45d7fdf9e103ebc9c1f0e1f955fdfa1adb80f277
@@ -17354,6 +17453,7 @@ trackedFiles:
   src/models/operations/getprivateprovider.ts:
     id: 128dcc479487
     pristine_git_object: 38a533d3f0699c08ba62cf79813150f448b8f2d0
+  src/models/operations/getproviderroutingconfig.ts: {}
   src/models/operations/getrankingsdaily.ts:
     id: b165b39aba3b
     pristine_git_object: ddec4fc4a47b70dd7c8b3741232ffe93014bc97c
@@ -17492,6 +17592,7 @@ trackedFiles:
   src/models/operations/listprivateproviders.ts:
     id: 13738022002d
     pristine_git_object: e456bbb89e35b42cac6bcae2eae2f76672f01822
+  src/models/operations/listproviderroutingconfigs.ts: {}
   src/models/operations/listproviders.ts:
     id: 76a35169de06
     pristine_git_object: 055f5fcfc4ae0306608c66841752f96721b3a52c
@@ -17586,6 +17687,7 @@ trackedFiles:
   src/models/operations/updateprivateprovider.ts:
     id: 9282e3dcd86e
     pristine_git_object: d9bc9410030681583773021f18cc17372e9711c4
+  src/models/operations/updateproviderroutingconfig.ts: {}
   src/models/operations/updatescimgroupmapping.ts:
     id: 6b5a9008ec50
     pristine_git_object: 01f1f1a6e40909812c77a29e96924ed3ae237088
@@ -17939,6 +18041,11 @@ trackedFiles:
   src/models/providerresponse.ts:
     id: 7427d17a27bc
     pristine_git_object: 9516cd01e3538500707c1d0b4b482be233ba6a43
+  src/models/providerroutingconfig.ts: {}
+  src/models/providerroutingconfigresponse.ts: {}
+  src/models/providerroutingconfigsummary.ts: {}
+  src/models/providerroutinglistref.ts: {}
+  src/models/providerroutingproblem.ts: {}
   src/models/providersort.ts:
     id: 7d1e919d1ec3
     pristine_git_object: 75e9fce081f33ba4cb9bf713e5b1d9e38729ce4a
@@ -18469,6 +18576,7 @@ trackedFiles:
   src/models/updateprivateproviderrequest.ts:
     id: 52820b5609e0
     pristine_git_object: cba8cbacd7891b8020b1d3bf1d6d3c82cb55583f
+  src/models/updateproviderroutingconfigrequest.ts: {}
   src/models/updatescimgroupmappingrequest.ts:
     id: ae49c0bf110c
     pristine_git_object: 399ef05ee0e0dfa74a1eb1627c26953b2eaabf03
@@ -18710,6 +18818,7 @@ trackedFiles:
   src/sdk/privateproviders.ts:
     id: 3fb163efa9be
     pristine_git_object: e7f72f041d469e54d9986fc187b7dbee5b17aa42
+  src/sdk/providerrouting.ts: {}
   src/sdk/providers.ts:
     id: fb8faa7013d0
     pristine_git_object: e08f75b3c721372a101b55d897fe6faff003deec
@@ -24347,5 +24456,78 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listProviderRoutingConfigs:
+    speakeasy-default-list-provider-routing-configs:
+      responses:
+        "200":
+          application/json: {"data": [{"created_at": "2026-04-01T12:00:00.000Z", "default": [], "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11", "models": {"key": []}, "request_overrides": {"default_action": "reject", "fields": {}}, "updated_at": "2026-04-02T15:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000"}]}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteProviderRoutingConfig:
+    speakeasy-default-delete-provider-routing-config:
+      parameters:
+        path:
+          workspace_id: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        "200":
+          application/json: {"deleted": true, "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11"}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getProviderRoutingConfig:
+    speakeasy-default-get-provider-routing-config:
+      parameters:
+        path:
+          workspace_id: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "2026-04-01T12:00:00.000Z", "default": [{"provider": "<value>", "type": "public"}], "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11", "models": {"key": [{"split": []}], "key1": []}, "request_overrides": {"default_action": "reject", "fields": {}}, "updated_at": "2026-04-02T15:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000", "problems": [{"code": "model_not_served", "list": {"level": "default"}, "model": "anthropic/claude-sonnet-4"}], "problems_truncated": true}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateProviderRoutingConfig:
+    speakeasy-default-update-provider-routing-config:
+      parameters:
+        path:
+          workspace_id: "550e8400-e29b-41d4-a716-446655440000"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "2026-04-01T12:00:00.000Z", "default": [], "id": "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11", "models": {"key": [{"provider": "<value>", "type": "public"}], "key1": [{"provider": "<value>", "type": "public"}], "key2": [{"split": [{"provider": "<value>", "share": 545026, "type": "byok"}]}]}, "request_overrides": {"default_action": "reject", "fields": {}}, "updated_at": "2026-04-02T15:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000", "problems": [], "problems_truncated": false}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.endpoint.enum(/v1/audio/transcriptions)` **Added**\n  *  `response.results[].response.body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(STTResponse)` **Added** (Breaking ⚠️)\n* `openrouter.videoGeneration.listVideosModels()`:  `response.data[].defaultResolution` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.providerRouting.list()`: **Added**\n* `openrouter.providerRouting.delete()`: **Added**\n* `openrouter.providerRouting.get()`: **Added**\n* `openrouter.providerRouting.update()`: **Added**\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.provider` **Changed**\n* `openrouter.alpha.extractions.create()`: \n  *  `request.extractionsRequest.provider` **Changed**\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.provider` **Changed**\n* `openrouter.tts.createSpeechJob()`: \n  *  `request.speechRequest.provider` **Changed**\n* `openrouter.stt.createTranscription()`: \n  *  `request.sttRequest.provider` **Changed**\n* `openrouter.batch.createBatches()`: \n  *  `request.batchSubmitBody.provider.only[].union(ProviderName).enum(confidentialAi)` **Added**\n* `openrouter.byok.list()`: \n  *  `request.provider` **Changed**\n  *  `response.data[].provider.enum(confidentialAi)` **Added**\n* `openrouter.byok.create()`: \n  *  `request.createByokKeyRequest.provider.enum(confidentialAi)` **Added**\n  *  `response.data.provider.enum(confidentialAi)` **Added**\n* `openrouter.byok.get()`:  `response.data.provider.enum(confidentialAi)` **Added**\n* `openrouter.byok.update()`:  `response.data.provider.enum(confidentialAi)` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.provider` **Changed**\n* `openrouter.embeddings.generate()`: \n  *  `request.requestBody.provider` **Changed**\n* `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].providerName.enum(confidentialAi)` **Added**\n* `openrouter.endpoints.list()`:  `response.data.endpoints[].providerName.enum(confidentialAi)` **Added**\n* `openrouter.generations.getGeneration()`:  `response.data.providerResponses[].providerName.enum(confidentialAi)` **Added**\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.provider` **Changed**\n* `openrouter.images.createJob()`: \n  *  `request.imageGenerationRequest.provider` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.provider` **Changed**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.provider` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.rerank.rerank()`: \n  *  `request.requestBody.provider` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.provider` **Changed**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.provider` **Changed**\n* `openrouter.videoGeneration.generate()`: \n  *  `request.videoGenerationRequest.provider` **Changed**\n"

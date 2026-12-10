@@ -1,0 +1,23 @@
+---
+title: "UpdateProviderRoutingConfigRequestRequestOverrides"
+---
+
+Rules for client routing overrides. Replaces the entire request_overrides object when sent. Omit to keep the current value. Send null to clear.
+
+## Example Usage
+
+```typescript
+import { UpdateProviderRoutingConfigRequestRequestOverrides } from "@openrouter/sdk/models";
+
+let value: UpdateProviderRoutingConfigRequestRequestOverrides = {
+  defaultAction: "ignore",
+  fields: {},
+};
+```
+
+## Fields
+
+| Field                                                                                                                  | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `defaultAction`                                                                                                        | [models.UpdateProviderRoutingConfigRequestDefaultAction](../models/updateproviderroutingconfigrequestdefaultaction.mdx) | ✔️                                                                                                     | N/A                                                                                                                    |
+| `fields`                                                                                                               | [models.UpdateProviderRoutingConfigRequestFields](../models/updateproviderroutingconfigrequestfields.mdx)               | ✔️                                                                                                     | N/A                                                                                                                    |

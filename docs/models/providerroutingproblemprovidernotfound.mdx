@@ -1,0 +1,28 @@
+---
+title: "ProviderRoutingProblemProviderNotFound"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingProblemProviderNotFound } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingProblemProviderNotFound = {
+  code: "provider_not_found",
+  entry: {
+    provider: "<value>",
+    type: "onprem",
+  },
+  list: {
+    level: "default",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                      | Type                                                                       | Required                                                                   | Description                                                                |
+| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `code`                                                                     | *"provider_not_found"*                                                     | ✔️                                                         | No live provider matches this slug, or the private provider lacks a grant. |
+| `entry`                                                                    | [models.Entry1](../models/entry1.mdx)                                       | ✔️                                                         | N/A                                                                        |
+| `list`                                                                     | *models.ProviderRoutingListRef*                                            | ✔️                                                         | N/A                                                                        |

@@ -31,6 +31,7 @@ import { Organization } from "./organization.js";
 import { Presets } from "./presets.js";
 import { PrivateEndpoints } from "./privateendpoints.js";
 import { PrivateProviders } from "./privateproviders.js";
+import { ProviderRouting } from "./providerrouting.js";
 import { Providers } from "./providers.js";
 import { Rerank } from "./rerank.js";
 import { Responses } from "./responses.js";
@@ -209,6 +210,11 @@ export class OpenRouter extends ClientSDK {
   private _beta?: Beta;
   get beta(): Beta {
     return (this._beta ??= new Beta(this._options));
+  }
+
+  private _providerRouting?: ProviderRouting;
+  get providerRouting(): ProviderRouting {
+    return (this._providerRouting ??= new ProviderRouting(this._options));
   }
 
   private _scim?: Scim;

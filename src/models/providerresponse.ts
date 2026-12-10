@@ -69,6 +69,7 @@ export const ProviderResponseProviderName = {
   Clarifai: "Clarifai",
   Cloudflare: "Cloudflare",
   Cohere: "Cohere",
+  ConfidentialAI: "Confidential AI",
   CoreWeave: "CoreWeave",
   Cosine: "Cosine",
   Crucible: "Crucible",

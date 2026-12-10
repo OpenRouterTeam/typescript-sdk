@@ -1,0 +1,28 @@
+---
+title: "ProviderRoutingProblemTypeNotSupported"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingProblemTypeNotSupported } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingProblemTypeNotSupported = {
+  code: "type_not_supported",
+  entry: {
+    provider: "<value>",
+    type: "public",
+  },
+  list: {
+    level: "default",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `code`                                                                                               | *"type_not_supported"*                                                                               | ✔️                                                                                   | The provider does not support this entry type (for example, the provider disables or requires BYOK). |
+| `entry`                                                                                              | [models.Entry3](../models/entry3.mdx)                                                                 | ✔️                                                                                   | N/A                                                                                                  |
+| `list`                                                                                               | *models.ProviderRoutingListRef*                                                                      | ✔️                                                                                   | N/A                                                                                                  |

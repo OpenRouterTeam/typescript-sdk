@@ -39,6 +39,7 @@ export const BYOKProviderSlug = {
   ClaudeOnAws: "claude-on-aws",
   Cloudflare: "cloudflare",
   Cohere: "cohere",
+  ConfidentialAi: "confidential-ai",
   Coreweave: "coreweave",
   Cosine: "cosine",
   Crusoe: "crusoe",

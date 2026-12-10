@@ -1,0 +1,21 @@
+---
+title: "ProviderRoutingListRefModel"
+---
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingListRefModel } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingListRefModel = {
+  key: "openai/gpt-4o-2024-08-06",
+  level: "model",
+};
+```
+
+## Fields
+
+| Field                                 | Type                                  | Required                              | Description                           | Example                               |
+| ------------------------------------- | ------------------------------------- | ------------------------------------- | ------------------------------------- | ------------------------------------- |
+| `key`                                 | *string*                              | ✔️                    | Model permaslug key in the models map | openai/gpt-4o-2024-08-06              |
+| `level`                               | *"model"*                             | ✔️                    | Per-model provider list               |                                       |

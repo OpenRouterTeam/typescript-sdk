@@ -1,0 +1,23 @@
+---
+title: "ProviderRoutingConfigSummaryRequestOverrides"
+---
+
+Rules for client routing overrides (such as provider.order or provider.only) that allow, ignore, or reject each field. Null when unset.
+
+## Example Usage
+
+```typescript
+import { ProviderRoutingConfigSummaryRequestOverrides } from "@openrouter/sdk/models";
+
+let value: ProviderRoutingConfigSummaryRequestOverrides = {
+  defaultAction: "reject",
+  fields: {},
+};
+```
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `defaultAction`                                                                                            | [models.ProviderRoutingConfigSummaryDefaultAction](../models/providerroutingconfigsummarydefaultaction.mdx) | ✔️                                                                                         | N/A                                                                                                        |
+| `fields`                                                                                                   | [models.ProviderRoutingConfigSummaryFields](../models/providerroutingconfigsummaryfields.mdx)               | ✔️                                                                                         | N/A                                                                                                        |
