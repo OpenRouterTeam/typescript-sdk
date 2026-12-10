@@ -98,6 +98,7 @@ import {
   ReasoningDetailText,
   ReasoningDetailText$inboundSchema,
 } from "./reasoningdetailtext.js";
+import { STTResponse, STTResponse$inboundSchema } from "./sttresponse.js";
 
 export type BatchResultError = {
   /**
@@ -624,7 +625,8 @@ export type Body =
   | BodyChatCompletion
   | BodyAudioSpeech
   | BodyList
-  | BatchImageGenerationResponse;
+  | BatchImageGenerationResponse
+  | STTResponse;
 
 export type BatchResultResponse = {
   body:
@@ -633,7 +635,8 @@ export type BatchResultResponse = {
     | BodyChatCompletion
     | BodyAudioSpeech
     | BodyList
-    | BatchImageGenerationResponse;
+    | BatchImageGenerationResponse
+    | STTResponse;
   requestId: string | null;
   statusCode: number;
 };
@@ -1659,6 +1662,7 @@ export const Body$inboundSchema: z.ZodType<Body, unknown> = z.union([
   z.lazy(() => BodyAudioSpeech$inboundSchema),
   z.lazy(() => BodyList$inboundSchema),
   BatchImageGenerationResponse$inboundSchema,
+  STTResponse$inboundSchema,
 ]);
 
 export function bodyFromJSON(
@@ -1683,6 +1687,7 @@ export const BatchResultResponse$inboundSchema: z.ZodType<
     z.lazy(() => BodyAudioSpeech$inboundSchema),
     z.lazy(() => BodyList$inboundSchema),
     BatchImageGenerationResponse$inboundSchema,
+    STTResponse$inboundSchema,
   ]),
   request_id: z.nullable(z.string()),
   status_code: z.int(),

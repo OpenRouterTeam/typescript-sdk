@@ -1,0 +1,21 @@
+---
+title: "DefaultResolution"
+---
+
+Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+
+## Example Usage
+
+```typescript
+import { DefaultResolution } from "@openrouter/sdk/models";
+
+let value: DefaultResolution = "720p";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"360p" | "480p" | "720p" | "768p" | "1080p" | "1K" | "2K" | "4K" | Unrecognized<string>
+```

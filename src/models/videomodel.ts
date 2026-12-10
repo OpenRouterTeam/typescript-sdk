@@ -18,6 +18,24 @@ import {
   ModelOutputModalityV2$inboundSchema,
 } from "./modeloutputmodalityv2.js";
 
+/**
+ * Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+ */
+export const DefaultResolution = {
+  ThreeHundredAndSixtyp: "360p",
+  FourHundredAndEightyp: "480p",
+  SevenHundredAndTwentyp: "720p",
+  SevenHundredAndSixtyEightp: "768p",
+  OneThousandAndEightyp: "1080p",
+  OneK: "1K",
+  TwoK: "2K",
+  FourK: "4K",
+} as const;
+/**
+ * Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+ */
+export type DefaultResolution = OpenEnum<typeof DefaultResolution>;
+
 export const RequiredInputModality = {
   Text: "text",
   Image: "image",
@@ -189,6 +207,10 @@ export type VideoModel = {
    */
   creativity: Array<number> | null;
   /**
+   * Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+   */
+  defaultResolution?: DefaultResolution | undefined;
+  /**
    * Description of the model
    */
   description?: string | undefined;
@@ -263,6 +285,12 @@ export type VideoModel = {
 };
 
 /** @internal */
+export const DefaultResolution$inboundSchema: z.ZodType<
+  DefaultResolution,
+  unknown
+> = openEnums.inboundSchema(DefaultResolution);
+
+/** @internal */
 export const RequiredInputModality$inboundSchema: z.ZodType<
   RequiredInputModality,
   unknown
@@ -324,6 +352,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
     canonical_slug: z.string(),
     created: z.int(),
     creativity: z.nullable(z.array(z.int())),
+    default_resolution: DefaultResolution$inboundSchema.optional(),
     description: z.string().optional(),
     generate_audio: z.nullable(z.boolean()),
     hugging_face_id: z.nullable(z.string()).optional(),
@@ -352,6 +381,7 @@ export const VideoModel$inboundSchema: z.ZodType<VideoModel, unknown> = z
     return remap$(v, {
       "allowed_passthrough_parameters": "allowedPassthroughParameters",
       "canonical_slug": "canonicalSlug",
+      "default_resolution": "defaultResolution",
       "generate_audio": "generateAudio",
       "hugging_face_id": "huggingFaceId",
       "input_modalities": "inputModalities",
