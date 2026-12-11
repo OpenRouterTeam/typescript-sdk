@@ -36,7 +36,7 @@ export type UpdateObservabilityDestinationRequest = {
    */
   broadcastGenerationRequestContext?: boolean | undefined;
   /**
-   * Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.
+   * Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.
    */
   config?: { [k: string]: any } | undefined;
   /**
