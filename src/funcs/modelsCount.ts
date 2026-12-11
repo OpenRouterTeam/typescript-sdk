@@ -38,8 +38,13 @@ export function modelsCount(
   Result<
     models.ModelsCountResponse,
     | errors.BadRequestResponseError
+    | errors.UnauthorizedResponseError
     | errors.ForbiddenResponseError
+    | errors.RequestTimeoutResponseError
+    | errors.ConflictResponseError
+    | errors.TooManyRequestsResponseError
     | errors.InternalServerResponseError
+    | errors.ServiceUnavailableResponseError
     | OpenRouterError
     | ResponseValidationError
     | ConnectionError
@@ -66,8 +71,13 @@ async function $do(
     Result<
       models.ModelsCountResponse,
       | errors.BadRequestResponseError
+      | errors.UnauthorizedResponseError
       | errors.ForbiddenResponseError
+      | errors.RequestTimeoutResponseError
+      | errors.ConflictResponseError
+      | errors.TooManyRequestsResponseError
       | errors.InternalServerResponseError
+      | errors.ServiceUnavailableResponseError
       | OpenRouterError
       | ResponseValidationError
       | ConnectionError
@@ -181,8 +191,13 @@ async function $do(
   const [result] = await M.match<
     models.ModelsCountResponse,
     | errors.BadRequestResponseError
+    | errors.UnauthorizedResponseError
     | errors.ForbiddenResponseError
+    | errors.RequestTimeoutResponseError
+    | errors.ConflictResponseError
+    | errors.TooManyRequestsResponseError
     | errors.InternalServerResponseError
+    | errors.ServiceUnavailableResponseError
     | OpenRouterError
     | ResponseValidationError
     | ConnectionError
@@ -194,8 +209,13 @@ async function $do(
   >(
     M.json(200, models.ModelsCountResponse$inboundSchema),
     M.jsonErr(400, errors.BadRequestResponseError$inboundSchema),
+    M.jsonErr(401, errors.UnauthorizedResponseError$inboundSchema),
     M.jsonErr(403, errors.ForbiddenResponseError$inboundSchema),
+    M.jsonErr(408, errors.RequestTimeoutResponseError$inboundSchema),
+    M.jsonErr(409, errors.ConflictResponseError$inboundSchema),
+    M.jsonErr(429, errors.TooManyRequestsResponseError$inboundSchema),
     M.jsonErr(500, errors.InternalServerResponseError$inboundSchema),
+    M.jsonErr(503, errors.ServiceUnavailableResponseError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

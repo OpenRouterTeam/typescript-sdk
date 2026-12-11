@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 63b42f4b364d561cedc622a3e5332139
+  docChecksum: a446925ceae337d7d513a04c53124854
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.209
-  configChecksum: 86064e1853f34449160234878404bffa
+  releaseVersion: 1.5.210
+  configChecksum: 976500b8c8180a6b88937f83c70f53d9
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -19129,6 +19129,16 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "408":
+          application/json: {"error": {"code": 408, "message": "Operation timed out. Please try again later."}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
   getModels:
     speakeasy-default-get-models:
       parameters:
@@ -24532,5 +24542,4 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.apiKeys.delete()`:  `response.propagationSeconds` **Added**
-  * `openrouter.apiKeys.update()`:  `response.propagationSeconds` **Added**
+  * `openrouter.models.count()`:  `error` **Changed**
