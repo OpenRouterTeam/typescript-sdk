@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 95287954bb81b3b39969e0b8ca29ee6f
+  docChecksum: 63b42f4b364d561cedc622a3e5332139
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.208
-  configChecksum: 6978a4d207d23ecdde47f67c84df65dc
+  releaseVersion: 1.5.209
+  configChecksum: 86064e1853f34449160234878404bffa
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -19303,7 +19303,7 @@ examples:
           hash: "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
       responses:
         "200":
-          application/json: {"deleted": true}
+          application/json: {"deleted": true, "propagation_seconds": 300}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -24530,4 +24530,7 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrails.list()`:  `response.data[].contentFilters[].name` **Added**\n* `openrouter.guardrails.create()`: \n  *  `request.createGuardrailRequest.contentFilters[].name` **Added**\n  *  `response.data.contentFilters[].name` **Added**\n* `openrouter.guardrails.get()`:  `response.data.contentFilters[].name` **Added**\n* `openrouter.guardrails.update()`: \n  *  `request.updateGuardrailRequest.contentFilters[].name` **Added**\n  *  `response.data.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.listAccountPolicies()`:  `response.data[].union(moderation).config.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.createAccountPolicy()`: \n  *  `request.accountGuardrailPolicyRequest.union(moderation).config.contentFilters[].name` **Added**\n  *  `response.data.union(moderation).config.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.updateAccountPolicy()`: \n  *  `request.accountGuardrailPolicyRequest.union(moderation).config.contentFilters[].name` **Added**\n  *  `response.data.union(moderation).config.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.listModerationPolicies()`:  `response.data[].config.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.createModerationPolicy()`: \n  *  `request.createModerationGuardrailPolicyRequest.config.contentFilters[].name` **Added**\n  *  `response.data.config.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.getModerationPolicy()`:  `response.data.config.contentFilters[].name` **Added**\n* `openrouter.guardrailPolicies.updateModerationPolicy()`: \n  *  `request.updateModerationGuardrailPolicyRequest.config.contentFilters[].name` **Added**\n  *  `response.data.config.contentFilters[].name` **Added**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.apiKeys.delete()`:  `response.propagationSeconds` **Added**
+  * `openrouter.apiKeys.update()`:  `response.propagationSeconds` **Added**

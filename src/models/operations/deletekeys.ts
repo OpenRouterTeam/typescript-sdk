@@ -64,6 +64,10 @@ export type DeleteKeysResponse = {
    * Confirmation that the API key was deleted
    */
   deleted: true;
+  /**
+   * Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.
+   */
+  propagationSeconds: number;
 };
 
 /** @internal */
@@ -103,6 +107,11 @@ export const DeleteKeysResponse$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   deleted: z.literal(true),
+  propagation_seconds: z.number(),
+}).transform((v) => {
+  return remap$(v, {
+    "propagation_seconds": "propagationSeconds",
+  });
 });
 
 export function deleteKeysResponseFromJSON(

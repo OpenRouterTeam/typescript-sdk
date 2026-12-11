@@ -229,6 +229,10 @@ export type UpdateKeysResponse = {
    * The updated API key information
    */
   data: UpdateKeysData;
+  /**
+   * Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
+   */
+  propagationSeconds?: number | undefined;
 };
 
 /** @internal */
@@ -421,6 +425,11 @@ export const UpdateKeysResponse$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   data: z.lazy(() => UpdateKeysData$inboundSchema),
+  propagation_seconds: z.number().optional(),
+}).transform((v) => {
+  return remap$(v, {
+    "propagation_seconds": "propagationSeconds",
+  });
 });
 
 export function updateKeysResponseFromJSON(
