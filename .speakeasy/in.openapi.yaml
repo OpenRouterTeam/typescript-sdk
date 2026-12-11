@@ -11068,7 +11068,7 @@ components:
           example: false
           type: 'boolean'
         key:
-          description: 'The raw provider API key or credential. This value is encrypted at rest and never returned in API responses.'
+          description: 'The raw provider API key or credential. This value is encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.'
           example: 'sk-proj-abc123...'
           minLength: 1
           type: 'string'
@@ -40542,7 +40542,7 @@ components:
           example: false
           type: 'boolean'
         key:
-          description: 'A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses.'
+          description: 'A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.'
           example: 'sk-proj-newkey456...'
           minLength: 1
           type: 'string'
