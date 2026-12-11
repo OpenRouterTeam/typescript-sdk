@@ -64,7 +64,7 @@ export type UpdateBYOKKeyRequest = {
    */
   isRequired?: boolean | undefined;
   /**
-   * A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses.
+   * A new raw provider API key to rotate the credential in-place. The previous key material is overwritten and the masked label is regenerated. Encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.
    */
   key?: string | undefined;
   /**
