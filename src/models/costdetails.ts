@@ -19,6 +19,10 @@ export type CostDetails = {
   upstreamInferenceCompletionsCost: number;
   upstreamInferenceCost?: number | null | undefined;
   upstreamInferencePromptCost: number;
+  /**
+   * Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+   */
+  upstreamInferenceRequestCost?: number | undefined;
 };
 
 /** @internal */
@@ -28,12 +32,14 @@ export const CostDetails$inboundSchema: z.ZodType<CostDetails, unknown> = z
     upstream_inference_completions_cost: z.number(),
     upstream_inference_cost: z.nullable(z.number()).optional(),
     upstream_inference_prompt_cost: z.number(),
+    upstream_inference_request_cost: z.number().optional(),
   }).transform((v) => {
     return remap$(v, {
       "server_tool_cost": "serverToolCost",
       "upstream_inference_completions_cost": "upstreamInferenceCompletionsCost",
       "upstream_inference_cost": "upstreamInferenceCost",
       "upstream_inference_prompt_cost": "upstreamInferencePromptCost",
+      "upstream_inference_request_cost": "upstreamInferenceRequestCost",
     });
   });
 

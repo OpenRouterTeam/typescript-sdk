@@ -108,6 +108,7 @@ export const ProviderName = {
   Phala: "Phala",
   Recraft: "Recraft",
   Recursive: "Recursive",
+  Reflection: "Reflection",
   Reka: "Reka",
   Relace: "Relace",
   Respan: "Respan",
