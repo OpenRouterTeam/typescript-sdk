@@ -196,6 +196,10 @@ export type UsageCostDetails = {
   upstreamInferenceCost?: number | null | undefined;
   upstreamInferenceInputCost: number;
   upstreamInferenceOutputCost: number;
+  /**
+   * Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+   */
+  upstreamInferenceRequestCost?: number | undefined;
 };
 
 export type Usage = {
@@ -498,12 +502,14 @@ export const UsageCostDetails$inboundSchema: z.ZodType<
   upstream_inference_cost: z.nullable(z.number()).optional(),
   upstream_inference_input_cost: z.number(),
   upstream_inference_output_cost: z.number(),
+  upstream_inference_request_cost: z.number().optional(),
 }).transform((v) => {
   return remap$(v, {
     "server_tool_cost": "serverToolCost",
     "upstream_inference_cost": "upstreamInferenceCost",
     "upstream_inference_input_cost": "upstreamInferenceInputCost",
     "upstream_inference_output_cost": "upstreamInferenceOutputCost",
+    "upstream_inference_request_cost": "upstreamInferenceRequestCost",
   });
 });
 

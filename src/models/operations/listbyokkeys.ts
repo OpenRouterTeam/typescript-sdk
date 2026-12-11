@@ -139,6 +139,7 @@ export const Provider = {
   Quiver: "quiver",
   Recraft: "recraft",
   Recursive: "recursive",
+  Reflection: "reflection",
   Reka: "reka",
   Relace: "relace",
   Respan: "respan",
