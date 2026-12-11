@@ -57564,17 +57564,26 @@ paths:
             application/json:
               example:
                 deleted: true
+                propagation_seconds: 300
               schema:
                 example:
                   deleted: true
+                  propagation_seconds: 300
                 properties:
                   deleted:
                     const: true
                     description: 'Confirmation that the API key was deleted'
                     example: true
                     type: 'boolean'
+                  propagation_seconds:
+                    description: 'Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.'
+                    enum:
+                      - 300
+                    example: 300
+                    type: 'number'
                 required:
                   - 'deleted'
+                  - 'propagation_seconds'
                 type: 'object'
           description: 'API key deleted successfully'
         '401':
@@ -58294,6 +58303,12 @@ paths:
                       - 'workspace_id'
                       - 'tags'
                     type: 'object'
+                  propagation_seconds:
+                    description: 'Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.'
+                    enum:
+                      - 300
+                    example: 300
+                    type: 'number'
                 required:
                   - 'data'
                 type: 'object'
