@@ -109,6 +109,7 @@ export type GuardrailModerationPolicyConfigContentFilterAction = OpenEnum<
 export type ContentFilter = {
   action: GuardrailModerationPolicyConfigContentFilterAction;
   label?: string | null | undefined;
+  name?: string | null | undefined;
   pattern: string;
 };
 
@@ -345,12 +346,14 @@ export const ContentFilter$inboundSchema: z.ZodType<ContentFilter, unknown> = z
   .object({
     action: GuardrailModerationPolicyConfigContentFilterAction$inboundSchema,
     label: z.nullable(z.string()).optional(),
+    name: z.nullable(z.string()).optional(),
     pattern: z.string(),
   });
 /** @internal */
 export type ContentFilter$Outbound = {
   action: string;
   label?: string | null | undefined;
+  name?: string | null | undefined;
   pattern: string;
 };
 
@@ -361,6 +364,7 @@ export const ContentFilter$outboundSchema: z.ZodType<
 > = z.object({
   action: GuardrailModerationPolicyConfigContentFilterAction$outboundSchema,
   label: z.nullable(z.string()).optional(),
+  name: z.nullable(z.string()).optional(),
   pattern: z.string(),
 });
 

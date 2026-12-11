@@ -21,6 +21,10 @@ export type ContentFilterEntry = {
    */
   label?: string | null | undefined;
   /**
+   * Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
+   */
+  name?: string | null | undefined;
+  /**
    * A regex pattern to match against request content
    */
   pattern: string;
@@ -30,6 +34,7 @@ export type ContentFilterEntry = {
 export type ContentFilterEntry$Outbound = {
   action: string;
   label?: string | null | undefined;
+  name?: string | null | undefined;
   pattern: string;
 };
 
@@ -40,6 +45,7 @@ export const ContentFilterEntry$outboundSchema: z.ZodType<
 > = z.object({
   action: ContentFilterAction$outboundSchema,
   label: z.nullable(z.string()).optional(),
+  name: z.nullable(z.string()).optional(),
   pattern: z.string(),
 });
 
