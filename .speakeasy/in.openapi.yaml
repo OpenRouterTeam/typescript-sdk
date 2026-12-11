@@ -7766,6 +7766,7 @@ components:
         - 'quiver'
         - 'recraft'
         - 'recursive'
+        - 'reflection'
         - 'reka'
         - 'relace'
         - 'respan'
@@ -10904,6 +10905,7 @@ components:
         upstream_inference_completions_cost: 0.0004
         upstream_inference_cost: null
         upstream_inference_prompt_cost: 0.0008
+        upstream_inference_request_cost: 0.0005
       properties:
         server_tool_cost:
           description: 'Metered server-tool execution cost (for example, shell sandbox time) billed for this request, in USD. Matches the billed checkpoint and settlement amounts exactly. 0 when a metered server tool ran but settled at zero dollars; absent when no metered server tool ran.'
@@ -10920,6 +10922,10 @@ components:
             - 'number'
             - 'null'
         upstream_inference_prompt_cost:
+          format: 'double'
+          type: 'number'
+        upstream_inference_request_cost:
+          description: 'Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.'
           format: 'double'
           type: 'number'
       required:
@@ -22390,7 +22396,6 @@ components:
                 - 'Nineteen'
                 - 'OctoAI'
                 - 'Recursal'
-                - 'Reflection'
                 - 'Replicate'
                 - 'SambaNova 2'
                 - 'SF Compute'
@@ -22497,6 +22502,7 @@ components:
                 - 'Phala'
                 - 'Recraft'
                 - 'Recursive'
+                - 'Reflection'
                 - 'Reka'
                 - 'Relace'
                 - 'Respan'
@@ -32841,6 +32847,7 @@ components:
         - 'Phala'
         - 'Recraft'
         - 'Recursive'
+        - 'Reflection'
         - 'Reka'
         - 'Relace'
         - 'Respan'
@@ -33588,7 +33595,6 @@ components:
             - 'Nineteen'
             - 'OctoAI'
             - 'Recursal'
-            - 'Reflection'
             - 'Replicate'
             - 'SambaNova 2'
             - 'SF Compute'
@@ -33695,6 +33701,7 @@ components:
             - 'Phala'
             - 'Recraft'
             - 'Recursive'
+            - 'Reflection'
             - 'Reka'
             - 'Relace'
             - 'Respan'
@@ -41759,6 +41766,10 @@ components:
                     upstream_inference_output_cost:
                       format: 'double'
                       type: 'number'
+                    upstream_inference_request_cost:
+                      description: 'Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.'
+                      format: 'double'
+                      type: 'number'
                   required:
                     - 'upstream_inference_input_cost'
                     - 'upstream_inference_output_cost'
@@ -47203,6 +47214,7 @@ paths:
               - 'quiver'
               - 'recraft'
               - 'recursive'
+              - 'reflection'
               - 'reka'
               - 'relace'
               - 'respan'
