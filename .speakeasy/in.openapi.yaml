@@ -10661,6 +10661,15 @@ components:
           type:
             - 'string'
             - 'null'
+        name:
+          description: 'Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.'
+          example: 'API key'
+          maxLength: 50
+          minLength: 1
+          pattern: '^[\p{L}\p{N} _.-]+$'
+          type:
+            - 'string'
+            - 'null'
         pattern:
           description: 'A regex pattern to match against request content'
           example: '\b(sk-[a-zA-Z0-9]{48})\b'
@@ -17319,6 +17328,13 @@ components:
                 type: 'string'
               label:
                 maxLength: 100
+                type:
+                  - 'string'
+                  - 'null'
+              name:
+                maxLength: 50
+                minLength: 1
+                pattern: '^[\p{L}\p{N} _.-]+$'
                 type:
                   - 'string'
                   - 'null'
