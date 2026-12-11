@@ -41029,7 +41029,7 @@ components:
           type: 'boolean'
         config:
           additionalProperties: {}
-          description: 'Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value.'
+          description: 'Provider-specific configuration fields to update. Masked values are ignored; unset fields keep their current value; `null` clears a field so its default applies.'
           example:
             baseUrl: 'https://us.cloud.langfuse.com'
             publicKey: 'pk-l...EfGh'
