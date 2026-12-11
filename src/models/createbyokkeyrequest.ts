@@ -68,7 +68,7 @@ export type CreateBYOKKeyRequest = {
    */
   isRequired?: boolean | undefined;
   /**
-   * The raw provider API key or credential. This value is encrypted at rest and never returned in API responses.
+   * The raw provider API key or credential. This value is encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an `authMode` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.
    */
   key: string;
   /**
