@@ -7809,6 +7809,7 @@ components:
         - 'inflection'
         - 'io-net'
         - 'ionstream'
+        - 'juice'
         - 'krea'
         - 'kt'
         - 'langchain'
@@ -22688,6 +22689,7 @@ components:
                 - 'Io Net'
                 - 'Inferact vLLM'
                 - 'Inflection'
+                - 'Juice'
                 - 'KT'
                 - 'LangChain'
                 - 'Liquid'
@@ -33105,6 +33107,7 @@ components:
         - 'Io Net'
         - 'Inferact vLLM'
         - 'Inflection'
+        - 'Juice'
         - 'KT'
         - 'LangChain'
         - 'Liquid'
@@ -33403,6 +33406,9 @@ components:
           additionalProperties: {}
           type: 'object'
         ionstream:
+          additionalProperties: {}
+          type: 'object'
+        juice:
           additionalProperties: {}
           type: 'object'
         klusterai:
@@ -33961,6 +33967,7 @@ components:
             - 'Io Net'
             - 'Inferact vLLM'
             - 'Inflection'
+            - 'Juice'
             - 'KT'
             - 'LangChain'
             - 'Liquid'
@@ -47701,6 +47708,7 @@ paths:
               - 'inflection'
               - 'io-net'
               - 'ionstream'
+              - 'juice'
               - 'krea'
               - 'kt'
               - 'langchain'
