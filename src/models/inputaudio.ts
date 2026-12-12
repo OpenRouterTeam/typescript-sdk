@@ -22,10 +22,14 @@ export type InputAudioInputAudio = {
 };
 
 /**
- * Audio input content item
+ * Audio input content item. Send either `input_audio` or `audio_url`.
  */
 export type InputAudio = {
-  inputAudio: InputAudioInputAudio;
+  /**
+   * Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL
+   */
+  audioUrl?: string | undefined;
+  inputAudio?: InputAudioInputAudio | undefined;
   type: "input_audio";
 };
 
@@ -83,16 +87,19 @@ export function inputAudioInputAudioFromJSON(
 /** @internal */
 export const InputAudio$inboundSchema: z.ZodType<InputAudio, unknown> = z
   .object({
-    input_audio: z.lazy(() => InputAudioInputAudio$inboundSchema),
+    audio_url: z.string().optional(),
+    input_audio: z.lazy(() => InputAudioInputAudio$inboundSchema).optional(),
     type: z.literal("input_audio"),
   }).transform((v) => {
     return remap$(v, {
+      "audio_url": "audioUrl",
       "input_audio": "inputAudio",
     });
   });
 /** @internal */
 export type InputAudio$Outbound = {
-  input_audio: InputAudioInputAudio$Outbound;
+  audio_url?: string | undefined;
+  input_audio?: InputAudioInputAudio$Outbound | undefined;
   type: "input_audio";
 };
 
@@ -101,10 +108,12 @@ export const InputAudio$outboundSchema: z.ZodType<
   InputAudio$Outbound,
   InputAudio
 > = z.object({
-  inputAudio: z.lazy(() => InputAudioInputAudio$outboundSchema),
+  audioUrl: z.string().optional(),
+  inputAudio: z.lazy(() => InputAudioInputAudio$outboundSchema).optional(),
   type: z.literal("input_audio"),
 }).transform((v) => {
   return remap$(v, {
+    audioUrl: "audio_url",
     inputAudio: "input_audio",
   });
 });

@@ -2,7 +2,7 @@
 title: "InputAudio"
 ---
 
-Audio input content item
+Audio input content item. Send either `input_audio` or `audio_url`.
 
 ## Example Usage
 
@@ -10,10 +10,6 @@ Audio input content item
 import { InputAudio } from "@openrouter/sdk/models";
 
 let value: InputAudio = {
-  inputAudio: {
-    data: "SGVsbG8gV29ybGQ=",
-    format: "mp3",
-  },
   type: "input_audio",
 };
 ```
@@ -22,5 +18,6 @@ let value: InputAudio = {
 
 | Field                                                            | Type                                                             | Required                                                         | Description                                                      |
 | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
-| `inputAudio`                                                     | [models.InputAudioInputAudio](../models/inputaudioinputaudio.mdx) | ✔️                                               | N/A                                                              |
+| `audioUrl`                                                       | *string*                                                         | ➖                                               | Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL |
+| `inputAudio`                                                     | [models.InputAudioInputAudio](../models/inputaudioinputaudio.mdx) | ➖                                               | N/A                                                              |
 | `type`                                                           | *"input_audio"*                                                  | ✔️                                               | N/A                                                              |
