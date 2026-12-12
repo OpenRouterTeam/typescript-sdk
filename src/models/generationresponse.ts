@@ -219,9 +219,21 @@ export type GenerationResponseData = {
    */
   upstreamId: string | null;
   /**
-   * Cost charged by the upstream provider
+   * Billed cost of the completion tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
+   */
+  upstreamInferenceCompletionsCost?: number | null | undefined;
+  /**
+   * Cost the upstream provider charged on your own provider key (BYOK only; null or 0 otherwise). Not the sum of the upstream_inference_*_cost lines
    */
   upstreamInferenceCost: number | null;
+  /**
+   * Billed cost of the prompt tokens in USD, after any discount, or null if not recorded. Not a breakdown of upstream_inference_cost
+   */
+  upstreamInferencePromptCost?: number | null | undefined;
+  /**
+   * Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost
+   */
+  upstreamInferenceRequestCost?: number | null | undefined;
   /**
    * Usage amount in USD
    */
@@ -306,7 +318,10 @@ export const GenerationResponseData$inboundSchema: z.ZodType<
   tokens_prompt: z.nullable(z.int()),
   total_cost: z.number(),
   upstream_id: z.nullable(z.string()),
+  upstream_inference_completions_cost: z.nullable(z.number()).optional(),
   upstream_inference_cost: z.nullable(z.number()),
+  upstream_inference_prompt_cost: z.nullable(z.number()).optional(),
+  upstream_inference_request_cost: z.nullable(z.number()).optional(),
   usage: z.number(),
   user_agent: z.nullable(z.string()),
   web_search_engine: z.nullable(z.string()),
@@ -347,7 +362,10 @@ export const GenerationResponseData$inboundSchema: z.ZodType<
     "tokens_prompt": "tokensPrompt",
     "total_cost": "totalCost",
     "upstream_id": "upstreamId",
+    "upstream_inference_completions_cost": "upstreamInferenceCompletionsCost",
     "upstream_inference_cost": "upstreamInferenceCost",
+    "upstream_inference_prompt_cost": "upstreamInferencePromptCost",
+    "upstream_inference_request_cost": "upstreamInferenceRequestCost",
     "user_agent": "userAgent",
     "web_search_engine": "webSearchEngine",
     "workspace_id": "workspaceId",
