@@ -7,6 +7,15 @@ import { safeParse } from "../lib/schemas.js";
 import * as discriminatedUnionTypes from "../types/discriminatedUnion.js";
 import { discriminatedUnion } from "../types/discriminatedUnion.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import { ClockCallItem, ClockCallItem$inboundSchema } from "./clockcallitem.js";
+import {
+  ClockCallOutputItem,
+  ClockCallOutputItem$inboundSchema,
+} from "./clockcalloutputitem.js";
+import {
+  CurrentTimeReminderItem,
+  CurrentTimeReminderItem$inboundSchema,
+} from "./currenttimereminderitem.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
   OutputItemApplyPatchCall,
@@ -61,11 +70,18 @@ import {
   OutputItemWebSearchCall$inboundSchema,
 } from "./outputitemwebsearchcall.js";
 import { OutputMessage, OutputMessage$inboundSchema } from "./outputmessage.js";
+import {
+  ReasoningDeadlineItem,
+  ReasoningDeadlineItem$inboundSchema,
+} from "./reasoningdeadlineitem.js";
 
 export type AlignmentResponsesRejected =
   | OutputItemApplyPatchCall
+  | (ClockCallItem & { type: "clock_call" })
+  | (ClockCallOutputItem & { type: "clock_call_output" })
   | OutputItemCodeInterpreterCall
   | OutputItemCompaction
+  | (CurrentTimeReminderItem & { type: "current_time_reminder" })
   | OutputItemCustomToolCall
   | OutputItemFileSearchCall
   | OutputItemFunctionCall
@@ -75,6 +91,7 @@ export type AlignmentResponsesRejected =
   | OutputItemMcpListTools
   | OutputMessage
   | OutputItemReasoning
+  | (ReasoningDeadlineItem & { type: "reasoning_deadline" })
   | OutputItemToolSearchCall
   | OutputItemWebSearchCall
   | discriminatedUnionTypes.Unknown<"type">;
@@ -85,8 +102,17 @@ export const AlignmentResponsesRejected$inboundSchema: z.ZodType<
   unknown
 > = discriminatedUnion("type", {
   apply_patch_call: OutputItemApplyPatchCall$inboundSchema,
+  clock_call: ClockCallItem$inboundSchema.and(
+    z.object({ type: z.literal("clock_call") }),
+  ),
+  clock_call_output: ClockCallOutputItem$inboundSchema.and(
+    z.object({ type: z.literal("clock_call_output") }),
+  ),
   code_interpreter_call: OutputItemCodeInterpreterCall$inboundSchema,
   compaction: OutputItemCompaction$inboundSchema,
+  current_time_reminder: CurrentTimeReminderItem$inboundSchema.and(
+    z.object({ type: z.literal("current_time_reminder") }),
+  ),
   custom_tool_call: OutputItemCustomToolCall$inboundSchema,
   file_search_call: OutputItemFileSearchCall$inboundSchema,
   function_call: OutputItemFunctionCall$inboundSchema,
@@ -96,6 +122,9 @@ export const AlignmentResponsesRejected$inboundSchema: z.ZodType<
   mcp_list_tools: OutputItemMcpListTools$inboundSchema,
   message: OutputMessage$inboundSchema,
   reasoning: OutputItemReasoning$inboundSchema,
+  reasoning_deadline: ReasoningDeadlineItem$inboundSchema.and(
+    z.object({ type: z.literal("reasoning_deadline") }),
+  ),
   tool_search_call: OutputItemToolSearchCall$inboundSchema,
   web_search_call: OutputItemWebSearchCall$inboundSchema,
 });

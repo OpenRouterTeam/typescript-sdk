@@ -32,6 +32,7 @@ import {
   BaseReasoningConfig,
   BaseReasoningConfig$inboundSchema,
 } from "./basereasoningconfig.js";
+import { ClockTool, ClockTool$inboundSchema } from "./clocktool.js";
 import {
   CodeInterpreterServerTool,
   CodeInterpreterServerTool$inboundSchema,
@@ -177,6 +178,7 @@ export type OpenResponsesResultToolUnion =
   | (ApplyPatchServerTool & { type: "apply_patch" })
   | (CustomTool & { type: "custom" })
   | (NamespaceTool & { type: "namespace" })
+  | (ClockTool & { type: "clock" })
   | discriminatedUnionTypes.Unknown<"type">;
 
 export type InputTokensDetails = {
@@ -310,6 +312,7 @@ export type OpenResponsesResult = {
     | (ApplyPatchServerTool & { type: "apply_patch" })
     | (CustomTool & { type: "custom" })
     | (NamespaceTool & { type: "namespace" })
+    | (ClockTool & { type: "clock" })
     | discriminatedUnionTypes.Unknown<"type">
   >;
   topLogprobs?: number | null | undefined;
@@ -435,6 +438,7 @@ export const OpenResponsesResultToolUnion$inboundSchema: z.ZodType<
   namespace: NamespaceTool$inboundSchema.and(
     z.object({ type: z.literal("namespace") }),
   ),
+  clock: ClockTool$inboundSchema.and(z.object({ type: z.literal("clock") })),
 });
 
 export function openResponsesResultToolUnionFromJSON(
@@ -681,6 +685,7 @@ export const OpenResponsesResult$inboundSchema: z.ZodType<
     namespace: NamespaceTool$inboundSchema.and(
       z.object({ type: z.literal("namespace") }),
     ),
+    clock: ClockTool$inboundSchema.and(z.object({ type: z.literal("clock") })),
   })),
   top_logprobs: z.nullable(z.int()).optional(),
   top_p: z.nullable(z.number()),

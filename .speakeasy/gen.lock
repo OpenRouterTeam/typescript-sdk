@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 36c9807b52f8e12dcdcccf4b5ebc4b9c
+  docChecksum: 64e142448bbac051557addcadfb71830
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.217
-  configChecksum: 993a8afb1aedec446119196da8deb484
+  releaseVersion: 1.5.218
+  configChecksum: b899572a7c5689fb49dc9fb1c903289e
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3013,6 +3013,12 @@ trackedFiles:
   docs/models/clientclosedrequestresponseerrordata.mdx:
     id: 10e4bc577819
     pristine_git_object: 8d9db0e3178b32982ba864470b5c261608968c01
+  docs/models/clockcallitem.mdx: {}
+  docs/models/clockcallitemtype.mdx: {}
+  docs/models/clockcalloutputitem.mdx: {}
+  docs/models/clockcalloutputitemtype.mdx: {}
+  docs/models/clocktool.mdx: {}
+  docs/models/clocktooltype.mdx: {}
   docs/models/code.mdx:
     id: 3d3e4db6d71b
     pristine_git_object: 59872304b654bcb63b80e1a614013b4c80f97e97
@@ -3637,6 +3643,8 @@ trackedFiles:
   docs/models/crv.mdx:
     id: 986d055095a3
     pristine_git_object: c834de66d721c6e2a7a08f17b07a447e3f9acc4d
+  docs/models/currenttimereminderitem.mdx: {}
+  docs/models/currenttimereminderitemtype.mdx: {}
   docs/models/customorigin.mdx:
     id: c04ee48ce028
     pristine_git_object: 85278a87de8efe9d772b98ff00b6cb76c9c36ecb
@@ -3782,6 +3790,7 @@ trackedFiles:
   docs/models/datetimeservertooltype.mdx:
     id: 919fabaaa95b
     pristine_git_object: ce312cb68c0e4e5df1075ab0658bef919becb528
+  docs/models/deadline.mdx: {}
   docs/models/debug.md:
     id: 27952725ecc7
     last_write_checksum: sha1:eeed1935fd127b22f15b07df408e9d634dc716b1
@@ -4315,6 +4324,7 @@ trackedFiles:
     last_write_checksum: sha1:c3b3c9fb98f3bdff6e99c2c44df39bcb00bc4055
     pristine_git_object: e48b32d3dea4552db729aa82baf8d8b444b46ded
     deleted: true
+  docs/models/experimentalreasoning.mdx: {}
   docs/models/externaluser.mdx:
     id: b8624cb6e26f
     pristine_git_object: 7682e08190e6096f105eb76579eaad9fc82cf59b
@@ -11309,6 +11319,10 @@ trackedFiles:
   docs/models/perrequestlimits.mdx:
     id: f347b842a94e
     pristine_git_object: df0186e855a3c9466906e152130049c3500452cc
+  docs/models/persistentconfigurationupdateitem.mdx: {}
+  docs/models/persistentconfigurationupdateitemtype.mdx: {}
+  docs/models/persistentreasoning.mdx: {}
+  docs/models/persistentreasoningupdate.mdx: {}
   docs/models/piifilter.mdx:
     id: 80cd23ee0cf0
     pristine_git_object: 16c63e49e23465685b2d55630d514c8d5a9b1ff6
@@ -11781,6 +11795,9 @@ trackedFiles:
   docs/models/reasoningcontext.mdx:
     id: 6194e0e1de84
     pristine_git_object: 004c04042a18ca860ce9dce87507230ae3d73d94
+  docs/models/reasoningdeadlineitem.mdx: {}
+  docs/models/reasoningdeadlineitemreason.mdx: {}
+  docs/models/reasoningdeadlineitemtype.mdx: {}
   docs/models/reasoningdeltaevent.md:
     id: 572f2ee74ad4
     last_write_checksum: sha1:dddc7efdd9dfc8cff96e4e76a9c7b03f92c232fd
@@ -15900,6 +15917,9 @@ trackedFiles:
   src/models/clientclosedrequestresponseerrordata.ts:
     id: ce503b476fc7
     pristine_git_object: f14141d39561ba26183bb2ee9735ca040914297c
+  src/models/clockcallitem.ts: {}
+  src/models/clockcalloutputitem.ts: {}
+  src/models/clocktool.ts: {}
   src/models/codeinterpretercallcodedeltaevent.ts:
     id: 1db134a3edf6
     pristine_git_object: d52184c8b7a0c4ea3ba11fbb3c84916e82a8d72d
@@ -16086,6 +16106,7 @@ trackedFiles:
   src/models/createworkspaceresponse.ts:
     id: 8cdd42874330
     pristine_git_object: 6ea71694bc225ce09045e67e802e421d408bf9b6
+  src/models/currenttimereminderitem.ts: {}
   src/models/customtool.ts:
     id: b293ddf87321
     pristine_git_object: 67959ba3c06b0c94cc5c76611ad5df53bd3c7ed4
@@ -16322,6 +16343,7 @@ trackedFiles:
   src/models/errors/unprocessableentityresponseerror.ts:
     id: d81e01bbb5e3
     pristine_git_object: 961771702f95387cde359846f42ada6250ab5ae8
+  src/models/experimentalreasoning.ts: {}
   src/models/externaluser.ts:
     id: d4d73fe93150
     pristine_git_object: 376cdf9e1226a39ab15428735daf30f39fc7aaa4
@@ -17917,6 +17939,9 @@ trackedFiles:
   src/models/perrequestlimits.ts:
     id: 2b2b6cf6a019
     pristine_git_object: 34e6bd83de5b77f1b3f3c8719d86de609515d286
+  src/models/persistentconfigurationupdateitem.ts: {}
+  src/models/persistentreasoning.ts: {}
+  src/models/persistentreasoningupdate.ts: {}
   src/models/pipelinestage.ts:
     id: d737d34295bb
     pristine_git_object: 4efee3525277bbd720ef944b27d4fe42894e604a
@@ -18082,6 +18107,7 @@ trackedFiles:
   src/models/reasoningcontext.ts:
     id: 999ae13f294f
     pristine_git_object: a5208eac1a026b717bd03716f04111a699a362ca
+  src/models/reasoningdeadlineitem.ts: {}
   src/models/reasoningdeltaevent.ts:
     id: 0e129c34b701
     pristine_git_object: cc635d9b47a5028f68247b92073f5ed626ded830
@@ -24540,3 +24566,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n  *  `response` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n  *  `response` **Changed**\n"

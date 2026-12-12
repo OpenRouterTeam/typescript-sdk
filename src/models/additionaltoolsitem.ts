@@ -27,6 +27,11 @@ import {
   BashServerTool$outboundSchema,
 } from "./bashservertool.js";
 import {
+  ClockTool,
+  ClockTool$Outbound,
+  ClockTool$outboundSchema,
+} from "./clocktool.js";
+import {
   CodeInterpreterServerTool,
   CodeInterpreterServerTool$Outbound,
   CodeInterpreterServerTool$outboundSchema,
@@ -230,7 +235,8 @@ export type AdditionalToolsItemToolUnion =
   | BashServerTool
   | ShellServerToolOpenRouter
   | ToolSearchServerTool
-  | AdditionalToolsItemTool;
+  | AdditionalToolsItemTool
+  | ClockTool;
 
 export const TypeAdditionalTools = {
   AdditionalTools: "additional_tools",
@@ -274,6 +280,7 @@ export type AdditionalToolsItem = {
     | ShellServerToolOpenRouter
     | ToolSearchServerTool
     | AdditionalToolsItemTool
+    | ClockTool
   >;
   type: TypeAdditionalTools;
 };
@@ -403,7 +410,8 @@ export type AdditionalToolsItemToolUnion$Outbound =
   | BashServerTool$Outbound
   | ShellServerToolOpenRouter$Outbound
   | ToolSearchServerTool$Outbound
-  | AdditionalToolsItemTool$Outbound;
+  | AdditionalToolsItemTool$Outbound
+  | ClockTool$Outbound;
 
 /** @internal */
 export const AdditionalToolsItemToolUnion$outboundSchema: z.ZodType<
@@ -440,6 +448,7 @@ export const AdditionalToolsItemToolUnion$outboundSchema: z.ZodType<
   ShellServerToolOpenRouter$outboundSchema,
   ToolSearchServerTool$outboundSchema,
   z.lazy(() => AdditionalToolsItemTool$outboundSchema),
+  ClockTool$outboundSchema,
 ]);
 
 export function additionalToolsItemToolUnionToJSON(
@@ -492,6 +501,7 @@ export type AdditionalToolsItem$Outbound = {
     | ShellServerToolOpenRouter$Outbound
     | ToolSearchServerTool$Outbound
     | AdditionalToolsItemTool$Outbound
+    | ClockTool$Outbound
   >;
   type: string;
 };
@@ -535,6 +545,7 @@ export const AdditionalToolsItem$outboundSchema: z.ZodType<
       ShellServerToolOpenRouter$outboundSchema,
       ToolSearchServerTool$outboundSchema,
       z.lazy(() => AdditionalToolsItemTool$outboundSchema),
+      ClockTool$outboundSchema,
     ]),
   ),
   type: TypeAdditionalTools$outboundSchema,

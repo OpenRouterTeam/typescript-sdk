@@ -27,6 +27,11 @@ import {
   BashServerTool$outboundSchema,
 } from "./bashservertool.js";
 import {
+  ClockTool,
+  ClockTool$Outbound,
+  ClockTool$outboundSchema,
+} from "./clocktool.js";
+import {
   CodeInterpreterServerTool,
   CodeInterpreterServerTool$Outbound,
   CodeInterpreterServerTool$outboundSchema,
@@ -235,7 +240,8 @@ export type ToolSearchOutputItemToolUnion =
   | BashServerTool
   | ShellServerToolOpenRouter
   | ToolSearchServerTool
-  | ToolSearchOutputItemTool;
+  | ToolSearchOutputItemTool
+  | ClockTool;
 
 export const TypeToolSearchOutput = {
   ToolSearchOutput: "tool_search_output",
@@ -281,6 +287,7 @@ export type ToolSearchOutputItem = {
     | ShellServerToolOpenRouter
     | ToolSearchServerTool
     | ToolSearchOutputItemTool
+    | ClockTool
   >;
   type: TypeToolSearchOutput;
 };
@@ -416,7 +423,8 @@ export type ToolSearchOutputItemToolUnion$Outbound =
   | BashServerTool$Outbound
   | ShellServerToolOpenRouter$Outbound
   | ToolSearchServerTool$Outbound
-  | ToolSearchOutputItemTool$Outbound;
+  | ToolSearchOutputItemTool$Outbound
+  | ClockTool$Outbound;
 
 /** @internal */
 export const ToolSearchOutputItemToolUnion$outboundSchema: z.ZodType<
@@ -453,6 +461,7 @@ export const ToolSearchOutputItemToolUnion$outboundSchema: z.ZodType<
   ShellServerToolOpenRouter$outboundSchema,
   ToolSearchServerTool$outboundSchema,
   z.lazy(() => ToolSearchOutputItemTool$outboundSchema),
+  ClockTool$outboundSchema,
 ]);
 
 export function toolSearchOutputItemToolUnionToJSON(
@@ -507,6 +516,7 @@ export type ToolSearchOutputItem$Outbound = {
     | ShellServerToolOpenRouter$Outbound
     | ToolSearchServerTool$Outbound
     | ToolSearchOutputItemTool$Outbound
+    | ClockTool$Outbound
   >;
   type: string;
 };
@@ -552,6 +562,7 @@ export const ToolSearchOutputItem$outboundSchema: z.ZodType<
       ShellServerToolOpenRouter$outboundSchema,
       ToolSearchServerTool$outboundSchema,
       z.lazy(() => ToolSearchOutputItemTool$outboundSchema),
+      ClockTool$outboundSchema,
     ]),
   ),
   type: TypeToolSearchOutput$outboundSchema,

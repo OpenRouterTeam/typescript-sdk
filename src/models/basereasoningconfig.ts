@@ -7,6 +7,10 @@ import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
+  ExperimentalReasoning,
+  ExperimentalReasoning$inboundSchema,
+} from "./experimentalreasoning.js";
+import {
   ReasoningContext,
   ReasoningContext$inboundSchema,
 } from "./reasoningcontext.js";
@@ -27,6 +31,10 @@ export type BaseReasoningConfig = {
   context?: ReasoningContext | null | undefined;
   effort?: ReasoningEffort | null | undefined;
   /**
+   * Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.
+   */
+  experimental?: ExperimentalReasoning | null | undefined;
+  /**
    * Selects the reasoning mode. `standard` is the default; `pro` engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.
    */
   mode?: ReasoningMode | null | undefined;
@@ -40,6 +48,7 @@ export const BaseReasoningConfig$inboundSchema: z.ZodType<
 > = z.object({
   context: z.nullable(ReasoningContext$inboundSchema).optional(),
   effort: z.nullable(ReasoningEffort$inboundSchema).optional(),
+  experimental: z.nullable(ExperimentalReasoning$inboundSchema).optional(),
   mode: z.nullable(ReasoningMode$inboundSchema).optional(),
   summary: z.nullable(ReasoningSummaryVerbosity$inboundSchema).optional(),
 });

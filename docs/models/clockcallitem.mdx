@@ -1,0 +1,25 @@
+---
+title: "ClockCallItem"
+---
+
+A call to the provider-hosted clock.
+
+## Example Usage
+
+```typescript
+import { ClockCallItem } from "@openrouter/sdk/models";
+
+let value: ClockCallItem = {
+  callId: "call_123",
+  id: "cc_123",
+  type: "clock_call",
+};
+```
+
+## Fields
+
+| Field                                                      | Type                                                       | Required                                                   | Description                                                |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `callId`                                                   | *string*                                                   | ✔️                                         | N/A                                                        |
+| `id`                                                       | *string*                                                   | ✔️                                         | N/A                                                        |
+| `type`                                                     | [models.ClockCallItemType](../models/clockcallitemtype.mdx) | ✔️                                         | N/A                                                        |

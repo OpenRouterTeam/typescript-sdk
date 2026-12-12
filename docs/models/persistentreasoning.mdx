@@ -1,0 +1,21 @@
+---
+title: "PersistentReasoning"
+---
+
+Let GPT-6.3 Astra manage its time until the deadline. Requires the hosted clock instead of reasoning effort.
+
+## Example Usage
+
+```typescript
+import { PersistentReasoning } from "@openrouter/sdk/models";
+
+let value: PersistentReasoning = {
+  deadline: "24h",
+};
+```
+
+## Fields
+
+| Field                                    | Type                                     | Required                                 | Description                              |
+| ---------------------------------------- | ---------------------------------------- | ---------------------------------------- | ---------------------------------------- |
+| `deadline`                               | [models.Deadline](../models/deadline.mdx) | ✔️                       | N/A                                      |

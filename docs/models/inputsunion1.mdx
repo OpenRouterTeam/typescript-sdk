@@ -550,6 +550,63 @@ const value: models.ConfigurationUpdateItem = {
 };
 ```
 
+### `models.PersistentConfigurationUpdateItem`
+
+```typescript
+const value: models.PersistentConfigurationUpdateItem = {
+  reasoning: {
+    experimental: {
+      persistent: {
+        deadline: "24h",
+      },
+    },
+  },
+  type: "configuration_update",
+};
+```
+
+### `models.ReasoningDeadlineItem`
+
+```typescript
+const value: models.ReasoningDeadlineItem = {
+  deadline: "2026-12-13T12:00:00Z",
+  id: "rd_123",
+  reason: "activated",
+  type: "reasoning_deadline",
+};
+```
+
+### `models.CurrentTimeReminderItem`
+
+```typescript
+const value: models.CurrentTimeReminderItem = {
+  currentTime: "2026-12-13T12:00:00Z",
+  id: "ctr_123",
+  type: "current_time_reminder",
+};
+```
+
+### `models.ClockCallItem`
+
+```typescript
+const value: models.ClockCallItem = {
+  callId: "call_123",
+  id: "cc_123",
+  type: "clock_call",
+};
+```
+
+### `models.ClockCallOutputItem`
+
+```typescript
+const value: models.ClockCallOutputItem = {
+  callId: "call_123",
+  id: "cco_123",
+  output: "2026-12-13T12:00:00Z",
+  type: "clock_call_output",
+};
+```
+
 ### `models.ToolSearchCallItem`
 
 ```typescript

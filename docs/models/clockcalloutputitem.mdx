@@ -1,0 +1,27 @@
+---
+title: "ClockCallOutputItem"
+---
+
+The timestamp returned by the provider-hosted clock.
+
+## Example Usage
+
+```typescript
+import { ClockCallOutputItem } from "@openrouter/sdk/models";
+
+let value: ClockCallOutputItem = {
+  callId: "call_123",
+  id: "cco_123",
+  output: "2026-12-13T12:00:00Z",
+  type: "clock_call_output",
+};
+```
+
+## Fields
+
+| Field                                                                  | Type                                                                   | Required                                                               | Description                                                            | Example                                                                |
+| ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `callId`                                                               | *string*                                                               | ✔️                                                     | N/A                                                                    |                                                                        |
+| `id`                                                                   | *string*                                                               | ✔️                                                     | N/A                                                                    |                                                                        |
+| `output`                                                               | *string*                                                               | ✔️                                                     | Replay the original ISO 8601 timestamp with all fractional digits.     | 2026-12-13T19:44:08.574992824Z                                         |
+| `type`                                                                 | [models.ClockCallOutputItemType](../models/clockcalloutputitemtype.mdx) | ✔️                                                     | N/A                                                                    |                                                                        |

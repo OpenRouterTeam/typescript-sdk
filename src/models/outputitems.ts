@@ -7,6 +7,15 @@ import { safeParse } from "../lib/schemas.js";
 import * as discriminatedUnionTypes from "../types/discriminatedUnion.js";
 import { discriminatedUnion } from "../types/discriminatedUnion.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import { ClockCallItem, ClockCallItem$inboundSchema } from "./clockcallitem.js";
+import {
+  ClockCallOutputItem,
+  ClockCallOutputItem$inboundSchema,
+} from "./clockcalloutputitem.js";
+import {
+  CurrentTimeReminderItem,
+  CurrentTimeReminderItem$inboundSchema,
+} from "./currenttimereminderitem.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
   McpApprovalRequestItem,
@@ -149,15 +158,22 @@ import {
   OutputWebSearchServerToolItem,
   OutputWebSearchServerToolItem$inboundSchema,
 } from "./outputwebsearchservertoolitem.js";
+import {
+  ReasoningDeadlineItem,
+  ReasoningDeadlineItem$inboundSchema,
+} from "./reasoningdeadlineitem.js";
 
 /**
  * An output item from the response
  */
 export type OutputItems =
   | OutputApplyPatchCallItem
+  | (ClockCallItem & { type: "clock_call" })
+  | (ClockCallOutputItem & { type: "clock_call_output" })
   | (OutputCodeInterpreterCallItem & { type: "code_interpreter_call" })
   | OutputCompactionItem
   | (OutputComputerCallItem & { type: "computer_call" })
+  | (CurrentTimeReminderItem & { type: "current_time_reminder" })
   | OutputCustomToolCallItem
   | (OutputFileSearchCallItem & { type: "file_search_call" })
   | OutputFunctionCallItem
@@ -192,6 +208,7 @@ export type OutputItems =
   | (OutputWebFetchServerToolItem & { type: "openrouter:web_fetch" })
   | (OutputWebSearchServerToolItem & { type: "openrouter:web_search" })
   | OutputReasoningItem
+  | (ReasoningDeadlineItem & { type: "reasoning_deadline" })
   | OutputShellCallItem
   | OutputShellCallOutputItem
   | OutputToolSearchCallItem
@@ -202,12 +219,21 @@ export type OutputItems =
 export const OutputItems$inboundSchema: z.ZodType<OutputItems, unknown> =
   discriminatedUnion("type", {
     apply_patch_call: OutputApplyPatchCallItem$inboundSchema,
+    clock_call: ClockCallItem$inboundSchema.and(
+      z.object({ type: z.literal("clock_call") }),
+    ),
+    clock_call_output: ClockCallOutputItem$inboundSchema.and(
+      z.object({ type: z.literal("clock_call_output") }),
+    ),
     code_interpreter_call: OutputCodeInterpreterCallItem$inboundSchema.and(
       z.object({ type: z.literal("code_interpreter_call") }),
     ),
     compaction: OutputCompactionItem$inboundSchema,
     computer_call: OutputComputerCallItem$inboundSchema.and(
       z.object({ type: z.literal("computer_call") }),
+    ),
+    current_time_reminder: CurrentTimeReminderItem$inboundSchema.and(
+      z.object({ type: z.literal("current_time_reminder") }),
     ),
     custom_tool_call: OutputCustomToolCallItem$inboundSchema,
     file_search_call: OutputFileSearchCallItem$inboundSchema.and(
@@ -283,6 +309,9 @@ export const OutputItems$inboundSchema: z.ZodType<OutputItems, unknown> =
       z.object({ type: z.literal("openrouter:web_search") }),
     ),
     reasoning: OutputReasoningItem$inboundSchema,
+    reasoning_deadline: ReasoningDeadlineItem$inboundSchema.and(
+      z.object({ type: z.literal("reasoning_deadline") }),
+    ),
     shell_call: OutputShellCallItem$inboundSchema,
     shell_call_output: OutputShellCallOutputItem$inboundSchema,
     tool_search_call: OutputToolSearchCallItem$inboundSchema,
