@@ -82,6 +82,7 @@ export type ProviderOptions = {
   inocloud?: { [k: string]: any } | undefined;
   ioNet?: { [k: string]: any } | undefined;
   ionstream?: { [k: string]: any } | undefined;
+  juice?: { [k: string]: any } | undefined;
   klusterai?: { [k: string]: any } | undefined;
   krea?: { [k: string]: any } | undefined;
   kt?: { [k: string]: any } | undefined;
@@ -249,6 +250,7 @@ export type ProviderOptions$Outbound = {
   inocloud?: { [k: string]: any } | undefined;
   "io-net"?: { [k: string]: any } | undefined;
   ionstream?: { [k: string]: any } | undefined;
+  juice?: { [k: string]: any } | undefined;
   klusterai?: { [k: string]: any } | undefined;
   krea?: { [k: string]: any } | undefined;
   kt?: { [k: string]: any } | undefined;
@@ -419,6 +421,7 @@ export const ProviderOptions$outboundSchema: z.ZodType<
   inocloud: z.record(z.string(), z.any()).optional(),
   ioNet: z.record(z.string(), z.any()).optional(),
   ionstream: z.record(z.string(), z.any()).optional(),
+  juice: z.record(z.string(), z.any()).optional(),
   klusterai: z.record(z.string(), z.any()).optional(),
   krea: z.record(z.string(), z.any()).optional(),
   kt: z.record(z.string(), z.any()).optional(),

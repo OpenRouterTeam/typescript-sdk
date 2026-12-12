@@ -99,6 +99,7 @@ export const Provider = {
   Inflection: "inflection",
   IoNet: "io-net",
   Ionstream: "ionstream",
+  Juice: "juice",
   Krea: "krea",
   Kt: "kt",
   Langchain: "langchain",
