@@ -20,6 +20,27 @@ const value: models.OutputItemApplyPatchCall = {
 };
 ```
 
+### `models.ClockCallItem`
+
+```typescript
+const value: models.ClockCallItem = {
+  callId: "call_123",
+  id: "cc_123",
+  type: "clock_call",
+};
+```
+
+### `models.ClockCallOutputItem`
+
+```typescript
+const value: models.ClockCallOutputItem = {
+  callId: "call_123",
+  id: "cco_123",
+  output: "2026-12-13T12:00:00Z",
+  type: "clock_call_output",
+};
+```
+
 ### `models.OutputItemCodeInterpreterCall`
 
 ```typescript
@@ -37,6 +58,16 @@ const value: models.OutputItemCompaction = {
   encryptedContent: "enc_abc123...",
   id: "cmp_abc123",
   type: "compaction",
+};
+```
+
+### `models.CurrentTimeReminderItem`
+
+```typescript
+const value: models.CurrentTimeReminderItem = {
+  currentTime: "2026-12-13T12:00:00Z",
+  id: "ctr_123",
+  type: "current_time_reminder",
 };
 ```
 
@@ -159,6 +190,17 @@ const value: models.OutputItemReasoning = {
     },
   ],
   type: "reasoning",
+};
+```
+
+### `models.ReasoningDeadlineItem`
+
+```typescript
+const value: models.ReasoningDeadlineItem = {
+  deadline: "2026-12-13T12:00:00Z",
+  id: "rd_123",
+  reason: "activated",
+  type: "reasoning_deadline",
 };
 ```
 

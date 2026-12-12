@@ -1,0 +1,25 @@
+---
+title: "PersistentReasoningUpdate"
+---
+
+Renew the deadline without changing the preceding conversation.
+
+## Example Usage
+
+```typescript
+import { PersistentReasoningUpdate } from "@openrouter/sdk/models";
+
+let value: PersistentReasoningUpdate = {
+  experimental: {
+    persistent: {
+      deadline: "24h",
+    },
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                 | Type                                                                                                  | Required                                                                                              | Description                                                                                           | Example                                                                                               |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `experimental`                                                                                        | [models.ExperimentalReasoning](../models/experimentalreasoning.mdx)                                    | ✔️                                                                                    | Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning. | \{<br/>"persistent": \{<br/>"deadline": "24h"<br/>}<br/>}                                               |

@@ -11,6 +11,7 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 export const IncompleteDetailsReason = {
   MaxOutputTokens: "max_output_tokens",
+  ReasoningDeadlineExceeded: "reasoning_deadline_exceeded",
   ContentFilter: "content_filter",
 } as const;
 export type IncompleteDetailsReason = OpenEnum<typeof IncompleteDetailsReason>;

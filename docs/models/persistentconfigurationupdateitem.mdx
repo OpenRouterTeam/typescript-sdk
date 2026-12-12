@@ -1,0 +1,30 @@
+---
+title: "PersistentConfigurationUpdateItem"
+---
+
+Append after a tool result to renew the active turn for another 24 hours.
+
+## Example Usage
+
+```typescript
+import { PersistentConfigurationUpdateItem } from "@openrouter/sdk/models";
+
+let value: PersistentConfigurationUpdateItem = {
+  reasoning: {
+    experimental: {
+      persistent: {
+        deadline: "24h",
+      },
+    },
+  },
+  type: "configuration_update",
+};
+```
+
+## Fields
+
+| Field                                                                                              | Type                                                                                               | Required                                                                                           | Description                                                                                        | Example                                                                                            |
+| -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `id`                                                                                               | *string*                                                                                           | ➖                                                                                 | N/A                                                                                                |                                                                                                    |
+| `reasoning`                                                                                        | [models.PersistentReasoningUpdate](../models/persistentreasoningupdate.mdx)                         | ✔️                                                                                 | Renew the deadline without changing the preceding conversation.                                    | \{<br/>"experimental": \{<br/>"persistent": \{<br/>"deadline": "24h"<br/>}<br/>}<br/>}                |
+| `type`                                                                                             | [models.PersistentConfigurationUpdateItemType](../models/persistentconfigurationupdateitemtype.mdx) | ✔️                                                                                 | N/A                                                                                                |                                                                                                    |

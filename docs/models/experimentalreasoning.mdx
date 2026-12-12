@@ -1,0 +1,23 @@
+---
+title: "ExperimentalReasoning"
+---
+
+Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.
+
+## Example Usage
+
+```typescript
+import { ExperimentalReasoning } from "@openrouter/sdk/models";
+
+let value: ExperimentalReasoning = {
+  persistent: {
+    deadline: "24h",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  | Example                                                                                                      |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `persistent`                                                                                                 | [models.PersistentReasoning](../models/persistentreasoning.mdx)                                               | ✔️                                                                                           | Let GPT-6.3 Astra manage its time until the deadline. Requires the hosted clock instead of reasoning effort. | \{<br/>"deadline": "24h"<br/>}                                                                                |

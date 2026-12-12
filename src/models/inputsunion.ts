@@ -26,6 +26,16 @@ import {
   ApplyPatchCallOutputItem$outboundSchema,
 } from "./applypatchcalloutputitem.js";
 import {
+  ClockCallItem,
+  ClockCallItem$Outbound,
+  ClockCallItem$outboundSchema,
+} from "./clockcallitem.js";
+import {
+  ClockCallOutputItem,
+  ClockCallOutputItem$Outbound,
+  ClockCallOutputItem$outboundSchema,
+} from "./clockcalloutputitem.js";
+import {
   CompactionItem,
   CompactionItem$Outbound,
   CompactionItem$outboundSchema,
@@ -45,6 +55,11 @@ import {
   ContextCompactionItem$Outbound,
   ContextCompactionItem$outboundSchema,
 } from "./contextcompactionitem.js";
+import {
+  CurrentTimeReminderItem,
+  CurrentTimeReminderItem$Outbound,
+  CurrentTimeReminderItem$outboundSchema,
+} from "./currenttimereminderitem.js";
 import {
   CustomToolCallItem,
   CustomToolCallItem$Outbound,
@@ -236,6 +251,16 @@ import {
   OutputWebSearchServerToolItem$outboundSchema,
 } from "./outputwebsearchservertoolitem.js";
 import {
+  PersistentConfigurationUpdateItem,
+  PersistentConfigurationUpdateItem$Outbound,
+  PersistentConfigurationUpdateItem$outboundSchema,
+} from "./persistentconfigurationupdateitem.js";
+import {
+  ReasoningDeadlineItem,
+  ReasoningDeadlineItem$Outbound,
+  ReasoningDeadlineItem$outboundSchema,
+} from "./reasoningdeadlineitem.js";
+import {
   ReasoningItem,
   ReasoningItem$Outbound,
   ReasoningItem$outboundSchema,
@@ -419,6 +444,8 @@ export type InputsUnion1 =
   | McpListToolsItem
   | CustomToolCallItem
   | AgentMessageItem
+  | ReasoningDeadlineItem
+  | ClockCallOutputItem
   | ToolSearchOutputItem
   | ReasoningItem
   | FunctionCallOutputItem
@@ -434,6 +461,8 @@ export type InputsUnion1 =
   | McpApprovalResponseItem
   | CustomToolCallOutputItem
   | AdditionalToolsItem
+  | CurrentTimeReminderItem
+  | ClockCallItem
   | ToolSearchCallItem
   | OutputWebSearchServerToolItem
   | OutputCodeInterpreterServerToolItem
@@ -455,6 +484,7 @@ export type InputsUnion1 =
   | CompactionItem
   | ItemReferenceItem
   | ConfigurationUpdateItem
+  | PersistentConfigurationUpdateItem
   | EasyInputMessage
   | InputMessageItem
   | CompactionTriggerItem
@@ -478,6 +508,8 @@ export type InputsUnion =
     | McpListToolsItem
     | CustomToolCallItem
     | AgentMessageItem
+    | ReasoningDeadlineItem
+    | ClockCallOutputItem
     | ToolSearchOutputItem
     | ReasoningItem
     | FunctionCallOutputItem
@@ -493,6 +525,8 @@ export type InputsUnion =
     | McpApprovalResponseItem
     | CustomToolCallOutputItem
     | AdditionalToolsItem
+    | CurrentTimeReminderItem
+    | ClockCallItem
     | ToolSearchCallItem
     | OutputWebSearchServerToolItem
     | OutputCodeInterpreterServerToolItem
@@ -514,6 +548,7 @@ export type InputsUnion =
     | CompactionItem
     | ItemReferenceItem
     | ConfigurationUpdateItem
+    | PersistentConfigurationUpdateItem
     | EasyInputMessage
     | InputMessageItem
     | CompactionTriggerItem
@@ -784,6 +819,8 @@ export type InputsUnion1$Outbound =
   | McpListToolsItem$Outbound
   | CustomToolCallItem$Outbound
   | AgentMessageItem$Outbound
+  | ReasoningDeadlineItem$Outbound
+  | ClockCallOutputItem$Outbound
   | ToolSearchOutputItem$Outbound
   | ReasoningItem$Outbound
   | FunctionCallOutputItem$Outbound
@@ -799,6 +836,8 @@ export type InputsUnion1$Outbound =
   | McpApprovalResponseItem$Outbound
   | CustomToolCallOutputItem$Outbound
   | AdditionalToolsItem$Outbound
+  | CurrentTimeReminderItem$Outbound
+  | ClockCallItem$Outbound
   | ToolSearchCallItem$Outbound
   | OutputWebSearchServerToolItem$Outbound
   | OutputCodeInterpreterServerToolItem$Outbound
@@ -820,6 +859,7 @@ export type InputsUnion1$Outbound =
   | CompactionItem$Outbound
   | ItemReferenceItem$Outbound
   | ConfigurationUpdateItem$Outbound
+  | PersistentConfigurationUpdateItem$Outbound
   | EasyInputMessage$Outbound
   | InputMessageItem$Outbound
   | CompactionTriggerItem$Outbound
@@ -842,6 +882,8 @@ export const InputsUnion1$outboundSchema: z.ZodType<
   McpListToolsItem$outboundSchema,
   CustomToolCallItem$outboundSchema,
   AgentMessageItem$outboundSchema,
+  ReasoningDeadlineItem$outboundSchema,
+  ClockCallOutputItem$outboundSchema,
   ToolSearchOutputItem$outboundSchema,
   ReasoningItem$outboundSchema,
   FunctionCallOutputItem$outboundSchema,
@@ -857,6 +899,8 @@ export const InputsUnion1$outboundSchema: z.ZodType<
   McpApprovalResponseItem$outboundSchema,
   CustomToolCallOutputItem$outboundSchema,
   AdditionalToolsItem$outboundSchema,
+  CurrentTimeReminderItem$outboundSchema,
+  ClockCallItem$outboundSchema,
   ToolSearchCallItem$outboundSchema,
   OutputWebSearchServerToolItem$outboundSchema,
   OutputCodeInterpreterServerToolItem$outboundSchema,
@@ -878,6 +922,7 @@ export const InputsUnion1$outboundSchema: z.ZodType<
   CompactionItem$outboundSchema,
   ItemReferenceItem$outboundSchema,
   ConfigurationUpdateItem$outboundSchema,
+  PersistentConfigurationUpdateItem$outboundSchema,
   EasyInputMessage$outboundSchema,
   InputMessageItem$outboundSchema,
   CompactionTriggerItem$outboundSchema,
@@ -904,6 +949,8 @@ export type InputsUnion$Outbound =
     | McpListToolsItem$Outbound
     | CustomToolCallItem$Outbound
     | AgentMessageItem$Outbound
+    | ReasoningDeadlineItem$Outbound
+    | ClockCallOutputItem$Outbound
     | ToolSearchOutputItem$Outbound
     | ReasoningItem$Outbound
     | FunctionCallOutputItem$Outbound
@@ -919,6 +966,8 @@ export type InputsUnion$Outbound =
     | McpApprovalResponseItem$Outbound
     | CustomToolCallOutputItem$Outbound
     | AdditionalToolsItem$Outbound
+    | CurrentTimeReminderItem$Outbound
+    | ClockCallItem$Outbound
     | ToolSearchCallItem$Outbound
     | OutputWebSearchServerToolItem$Outbound
     | OutputCodeInterpreterServerToolItem$Outbound
@@ -940,6 +989,7 @@ export type InputsUnion$Outbound =
     | CompactionItem$Outbound
     | ItemReferenceItem$Outbound
     | ConfigurationUpdateItem$Outbound
+    | PersistentConfigurationUpdateItem$Outbound
     | EasyInputMessage$Outbound
     | InputMessageItem$Outbound
     | CompactionTriggerItem$Outbound
@@ -966,6 +1016,8 @@ export const InputsUnion$outboundSchema: z.ZodType<
       McpListToolsItem$outboundSchema,
       CustomToolCallItem$outboundSchema,
       AgentMessageItem$outboundSchema,
+      ReasoningDeadlineItem$outboundSchema,
+      ClockCallOutputItem$outboundSchema,
       ToolSearchOutputItem$outboundSchema,
       ReasoningItem$outboundSchema,
       FunctionCallOutputItem$outboundSchema,
@@ -981,6 +1033,8 @@ export const InputsUnion$outboundSchema: z.ZodType<
       McpApprovalResponseItem$outboundSchema,
       CustomToolCallOutputItem$outboundSchema,
       AdditionalToolsItem$outboundSchema,
+      CurrentTimeReminderItem$outboundSchema,
+      ClockCallItem$outboundSchema,
       ToolSearchCallItem$outboundSchema,
       OutputWebSearchServerToolItem$outboundSchema,
       OutputCodeInterpreterServerToolItem$outboundSchema,
@@ -1002,6 +1056,7 @@ export const InputsUnion$outboundSchema: z.ZodType<
       CompactionItem$outboundSchema,
       ItemReferenceItem$outboundSchema,
       ConfigurationUpdateItem$outboundSchema,
+      PersistentConfigurationUpdateItem$outboundSchema,
       EasyInputMessage$outboundSchema,
       InputMessageItem$outboundSchema,
       CompactionTriggerItem$outboundSchema,

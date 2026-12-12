@@ -1,0 +1,27 @@
+---
+title: "ReasoningDeadlineItem"
+---
+
+The absolute deadline assigned to this turn.
+
+## Example Usage
+
+```typescript
+import { ReasoningDeadlineItem } from "@openrouter/sdk/models";
+
+let value: ReasoningDeadlineItem = {
+  deadline: "2026-12-13T12:00:00Z",
+  id: "rd_123",
+  reason: "activated",
+  type: "reasoning_deadline",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    | Example                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `deadline`                                                                     | *string*                                                                       | ✔️                                                             | Replay the original ISO 8601 timestamp with all fractional digits.             | 2026-12-13T19:44:08.574992824Z                                                 |
+| `id`                                                                           | *string*                                                                       | ✔️                                                             | N/A                                                                            |                                                                                |
+| `reason`                                                                       | [models.ReasoningDeadlineItemReason](../models/reasoningdeadlineitemreason.mdx) | ✔️                                                             | N/A                                                                            |                                                                                |
+| `type`                                                                         | [models.ReasoningDeadlineItemType](../models/reasoningdeadlineitemtype.mdx)     | ✔️                                                             | N/A                                                                            |                                                                                |

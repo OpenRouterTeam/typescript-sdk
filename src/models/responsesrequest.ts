@@ -57,6 +57,11 @@ import {
   ChatDebugOptions$outboundSchema,
 } from "./chatdebugoptions.js";
 import {
+  ClockTool,
+  ClockTool$Outbound,
+  ClockTool$outboundSchema,
+} from "./clocktool.js";
+import {
   CodeInterpreterServerTool,
   CodeInterpreterServerTool$Outbound,
   CodeInterpreterServerTool$outboundSchema,
@@ -91,6 +96,11 @@ import {
   DeferredToolsControl$Outbound,
   DeferredToolsControl$outboundSchema,
 } from "./deferredtoolscontrol.js";
+import {
+  ExperimentalReasoning,
+  ExperimentalReasoning$Outbound,
+  ExperimentalReasoning$outboundSchema,
+} from "./experimentalreasoning.js";
 import {
   FileParserPlugin,
   FileParserPlugin$Outbound,
@@ -347,6 +357,10 @@ export type ReasoningConfig = {
   context?: ReasoningContext | null | undefined;
   effort?: ReasoningEffort | null | undefined;
   /**
+   * Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.
+   */
+  experimental?: ExperimentalReasoning | null | undefined;
+  /**
    * Selects the reasoning mode. `standard` is the default; `pro` engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.
    */
   mode?: ReasoningMode | null | undefined;
@@ -443,7 +457,8 @@ export type ResponsesRequestToolUnion =
   | (BashServerTool & { type: "openrouter:bash" })
   | (ShellServerToolOpenRouter & { type: "openrouter:shell" })
   | (ToolSearchServerTool & { type: "openrouter:tool_search" })
-  | (McpServerToolOpenRouter & { type: "openrouter:mcp" });
+  | (McpServerToolOpenRouter & { type: "openrouter:mcp" })
+  | (ClockTool & { type: "clock" });
 
 /**
  * Request schema for Responses endpoint
@@ -602,6 +617,7 @@ export type ResponsesRequest = {
       | (ShellServerToolOpenRouter & { type: "openrouter:shell" })
       | (ToolSearchServerTool & { type: "openrouter:tool_search" })
       | (McpServerToolOpenRouter & { type: "openrouter:mcp" })
+      | (ClockTool & { type: "clock" })
     >
     | undefined;
   topK?: number | undefined;
@@ -697,6 +713,7 @@ export function responsesRequestPluginToJSON(
 export type ReasoningConfig$Outbound = {
   context?: string | null | undefined;
   effort?: string | null | undefined;
+  experimental?: ExperimentalReasoning$Outbound | null | undefined;
   mode?: string | null | undefined;
   summary?: string | null | undefined;
   enabled?: boolean | null | undefined;
@@ -710,6 +727,7 @@ export const ReasoningConfig$outboundSchema: z.ZodType<
 > = z.object({
   context: z.nullable(ReasoningContext$outboundSchema).optional(),
   effort: z.nullable(ReasoningEffort$outboundSchema).optional(),
+  experimental: z.nullable(ExperimentalReasoning$outboundSchema).optional(),
   mode: z.nullable(ReasoningMode$outboundSchema).optional(),
   summary: z.nullable(ReasoningSummaryVerbosity$outboundSchema).optional(),
   enabled: z.nullable(z.boolean()).optional(),
@@ -840,7 +858,8 @@ export type ResponsesRequestToolUnion$Outbound =
   | (BashServerTool$Outbound & { type: "openrouter:bash" })
   | (ShellServerToolOpenRouter$Outbound & { type: "openrouter:shell" })
   | (ToolSearchServerTool$Outbound & { type: "openrouter:tool_search" })
-  | (McpServerToolOpenRouter$Outbound & { type: "openrouter:mcp" });
+  | (McpServerToolOpenRouter$Outbound & { type: "openrouter:mcp" })
+  | (ClockTool$Outbound & { type: "clock" });
 
 /** @internal */
 export const ResponsesRequestToolUnion$outboundSchema: z.ZodType<
@@ -924,6 +943,7 @@ export const ResponsesRequestToolUnion$outboundSchema: z.ZodType<
   McpServerToolOpenRouter$outboundSchema.and(
     z.object({ type: z.literal("openrouter:mcp") }),
   ),
+  ClockTool$outboundSchema.and(z.object({ type: z.literal("clock") })),
 ]);
 
 export function responsesRequestToolUnionToJSON(
@@ -1037,6 +1057,7 @@ export type ResponsesRequest$Outbound = {
       | (ShellServerToolOpenRouter$Outbound & { type: "openrouter:shell" })
       | (ToolSearchServerTool$Outbound & { type: "openrouter:tool_search" })
       | (McpServerToolOpenRouter$Outbound & { type: "openrouter:mcp" })
+      | (ClockTool$Outbound & { type: "clock" })
     >
     | undefined;
   top_k?: number | undefined;
@@ -1195,6 +1216,7 @@ export const ResponsesRequest$outboundSchema: z.ZodType<
       McpServerToolOpenRouter$outboundSchema.and(
         z.object({ type: z.literal("openrouter:mcp") }),
       ),
+      ClockTool$outboundSchema.and(z.object({ type: z.literal("clock") })),
     ]),
   ).optional(),
   topK: z.int().optional(),

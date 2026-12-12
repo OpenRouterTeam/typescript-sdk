@@ -1,0 +1,25 @@
+---
+title: "CurrentTimeReminderItem"
+---
+
+A timestamp supplied to the model while reasoning.
+
+## Example Usage
+
+```typescript
+import { CurrentTimeReminderItem } from "@openrouter/sdk/models";
+
+let value: CurrentTimeReminderItem = {
+  currentTime: "2026-12-13T12:00:00Z",
+  id: "ctr_123",
+  type: "current_time_reminder",
+};
+```
+
+## Fields
+
+| Field                                                                          | Type                                                                           | Required                                                                       | Description                                                                    | Example                                                                        |
+| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| `currentTime`                                                                  | *string*                                                                       | ✔️                                                             | Replay the original ISO 8601 timestamp with all fractional digits.             | 2026-12-13T19:44:08.574992824Z                                                 |
+| `id`                                                                           | *string*                                                                       | ✔️                                                             | N/A                                                                            |                                                                                |
+| `type`                                                                         | [models.CurrentTimeReminderItemType](../models/currenttimereminderitemtype.mdx) | ✔️                                                             | N/A                                                                            |                                                                                |
