@@ -2,22 +2,20 @@
 title: "MaxPrice"
 ---
 
-The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
+Maximum input price in USD per million tokens. The router considers the 20 highest-scoring models on the benchmark and picks the best of them at or below this price, falling back through cheaper models. A value of 0 is a real cap. `"auto"` (the default) picks the price from the perceived task difficulty. Returns 404 when no model satisfies the cap. Once the router picks a model, the cap also applies to every provider on the request, including other models you name.
 
-## Example Usage
+
+## Supported Types
+
+### `number`
 
 ```typescript
-import { MaxPrice } from "@openrouter/sdk/models";
-
-let value: MaxPrice = {};
+const value: number = 2;
 ```
 
-## Fields
+### `models.MaxPriceEnum`
 
-| Field                                              | Type                                               | Required                                           | Description                                        |
-| -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
-| `audio`                                            | *string*                                           | ➖                                 | Maximum price in USD per audio unit                |
-| `completion`                                       | *string*                                           | ➖                                 | Maximum price in USD per million completion tokens |
-| `image`                                            | *string*                                           | ➖                                 | Maximum price in USD per image                     |
-| `prompt`                                           | *string*                                           | ➖                                 | Maximum price in USD per million prompt tokens     |
-| `request`                                          | *string*                                           | ➖                                 | Maximum price in USD per request                   |
+```typescript
+const value: models.MaxPriceEnum = "auto";
+```
+

@@ -152,6 +152,7 @@ export * from "./armorplugin.js";
 export * from "./armorrule.js";
 export * from "./armorsafeguardresult.js";
 export * from "./autobetarouterplugin.js";
+export * from "./autoparetorouterplugin.js";
 export * from "./autorouterplugin.js";
 export * from "./badgatewayresponseerrordata.js";
 export * from "./badrequestresponseerrordata.js";

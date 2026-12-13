@@ -1,0 +1,21 @@
+---
+title: "AutoParetoRouterPluginPriceSource"
+---
+
+Price used for ranking and for max_price. "prompt" uses the catalog input price; "weighted_avg" ranks on the traffic-weighted effective input price, falling back to the catalog price for models without traffic. Under either source, every provider that serves the request must also have a catalog input price at or below max_price. Defaults to "prompt".
+
+## Example Usage
+
+```typescript
+import { AutoParetoRouterPluginPriceSource } from "@openrouter/sdk/models";
+
+let value: AutoParetoRouterPluginPriceSource = "weighted_avg";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"prompt" | "weighted_avg" | Unrecognized<string>
+```

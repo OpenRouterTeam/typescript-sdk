@@ -10,14 +10,16 @@ import { OpenEnum } from "../types/enums.js";
 /**
  * Price source for the Pareto frontier cost axis and for enforcing max_price. "prompt" uses catalog list price (endpoint.pricing.prompt). "weighted_avg" uses traffic-weighted effective input price from ClickHouse, falling back to prompt price for models without traffic data. Defaults to "prompt".
  */
-export const PriceSource = {
+export const ParetoRouterPluginPriceSource = {
   Prompt: "prompt",
   WeightedAvg: "weighted_avg",
 } as const;
 /**
  * Price source for the Pareto frontier cost axis and for enforcing max_price. "prompt" uses catalog list price (endpoint.pricing.prompt). "weighted_avg" uses traffic-weighted effective input price from ClickHouse, falling back to prompt price for models without traffic data. Defaults to "prompt".
  */
-export type PriceSource = OpenEnum<typeof PriceSource>;
+export type ParetoRouterPluginPriceSource = OpenEnum<
+  typeof ParetoRouterPluginPriceSource
+>;
 
 export type ParetoRouterPlugin = {
   /**
@@ -36,12 +38,14 @@ export type ParetoRouterPlugin = {
   /**
    * Price source for the Pareto frontier cost axis and for enforcing max_price. "prompt" uses catalog list price (endpoint.pricing.prompt). "weighted_avg" uses traffic-weighted effective input price from ClickHouse, falling back to prompt price for models without traffic data. Defaults to "prompt".
    */
-  priceSource?: PriceSource | undefined;
+  priceSource?: ParetoRouterPluginPriceSource | undefined;
 };
 
 /** @internal */
-export const PriceSource$outboundSchema: z.ZodType<string, PriceSource> =
-  openEnums.outboundSchema(PriceSource);
+export const ParetoRouterPluginPriceSource$outboundSchema: z.ZodType<
+  string,
+  ParetoRouterPluginPriceSource
+> = openEnums.outboundSchema(ParetoRouterPluginPriceSource);
 
 /** @internal */
 export type ParetoRouterPlugin$Outbound = {
@@ -61,7 +65,7 @@ export const ParetoRouterPlugin$outboundSchema: z.ZodType<
   id: z.literal("pareto-router"),
   maxPrice: z.number().optional(),
   minCodingScore: z.number().optional(),
-  priceSource: PriceSource$outboundSchema.optional(),
+  priceSource: ParetoRouterPluginPriceSource$outboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
     maxPrice: "max_price",
