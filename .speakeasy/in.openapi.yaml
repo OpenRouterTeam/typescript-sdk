@@ -16163,6 +16163,7 @@ components:
                 - 'decisions'
                 - 'extractions'
                 - 'video'
+                - '3d'
                 - 'tts'
                 - 'stt'
                 - 'image'
@@ -51424,15 +51425,15 @@ paths:
     get:
       operationId: 'getGeneration'
       parameters:
-        - description: 'The generation ID'
+        - description: 'The generation ID, including a 3D generation job ID'
           in: 'query'
           name: 'id'
           required: true
           schema:
-            description: 'The generation ID'
+            description: 'The generation ID, including a 3D generation job ID'
             example: 'gen-1234567890'
             maxLength: 128
-            pattern: '^gen-[0-9A-Za-z-]+$'
+            pattern: '^gen-[0-9A-Za-z-]+$|^3d-[\da-f]{8}(?:-[\da-f]{4}){3}-[\da-f]{12}$'
             type: 'string'
       responses:
         '200':
