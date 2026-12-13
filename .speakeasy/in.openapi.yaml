@@ -4059,6 +4059,48 @@ components:
       required:
         - 'id'
       type: 'object'
+    AutoParetoRouterPlugin:
+      example:
+        id: 'auto-pareto-router'
+        max_price: 2
+        price_source: 'prompt'
+      properties:
+        benchmark:
+          description: 'Benchmark id to rank models on, for example `aa:intelligence_index`. Omit to let a decision model pick the benchmark that best matches the prompt.'
+          example: 'aa:intelligence_index'
+          minLength: 1
+          type: 'string'
+        decision_model:
+          description: 'Decision model that picks the benchmark and rates task difficulty. Must be one of the decision models a router may name, for example `typesafe/jev-1.14` or `perplexity/pplx-decider-v1.2`. Omit to use the platform default.'
+          example: 'perplexity/pplx-decider-v1.2'
+          maxLength: 200
+          minLength: 1
+          type: 'string'
+        enabled:
+          description: 'Set to false to disable the auto-pareto-router plugin for this request. Defaults to true.'
+          type: 'boolean'
+        id:
+          enum:
+            - 'auto-pareto-router'
+          type: 'string'
+        max_price:
+          anyOf:
+            - format: 'double'
+              type: 'number'
+            - enum:
+                - 'auto'
+              type: 'string'
+          description: 'Maximum input price in USD per million tokens. The router considers the 20 highest-scoring models on the benchmark and picks the best of them at or below this price, falling back through cheaper models. A value of 0 is a real cap. `"auto"` (the default) picks the price from the perceived task difficulty. Returns 404 when no model satisfies the cap. Once the router picks a model, the cap also applies to every provider on the request, including other models you name.'
+          example: 2
+        price_source:
+          description: 'Price used for ranking and for max_price. "prompt" uses the catalog input price; "weighted_avg" ranks on the traffic-weighted effective input price, falling back to the catalog price for models without traffic. Under either source, every provider that serves the request must also have a catalog input price at or below max_price. Defaults to "prompt".'
+          enum:
+            - 'prompt'
+            - 'weighted_avg'
+          type: 'string'
+      required:
+        - 'id'
+      type: 'object'
     AutoRouterPlugin:
       example:
         allowed_models:
@@ -8894,6 +8936,7 @@ components:
                 alignment: '#/components/schemas/AlignmentPlugin'
                 armor: '#/components/schemas/ArmorPlugin'
                 auto-beta-router: '#/components/schemas/AutoBetaRouterPlugin'
+                auto-pareto-router: '#/components/schemas/AutoParetoRouterPlugin'
                 auto-router: '#/components/schemas/AutoRouterPlugin'
                 context-compression: '#/components/schemas/ContextCompressionPlugin'
                 file-parser: '#/components/schemas/FileParserPlugin'
@@ -8916,6 +8959,7 @@ components:
               - $ref: '#/components/schemas/ResponseHealingPlugin'
               - $ref: '#/components/schemas/ContextCompressionPlugin'
               - $ref: '#/components/schemas/ParetoRouterPlugin'
+              - $ref: '#/components/schemas/AutoParetoRouterPlugin'
               - $ref: '#/components/schemas/FusionPlugin'
               - $ref: '#/components/schemas/SwitchyardRouterPlugin'
               - $ref: '#/components/schemas/JevRouterPlugin'
@@ -21954,6 +21998,7 @@ components:
                 alignment: '#/components/schemas/AlignmentPlugin'
                 armor: '#/components/schemas/ArmorPlugin'
                 auto-beta-router: '#/components/schemas/AutoBetaRouterPlugin'
+                auto-pareto-router: '#/components/schemas/AutoParetoRouterPlugin'
                 auto-router: '#/components/schemas/AutoRouterPlugin'
                 context-compression: '#/components/schemas/ContextCompressionPlugin'
                 file-parser: '#/components/schemas/FileParserPlugin'
@@ -21976,6 +22021,7 @@ components:
               - $ref: '#/components/schemas/ResponseHealingPlugin'
               - $ref: '#/components/schemas/ContextCompressionPlugin'
               - $ref: '#/components/schemas/ParetoRouterPlugin'
+              - $ref: '#/components/schemas/AutoParetoRouterPlugin'
               - $ref: '#/components/schemas/FusionPlugin'
               - $ref: '#/components/schemas/SwitchyardRouterPlugin'
               - $ref: '#/components/schemas/JevRouterPlugin'
@@ -32187,7 +32233,7 @@ components:
           description: 'Price in USD per internal reasoning token'
           type: 'string'
         overrides:
-          description: 'Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.'
+          description: 'Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.'
           items:
             $ref: '#/components/schemas/PricingOverride'
           type: 'array'
@@ -32205,7 +32251,7 @@ components:
         - 'completion'
       type: 'object'
     PricingOverride:
-      description: 'A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per price key; price keys absent from an entry inherit the base price.'
+      description: 'A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.'
       example:
         completion: '0.00002'
         min_prompt_tokens: 200000
@@ -34619,7 +34665,7 @@ components:
           description: 'Price in USD per internal reasoning token'
           type: 'string'
         overrides:
-          description: 'Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.'
+          description: 'Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.'
           items:
             $ref: '#/components/schemas/PricingOverride'
           type: 'array'
@@ -35761,6 +35807,7 @@ components:
                 alignment: '#/components/schemas/AlignmentPlugin'
                 armor: '#/components/schemas/ArmorPlugin'
                 auto-beta-router: '#/components/schemas/AutoBetaRouterPlugin'
+                auto-pareto-router: '#/components/schemas/AutoParetoRouterPlugin'
                 auto-router: '#/components/schemas/AutoRouterPlugin'
                 context-compression: '#/components/schemas/ContextCompressionPlugin'
                 file-parser: '#/components/schemas/FileParserPlugin'
@@ -35783,6 +35830,7 @@ components:
               - $ref: '#/components/schemas/ResponseHealingPlugin'
               - $ref: '#/components/schemas/ContextCompressionPlugin'
               - $ref: '#/components/schemas/ParetoRouterPlugin'
+              - $ref: '#/components/schemas/AutoParetoRouterPlugin'
               - $ref: '#/components/schemas/FusionPlugin'
               - $ref: '#/components/schemas/SwitchyardRouterPlugin'
               - $ref: '#/components/schemas/JevRouterPlugin'
