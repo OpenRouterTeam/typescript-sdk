@@ -48,7 +48,7 @@ export type GetGenerationRequest = {
    */
   appCategories?: string | undefined;
   /**
-   * The generation ID
+   * The generation ID, including a 3D generation job ID
    */
   id: string;
 };

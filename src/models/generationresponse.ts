@@ -24,6 +24,7 @@ export const ApiType = {
   Decisions: "decisions",
   Extractions: "extractions",
   Video: "video",
+  Threed: "3d",
   TTS: "tts",
   STT: "stt",
   Image: "image",
