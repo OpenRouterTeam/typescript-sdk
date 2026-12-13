@@ -90,11 +90,6 @@ import {
   AutoBetaRouterPlugin$outboundSchema,
 } from "./autobetarouterplugin.js";
 import {
-  AutoParetoRouterPlugin,
-  AutoParetoRouterPlugin$Outbound,
-  AutoParetoRouterPlugin$outboundSchema,
-} from "./autoparetorouterplugin.js";
-import {
   AutoRouterPlugin,
   AutoRouterPlugin$Outbound,
   AutoRouterPlugin$outboundSchema,
@@ -304,7 +299,6 @@ export type MessagesRequestPlugin =
   | AlignmentPlugin
   | ArmorPlugin
   | AutoBetaRouterPlugin
-  | AutoParetoRouterPlugin
   | AutoRouterPlugin
   | ContextCompressionPlugin
   | FileParserPlugin
@@ -594,7 +588,6 @@ export type MessagesRequest = {
       | AlignmentPlugin
       | ArmorPlugin
       | AutoBetaRouterPlugin
-      | AutoParetoRouterPlugin
       | AutoRouterPlugin
       | ContextCompressionPlugin
       | FileParserPlugin
@@ -963,7 +956,6 @@ export type MessagesRequestPlugin$Outbound =
   | AlignmentPlugin$Outbound
   | ArmorPlugin$Outbound
   | AutoBetaRouterPlugin$Outbound
-  | AutoParetoRouterPlugin$Outbound
   | AutoRouterPlugin$Outbound
   | ContextCompressionPlugin$Outbound
   | FileParserPlugin$Outbound
@@ -984,7 +976,6 @@ export const MessagesRequestPlugin$outboundSchema: z.ZodType<
   AlignmentPlugin$outboundSchema,
   ArmorPlugin$outboundSchema,
   AutoBetaRouterPlugin$outboundSchema,
-  AutoParetoRouterPlugin$outboundSchema,
   AutoRouterPlugin$outboundSchema,
   ContextCompressionPlugin$outboundSchema,
   FileParserPlugin$outboundSchema,
@@ -1673,7 +1664,6 @@ export type MessagesRequest$Outbound = {
       | AlignmentPlugin$Outbound
       | ArmorPlugin$Outbound
       | AutoBetaRouterPlugin$Outbound
-      | AutoParetoRouterPlugin$Outbound
       | AutoRouterPlugin$Outbound
       | ContextCompressionPlugin$Outbound
       | FileParserPlugin$Outbound
@@ -1762,7 +1752,6 @@ export const MessagesRequest$outboundSchema: z.ZodType<
       AlignmentPlugin$outboundSchema,
       ArmorPlugin$outboundSchema,
       AutoBetaRouterPlugin$outboundSchema,
-      AutoParetoRouterPlugin$outboundSchema,
       AutoRouterPlugin$outboundSchema,
       ContextCompressionPlugin$outboundSchema,
       FileParserPlugin$outboundSchema,

@@ -57,7 +57,7 @@ export type ProviderPreferencesIgnore = ProviderName | string;
 /**
  * The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
  */
-export type ProviderPreferencesMaxPrice = {
+export type MaxPrice = {
   /**
    * Maximum price in USD per audio unit
    */
@@ -121,7 +121,7 @@ export type ProviderPreferences = {
   /**
    * The object specifying the maximum price you want to pay for this request. USD price per million tokens, for prompt and completion.
    */
-  maxPrice?: ProviderPreferencesMaxPrice | undefined;
+  maxPrice?: MaxPrice | undefined;
   /**
    * List of provider slugs to allow. If provided, this list is merged with your account-wide allowed provider settings for this request.
    */
@@ -186,7 +186,7 @@ export function providerPreferencesIgnoreToJSON(
 }
 
 /** @internal */
-export type ProviderPreferencesMaxPrice$Outbound = {
+export type MaxPrice$Outbound = {
   audio?: string | undefined;
   completion?: string | undefined;
   image?: string | undefined;
@@ -195,25 +195,17 @@ export type ProviderPreferencesMaxPrice$Outbound = {
 };
 
 /** @internal */
-export const ProviderPreferencesMaxPrice$outboundSchema: z.ZodType<
-  ProviderPreferencesMaxPrice$Outbound,
-  ProviderPreferencesMaxPrice
-> = z.object({
-  audio: z.string().optional(),
-  completion: z.string().optional(),
-  image: z.string().optional(),
-  prompt: z.string().optional(),
-  request: z.string().optional(),
-});
+export const MaxPrice$outboundSchema: z.ZodType<MaxPrice$Outbound, MaxPrice> = z
+  .object({
+    audio: z.string().optional(),
+    completion: z.string().optional(),
+    image: z.string().optional(),
+    prompt: z.string().optional(),
+    request: z.string().optional(),
+  });
 
-export function providerPreferencesMaxPriceToJSON(
-  providerPreferencesMaxPrice: ProviderPreferencesMaxPrice,
-): string {
-  return JSON.stringify(
-    ProviderPreferencesMaxPrice$outboundSchema.parse(
-      providerPreferencesMaxPrice,
-    ),
-  );
+export function maxPriceToJSON(maxPrice: MaxPrice): string {
+  return JSON.stringify(MaxPrice$outboundSchema.parse(maxPrice));
 }
 
 /** @internal */
@@ -275,7 +267,7 @@ export type ProviderPreferences$Outbound = {
   data_collection?: string | null | undefined;
   enforce_distillable_text?: boolean | null | undefined;
   ignore?: Array<string | string> | null | undefined;
-  max_price?: ProviderPreferencesMaxPrice$Outbound | undefined;
+  max_price?: MaxPrice$Outbound | undefined;
   only?: Array<string | string> | null | undefined;
   options?: ProviderOptions$Outbound | undefined;
   order?: Array<string | string> | null | undefined;
@@ -299,7 +291,7 @@ export const ProviderPreferences$outboundSchema: z.ZodType<
   ignore: z.nullable(
     z.array(z.union([ProviderName$outboundSchema, z.string()])),
   ).optional(),
-  maxPrice: z.lazy(() => ProviderPreferencesMaxPrice$outboundSchema).optional(),
+  maxPrice: z.lazy(() => MaxPrice$outboundSchema).optional(),
   only: z.nullable(z.array(z.union([ProviderName$outboundSchema, z.string()])))
     .optional(),
   options: ProviderOptions$outboundSchema.optional(),

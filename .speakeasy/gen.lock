@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: ecf6539395be9c6eca89e2fb50b6d9c3
+  docChecksum: 9102baec57d1ac90e3b2450a081fa970
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.220
-  configChecksum: 737f6958acf93284a3acec687472a24c
+  releaseVersion: 1.5.221
+  configChecksum: 63e4acf19811f541fe82ed82dd8baa8e
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1329,8 +1329,6 @@ trackedFiles:
   docs/models/autobetarouterplugincosttier.mdx:
     id: 7b336735cbe8
     pristine_git_object: a2754a6d6d481f251577a43564d21bfbffcd65e8
-  docs/models/autoparetorouterplugin.mdx: {}
-  docs/models/autoparetorouterpluginpricesource.mdx: {}
   docs/models/autorouterplugin.md:
     id: 96e009b23f15
     last_write_checksum: sha1:15a686d94f3f434759a437e4da83facd46947f83
@@ -6326,7 +6324,6 @@ trackedFiles:
   docs/models/maxprice.mdx:
     id: 3eec5c664217
     pristine_git_object: 97f834634ef9a48c3e87983937473371a5796224
-  docs/models/maxpriceenum.mdx: {}
   docs/models/maxpromptlength.mdx: {}
   docs/models/maxpromptlengthunit.mdx: {}
   docs/models/mcpapprovalrequestitem.md:
@@ -11260,7 +11257,6 @@ trackedFiles:
   docs/models/paretorouterplugin.mdx:
     id: 519bb1f24ea1
     pristine_git_object: 2c0c4b34044819aef5c2ea0c9013d6c9a1dbd0b7
-  docs/models/paretorouterpluginpricesource.mdx: {}
   docs/models/partialcoverage.md:
     id: 7880a017d342
     last_write_checksum: sha1:33fbb5ea3f150397c331ffeef83303321307ff85
@@ -11476,6 +11472,7 @@ trackedFiles:
   docs/models/previewwebsearchuserlocationtype.mdx:
     id: 864d16c8089c
     pristine_git_object: ce9438ce8085d82730889e9de3086d16579435d0
+  docs/models/pricesource.mdx: {}
   docs/models/pricing.mdx:
     id: 47d612460319
     pristine_git_object: 1e7928e98127843c31a6a64d08c9739a5d5f1955
@@ -11617,7 +11614,6 @@ trackedFiles:
   docs/models/providerpreferencesignore.mdx:
     id: d1540b827a2f
     pristine_git_object: 668ce291729a836c1c74534066303e267ab9b75d
-  docs/models/providerpreferencesmaxprice.mdx: {}
   docs/models/providerpreferencesonly.mdx:
     id: ae25e36ebe97
     pristine_git_object: 90f337bdbfa184972f0be219677d1cc88c8b9d72
@@ -15611,7 +15607,6 @@ trackedFiles:
   src/models/autobetarouterplugin.ts:
     id: 80e04f632d5f
     pristine_git_object: 9e4572729cddad065b7a47dfea936d31620db500
-  src/models/autoparetorouterplugin.ts: {}
   src/models/autorouterplugin.ts:
     id: e3853c83720d
     pristine_git_object: c8dd8acc6448fa5ea0bfdd343bfe739ae1cf618d
@@ -24569,4 +24564,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.plugins[].union(auto-pareto-router)` **Added**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.plugins[].union(auto-pareto-router)` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.plugins[].union(auto-pareto-router)` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Added**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Added**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n"
