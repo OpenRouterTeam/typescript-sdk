@@ -134,6 +134,7 @@ export const BYOKProviderSlug = {
   Tencent: "tencent",
   Tenstorrent: "tenstorrent",
   Thinkingmachines: "thinkingmachines",
+  Tinfoil: "tinfoil",
   Together: "together",
   Typesafe: "typesafe",
   Unbiased: "unbiased",

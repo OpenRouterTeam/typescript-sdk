@@ -30,7 +30,7 @@ export type PrivateEndpoint = {
    */
   baseUrl: string | null;
   /**
-   * Parameters you declared the upstream supports. Requests that use a parameter only route to this endpoint when it is tested or declared.
+   * Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.
    */
   declaredParameters: Array<string>;
   /**

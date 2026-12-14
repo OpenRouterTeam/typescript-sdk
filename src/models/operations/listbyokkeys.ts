@@ -161,6 +161,7 @@ export const Provider = {
   Tencent: "tencent",
   Tenstorrent: "tenstorrent",
   Thinkingmachines: "thinkingmachines",
+  Tinfoil: "tinfoil",
   Together: "together",
   Typesafe: "typesafe",
   Unbiased: "unbiased",
