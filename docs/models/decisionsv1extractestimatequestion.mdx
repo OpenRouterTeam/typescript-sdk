@@ -1,0 +1,27 @@
+---
+title: "DecisionsV1ExtractEstimateQuestion"
+---
+
+A number or date distribution between `criteria.min` and `criteria.max`.
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractEstimateQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractEstimateQuestion = {
+  criteria: {
+    max: "<value>",
+    min: 5763.03,
+  },
+  type: "extract_estimate",
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `criteria`                                                                                                   | [models.DecisionsV1ExtractEstimateQuestionCriteria](../models/decisionsv1extractestimatequestioncriteria.mdx) | ✔️                                                                                           | N/A                                                                                                          |
+| `instructions`                                                                                               | *string*                                                                                                     | ➖                                                                                           | What the answer should contain.                                                                              |
+| `type`                                                                                                       | *"extract_estimate"*                                                                                         | ✔️                                                                                           | N/A                                                                                                          |

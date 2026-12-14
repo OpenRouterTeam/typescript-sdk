@@ -25,6 +25,7 @@ export * from "./createbatches.js";
 export * from "./createbudgetpolicy.js";
 export * from "./createbyokkey.js";
 export * from "./createcapacitypolicy.js";
+export * from "./createdecisions.js";
 export * from "./createembeddings.js";
 export * from "./createexternaluser.js";
 export * from "./createguardrail.js";

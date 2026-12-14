@@ -1,0 +1,23 @@
+---
+title: "DecisionsV1MultiExtractNumberQuestion"
+---
+
+A list of numbers. No current provider reads `criteria.null_threshold` on a list; setting it returns 400.
+
+## Example Usage
+
+```typescript
+import { DecisionsV1MultiExtractNumberQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsV1MultiExtractNumberQuestion = {
+  type: "multi_extract_number",
+};
+```
+
+## Fields
+
+| Field                                                                                                              | Type                                                                                                               | Required                                                                                                           | Description                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `criteria`                                                                                                         | [models.DecisionsV1MultiExtractNumberQuestionCriteria](../models/decisionsv1multiextractnumberquestioncriteria.mdx) | ➖                                                                                                 | N/A                                                                                                                |
+| `instructions`                                                                                                     | *string*                                                                                                           | ➖                                                                                                 | What the answer should contain.                                                                                    |
+| `type`                                                                                                             | *"multi_extract_number"*                                                                                           | ✔️                                                                                                 | N/A                                                                                                                |

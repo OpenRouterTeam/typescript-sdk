@@ -1,0 +1,21 @@
+---
+title: "DecisionsV1ExtractNumberAnswerSource"
+---
+
+Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text.
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractNumberAnswerSource } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractNumberAnswerSource = "image";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"state" | "image" | "document" | Unrecognized<string>
+```

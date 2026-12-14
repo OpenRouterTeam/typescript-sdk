@@ -10,6 +10,7 @@
   "navigation": {
     "pages": [
       "overview",
+      "sdks/alphadecisions/README",
       "sdks/analytics/README",
       "sdks/apikeys/README",
       "sdks/batch/README",

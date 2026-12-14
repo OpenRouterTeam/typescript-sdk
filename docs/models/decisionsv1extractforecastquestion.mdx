@@ -1,0 +1,29 @@
+---
+title: "DecisionsV1ExtractForecastQuestion"
+---
+
+A forecast: one estimate per step, `criteria.horizon` steps of `criteria.interval`.
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractForecastQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractForecastQuestion = {
+  criteria: {
+    horizon: 352635,
+    interval: "minute",
+    max: 166.39,
+    min: 1283.09,
+  },
+  type: "extract_forecast",
+};
+```
+
+## Fields
+
+| Field                                                                                                        | Type                                                                                                         | Required                                                                                                     | Description                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------ |
+| `criteria`                                                                                                   | [models.DecisionsV1ExtractForecastQuestionCriteria](../models/decisionsv1extractforecastquestioncriteria.mdx) | ✔️                                                                                           | N/A                                                                                                          |
+| `instructions`                                                                                               | *string*                                                                                                     | ➖                                                                                           | What the answer should contain.                                                                              |
+| `type`                                                                                                       | *"extract_forecast"*                                                                                         | ✔️                                                                                           | N/A                                                                                                          |

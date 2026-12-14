@@ -43,7 +43,7 @@ import {
 /**
  * A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
  */
-export type Questions =
+export type DecisionsRequestQuestions =
   | DecisionsBoxQuestion
   | DecisionsChoiceQuestion
   | DecisionsNoulQuestion
@@ -52,7 +52,7 @@ export type Questions =
 /**
  * The content to evaluate: a plain string, or a JSON object or array of related context.
  */
-export type State = string | { [k: string]: any } | Array<any>;
+export type DecisionsRequestState = string | { [k: string]: any } | Array<any>;
 
 export type DecisionsRequest = {
   /**
@@ -84,16 +84,16 @@ export type DecisionsRequest = {
 };
 
 /** @internal */
-export type Questions$Outbound =
+export type DecisionsRequestQuestions$Outbound =
   | DecisionsBoxQuestion$Outbound
   | DecisionsChoiceQuestion$Outbound
   | DecisionsNoulQuestion$Outbound
   | DecisionsScoreQuestion$Outbound;
 
 /** @internal */
-export const Questions$outboundSchema: z.ZodType<
-  Questions$Outbound,
-  Questions
+export const DecisionsRequestQuestions$outboundSchema: z.ZodType<
+  DecisionsRequestQuestions$Outbound,
+  DecisionsRequestQuestions
 > = z.union([
   DecisionsBoxQuestion$outboundSchema,
   DecisionsChoiceQuestion$outboundSchema,
@@ -101,22 +101,32 @@ export const Questions$outboundSchema: z.ZodType<
   DecisionsScoreQuestion$outboundSchema,
 ]);
 
-export function questionsToJSON(questions: Questions): string {
-  return JSON.stringify(Questions$outboundSchema.parse(questions));
+export function decisionsRequestQuestionsToJSON(
+  decisionsRequestQuestions: DecisionsRequestQuestions,
+): string {
+  return JSON.stringify(
+    DecisionsRequestQuestions$outboundSchema.parse(decisionsRequestQuestions),
+  );
 }
 
 /** @internal */
-export type State$Outbound = string | { [k: string]: any } | Array<any>;
+export type DecisionsRequestState$Outbound =
+  | string
+  | { [k: string]: any }
+  | Array<any>;
 
 /** @internal */
-export const State$outboundSchema: z.ZodType<State$Outbound, State> = z.union([
-  z.string(),
-  z.record(z.string(), z.any()),
-  z.array(z.any()),
-]);
+export const DecisionsRequestState$outboundSchema: z.ZodType<
+  DecisionsRequestState$Outbound,
+  DecisionsRequestState
+> = z.union([z.string(), z.record(z.string(), z.any()), z.array(z.any())]);
 
-export function stateToJSON(state: State): string {
-  return JSON.stringify(State$outboundSchema.parse(state));
+export function decisionsRequestStateToJSON(
+  decisionsRequestState: DecisionsRequestState,
+): string {
+  return JSON.stringify(
+    DecisionsRequestState$outboundSchema.parse(decisionsRequestState),
+  );
 }
 
 /** @internal */

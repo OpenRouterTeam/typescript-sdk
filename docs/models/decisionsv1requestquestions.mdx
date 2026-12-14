@@ -1,0 +1,157 @@
+---
+title: "DecisionsV1RequestQuestions"
+---
+
+A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
+
+
+## Supported Types
+
+### `models.DecisionsBoxQuestion`
+
+```typescript
+const value: models.DecisionsBoxQuestion = {
+  instructions: {
+    "key": "<value>",
+    "key1": "<value>",
+  },
+  type: "box",
+};
+```
+
+### `models.DecisionsChoiceQuestion`
+
+```typescript
+const value: models.DecisionsChoiceQuestion = {
+  criteria: {
+    "key": {
+      "key": "<value>",
+    },
+  },
+  type: "choice",
+};
+```
+
+### `models.DecisionsV1ExtractDateQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractDateQuestion = {
+  type: "extract_date",
+};
+```
+
+### `models.DecisionsV1ExtractDatetimeQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractDatetimeQuestion = {
+  type: "extract_datetime",
+};
+```
+
+### `models.DecisionsV1ExtractDurationQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractDurationQuestion = {
+  type: "extract_duration",
+};
+```
+
+### `models.DecisionsV1ExtractEstimateQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractEstimateQuestion = {
+  criteria: {
+    max: "<value>",
+    min: 5763.03,
+  },
+  type: "extract_estimate",
+};
+```
+
+### `models.DecisionsV1ExtractForecastQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractForecastQuestion = {
+  criteria: {
+    horizon: 352635,
+    interval: "minute",
+    max: 166.39,
+    min: 1283.09,
+  },
+  type: "extract_forecast",
+};
+```
+
+### `models.DecisionsV1ExtractNumberQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractNumberQuestion = {
+  type: "extract_number",
+};
+```
+
+### `models.DecisionsV1ExtractTextQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractTextQuestion = {
+  type: "extract_text",
+};
+```
+
+### `models.DecisionsV1ExtractTimeQuestion`
+
+```typescript
+const value: models.DecisionsV1ExtractTimeQuestion = {
+  type: "extract_time",
+};
+```
+
+### `models.DecisionsV1MultiExtractDateQuestion`
+
+```typescript
+const value: models.DecisionsV1MultiExtractDateQuestion = {
+  type: "multi_extract_date",
+};
+```
+
+### `models.DecisionsV1MultiExtractNumberQuestion`
+
+```typescript
+const value: models.DecisionsV1MultiExtractNumberQuestion = {
+  type: "multi_extract_number",
+};
+```
+
+### `models.DecisionsV1MultiExtractTextQuestion`
+
+```typescript
+const value: models.DecisionsV1MultiExtractTextQuestion = {
+  type: "multi_extract_text",
+};
+```
+
+### `models.DecisionsNoulQuestion`
+
+```typescript
+const value: models.DecisionsNoulQuestion = {
+  type: "noul",
+};
+```
+
+### `models.DecisionsV1PredicateQuestion`
+
+```typescript
+const value: models.DecisionsV1PredicateQuestion = {
+  type: "predicate",
+};
+```
+
+### `models.DecisionsScoreQuestion`
+
+```typescript
+const value: models.DecisionsScoreQuestion = {
+  criteria: [],
+  type: "score",
+};
+```
+

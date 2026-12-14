@@ -1,0 +1,23 @@
+---
+title: "DecisionsV1PredicateQuestion"
+---
+
+Another name for a `noul` question. It is answered exactly as `noul` and its answer has type `noul`.
+
+## Example Usage
+
+```typescript
+import { DecisionsV1PredicateQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsV1PredicateQuestion = {
+  type: "predicate",
+};
+```
+
+## Fields
+
+| Field                                                                                            | Type                                                                                             | Required                                                                                         | Description                                                                                      |
+| ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `criteria`                                                                                       | [models.DecisionsV1PredicateQuestionCriteria](../models/decisionsv1predicatequestioncriteria.mdx) | ➖                                                                               | N/A                                                                                              |
+| `instructions`                                                                                   | *models.DecisionsV1PredicateQuestionInstructions*                                                | ➖                                                                               | A plain string, or a JSON object or array of structured guidance.                                |
+| `type`                                                                                           | *"predicate"*                                                                                    | ✔️                                                                               | N/A                                                                                              |

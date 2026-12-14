@@ -1,0 +1,23 @@
+---
+title: "DecisionsV1ExtractDateQuestion"
+---
+
+An ISO date (`YYYY-MM-DD`).
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractDateQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractDateQuestion = {
+  type: "extract_date",
+};
+```
+
+## Fields
+
+| Field                                                                                                | Type                                                                                                 | Required                                                                                             | Description                                                                                          |
+| ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `criteria`                                                                                           | [models.DecisionsV1ExtractDateQuestionCriteria](../models/decisionsv1extractdatequestioncriteria.mdx) | ➖                                                                                   | N/A                                                                                                  |
+| `instructions`                                                                                       | *string*                                                                                             | ➖                                                                                   | What the answer should contain.                                                                      |
+| `type`                                                                                               | *"extract_date"*                                                                                     | ✔️                                                                                   | N/A                                                                                                  |
