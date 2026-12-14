@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: ec3bb4696d87292470c7379fdc1313fb
+  docChecksum: abfc9698237faf2b997f11b8e104eef7
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.223
-  configChecksum: 09249964e382bb221dcb250db4ad25b7
+  releaseVersion: 1.5.224
+  configChecksum: fba3729b2c5f69a73d248d06482d29cb
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24702,6 +24702,18 @@ examples:
           application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
         "529":
           application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+    judgment_and_value:
+      requestBody:
+        application/json: {"model": "liquid/d1.2", "questions": {"invoice_number": {"type": "extract_text"}, "is_churn_risk": {"type": "noul"}}}
+      responses:
+        "200":
+          application/json: {"answers": {"invoice_number": {"type": "extract_text", "value": "INV-2291"}, "is_churn_risk": {"noul": 0.91, "type": "noul"}}, "model": "liquid/d1.2", "usage": {"input_tokens": 212, "output_tokens": 0}}
+    judgments:
+      requestBody:
+        application/json: {"model": "typesafe/jev-1.13", "questions": {"is_bug": {"type": "noul"}, "team": {"criteria": {"account": "Login, permissions, or profile issues.", "frontend": "Rendering, layout, or browser compatibility issues.", "payments": "Checkout, billing, or payment processing issues."}, "type": "choice"}, "urgency": {"criteria": ["Can wait for the next release", "Should be fixed this week", "Blocking revenue right now"], "type": "score"}}}
+      responses:
+        "200":
+          application/json: {"answers": {"is_bug": {"noul": 0.96, "type": "noul"}, "team": {"choice": "payments", "type": "choice"}, "urgency": {"score": 1.99, "type": "score"}}, "model": "typesafe/jev-1.13-20260917", "usage": {"input_tokens": 476, "output_tokens": 70}}
   getFilesUsage:
     speakeasy-default-get-files-usage:
       responses:
@@ -24720,4 +24732,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.files.usage()`: **Added**\n* `openrouter.oAuth.createOauthToken()`: \n  *  `request.tokenExchangeRequest` **Changed**\n  *  `error.enum(invalidTarget)` **Added**\n"

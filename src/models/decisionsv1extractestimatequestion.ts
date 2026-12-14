@@ -38,6 +38,9 @@ export type DecisionsV1ExtractEstimateQuestionStepUnion =
   | DecisionsV1ExtractEstimateQuestionStepMonth
   | DecisionsV1ExtractEstimateQuestionStepYear;
 
+/**
+ * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+ */
 export type DecisionsV1ExtractEstimateQuestionCriteria = {
   max: number | string;
   min: number | string;
@@ -61,6 +64,9 @@ export type DecisionsV1ExtractEstimateQuestionCriteria = {
  * A number or date distribution between `criteria.min` and `criteria.max`.
  */
 export type DecisionsV1ExtractEstimateQuestion = {
+  /**
+   * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+   */
   criteria: DecisionsV1ExtractEstimateQuestionCriteria;
   /**
    * What the answer should contain.

@@ -5,6 +5,9 @@
 import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 
+/**
+ * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+ */
 export type DecisionsV1ExtractDatetimeQuestionCriteria = {
   /**
    * Probability of null above which `value` is null. Default 0.5.
@@ -20,6 +23,9 @@ export type DecisionsV1ExtractDatetimeQuestionCriteria = {
  * An ISO date and time.
  */
 export type DecisionsV1ExtractDatetimeQuestion = {
+  /**
+   * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+   */
   criteria?: DecisionsV1ExtractDatetimeQuestionCriteria | undefined;
   /**
    * What the answer should contain.
