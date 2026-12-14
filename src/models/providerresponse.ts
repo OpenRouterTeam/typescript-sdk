@@ -161,6 +161,7 @@ export const ProviderResponseProviderName = {
   Tencent: "Tencent",
   Tenstorrent: "Tenstorrent",
   ThinkingMachines: "Thinking Machines",
+  Tinfoil: "Tinfoil",
   Together: "Together",
   Unbiased: "Unbiased",
   Upstage: "Upstage",
