@@ -38,7 +38,7 @@ generation:
   documentation: mintlify
   preApplyUnionDiscriminators: true
 typescript:
-  version: 1.5.226
+  version: 1.5.227
   acceptHeaderEnum: false
   additionalDependencies:
     dependencies:
