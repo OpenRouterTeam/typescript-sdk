@@ -13,7 +13,38 @@ export class Decisions extends ClientSDK {
    * Submit a Decisions request
    *
    * @remarks
-   * Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged. On top of `noul` (also accepted as `predicate`), `choice`, `score` and `box`, a question can ask for a value (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`), with its settings in `criteria`, and `multi_extract_text`, `multi_extract_number` and `multi_extract_date` return lists. An optional top-level `reference_date` anchors dates written without a year. `state` is a string, object or array for every question type, and may be omitted when every question is a value question and the request carries assets; value questions read images and PDFs from `assets`. A request that mixes value questions with `noul`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both, and merges the answers, with summed usage. A type, setting or asset an endpoint cannot serve fails with `400` before anything is sent upstream. A mixed request succeeds or fails as a whole, and a failed request is not billed. Generated SDKs retry this operation only on `429`, never on `5xx` or connection errors.
+   * Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions v1 guide](/docs/guides/features/decisions-v1) walks through each question type.
+   *
+   * ### Question types
+   *
+   * | `type` | Answer |
+   * | --- | --- |
+   * | `noul` | Probability the statement is true |
+   * | `predicate` | Same as `noul` |
+   * | `choice` | Winning key and probabilities |
+   * | `score` | Expected score and probabilities |
+   * | `box` | Bounding box in an image |
+   * | `extract_text` | String |
+   * | `extract_number` | Number |
+   * | `extract_date` | ISO date |
+   * | `extract_time` | Time of day |
+   * | `extract_datetime` | ISO date and time |
+   * | `extract_duration` | Length of time |
+   * | `extract_estimate` | Number or date distribution |
+   * | `extract_forecast` | One estimate per step |
+   * | `multi_extract_text` | List of strings |
+   * | `multi_extract_number` | List of numbers |
+   * | `multi_extract_date` | List of ISO dates |
+   *
+   * `extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.
+   *
+   * ### Mixed requests
+   *
+   * A request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions-v1#mixed-requests).
+   *
+   * ### Errors
+   *
+   * A question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions-v1#capability-errors).
    */
   async create(
     request: operations.CreateDecisionsRequest,

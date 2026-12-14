@@ -52,6 +52,9 @@ export type DecisionsV1ExtractForecastQuestionStepUnion =
   | DecisionsV1ExtractForecastQuestionStepMonth
   | DecisionsV1ExtractForecastQuestionStepYear;
 
+/**
+ * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+ */
 export type DecisionsV1ExtractForecastQuestionCriteria = {
   /**
    * Number of forecast steps.
@@ -80,6 +83,9 @@ export type DecisionsV1ExtractForecastQuestionCriteria = {
  * A forecast: one estimate per step, `criteria.horizon` steps of `criteria.interval`.
  */
 export type DecisionsV1ExtractForecastQuestion = {
+  /**
+   * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+   */
   criteria: DecisionsV1ExtractForecastQuestionCriteria;
   /**
    * What the answer should contain.

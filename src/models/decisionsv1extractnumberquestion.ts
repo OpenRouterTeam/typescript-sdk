@@ -5,6 +5,9 @@
 import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 
+/**
+ * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+ */
 export type DecisionsV1ExtractNumberQuestionCriteria = {
   /**
    * Decimal places kept in `value`.
@@ -28,6 +31,9 @@ export type DecisionsV1ExtractNumberQuestionCriteria = {
  * A number read or computed from the state.
  */
 export type DecisionsV1ExtractNumberQuestion = {
+  /**
+   * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+   */
   criteria?: DecisionsV1ExtractNumberQuestionCriteria | undefined;
   /**
    * What the answer should contain.

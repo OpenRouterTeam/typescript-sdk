@@ -5,6 +5,9 @@
 import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 
+/**
+ * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+ */
 export type DecisionsV1MultiExtractTextQuestionCriteria = {
   /**
    * Probability of null above which `value` is null. Default 0.5.
@@ -20,6 +23,9 @@ export type DecisionsV1MultiExtractTextQuestionCriteria = {
  * A list of strings. Of the current providers only Mercury reads `criteria.null_threshold` on a list; the others return 400 when it is set.
  */
 export type DecisionsV1MultiExtractTextQuestion = {
+  /**
+   * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+   */
   criteria?: DecisionsV1MultiExtractTextQuestionCriteria | undefined;
   /**
    * What the answer should contain.
