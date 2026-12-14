@@ -7,12 +7,18 @@ import * as z from "zod/v4";
 /**
  * A plain string, or a JSON object or array of structured guidance.
  */
-export type False = string | { [k: string]: any } | Array<any>;
+export type DecisionsNoulQuestionFalse =
+  | string
+  | { [k: string]: any }
+  | Array<any>;
 
 /**
  * A plain string, or a JSON object or array of structured guidance.
  */
-export type True = string | { [k: string]: any } | Array<any>;
+export type DecisionsNoulQuestionTrue =
+  | string
+  | { [k: string]: any }
+  | Array<any>;
 
 export type DecisionsNoulQuestionCriteria = {
   /**
@@ -43,31 +49,43 @@ export type DecisionsNoulQuestion = {
 };
 
 /** @internal */
-export type False$Outbound = string | { [k: string]: any } | Array<any>;
+export type DecisionsNoulQuestionFalse$Outbound =
+  | string
+  | { [k: string]: any }
+  | Array<any>;
 
 /** @internal */
-export const False$outboundSchema: z.ZodType<False$Outbound, False> = z.union([
-  z.string(),
-  z.record(z.string(), z.any()),
-  z.array(z.any()),
-]);
+export const DecisionsNoulQuestionFalse$outboundSchema: z.ZodType<
+  DecisionsNoulQuestionFalse$Outbound,
+  DecisionsNoulQuestionFalse
+> = z.union([z.string(), z.record(z.string(), z.any()), z.array(z.any())]);
 
-export function falseToJSON(value: False): string {
-  return JSON.stringify(False$outboundSchema.parse(value));
+export function decisionsNoulQuestionFalseToJSON(
+  decisionsNoulQuestionFalse: DecisionsNoulQuestionFalse,
+): string {
+  return JSON.stringify(
+    DecisionsNoulQuestionFalse$outboundSchema.parse(decisionsNoulQuestionFalse),
+  );
 }
 
 /** @internal */
-export type True$Outbound = string | { [k: string]: any } | Array<any>;
+export type DecisionsNoulQuestionTrue$Outbound =
+  | string
+  | { [k: string]: any }
+  | Array<any>;
 
 /** @internal */
-export const True$outboundSchema: z.ZodType<True$Outbound, True> = z.union([
-  z.string(),
-  z.record(z.string(), z.any()),
-  z.array(z.any()),
-]);
+export const DecisionsNoulQuestionTrue$outboundSchema: z.ZodType<
+  DecisionsNoulQuestionTrue$Outbound,
+  DecisionsNoulQuestionTrue
+> = z.union([z.string(), z.record(z.string(), z.any()), z.array(z.any())]);
 
-export function trueToJSON(value: True): string {
-  return JSON.stringify(True$outboundSchema.parse(value));
+export function decisionsNoulQuestionTrueToJSON(
+  decisionsNoulQuestionTrue: DecisionsNoulQuestionTrue,
+): string {
+  return JSON.stringify(
+    DecisionsNoulQuestionTrue$outboundSchema.parse(decisionsNoulQuestionTrue),
+  );
 }
 
 /** @internal */

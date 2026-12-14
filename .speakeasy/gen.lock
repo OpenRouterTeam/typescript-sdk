@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 9102baec57d1ac90e3b2450a081fa970
+  docChecksum: dec86a16eb8b5fe845ee8689a411b994
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.221
-  configChecksum: 63e4acf19811f541fe82ed82dd8baa8e
+  releaseVersion: 1.5.222
+  configChecksum: 01a97cbfc947662c26c2fccc74283496
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3852,15 +3852,19 @@ trackedFiles:
   docs/models/decisionsnoulquestioncriteria.mdx:
     id: df10bf7b3d11
     pristine_git_object: 0d6e8d83fc5aa0a5ec017018c5c5eed56f5e9841
+  docs/models/decisionsnoulquestionfalse.mdx: {}
   docs/models/decisionsnoulquestioninstructions.mdx:
     id: 831296d89c04
     pristine_git_object: 47f98730a5700349a662891d4670a645fb1d0e71
+  docs/models/decisionsnoulquestiontrue.mdx: {}
   docs/models/decisionsrefusalanswer.mdx:
     id: c4d8b0cdeebe
     pristine_git_object: 10d9dee1a9258bfb9b591546a5c77f38f0fe27ae
   docs/models/decisionsrequest.mdx:
     id: 8002d8d4ad92
     pristine_git_object: f018ba5bed402baef637ed4ddd23055646c874de
+  docs/models/decisionsrequestquestions.mdx: {}
+  docs/models/decisionsrequeststate.mdx: {}
   docs/models/decisionsresponse.mdx:
     id: e2be79e574d8
     pristine_git_object: 7a7f301dcf16023b9239161519cec8147924d992
@@ -3891,6 +3895,87 @@ trackedFiles:
   docs/models/decisionsusageinputtokensdetails.mdx:
     id: 0deaf195cabb
     pristine_git_object: 19160e5ebcccaf8cb51920feac763e6f0a0473b1
+  docs/models/decisionsv1extractdateanswer.mdx: {}
+  docs/models/decisionsv1extractdateanswersource.mdx: {}
+  docs/models/decisionsv1extractdatequestion.mdx: {}
+  docs/models/decisionsv1extractdatequestioncriteria.mdx: {}
+  docs/models/decisionsv1extractdatetimeanswer.mdx: {}
+  docs/models/decisionsv1extractdatetimeanswersource.mdx: {}
+  docs/models/decisionsv1extractdatetimequestion.mdx: {}
+  docs/models/decisionsv1extractdatetimequestioncriteria.mdx: {}
+  docs/models/decisionsv1extractdurationanswer.mdx: {}
+  docs/models/decisionsv1extractdurationanswersource.mdx: {}
+  docs/models/decisionsv1extractdurationquestion.mdx: {}
+  docs/models/decisionsv1extractdurationquestioncriteria.mdx: {}
+  docs/models/decisionsv1extractestimateanswer.mdx: {}
+  docs/models/decisionsv1extractestimateanswerguess.mdx: {}
+  docs/models/decisionsv1extractestimateanswermean.mdx: {}
+  docs/models/decisionsv1extractestimateanswermedian.mdx: {}
+  docs/models/decisionsv1extractestimateanswerp10.mdx: {}
+  docs/models/decisionsv1extractestimateanswerp90.mdx: {}
+  docs/models/decisionsv1extractestimateanswerquantile.mdx: {}
+  docs/models/decisionsv1extractestimateanswersource.mdx: {}
+  docs/models/decisionsv1extractestimateanswervalue.mdx: {}
+  docs/models/decisionsv1extractestimatequestion.mdx: {}
+  docs/models/decisionsv1extractestimatequestioncriteria.mdx: {}
+  docs/models/decisionsv1extractestimatequestionmax.mdx: {}
+  docs/models/decisionsv1extractestimatequestionmin.mdx: {}
+  docs/models/decisionsv1extractestimatequestionscale.mdx: {}
+  docs/models/decisionsv1extractestimatequestionstepmonth.mdx: {}
+  docs/models/decisionsv1extractestimatequestionstepunion.mdx: {}
+  docs/models/decisionsv1extractestimatequestionstepyear.mdx: {}
+  docs/models/decisionsv1extractforecastanswer.mdx: {}
+  docs/models/decisionsv1extractforecastanswerguess.mdx: {}
+  docs/models/decisionsv1extractforecastanswermean.mdx: {}
+  docs/models/decisionsv1extractforecastanswermedian.mdx: {}
+  docs/models/decisionsv1extractforecastanswerp10.mdx: {}
+  docs/models/decisionsv1extractforecastanswerp90.mdx: {}
+  docs/models/decisionsv1extractforecastanswersource.mdx: {}
+  docs/models/decisionsv1extractforecastanswervalue.mdx: {}
+  docs/models/decisionsv1extractforecastquestion.mdx: {}
+  docs/models/decisionsv1extractforecastquestioncriteria.mdx: {}
+  docs/models/decisionsv1extractforecastquestioninterval.mdx: {}
+  docs/models/decisionsv1extractforecastquestionmax.mdx: {}
+  docs/models/decisionsv1extractforecastquestionmin.mdx: {}
+  docs/models/decisionsv1extractforecastquestionscale.mdx: {}
+  docs/models/decisionsv1extractforecastquestionstepmonth.mdx: {}
+  docs/models/decisionsv1extractforecastquestionstepunion.mdx: {}
+  docs/models/decisionsv1extractforecastquestionstepyear.mdx: {}
+  docs/models/decisionsv1extractnumberanswer.mdx: {}
+  docs/models/decisionsv1extractnumberanswersource.mdx: {}
+  docs/models/decisionsv1extractnumberquestion.mdx: {}
+  docs/models/decisionsv1extractnumberquestioncriteria.mdx: {}
+  docs/models/decisionsv1extracttextanswer.mdx: {}
+  docs/models/decisionsv1extracttextanswersource.mdx: {}
+  docs/models/decisionsv1extracttextquestion.mdx: {}
+  docs/models/decisionsv1extracttextquestioncriteria.mdx: {}
+  docs/models/decisionsv1extracttimeanswer.mdx: {}
+  docs/models/decisionsv1extracttimeanswersource.mdx: {}
+  docs/models/decisionsv1extracttimequestion.mdx: {}
+  docs/models/decisionsv1extracttimequestioncriteria.mdx: {}
+  docs/models/decisionsv1multiextractdateanswer.mdx: {}
+  docs/models/decisionsv1multiextractdateanswersource.mdx: {}
+  docs/models/decisionsv1multiextractdatequestion.mdx: {}
+  docs/models/decisionsv1multiextractdatequestioncriteria.mdx: {}
+  docs/models/decisionsv1multiextractnumberanswer.mdx: {}
+  docs/models/decisionsv1multiextractnumberanswersource.mdx: {}
+  docs/models/decisionsv1multiextractnumberquestion.mdx: {}
+  docs/models/decisionsv1multiextractnumberquestioncriteria.mdx: {}
+  docs/models/decisionsv1multiextracttextanswer.mdx: {}
+  docs/models/decisionsv1multiextracttextanswersource.mdx: {}
+  docs/models/decisionsv1multiextracttextquestion.mdx: {}
+  docs/models/decisionsv1multiextracttextquestioncriteria.mdx: {}
+  docs/models/decisionsv1predicatequestion.mdx: {}
+  docs/models/decisionsv1predicatequestioncriteria.mdx: {}
+  docs/models/decisionsv1predicatequestionfalse.mdx: {}
+  docs/models/decisionsv1predicatequestioninstructions.mdx: {}
+  docs/models/decisionsv1predicatequestiontrue.mdx: {}
+  docs/models/decisionsv1request.mdx: {}
+  docs/models/decisionsv1requestquestions.mdx: {}
+  docs/models/decisionsv1requeststate.mdx: {}
+  docs/models/decisionsv1response.mdx: {}
+  docs/models/decisionsv1responseanswers.mdx: {}
+  docs/models/decisionsv1responseusage.mdx: {}
   docs/models/defaulteffort.md:
     id: 1b40c6f49171
     last_write_checksum: sha1:2bbc2d01da4f08c8b704e0fe37364dbe2e3a4078
@@ -4442,6 +4527,7 @@ trackedFiles:
   docs/models/extractionforecastfield.mdx:
     id: 258554f02337
     pristine_git_object: ca86e01ab68d04a52623dec0a1a0693285701d16
+  docs/models/extractionforecastfieldinterval.mdx: {}
   docs/models/extractionforecastfieldmax.mdx:
     id: abd626875605
     pristine_git_object: 4118c9fb6d481e3fa2b7cab8f9dec2939dd8427a
@@ -4549,9 +4635,6 @@ trackedFiles:
   docs/models/failedmodel.mdx:
     id: afbf36a870ed
     pristine_git_object: a9a999fc9ede3c1c7c833c3263550bb6bddfe781
-  docs/models/false.mdx:
-    id: 947c7b8a36b0
-    pristine_git_object: a8eccaaec5f666655f1aeb79c8820dfd378f9037
   docs/models/field.md:
     id: 854f284faa1e
     last_write_checksum: sha1:2277bd95f476e72dd0645b7233886da1aedcfa9e
@@ -5991,9 +6074,6 @@ trackedFiles:
   docs/models/internalserverresponseerrordata.mdx:
     id: 5c1d49dbdff6
     pristine_git_object: 1d8b021f54c7fb7360c501bf8da6f160f2fe205c
-  docs/models/interval.mdx:
-    id: 96607c50bce9
-    pristine_git_object: ac22ce69dfa439afb1f347b4c2c3d083f0d75fa4
   docs/models/issuedtokentype.mdx:
     id: 5c03c432ed60
     pristine_git_object: 03a1ea88d5eef7b81e1d33d3c3fdc3d14ab8df94
@@ -8045,6 +8125,8 @@ trackedFiles:
     pristine_git_object: 34f0a3cd9330f97b2520ac54b011c0a26457a7f9
   docs/models/operations/createcapacitypolicyglobals.mdx: {}
   docs/models/operations/createcapacitypolicyrequest.mdx: {}
+  docs/models/operations/createdecisionsglobals.mdx: {}
+  docs/models/operations/createdecisionsrequest.mdx: {}
   docs/models/operations/createembeddingsdata.mdx:
     id: 4603e7c2f657
     pristine_git_object: 5278f3c7abf4df51bed5f540df8ec18a98b8d61a
@@ -11723,9 +11805,6 @@ trackedFiles:
   docs/models/quantization.mdx:
     id: ec5bb222309a
     pristine_git_object: d25fdbc414745fa58f58177f15f45595b2833621
-  docs/models/questions.mdx:
-    id: ed9176388cc3
-    pristine_git_object: dcda0a1f063e8f4f4ac5a56b07c9e323b2d82280
   docs/models/rangecapability.md:
     id: 3c25faf94804
     last_write_checksum: sha1:e911dcde2b2d70e51e67dd36c608dc5401dadade
@@ -12694,9 +12773,6 @@ trackedFiles:
   docs/models/stance.mdx:
     id: 49e957c672e8
     pristine_git_object: 162a9d40054939ddb25c85114f0dc91097592c3b
-  docs/models/state.mdx:
-    id: 3a6534018b78
-    pristine_git_object: 2513355092fa0eda3dfca570da8316415eef9fb5
   docs/models/statusdetail.mdx: {}
   docs/models/statusfailed.md:
     id: b058d39c35f8
@@ -13465,9 +13541,6 @@ trackedFiles:
   docs/models/triggerinputtokens.mdx:
     id: 1f381c4bacfe
     pristine_git_object: 6157e002084fd17cd62d09ad54fcd059d3d5b1cb
-  docs/models/true.mdx:
-    id: 12dde910d6f0
-    pristine_git_object: 45886899eb60902017b5657039e4086b35fbfd81
   docs/models/truncation.md:
     id: 075cd6c561df
     last_write_checksum: sha1:192825e4cedb7b6ad0e3bd62e884444a1a1d6e9c
@@ -14340,6 +14413,7 @@ trackedFiles:
   docs/models/xsearchoptions.mdx:
     id: c0b3958e403e
     pristine_git_object: 78eb61394a34ac6cf18ce3de6ee8d41a7f5b4d3d
+  docs/sdks/alphadecisions/README.mdx: {}
   docs/sdks/analytics/README.mdx:
     id: 281aa5320be1
     pristine_git_object: a4c057ba2ee604b2e9c55936ad5fb2013225a49b
@@ -14658,6 +14732,7 @@ trackedFiles:
   src/funcs/datasetsGetSessionCost.ts:
     id: 3462402e5d7d
     pristine_git_object: ad63c7dac30db8715143b321c4d77e65b2fe5382
+  src/funcs/decisionsCreate.ts: {}
   src/funcs/embeddingsGenerate.ts:
     id: f6455fcfe2c8
     pristine_git_object: 5e3b5da42e9f9898f35d0226bcb424da26811dfe
@@ -16177,6 +16252,31 @@ trackedFiles:
   src/models/decisionsusageinputtokensdetails.ts:
     id: b181089cef6c
     pristine_git_object: 31f67b2784947b42cb6ede22b0b7c0859d9bf54d
+  src/models/decisionsv1extractdateanswer.ts: {}
+  src/models/decisionsv1extractdatequestion.ts: {}
+  src/models/decisionsv1extractdatetimeanswer.ts: {}
+  src/models/decisionsv1extractdatetimequestion.ts: {}
+  src/models/decisionsv1extractdurationanswer.ts: {}
+  src/models/decisionsv1extractdurationquestion.ts: {}
+  src/models/decisionsv1extractestimateanswer.ts: {}
+  src/models/decisionsv1extractestimatequestion.ts: {}
+  src/models/decisionsv1extractforecastanswer.ts: {}
+  src/models/decisionsv1extractforecastquestion.ts: {}
+  src/models/decisionsv1extractnumberanswer.ts: {}
+  src/models/decisionsv1extractnumberquestion.ts: {}
+  src/models/decisionsv1extracttextanswer.ts: {}
+  src/models/decisionsv1extracttextquestion.ts: {}
+  src/models/decisionsv1extracttimeanswer.ts: {}
+  src/models/decisionsv1extracttimequestion.ts: {}
+  src/models/decisionsv1multiextractdateanswer.ts: {}
+  src/models/decisionsv1multiextractdatequestion.ts: {}
+  src/models/decisionsv1multiextractnumberanswer.ts: {}
+  src/models/decisionsv1multiextractnumberquestion.ts: {}
+  src/models/decisionsv1multiextracttextanswer.ts: {}
+  src/models/decisionsv1multiextracttextquestion.ts: {}
+  src/models/decisionsv1predicatequestion.ts: {}
+  src/models/decisionsv1request.ts: {}
+  src/models/decisionsv1response.ts: {}
   src/models/defaultparameters.ts:
     id: 8da6fac53cb5
     pristine_git_object: 5b0cad4ea630860865c5989d32816ca690dd6bb4
@@ -17252,6 +17352,7 @@ trackedFiles:
     id: 1725e1bba8d8
     pristine_git_object: 536c37a011550df4f81508b09ac6790233bf92c6
   src/models/operations/createcapacitypolicy.ts: {}
+  src/models/operations/createdecisions.ts: {}
   src/models/operations/createembeddings.ts:
     id: 7c210337fdff
     pristine_git_object: 5828a573a05d7616dbf99139eb3f2384c5f7e837
@@ -18749,6 +18850,7 @@ trackedFiles:
   src/sdk/alpha.ts:
     id: 060cb6993048
     pristine_git_object: 2eaf304791ac7288bf3743623018753d95cf1fe2
+  src/sdk/alphadecisions.ts: {}
   src/sdk/analytics.ts:
     id: 411d91261be3
     pristine_git_object: dab1c0122abf12d1f86775fa00c557b5b48ee907
@@ -24563,5 +24665,38 @@ examples:
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createDecisions:
+    speakeasy-default-create-decisions:
+      requestBody:
+        application/json: {"model": "Model X", "questions": {"key": {"type": "multi_extract_text"}}}
+      responses:
+        "200":
+          application/json: {"answers": {}, "model": "2", "usage": {"input_tokens": 463553, "output_tokens": 659676}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "413":
+          application/json: {"error": {"code": 413, "message": "Request payload too large"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "502":
+          application/json: {"error": {"code": 502, "message": "Provider returned error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+        "524":
+          application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
+        "529":
+          application/json: {"error": {"code": 529, "message": "Provider returned error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.plugins[].union(auto-pareto-router)` **Removed** (Breaking ⚠️)\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.decisions.create()`: **Added**

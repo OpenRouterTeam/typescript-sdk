@@ -1,0 +1,29 @@
+---
+title: "DecisionsV1ExtractForecastQuestionCriteria"
+---
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractForecastQuestionCriteria } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractForecastQuestionCriteria = {
+  horizon: 609949,
+  interval: "minute",
+  max: 3750.99,
+  min: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                                                           | Type                                                                                                            | Required                                                                                                        | Description                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `horizon`                                                                                                       | *number*                                                                                                        | ✔️                                                                                              | Number of forecast steps.                                                                                       |
+| `interval`                                                                                                      | [models.DecisionsV1ExtractForecastQuestionInterval](../models/decisionsv1extractforecastquestioninterval.mdx)    | ✔️                                                                                              | N/A                                                                                                             |
+| `max`                                                                                                           | *models.DecisionsV1ExtractForecastQuestionMax*                                                                  | ✔️                                                                                              | N/A                                                                                                             |
+| `min`                                                                                                           | *models.DecisionsV1ExtractForecastQuestionMin*                                                                  | ✔️                                                                                              | N/A                                                                                                             |
+| `nullThreshold`                                                                                                 | *number*                                                                                                        | ➖                                                                                              | Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400. |
+| `scale`                                                                                                         | [models.DecisionsV1ExtractForecastQuestionScale](../models/decisionsv1extractforecastquestionscale.mdx)          | ➖                                                                                              | N/A                                                                                                             |
+| `step`                                                                                                          | *models.DecisionsV1ExtractForecastQuestionStepUnion*                                                            | ➖                                                                                              | N/A                                                                                                             |
+| `unit`                                                                                                          | *string*                                                                                                        | ➖                                                                                              | Unit label for the value.                                                                                       |

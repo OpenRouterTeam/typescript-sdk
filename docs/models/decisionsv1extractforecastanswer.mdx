@@ -1,0 +1,31 @@
+---
+title: "DecisionsV1ExtractForecastAnswer"
+---
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractForecastAnswer } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractForecastAnswer = {
+  type: "extract_forecast",
+  value: [],
+};
+```
+
+## Fields
+
+| Field                                                                                                    | Type                                                                                                     | Required                                                                                                 | Description                                                                                              |
+| -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `confidence`                                                                                             | *number*                                                                                                 | ➖                                                                                       | N/A                                                                                                      |
+| `guess`                                                                                                  | *models.DecisionsV1ExtractForecastAnswerGuess*[]                                                         | ➖                                                                                       | The most likely value even when `value` is null because `p_null` crossed the threshold.                  |
+| `mean`                                                                                                   | *models.DecisionsV1ExtractForecastAnswerMean*[]                                                          | ➖                                                                                       | N/A                                                                                                      |
+| `median`                                                                                                 | *models.DecisionsV1ExtractForecastAnswerMedian*[]                                                        | ➖                                                                                       | N/A                                                                                                      |
+| `pNull`                                                                                                  | *number*                                                                                                 | ➖                                                                                       | Probability that the state contains nothing for this field.                                              |
+| `p10`                                                                                                    | *models.DecisionsV1ExtractForecastAnswerP10*[]                                                           | ➖                                                                                       | N/A                                                                                                      |
+| `p90`                                                                                                    | *models.DecisionsV1ExtractForecastAnswerP90*[]                                                           | ➖                                                                                       | N/A                                                                                                      |
+| `source`                                                                                                 | [models.DecisionsV1ExtractForecastAnswerSource](../models/decisionsv1extractforecastanswersource.mdx)     | ➖                                                                                       | Set to `image` or `document` when the answer was read from an image or a PDF rather than the state text. |
+| `spellConfidence`                                                                                        | *number*                                                                                                 | ➖                                                                                       | Confidence in the spelling of text read from an image.                                                   |
+| `steps`                                                                                                  | [models.ExtractionForecastStep](../models/extractionforecaststep.mdx)[]                                   | ➖                                                                                       | N/A                                                                                                      |
+| `type`                                                                                                   | *"extract_forecast"*                                                                                     | ✔️                                                                                       | N/A                                                                                                      |
+| `value`                                                                                                  | *models.DecisionsV1ExtractForecastAnswerValue*[]                                                         | ✔️                                                                                       | N/A                                                                                                      |

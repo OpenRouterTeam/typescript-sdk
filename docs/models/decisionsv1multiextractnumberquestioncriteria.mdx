@@ -1,0 +1,20 @@
+---
+title: "DecisionsV1MultiExtractNumberQuestionCriteria"
+---
+
+## Example Usage
+
+```typescript
+import { DecisionsV1MultiExtractNumberQuestionCriteria } from "@openrouter/sdk/models";
+
+let value: DecisionsV1MultiExtractNumberQuestionCriteria = {};
+```
+
+## Fields
+
+| Field                                                         | Type                                                          | Required                                                      | Description                                                   |
+| ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- | ------------------------------------------------------------- |
+| `decimals`                                                    | *number*                                                      | ➖                                            | Decimal places kept in `value`.                               |
+| `integer`                                                     | *boolean*                                                     | ➖                                            | Whole numbers only.                                           |
+| `nullThreshold`                                               | *number*                                                      | ➖                                            | Probability of null above which `value` is null. Default 0.5. |
+| `unit`                                                        | *string*                                                      | ➖                                            | Unit label for the value.                                     |

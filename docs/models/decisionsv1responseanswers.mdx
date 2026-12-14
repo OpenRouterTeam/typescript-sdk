@@ -1,0 +1,163 @@
+---
+title: "DecisionsV1ResponseAnswers"
+---
+
+The answer to one question, typed like the question, or a refusal of that question.
+
+
+## Supported Types
+
+### `models.DecisionsBoxAnswer`
+
+```typescript
+const value: models.DecisionsBoxAnswer = {
+  box: {
+    bottom: 9340.36,
+    left: 4735.52,
+    right: 3044.6,
+    top: 1951.55,
+  },
+  type: "box",
+};
+```
+
+### `models.DecisionsChoiceAnswer`
+
+```typescript
+const value: models.DecisionsChoiceAnswer = {
+  choice: "<value>",
+  type: "choice",
+};
+```
+
+### `models.DecisionsV1ExtractDateAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractDateAnswer = {
+  type: "extract_date",
+  value: "<value>",
+};
+```
+
+### `models.DecisionsV1ExtractDatetimeAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractDatetimeAnswer = {
+  type: "extract_datetime",
+  value: "<value>",
+};
+```
+
+### `models.DecisionsV1ExtractDurationAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractDurationAnswer = {
+  type: "extract_duration",
+  value: 9915.36,
+};
+```
+
+### `models.DecisionsV1ExtractEstimateAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractEstimateAnswer = {
+  type: "extract_estimate",
+  value: "<value>",
+};
+```
+
+### `models.DecisionsV1ExtractForecastAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractForecastAnswer = {
+  type: "extract_forecast",
+  value: [],
+};
+```
+
+### `models.DecisionsV1ExtractNumberAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractNumberAnswer = {
+  type: "extract_number",
+  value: 4773.9,
+};
+```
+
+### `models.DecisionsV1ExtractTextAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractTextAnswer = {
+  type: "extract_text",
+  value: null,
+};
+```
+
+### `models.DecisionsV1ExtractTimeAnswer`
+
+```typescript
+const value: models.DecisionsV1ExtractTimeAnswer = {
+  type: "extract_time",
+  value: "<value>",
+};
+```
+
+### `models.DecisionsV1MultiExtractDateAnswer`
+
+```typescript
+const value: models.DecisionsV1MultiExtractDateAnswer = {
+  type: "multi_extract_date",
+  value: [
+    "<value 1>",
+    "<value 2>",
+    "<value 3>",
+  ],
+};
+```
+
+### `models.DecisionsV1MultiExtractNumberAnswer`
+
+```typescript
+const value: models.DecisionsV1MultiExtractNumberAnswer = {
+  type: "multi_extract_number",
+  value: [
+    3264.26,
+  ],
+};
+```
+
+### `models.DecisionsV1MultiExtractTextAnswer`
+
+```typescript
+const value: models.DecisionsV1MultiExtractTextAnswer = {
+  type: "multi_extract_text",
+  value: null,
+};
+```
+
+### `models.DecisionsNoulAnswer`
+
+```typescript
+const value: models.DecisionsNoulAnswer = {
+  noul: 4078.5,
+  type: "noul",
+};
+```
+
+### `models.DecisionsRefusalAnswer`
+
+```typescript
+const value: models.DecisionsRefusalAnswer = {
+  type: "refusal",
+};
+```
+
+### `models.DecisionsScoreAnswer`
+
+```typescript
+const value: models.DecisionsScoreAnswer = {
+  score: 8873.17,
+  type: "score",
+};
+```
+

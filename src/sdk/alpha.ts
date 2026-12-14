@@ -3,13 +3,13 @@
  */
 
 import { ClientSDK } from "../lib/sdks.js";
-import { Decisions } from "./decisions.js";
+import { AlphaDecisions } from "./alphadecisions.js";
 import { Extractions } from "./extractions.js";
 
 export class Alpha extends ClientSDK {
-  private _decisions?: Decisions;
-  get decisions(): Decisions {
-    return (this._decisions ??= new Decisions(this._options));
+  private _decisions?: AlphaDecisions;
+  get decisions(): AlphaDecisions {
+    return (this._decisions ??= new AlphaDecisions(this._options));
   }
 
   private _extractions?: Extractions;

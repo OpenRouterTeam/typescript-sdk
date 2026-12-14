@@ -1,0 +1,23 @@
+---
+title: "DecisionsV1MultiExtractTextQuestion"
+---
+
+A list of strings. Of the current providers only Mercury reads `criteria.null_threshold` on a list; the others return 400 when it is set.
+
+## Example Usage
+
+```typescript
+import { DecisionsV1MultiExtractTextQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsV1MultiExtractTextQuestion = {
+  type: "multi_extract_text",
+};
+```
+
+## Fields
+
+| Field                                                                                                          | Type                                                                                                           | Required                                                                                                       | Description                                                                                                    |
+| -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `criteria`                                                                                                     | [models.DecisionsV1MultiExtractTextQuestionCriteria](../models/decisionsv1multiextracttextquestioncriteria.mdx) | ➖                                                                                             | N/A                                                                                                            |
+| `instructions`                                                                                                 | *string*                                                                                                       | ➖                                                                                             | What the answer should contain.                                                                                |
+| `type`                                                                                                         | *"multi_extract_text"*                                                                                         | ✔️                                                                                             | N/A                                                                                                            |

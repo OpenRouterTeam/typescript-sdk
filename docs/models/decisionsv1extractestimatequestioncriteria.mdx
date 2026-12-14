@@ -1,0 +1,25 @@
+---
+title: "DecisionsV1ExtractEstimateQuestionCriteria"
+---
+
+## Example Usage
+
+```typescript
+import { DecisionsV1ExtractEstimateQuestionCriteria } from "@openrouter/sdk/models";
+
+let value: DecisionsV1ExtractEstimateQuestionCriteria = {
+  max: "<value>",
+  min: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                                                           | Type                                                                                                            | Required                                                                                                        | Description                                                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `max`                                                                                                           | *models.DecisionsV1ExtractEstimateQuestionMax*                                                                  | ✔️                                                                                              | N/A                                                                                                             |
+| `min`                                                                                                           | *models.DecisionsV1ExtractEstimateQuestionMin*                                                                  | ✔️                                                                                              | N/A                                                                                                             |
+| `nullThreshold`                                                                                                 | *number*                                                                                                        | ➖                                                                                              | Not read on this field type: no model takes a null threshold here, and a request that sets it fails with a 400. |
+| `scale`                                                                                                         | [models.DecisionsV1ExtractEstimateQuestionScale](../models/decisionsv1extractestimatequestionscale.mdx)          | ➖                                                                                              | N/A                                                                                                             |
+| `step`                                                                                                          | *models.DecisionsV1ExtractEstimateQuestionStepUnion*                                                            | ➖                                                                                              | N/A                                                                                                             |
+| `unit`                                                                                                          | *string*                                                                                                        | ➖                                                                                              | Unit label for the value.                                                                                       |

@@ -7,7 +7,7 @@ import { remap as remap$ } from "../lib/primitives.js";
 import * as openEnums from "../types/enums.js";
 import { ClosedEnum, OpenEnum } from "../types/enums.js";
 
-export const Interval = {
+export const ExtractionForecastFieldInterval = {
   Step: "step",
   Minute: "minute",
   Hour: "hour",
@@ -17,7 +17,9 @@ export const Interval = {
   Quarter: "quarter",
   Year: "year",
 } as const;
-export type Interval = OpenEnum<typeof Interval>;
+export type ExtractionForecastFieldInterval = OpenEnum<
+  typeof ExtractionForecastFieldInterval
+>;
 
 export type ExtractionForecastFieldMax = number | string;
 
@@ -59,7 +61,7 @@ export type ExtractionForecastField = {
    * What the field should contain.
    */
   instructions?: string | undefined;
-  interval: Interval;
+  interval: ExtractionForecastFieldInterval;
   max: number | string;
   min: number | string;
   /**
@@ -80,8 +82,10 @@ export type ExtractionForecastField = {
 };
 
 /** @internal */
-export const Interval$outboundSchema: z.ZodType<string, Interval> = openEnums
-  .outboundSchema(Interval);
+export const ExtractionForecastFieldInterval$outboundSchema: z.ZodType<
+  string,
+  ExtractionForecastFieldInterval
+> = openEnums.outboundSchema(ExtractionForecastFieldInterval);
 
 /** @internal */
 export type ExtractionForecastFieldMax$Outbound = number | string;
@@ -180,7 +184,7 @@ export const ExtractionForecastField$outboundSchema: z.ZodType<
 > = z.object({
   horizon: z.int(),
   instructions: z.string().optional(),
-  interval: Interval$outboundSchema,
+  interval: ExtractionForecastFieldInterval$outboundSchema,
   max: z.union([z.number(), z.string()]),
   min: z.union([z.number(), z.string()]),
   nullThreshold: z.number().optional(),
