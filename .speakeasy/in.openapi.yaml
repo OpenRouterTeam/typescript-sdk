@@ -13051,6 +13051,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13120,6 +13121,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13194,6 +13196,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13305,6 +13308,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             max:
               anyOf:
@@ -13439,6 +13443,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             horizon:
               description: 'Number of forecast steps.'
@@ -13558,6 +13563,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13635,6 +13641,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13704,6 +13711,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13787,6 +13795,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13872,6 +13881,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13963,6 +13973,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
+          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -14029,7 +14040,7 @@ components:
         assets:
           additionalProperties:
             $ref: '#/components/schemas/ExtractionAsset'
-          description: 'Assets keyed by reference string. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference, as on `/api/alpha/extractions`. Requests with `noul`, `choice`, `score` or `box` questions follow `/api/alpha/decisions`, which takes PNG and JPEG assets only and always requires a reference. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.'
+          description: 'Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference, as on `/api/alpha/extractions`. Requests with `noul`, `choice`, `score` or `box` questions follow `/api/alpha/decisions`, which takes PNG and JPEG assets only and always requires a reference. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.'
           type: 'object'
         model:
           type: 'string'
@@ -14076,6 +14087,7 @@ components:
               - $ref: '#/components/schemas/DecisionsV1MultiExtractNumberQuestion'
               - $ref: '#/components/schemas/DecisionsV1MultiExtractDateQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractForecastQuestion'
+          description: 'Questions keyed by name; each answer is returned under the same key.'
           type: 'object'
         reference_date:
           description: 'ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.'
@@ -50830,37 +50842,54 @@ paths:
         type: 'offsetLimit'
   /decisions:
     post:
-      description: 'Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged. On top of `noul` (also accepted as `predicate`), `choice`, `score` and `box`, a question can ask for a value (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`), with its settings in `criteria`, and `multi_extract_text`, `multi_extract_number` and `multi_extract_date` return lists. An optional top-level `reference_date` anchors dates written without a year. `state` is a string, object or array for every question type, and may be omitted when every question is a value question and the request carries assets; value questions read images and PDFs from `assets`. A request that mixes value questions with `noul`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both, and merges the answers, with summed usage. A type, setting or asset an endpoint cannot serve fails with `400` before anything is sent upstream. A mixed request succeeds or fails as a whole, and a failed request is not billed. Generated SDKs retry this operation only on `429`, never on `5xx` or connection errors.'
+      description: "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions v1 guide](/docs/guides/features/decisions-v1) walks through each question type.\n\n### Question types\n\n| `type` | Answer |\n| --- | --- |\n| `noul` | Probability the statement is true |\n| `predicate` | Same as `noul` |\n| `choice` | Winning key and probabilities |\n| `score` | Expected score and probabilities |\n| `box` | Bounding box in an image |\n| `extract_text` | String |\n| `extract_number` | Number |\n| `extract_date` | ISO date |\n| `extract_time` | Time of day |\n| `extract_datetime` | ISO date and time |\n| `extract_duration` | Length of time |\n| `extract_estimate` | Number or date distribution |\n| `extract_forecast` | One estimate per step |\n| `multi_extract_text` | List of strings |\n| `multi_extract_number` | List of numbers |\n| `multi_extract_date` | List of ISO dates |\n\n`extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.\n\n### Mixed requests\n\nA request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions-v1#mixed-requests).\n\n### Errors\n\nA question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions-v1#capability-errors)."
       operationId: 'createDecisions'
       requestBody:
         content:
           application/json:
-            example:
-              model: 'typesafe/jev-1.13'
-              questions:
-                is_bug:
-                  criteria:
-                    'false': 'The customer is asking a question or requesting a feature.'
-                    'true': 'The customer describes broken or unexpected product behavior.'
-                  instructions: 'Is the customer reporting a software defect?'
-                  type: 'noul'
-                team:
-                  criteria:
-                    account: 'Login, permissions, or profile issues.'
-                    frontend: 'Rendering, layout, or browser compatibility issues.'
-                    payments: 'Checkout, billing, or payment processing issues.'
-                  instructions: 'Which team should own this ticket?'
-                  type: 'choice'
-                urgency:
-                  criteria:
-                    - 'Can wait for the next release'
-                    - 'Should be fixed this week'
-                    - 'Blocking revenue right now'
-                  instructions: 'How urgent is this ticket?'
-                  type: 'score'
-              state:
-                customer_tier: 'enterprise'
-                ticket: 'My checkout page shows a blank screen after I click Pay. I have tried two browsers.'
+            examples:
+              judgment_and_value:
+                summary: 'A judgment and an extracted value'
+                value:
+                  model: 'liquid/d1.2'
+                  questions:
+                    invoice_number:
+                      criteria:
+                        null_threshold: 0.5
+                      instructions: 'The invoice the customer refers to'
+                      type: 'extract_text'
+                    is_churn_risk:
+                      instructions: 'Is the customer threatening to cancel or leave?'
+                      type: 'noul'
+                  state: 'Ticket from Dana Ruiz: my card was charged twice for invoice INV-2291 ($1080). Please refund the duplicate charge or I will cancel my subscription.'
+              judgments:
+                summary: 'Judgments: noul, choice and score'
+                value:
+                  model: 'typesafe/jev-1.13'
+                  questions:
+                    is_bug:
+                      criteria:
+                        'false': 'The customer is asking a question or requesting a feature.'
+                        'true': 'The customer describes broken or unexpected product behavior.'
+                      instructions: 'Is the customer reporting a software defect?'
+                      type: 'noul'
+                    team:
+                      criteria:
+                        account: 'Login, permissions, or profile issues.'
+                        frontend: 'Rendering, layout, or browser compatibility issues.'
+                        payments: 'Checkout, billing, or payment processing issues.'
+                      instructions: 'Which team should own this ticket?'
+                      type: 'choice'
+                    urgency:
+                      criteria:
+                        - 'Can wait for the next release'
+                        - 'Should be fixed this week'
+                        - 'Blocking revenue right now'
+                      instructions: 'How urgent is this ticket?'
+                      type: 'score'
+                  state:
+                    customer_tier: 'enterprise'
+                    ticket: 'My checkout page shows a blank screen after I click Pay. I have tried two browsers.'
             schema:
               $ref: '#/components/schemas/DecisionsV1Request'
         required: true
@@ -50868,38 +50897,60 @@ paths:
         '200':
           content:
             application/json:
-              example:
-                answers:
-                  is_bug:
-                    noul: 0.96
-                    type: 'noul'
-                  team:
-                    choice: 'payments'
-                    confidence: 0.75
-                    probabilities:
-                      account: 0
-                      frontend: 0.16
-                      payments: 0.84
-                    type: 'choice'
-                  urgency:
-                    confidence: 0.99
-                    legend:
-                      '0': 'Can wait for the next release'
-                      '1': 'Should be fixed this week'
-                      '2': 'Blocking revenue right now'
-                    probabilities:
-                      '0': 0
-                      '1': 0.01
-                      '2': 0.99
-                    score: 1.99
-                    type: 'score'
-                id: 'gen-dec-1789738314-X5e5eKGQdvR9rblyX250'
-                model: 'typesafe/jev-1.13-20260917'
-                provider: 'TypeSafe'
-                usage:
-                  cost: 0.000019992
-                  input_tokens: 476
-                  output_tokens: 70
+              examples:
+                judgment_and_value:
+                  summary: 'A judgment and an extracted value'
+                  value:
+                    answers:
+                      invoice_number:
+                        confidence: 0.98
+                        p_null: 0.01
+                        type: 'extract_text'
+                        value: 'INV-2291'
+                      is_churn_risk:
+                        noul: 0.91
+                        type: 'noul'
+                    id: 'gen-dec-1789741022-Qm4tVb7LkP2sXe9RhW1a'
+                    model: 'liquid/d1.2'
+                    provider: 'Liquid'
+                    usage:
+                      cost: 0.0000318
+                      input_tokens: 212
+                      output_tokens: 0
+                judgments:
+                  summary: 'Judgments: noul, choice and score'
+                  value:
+                    answers:
+                      is_bug:
+                        noul: 0.96
+                        type: 'noul'
+                      team:
+                        choice: 'payments'
+                        confidence: 0.75
+                        probabilities:
+                          account: 0
+                          frontend: 0.16
+                          payments: 0.84
+                        type: 'choice'
+                      urgency:
+                        confidence: 0.99
+                        legend:
+                          '0': 'Can wait for the next release'
+                          '1': 'Should be fixed this week'
+                          '2': 'Blocking revenue right now'
+                        probabilities:
+                          '0': 0
+                          '1': 0.01
+                          '2': 0.99
+                        score: 1.99
+                        type: 'score'
+                    id: 'gen-dec-1789738314-X5e5eKGQdvR9rblyX250'
+                    model: 'typesafe/jev-1.13-20260917'
+                    provider: 'TypeSafe'
+                    usage:
+                      cost: 0.000019992
+                      input_tokens: 476
+                      output_tokens: 70
               schema:
                 $ref: '#/components/schemas/DecisionsV1Response'
           description: 'Decisions response'
