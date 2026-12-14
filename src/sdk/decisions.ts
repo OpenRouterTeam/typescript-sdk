@@ -13,7 +13,7 @@ export class Decisions extends ClientSDK {
    * Submit a Decisions request
    *
    * @remarks
-   * Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions v1 guide](/docs/guides/features/decisions-v1) walks through each question type.
+   * Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions guide](/docs/guides/features/decisions) walks through each question type.
    *
    * ### Question types
    *
@@ -40,11 +40,11 @@ export class Decisions extends ClientSDK {
    *
    * ### Mixed requests
    *
-   * A request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions-v1#mixed-requests).
+   * A request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions#mixed-requests).
    *
    * ### Errors
    *
-   * A question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions-v1#capability-errors).
+   * A question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions#capability-errors).
    */
   async create(
     request: operations.CreateDecisionsRequest,
