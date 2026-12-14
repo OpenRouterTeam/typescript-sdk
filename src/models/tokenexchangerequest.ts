@@ -61,9 +61,9 @@ export type SubjectTokenType = ClosedEnum<typeof SubjectTokenType>;
  */
 export type TokenExchangeRequest = {
   /**
-   * The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization.
+   * The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization. Required unless `resource` is sent.
    */
-  federationPolicyId: string;
+  federationPolicyId?: string | undefined;
   /**
    * Must be `urn:ietf:params:oauth:grant-type:token-exchange`.
    */
@@ -72,6 +72,10 @@ export type TokenExchangeRequest = {
    * Optional; when present must be `urn:ietf:params:oauth:token-type:access_token`.
    */
   requestedTokenType?: RequestedTokenType | undefined;
+  /**
+   * Optional RFC 8707 resource indicator: the workspace to issue for, as `https://openrouter.ai/workspaces/<workspace id>`. When sent without `federation_policy_id` it must be sent once and in exactly that form. Ignored when `federation_policy_id` names a policy that acts as an API key.
+   */
+  resource?: string | undefined;
   /**
    * Optional; when present must match the policy's key: `management` for a management key, `inference` otherwise.
    */
@@ -109,9 +113,10 @@ export const SubjectTokenType$outboundSchema: z.ZodEnum<
 
 /** @internal */
 export type TokenExchangeRequest$Outbound = {
-  federation_policy_id: string;
+  federation_policy_id?: string | undefined;
   grant_type: string;
   requested_token_type?: string | undefined;
+  resource?: string | undefined;
   scope?: string | undefined;
   subject_token: string;
   subject_token_type: string;
@@ -122,9 +127,10 @@ export const TokenExchangeRequest$outboundSchema: z.ZodType<
   TokenExchangeRequest$Outbound,
   TokenExchangeRequest
 > = z.object({
-  federationPolicyId: z.string(),
+  federationPolicyId: z.string().optional(),
   grantType: GrantType$outboundSchema,
   requestedTokenType: RequestedTokenType$outboundSchema.optional(),
+  resource: z.string().optional(),
   scope: TokenExchangeRequestScope$outboundSchema.optional(),
   subjectToken: z.string(),
   subjectTokenType: SubjectTokenType$outboundSchema,

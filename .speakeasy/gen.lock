@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: dec86a16eb8b5fe845ee8689a411b994
+  docChecksum: ec3bb4696d87292470c7379fdc1313fb
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.222
-  configChecksum: 01a97cbfc947662c26c2fccc74283496
+  releaseVersion: 1.5.223
+  configChecksum: 09249964e382bb221dcb250db4ad25b7
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -8954,6 +8954,9 @@ trackedFiles:
   docs/models/operations/getfilemetadatarequest.mdx:
     id: c0c091f58c77
     pristine_git_object: 84bf84562354e9a7cd0ce1f6a4810cc8149fd1fa
+  docs/models/operations/getfilesusageglobals.mdx: {}
+  docs/models/operations/getfilesusagerequest.mdx: {}
+  docs/models/operations/getfilesusageresponse.mdx: {}
   docs/models/operations/getgenerationglobals.mdx:
     id: 0f127dd70bb3
     pristine_git_object: 97b9ca169e30110be53f12fe19929317902288cc
@@ -10301,6 +10304,7 @@ trackedFiles:
   docs/models/operations/window.mdx:
     id: afdb97686a61
     pristine_git_object: 60d572e6e181dbdfd18b1db568ea5f4a926a070d
+  docs/models/operations/workspace.mdx: {}
   docs/models/operations/zdr.md:
     id: 6b3f77435a1c
     last_write_checksum: sha1:6017aaa138ed51bea923c1c5f158a3109eaa8a82
@@ -14775,6 +14779,7 @@ trackedFiles:
   src/funcs/filesUpload.ts:
     id: 9dba8b973eea
     pristine_git_object: dd647a07d00c88e1a1c7c83483cbea7d7049c384
+  src/funcs/filesUsage.ts: {}
   src/funcs/generationsGetGeneration.ts:
     id: dac2d205a08d
     pristine_git_object: 437d0ce3d8abbd0c399cb4d3ed5cb735e64d1530
@@ -17532,6 +17537,7 @@ trackedFiles:
   src/models/operations/getfilemetadata.ts:
     id: accbd0757579
     pristine_git_object: e0dfa873a740aedd7aca1afbcf1c5c91ecd6628a
+  src/models/operations/getfilesusage.ts: {}
   src/models/operations/getgeneration.ts:
     id: 5cdb2959d2a5
     pristine_git_object: 022639274256c066faaf32bea3bd7724b33e1e4e
@@ -21140,7 +21146,7 @@ examples:
   createOauthToken:
     speakeasy-default-create-oauth-token:
       requestBody:
-        application/x-www-form-urlencoded: {"federation_policy_id": "4b2f7d1e-8c3a-4e5f-9a6b-1c2d3e4f5a6b", "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange", "subject_token": "<jwt from your identity provider>", "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"}
+        application/x-www-form-urlencoded: {"grant_type": "urn:ietf:params:oauth:grant-type:token-exchange", "subject_token": "<jwt from your identity provider>", "subject_token_type": "urn:ietf:params:oauth:token-type:jwt"}
       responses:
         "200":
           application/json: {"access_token": "<short-lived openrouter access token jwt>", "expires_in": 900, "issued_token_type": "urn:ietf:params:oauth:token-type:access_token", "scope": "inference", "token_type": "Bearer"}
@@ -24696,7 +24702,22 @@ examples:
           application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
         "529":
           application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+  getFilesUsage:
+    speakeasy-default-get-files-usage:
+      responses:
+        "200":
+          application/json: {"limit_bytes": 10737418240, "used_bytes": 1048576, "workspace": {"file_bytes": 1024000, "session_bytes": 24576, "workspace_id": "11111111-1111-4111-8111-111111111111"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.decisions.create()`: **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.files.usage()`: **Added**\n* `openrouter.oAuth.createOauthToken()`: \n  *  `request.tokenExchangeRequest` **Changed**\n  *  `error.enum(invalidTarget)` **Added**\n"
