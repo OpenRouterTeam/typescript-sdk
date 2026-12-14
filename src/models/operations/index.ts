@@ -91,6 +91,7 @@ export * from "./getcredits.js";
 export * from "./getcurrentkey.js";
 export * from "./getexternaluser.js";
 export * from "./getfilemetadata.js";
+export * from "./getfilesusage.js";
 export * from "./getgeneration.js";
 export * from "./getguardrail.js";
 export * from "./getkey.js";

@@ -11,6 +11,7 @@ export const ErrorEnum = {
   InvalidGrant: "invalid_grant",
   UnsupportedGrantType: "unsupported_grant_type",
   InvalidScope: "invalid_scope",
+  InvalidTarget: "invalid_target",
   ServerError: "server_error",
   TemporarilyUnavailable: "temporarily_unavailable",
 } as const;

@@ -1,0 +1,25 @@
+---
+title: "Workspace"
+---
+
+Usage of the authorized workspace only; other workspaces are not disclosed. Uploads still in flight are not counted.
+
+## Example Usage
+
+```typescript
+import { Workspace } from "@openrouter/sdk/models/operations";
+
+let value: Workspace = {
+  fileBytes: 560765,
+  sessionBytes: 665282,
+  workspaceId: "<id>",
+};
+```
+
+## Fields
+
+| Field                                       | Type                                        | Required                                    | Description                                 |
+| ------------------------------------------- | ------------------------------------------- | ------------------------------------------- | ------------------------------------------- |
+| `fileBytes`                                 | *number*                                    | ✔️                          | Bytes held by uploaded and generated files. |
+| `sessionBytes`                              | *number*                                    | ✔️                          | Bytes held by sandbox session storage.      |
+| `workspaceId`                               | *string*                                    | ✔️                          | Workspace the bytes belong to.              |
