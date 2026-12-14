@@ -26257,6 +26257,7 @@ components:
             - 'invalid_grant'
             - 'unsupported_grant_type'
             - 'invalid_scope'
+            - 'invalid_target'
             - 'server_error'
             - 'temporarily_unavailable'
           type: 'string'
@@ -40670,7 +40671,7 @@ components:
         subject_token_type: 'urn:ietf:params:oauth:token-type:jwt'
       properties:
         federation_policy_id:
-          description: 'The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization.'
+          description: 'The federation policy to evaluate, from Settings → Workload identity. Binds the exchange to one organization. Required unless `resource` is sent.'
           example: '4b2f7d1e-8c3a-4e5f-9a6b-1c2d3e4f5a6b'
           format: 'uuid'
           type: 'string'
@@ -40685,6 +40686,10 @@ components:
           enum:
             - 'urn:ietf:params:oauth:token-type:access_token'
           example: 'urn:ietf:params:oauth:token-type:access_token'
+          type: 'string'
+        resource:
+          description: 'Optional RFC 8707 resource indicator: the workspace to issue for, as `https://openrouter.ai/workspaces/<workspace id>`. When sent without `federation_policy_id` it must be sent once and in exactly that form. Ignored when `federation_policy_id` names a policy that acts as an API key.'
+          example: 'https://openrouter.ai/workspaces/0b9c4f8e-3a2d-4c1b-9e8f-7a6b5c4d3e2f'
           type: 'string'
         scope:
           description: 'Optional; when present must match the policy''s key: `management` for a management key, `inference` otherwise.'
@@ -40709,7 +40714,6 @@ components:
       required:
         - 'grant_type'
         - 'subject_token'
-        - 'federation_policy_id'
         - 'subject_token_type'
       type: 'object'
     TokenExchangeResponse:
@@ -52822,6 +52826,132 @@ paths:
       tags:
         - 'Files'
       x-speakeasy-name-override: 'download'
+  /files/usage:
+    get:
+      description: 'Reports how many bytes the authenticating entity stores in OpenRouter storage, against its cap. The cap is shared by every workspace of the entity.'
+      operationId: 'getFilesUsage'
+      parameters:
+        - description: 'Workspace to scope the request to. Defaults to the caller’s default workspace.'
+          in: 'query'
+          name: 'workspace_id'
+          required: false
+          schema:
+            description: 'Workspace to scope the request to. Defaults to the caller’s default workspace.'
+            example: 'a103d8b6-42f0-4e50-9a3c-bf41e2c3c1a7'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                example:
+                  limit_bytes: 10737418240
+                  used_bytes: 1048576
+                  workspace:
+                    file_bytes: 1024000
+                    session_bytes: 24576
+                    workspace_id: '11111111-1111-4111-8111-111111111111'
+                properties:
+                  limit_bytes:
+                    description: 'Entity storage cap in bytes; `null` when the entity has no cap.'
+                    minimum: 1
+                    type:
+                      - 'integer'
+                      - 'null'
+                  used_bytes:
+                    description: 'Bytes stored across every workspace of the entity.'
+                    minimum: 0
+                    type: 'integer'
+                  workspace:
+                    description: 'Usage of the authorized workspace only; other workspaces are not disclosed. Uploads still in flight are not counted.'
+                    properties:
+                      file_bytes:
+                        description: 'Bytes held by uploaded and generated files.'
+                        minimum: 0
+                        type: 'integer'
+                      session_bytes:
+                        description: 'Bytes held by sandbox session storage.'
+                        minimum: 0
+                        type: 'integer'
+                      workspace_id:
+                        description: 'Workspace the bytes belong to.'
+                        type: 'string'
+                    required:
+                      - 'workspace_id'
+                      - 'file_bytes'
+                      - 'session_bytes'
+                    type: 'object'
+                required:
+                  - 'used_bytes'
+                  - 'limit_bytes'
+                  - 'workspace'
+                type: 'object'
+          description: 'Entity storage total and usage for the authorized workspace.'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Service temporarily unavailable'
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableResponse'
+          description: 'Service Unavailable - Service temporarily unavailable'
+      summary: 'Get storage usage'
+      tags:
+        - 'Files'
+      x-speakeasy-name-override: 'usage'
   /generation:
     get:
       operationId: 'getGeneration'
@@ -61594,7 +61724,7 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/OAuthErrorResponse'
-          description: 'Malformed request, unsupported grant, or the subject token was not accepted'
+          description: 'Malformed request, unsupported grant, a resource that names no workspace, or the subject token was not accepted'
         '429':
           content:
             application/json:
