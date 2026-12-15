@@ -24,9 +24,21 @@ export type InputVideoProcessing = OpenEnum<typeof InputVideoProcessing>;
  */
 export type InputVideo = {
   /**
+   * Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
+   */
+  endOffset?: string | undefined;
+  /**
+   * Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).
+   */
+  fps?: number | undefined;
+  /**
    * Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).
    */
   processing?: InputVideoProcessing | undefined;
+  /**
+   * Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
+   */
+  startOffset?: string | undefined;
   type: "input_video";
   /**
    * A base64 data URL or remote URL that resolves to a video file
@@ -42,7 +54,10 @@ export const InputVideoProcessing$outboundSchema: z.ZodType<
 
 /** @internal */
 export type InputVideo$Outbound = {
+  end_offset?: string | undefined;
+  fps?: number | undefined;
   processing?: string | undefined;
+  start_offset?: string | undefined;
   type: "input_video";
   video_url: string;
 };
@@ -52,11 +67,16 @@ export const InputVideo$outboundSchema: z.ZodType<
   InputVideo$Outbound,
   InputVideo
 > = z.object({
+  endOffset: z.string().optional(),
+  fps: z.number().optional(),
   processing: InputVideoProcessing$outboundSchema.optional(),
+  startOffset: z.string().optional(),
   type: z.literal("input_video"),
   videoUrl: z.string(),
 }).transform((v) => {
   return remap$(v, {
+    endOffset: "end_offset",
+    startOffset: "start_offset",
     videoUrl: "video_url",
   });
 });
