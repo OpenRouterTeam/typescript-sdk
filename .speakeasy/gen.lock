@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 8ac13d6b98a52b0c7a06f61487f27c40
+  docChecksum: 653e48223325a95b5de9e131b70940a0
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.235
-  configChecksum: b373f795c4621f7c90bd7d46d14fdaa7
+  releaseVersion: 1.5.236
+  configChecksum: 7af6724c147c421d5869f1c2381e986b
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24857,4 +24857,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.messages[].union(user).content.union(Array<ChatContentItems>)[]` **Changed**\n  *  `response.choices[].message.content.union(Array<ChatContentItems>)[]` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.messages[].union(user).content.union(Array<ChatContentItems>)[]` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(InputMessageItem).content[].union(input_video)` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(InputMessageItem).content[].union(input_video)` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest.input.union(Array<>)[].union(EasyInputMessage).content.union(Array<>)[].union(input_video)` **Changed**\n"
