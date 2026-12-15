@@ -983,6 +983,7 @@ export * from "./tokenexchangerequest.js";
 export * from "./tokenexchangeresponse.js";
 export * from "./toolcallstatus.js";
 export * from "./toolchoiceallowed.js";
+export * from "./toolchoicecustom.js";
 export * from "./toolchoicemcp.js";
 export * from "./toolchoicesupport.js";
 export * from "./toolsearchcallitem.js";

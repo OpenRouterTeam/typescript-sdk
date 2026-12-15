@@ -1,0 +1,23 @@
+---
+title: "ToolChoiceCustom"
+---
+
+Force the model to call a specific custom tool
+
+## Example Usage
+
+```typescript
+import { ToolChoiceCustom } from "@openrouter/sdk/models";
+
+let value: ToolChoiceCustom = {
+  name: "apply_patch",
+  type: "custom",
+};
+```
+
+## Fields
+
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `name`                                                           | *string*                                                         | ✔️                                               | N/A                                                              |
+| `type`                                                           | [models.ToolChoiceCustomType](../models/toolchoicecustomtype.mdx) | ✔️                                               | N/A                                                              |

@@ -14,6 +14,12 @@ import {
   ToolChoiceAllowed$outboundSchema,
 } from "./toolchoiceallowed.js";
 import {
+  ToolChoiceCustom,
+  ToolChoiceCustom$inboundSchema,
+  ToolChoiceCustom$Outbound,
+  ToolChoiceCustom$outboundSchema,
+} from "./toolchoicecustom.js";
+import {
   ToolChoiceMcp,
   ToolChoiceMcp$inboundSchema,
   ToolChoiceMcp$Outbound,
@@ -103,6 +109,7 @@ export type OpenAIResponsesToolChoiceUnion =
   | ToolChoiceAllowed
   | OpenAIResponsesToolChoiceFunction
   | ToolChoiceMcp
+  | ToolChoiceCustom
   | OpenAIResponsesToolChoice
   | OpenAIResponsesToolChoiceApplyPatch
   | OpenAIResponsesToolChoiceShell
@@ -382,6 +389,7 @@ export const OpenAIResponsesToolChoiceUnion$inboundSchema: z.ZodType<
   ToolChoiceAllowed$inboundSchema,
   z.lazy(() => OpenAIResponsesToolChoiceFunction$inboundSchema),
   ToolChoiceMcp$inboundSchema,
+  ToolChoiceCustom$inboundSchema,
   z.lazy(() => OpenAIResponsesToolChoice$inboundSchema),
   z.lazy(() => OpenAIResponsesToolChoiceApplyPatch$inboundSchema),
   z.lazy(() => OpenAIResponsesToolChoiceShell$inboundSchema),
@@ -394,6 +402,7 @@ export type OpenAIResponsesToolChoiceUnion$Outbound =
   | ToolChoiceAllowed$Outbound
   | OpenAIResponsesToolChoiceFunction$Outbound
   | ToolChoiceMcp$Outbound
+  | ToolChoiceCustom$Outbound
   | OpenAIResponsesToolChoice$Outbound
   | OpenAIResponsesToolChoiceApplyPatch$Outbound
   | OpenAIResponsesToolChoiceShell$Outbound
@@ -409,6 +418,7 @@ export const OpenAIResponsesToolChoiceUnion$outboundSchema: z.ZodType<
   ToolChoiceAllowed$outboundSchema,
   z.lazy(() => OpenAIResponsesToolChoiceFunction$outboundSchema),
   ToolChoiceMcp$outboundSchema,
+  ToolChoiceCustom$outboundSchema,
   z.lazy(() => OpenAIResponsesToolChoice$outboundSchema),
   z.lazy(() => OpenAIResponsesToolChoiceApplyPatch$outboundSchema),
   z.lazy(() => OpenAIResponsesToolChoiceShell$outboundSchema),
