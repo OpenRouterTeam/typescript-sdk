@@ -29620,6 +29620,7 @@ components:
             - 'type'
           type: 'object'
         - $ref: '#/components/schemas/ToolChoiceMcp'
+        - $ref: '#/components/schemas/ToolChoiceCustom'
       example: 'auto'
     OpenAIResponsesTruncation:
       enum:
@@ -40811,6 +40812,22 @@ components:
         - 'type'
         - 'mode'
         - 'tools'
+      type: 'object'
+    ToolChoiceCustom:
+      description: 'Force the model to call a specific custom tool'
+      example:
+        name: 'apply_patch'
+        type: 'custom'
+      properties:
+        name:
+          type: 'string'
+        type:
+          enum:
+            - 'custom'
+          type: 'string'
+      required:
+        - 'type'
+        - 'name'
       type: 'object'
     ToolChoiceMcp:
       description: 'Forces a call to the named MCP server; `name` narrows it to one of its tools'
