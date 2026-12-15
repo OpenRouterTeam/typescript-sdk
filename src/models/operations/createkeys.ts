@@ -78,7 +78,7 @@ export type CreateKeysRequestBody = {
    */
   includeByokInLimit?: boolean | undefined;
   /**
-   * Optional spending limit for the API key in USD
+   * Optional spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
    */
   limit?: number | null | undefined;
   /**

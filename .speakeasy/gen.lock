@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 8ce484628349e583f18996a9e5b4e1ad
+  docChecksum: c232150f4e68b9034b41b7bb25a047c9
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.232
-  configChecksum: fa7ca3ea21091e2f56987563d00ff125
+  releaseVersion: 1.5.233
+  configChecksum: 720126c2dc4cadd7f5ac44ae4ab9a82e
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24857,4 +24857,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.apiKeyTags.list()`: **Added**\n* `openrouter.apiKeyTags.create()`: **Added**\n* `openrouter.apiKeyTags.delete()`: **Added**\n* `openrouter.apiKeyTags.get()`: **Added**\n* `openrouter.apiKeyTags.update()`: **Added**\n* `openrouter.organization.getSettings()`:  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.organization.updateSettings()`: \n  *  `request.updateOrganizationSettingsRequest` **Changed**\n  *  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.list()`:  `response.data[].apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.create()`:  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.get()`:  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.update()`: \n  *  `request.updateWorkspaceRequest.apiKeyTagPolicy` **Added**\n  *  `response.data.apiKeyTagPolicy` **Added**\n"
