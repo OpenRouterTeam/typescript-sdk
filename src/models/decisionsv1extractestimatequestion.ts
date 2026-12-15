@@ -39,7 +39,7 @@ export type DecisionsV1ExtractEstimateQuestionStepUnion =
   | DecisionsV1ExtractEstimateQuestionStepYear;
 
 /**
- * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+ * Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
  */
 export type DecisionsV1ExtractEstimateQuestionCriteria = {
   max: number | string;
@@ -65,7 +65,7 @@ export type DecisionsV1ExtractEstimateQuestionCriteria = {
  */
 export type DecisionsV1ExtractEstimateQuestion = {
   /**
-   * Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+   * Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
    */
   criteria: DecisionsV1ExtractEstimateQuestionCriteria;
   /**
