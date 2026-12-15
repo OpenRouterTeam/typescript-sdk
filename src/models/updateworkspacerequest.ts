@@ -6,6 +6,11 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
+import {
+  ApiKeyTagPolicyRequest,
+  ApiKeyTagPolicyRequest$Outbound,
+  ApiKeyTagPolicyRequest$outboundSchema,
+} from "./apikeytagpolicyrequest.js";
 
 export const UpdateWorkspaceRequestDisabledServerTool = {
   OpenrouterAdvisor: "openrouter:advisor",
@@ -27,6 +32,7 @@ export type UpdateWorkspaceRequestDisabledServerTool = OpenEnum<
 >;
 
 export type UpdateWorkspaceRequest = {
+  apiKeyTagPolicy?: ApiKeyTagPolicyRequest | undefined;
   /**
    * Default image model for this workspace
    */
@@ -88,6 +94,7 @@ export const UpdateWorkspaceRequestDisabledServerTool$outboundSchema: z.ZodType<
 
 /** @internal */
 export type UpdateWorkspaceRequest$Outbound = {
+  api_key_tag_policy?: ApiKeyTagPolicyRequest$Outbound | undefined;
   default_image_model?: string | null | undefined;
   default_provider_sort?: string | null | undefined;
   default_text_model?: string | null | undefined;
@@ -107,6 +114,7 @@ export const UpdateWorkspaceRequest$outboundSchema: z.ZodType<
   UpdateWorkspaceRequest$Outbound,
   UpdateWorkspaceRequest
 > = z.object({
+  apiKeyTagPolicy: ApiKeyTagPolicyRequest$outboundSchema.optional(),
   defaultImageModel: z.nullable(z.string()).optional(),
   defaultProviderSort: z.nullable(z.string()).optional(),
   defaultTextModel: z.nullable(z.string()).optional(),
@@ -123,6 +131,7 @@ export const UpdateWorkspaceRequest$outboundSchema: z.ZodType<
   slug: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
+    apiKeyTagPolicy: "api_key_tag_policy",
     defaultImageModel: "default_image_model",
     defaultProviderSort: "default_provider_sort",
     defaultTextModel: "default_text_model",

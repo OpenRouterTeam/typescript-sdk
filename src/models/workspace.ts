@@ -7,11 +7,19 @@ import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+import {
+  WorkspaceApiKeyTagPolicy,
+  WorkspaceApiKeyTagPolicy$inboundSchema,
+} from "./workspaceapikeytagpolicy.js";
 
 /**
  * Workspace metadata. Configuration fields are omitted without permission to view workspace settings.
  */
 export type Workspace = {
+  /**
+   * This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+   */
+  apiKeyTagPolicy?: WorkspaceApiKeyTagPolicy | undefined;
   /**
    * ISO 8601 timestamp of when the workspace was created
    */
@@ -88,6 +96,7 @@ export type Workspace = {
 
 /** @internal */
 export const Workspace$inboundSchema: z.ZodType<Workspace, unknown> = z.object({
+  api_key_tag_policy: WorkspaceApiKeyTagPolicy$inboundSchema.optional(),
   created_at: z.string(),
   created_by: z.nullable(z.string()),
   default_guardrail_id: z.string(),
@@ -108,6 +117,7 @@ export const Workspace$inboundSchema: z.ZodType<Workspace, unknown> = z.object({
   updated_at: z.nullable(z.string()),
 }).transform((v) => {
   return remap$(v, {
+    "api_key_tag_policy": "apiKeyTagPolicy",
     "created_at": "createdAt",
     "created_by": "createdBy",
     "default_guardrail_id": "defaultGuardrailId",
