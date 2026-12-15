@@ -33224,6 +33224,8 @@ components:
             - 'null'
         reasoning:
           $ref: '#/components/schemas/PersistentReasoningUpdate'
+        tools:
+          $ref: '#/components/schemas/PersistentConfigurationUpdateTools'
         type:
           enum:
             - 'configuration_update'
@@ -33231,6 +33233,26 @@ components:
       required:
         - 'type'
         - 'reasoning'
+      type: 'object'
+    PersistentConfigurationUpdateTools:
+      additionalProperties: false
+      description: 'Tool changes applied with a mid-session switch to persistent reasoning.'
+      example:
+        add:
+          - definition:
+              type: 'clock'
+      properties:
+        add:
+          description: 'Tools added from this point in the conversation onward.'
+          example:
+            - definition:
+                type: 'clock'
+          items:
+            $ref: '#/components/schemas/PersistentUpdateAddedTool'
+          minItems: 1
+          type: 'array'
+      required:
+        - 'add'
       type: 'object'
     PersistentReasoning:
       additionalProperties: false
@@ -33257,6 +33279,31 @@ components:
           $ref: '#/components/schemas/ExperimentalReasoning'
       required:
         - 'experimental'
+      type: 'object'
+    PersistentUpdateAddedTool:
+      additionalProperties: false
+      description: 'Tool added by a persistent reasoning configuration update.'
+      example:
+        definition:
+          type: 'clock'
+      properties:
+        definition:
+          $ref: '#/components/schemas/PersistentUpdateClockToolDefinition'
+      required:
+        - 'definition'
+      type: 'object'
+    PersistentUpdateClockToolDefinition:
+      additionalProperties: false
+      description: 'Hosted clock tool added when switching to persistent reasoning mid-session.'
+      example:
+        type: 'clock'
+      properties:
+        type:
+          enum:
+            - 'clock'
+          type: 'string'
+      required:
+        - 'type'
       type: 'object'
     PipelineStage:
       example:
