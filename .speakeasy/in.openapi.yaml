@@ -7910,6 +7910,7 @@ components:
         - 'speechify'
         - 'stepfun'
         - 'streamlake'
+        - 'subquadratic'
         - 'switchpoint'
         - 'tencent'
         - 'tenstorrent'
@@ -24117,6 +24118,7 @@ components:
                 - 'StepFun'
                 - 'Stealth'
                 - 'StreamLake'
+                - 'Subquadratic'
                 - 'Switchpoint'
                 - 'Tencent'
                 - 'Tenstorrent'
@@ -25795,6 +25797,9 @@ components:
           type: 'boolean'
         mandatory:
           description: 'When true, reasoning cannot be disabled and effort "none" is rejected.'
+          type: 'boolean'
+        persistent:
+          description: 'Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.'
           type: 'boolean'
         supported_efforts:
           description: 'Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.'
@@ -28509,7 +28514,7 @@ components:
               type: 'object'
             pathTemplate:
               default: '{prefix}/{date}'
-              description: 'Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}'
+              description: 'Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}'
               type: 'string'
             prefix:
               default: 'openrouter-traces'
@@ -34558,6 +34563,7 @@ components:
         - 'StepFun'
         - 'Stealth'
         - 'StreamLake'
+        - 'Subquadratic'
         - 'Switchpoint'
         - 'Tencent'
         - 'Tenstorrent'
@@ -35019,6 +35025,9 @@ components:
         streamlake:
           additionalProperties: {}
           type: 'object'
+        subquadratic:
+          additionalProperties: {}
+          type: 'object'
         switchpoint:
           additionalProperties: {}
           type: 'object'
@@ -35420,6 +35429,7 @@ components:
             - 'StepFun'
             - 'Stealth'
             - 'StreamLake'
+            - 'Subquadratic'
             - 'Switchpoint'
             - 'Tencent'
             - 'Tenstorrent'
@@ -49475,6 +49485,7 @@ paths:
               - 'speechify'
               - 'stepfun'
               - 'streamlake'
+              - 'subquadratic'
               - 'switchpoint'
               - 'tencent'
               - 'tenstorrent'
@@ -51147,6 +51158,8 @@ paths:
               - 'creative'
               - 'productivity'
               - 'entertainment'
+              - 'business'
+              - 'developer-tools'
             example: 'coding'
             type: 'string'
         - description: 'Marketplace subcategory to filter by (e.g. `cli-agent`). Takes precedence over `category` for the actual filter; when `category` is also supplied the pair must be consistent.'
@@ -51161,16 +51174,25 @@ paths:
               - 'cloud-agent'
               - 'programming-app'
               - 'native-app-builder'
+              - 'agent-framework'
+              - 'security'
               - 'creative-writing'
               - 'video-gen'
               - 'image-gen'
               - 'audio-gen'
+              - 'design'
               - 'roleplay'
               - 'game'
               - 'writing-assistant'
               - 'general-chat'
               - 'personal-agent'
               - 'legal'
+              - 'research'
+              - 'education'
+              - 'workflow-automation'
+              - 'meeting-assistant'
+              - 'sales-marketing'
+              - 'customer-support'
             example: 'cli-agent'
             type: 'string'
         - description: '`popular` ranks apps by total token volume inside the date window. `trending` ranks apps by absolute excess token growth: window volume minus the average volume of the three equal-length periods immediately preceding the window. Apps with no excess growth are omitted from `trending` results.'
