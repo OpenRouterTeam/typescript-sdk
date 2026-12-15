@@ -12,7 +12,7 @@ import {
   PrivateEndpointStatus$inboundSchema,
 } from "./privateendpointstatus.js";
 
-export type PrivateEndpointSummary = {
+export type PrivateEndpointListItem = {
   /**
    * ISO timestamp of when the endpoint was created.
    */
@@ -41,11 +41,15 @@ export type PrivateEndpointSummary = {
    * Lifecycle state. `draft` endpoints are not routable until validated and activated; `disabled` endpoints are activated but temporarily not routable.
    */
   status: PrivateEndpointStatus;
+  /**
+   * Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.
+   */
+  isOwner: boolean;
 };
 
 /** @internal */
-export const PrivateEndpointSummary$inboundSchema: z.ZodType<
-  PrivateEndpointSummary,
+export const PrivateEndpointListItem$inboundSchema: z.ZodType<
+  PrivateEndpointListItem,
   unknown
 > = z.object({
   created_at: z.string(),
@@ -55,6 +59,7 @@ export const PrivateEndpointSummary$inboundSchema: z.ZodType<
   model_slug: z.nullable(z.string()),
   provider_name: z.string(),
   status: PrivateEndpointStatus$inboundSchema,
+  is_owner: z.boolean(),
 }).transform((v) => {
   return remap$(v, {
     "created_at": "createdAt",
@@ -62,15 +67,16 @@ export const PrivateEndpointSummary$inboundSchema: z.ZodType<
     "model_permaslug": "modelPermaslug",
     "model_slug": "modelSlug",
     "provider_name": "providerName",
+    "is_owner": "isOwner",
   });
 });
 
-export function privateEndpointSummaryFromJSON(
+export function privateEndpointListItemFromJSON(
   jsonString: string,
-): SafeParseResult<PrivateEndpointSummary, SDKValidationError> {
+): SafeParseResult<PrivateEndpointListItem, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => PrivateEndpointSummary$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PrivateEndpointSummary' from JSON`,
+    (x) => PrivateEndpointListItem$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PrivateEndpointListItem' from JSON`,
   );
 }

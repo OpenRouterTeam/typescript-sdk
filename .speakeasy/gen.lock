@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: e0d1b85067b13005e5fd4c3208a44a75
+  docChecksum: 181b7a4111eeb156b0326bf1569c34d7
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.230
-  configChecksum: 98ef33fd63ed71a5b385579114508ab7
+  releaseVersion: 1.5.231
+  configChecksum: 37b564948bdd47c4b86d4456dd744f78
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -11589,6 +11589,7 @@ trackedFiles:
   docs/models/privateendpointdeclaredregion.mdx:
     id: f0bd5726115e
     pristine_git_object: 454128f02c166d034d115ffd2ad0c1c60b83d6a1
+  docs/models/privateendpointlistitem.mdx: {}
   docs/models/privateendpointparametercheck.mdx:
     id: 63a26bc1e2ff
     pristine_git_object: 96916f6183d0ed10054a2fc1f53895c4fd376222
@@ -11626,9 +11627,6 @@ trackedFiles:
   docs/models/privateendpointstatus.mdx:
     id: f193a97a0b0e
     pristine_git_object: c3d5a0f7160efd8c8453e2adf07b3fe9257e481e
-  docs/models/privateendpointsummary.mdx:
-    id: 8a7acf83baf7
-    pristine_git_object: 7c5e7b6eaeda2ac63343fb16d52b94af78f1b0c2
   docs/models/privateendpointvalidation.mdx:
     id: b9f64d74b3fa
     pristine_git_object: f3296ba51dc0ec04511db3ad1b090fe5aa0c6cc1
@@ -18112,6 +18110,7 @@ trackedFiles:
   src/models/privateendpointdeclaredregion.ts:
     id: e91a7cba073a
     pristine_git_object: 19644f7c06bbf8a6920dc5206312fb4be5878ede
+  src/models/privateendpointlistitem.ts: {}
   src/models/privateendpointparametercheck.ts:
     id: 8f6f1479ff31
     pristine_git_object: 640f4888ec2029750e14c2be640e20d746f157bb
@@ -18134,9 +18133,6 @@ trackedFiles:
   src/models/privateendpointstatus.ts:
     id: d539deb2b851
     pristine_git_object: e1907c3a2c1db0a6491b6bff8ae88282124a1e2e
-  src/models/privateendpointsummary.ts:
-    id: 8f13349c68fa
-    pristine_git_object: 5bc7b9dcbe19ddf7d2d9bd4983a590e1d0ab490d
   src/models/privateendpointvalidation.ts:
     id: c29e1f33143e
     pristine_git_object: 067c7f12bd680e507e5f850f2b28c9dd1c3e2f00
@@ -22643,7 +22639,7 @@ examples:
     speakeasy-default-list-private-endpoints:
       responses:
         "200":
-          application/json: {"data": [{"created_at": "2026-09-24T10:30:00Z", "id": "5b1c4c4e-7d0a-4a8e-9f3a-2d6c1b0e8a11", "model_name": "OpenAI: GPT-4o", "model_permaslug": "openai/gpt-4o-2024-08-06", "model_slug": "openai/gpt-4o", "provider_name": "Azure", "status": "active"}]}
+          application/json: {"data": [{"created_at": "2026-09-24T10:30:00Z", "id": "5b1c4c4e-7d0a-4a8e-9f3a-2d6c1b0e8a11", "model_name": "OpenAI: GPT-4o", "model_permaslug": "openai/gpt-4o-2024-08-06", "model_slug": "openai/gpt-4o", "provider_name": "Azure", "status": "active", "is_owner": true}]}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "403":
@@ -24735,3 +24731,6 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.privateEndpoints.list()`:  `response.data[].isOwner` **Added**
