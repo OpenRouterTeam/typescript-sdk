@@ -13052,7 +13052,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13122,7 +13122,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13197,7 +13197,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13309,7 +13309,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             max:
               anyOf:
@@ -13444,7 +13444,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             horizon:
               description: 'Number of forecast steps.'
@@ -13564,7 +13564,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13642,7 +13642,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13712,7 +13712,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13796,7 +13796,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13882,7 +13882,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13974,7 +13974,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -14041,7 +14041,7 @@ components:
         assets:
           additionalProperties:
             $ref: '#/components/schemas/ExtractionAsset'
-          description: 'Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference, as on `/api/alpha/extractions`. Requests with `noul`, `choice`, `score` or `box` questions follow `/api/alpha/decisions`, which takes PNG and JPEG assets only and always requires a reference. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.'
+          description: 'Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference. `noul`, `choice`, `score` and `box` questions also receive the assets referenced in `state` or in their own `instructions` or `criteria`, and those assets must be PNG or JPEG; an asset referenced only by value questions can be a PDF. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.'
           type: 'object'
         model:
           type: 'string'
@@ -14051,7 +14051,7 @@ components:
             - description: 'Provider routing preferences for the request.'
         questions:
           additionalProperties:
-            description: 'A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
+            description: 'A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxQuestion'
@@ -14091,7 +14091,7 @@ components:
           description: 'Questions keyed by name; each answer is returned under the same key.'
           type: 'object'
         reference_date:
-          description: 'ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.'
+          description: 'ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers. Other question types do not read it.'
           pattern: '^\d{4}-\d{2}-\d{2}$'
           type: 'string'
         session_id:
@@ -36667,6 +36667,7 @@ components:
         - 'code_interpreter_call.outputs'
         - 'web_search_call.results'
         - 'web_search_call.action.sources'
+        - 'message.output_text.logprobs'
       example: 'file_search_call.results'
       type: 'string'
     ResponseOutputText:
@@ -60647,12 +60648,12 @@ paths:
             description: 'Filter models by input modality. Comma-separated list of: text, image, audio, file.'
             example: 'text,image'
             type: 'string'
-        - description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
+        - description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
           in: 'query'
           name: 'endpoints'
           required: false
           schema:
-            description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
+            description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
             example: '/api/alpha/extractions'
             type: 'string'
         - description: 'Minimum context length (tokens). Models with smaller context are excluded.'
