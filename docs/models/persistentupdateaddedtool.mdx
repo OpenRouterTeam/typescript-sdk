@@ -1,0 +1,23 @@
+---
+title: "PersistentUpdateAddedTool"
+---
+
+Tool added by a persistent reasoning configuration update.
+
+## Example Usage
+
+```typescript
+import { PersistentUpdateAddedTool } from "@openrouter/sdk/models";
+
+let value: PersistentUpdateAddedTool = {
+  definition: {
+    type: "clock",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `definition`                                                                                   | [models.PersistentUpdateClockToolDefinition](../models/persistentupdateclocktooldefinition.mdx) | ✔️                                                                             | Hosted clock tool added when switching to persistent reasoning mid-session.                    | \{<br/>"type": "clock"<br/>}                                                                    |

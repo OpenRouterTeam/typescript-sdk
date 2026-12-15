@@ -1,0 +1,27 @@
+---
+title: "PersistentConfigurationUpdateTools"
+---
+
+Tool changes applied with a mid-session switch to persistent reasoning.
+
+## Example Usage
+
+```typescript
+import { PersistentConfigurationUpdateTools } from "@openrouter/sdk/models";
+
+let value: PersistentConfigurationUpdateTools = {
+  add: [
+    {
+      definition: {
+        type: "clock",
+      },
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  | Example                                                                      |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `add`                                                                        | [models.PersistentUpdateAddedTool](../models/persistentupdateaddedtool.mdx)[] | ✔️                                                           | Tools added from this point in the conversation onward.                      | [<br/>\{<br/>"definition": \{<br/>"type": "clock"<br/>}<br/>}<br/>]            |
