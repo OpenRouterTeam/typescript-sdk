@@ -21,7 +21,7 @@ export class PrivateEndpoints extends ClientSDK {
    * List private endpoints
    *
    * @remarks
-   * List the organization's private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+   * List the organization's private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async list(
     request?: operations.ListPrivateEndpointsRequest | undefined,

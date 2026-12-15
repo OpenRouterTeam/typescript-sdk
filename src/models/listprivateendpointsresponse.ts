@@ -7,12 +7,12 @@ import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
-  PrivateEndpointSummary,
-  PrivateEndpointSummary$inboundSchema,
-} from "./privateendpointsummary.js";
+  PrivateEndpointListItem,
+  PrivateEndpointListItem$inboundSchema,
+} from "./privateendpointlistitem.js";
 
 export type ListPrivateEndpointsResponse = {
-  data: Array<PrivateEndpointSummary>;
+  data: Array<PrivateEndpointListItem>;
 };
 
 /** @internal */
@@ -20,7 +20,7 @@ export const ListPrivateEndpointsResponse$inboundSchema: z.ZodType<
   ListPrivateEndpointsResponse,
   unknown
 > = z.object({
-  data: z.array(PrivateEndpointSummary$inboundSchema),
+  data: z.array(PrivateEndpointListItem$inboundSchema),
 });
 
 export function listPrivateEndpointsResponseFromJSON(
