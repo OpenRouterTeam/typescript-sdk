@@ -8464,12 +8464,29 @@ components:
       example:
         url: 'https://example.com/video.mp4'
       properties:
+        end_offset:
+          description: 'Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).'
+          example: '40s'
+          pattern: '^\d+(\.\d{1,9})?s$'
+          type: 'string'
+        fps:
+          description: 'Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).'
+          example: 1
+          exclusiveMinimum: 0
+          format: 'double'
+          maximum: 24
+          type: 'number'
         processing:
           description: 'Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).'
           enum:
             - 'agentic'
             - 'static'
           example: 'agentic'
+          type: 'string'
+        start_offset:
+          description: 'Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).'
+          example: '10s'
+          pattern: '^\d+(\.\d{1,9})?s$'
           type: 'string'
         url:
           description: 'URL of the video (data: URLs supported)'
@@ -20672,12 +20689,29 @@ components:
         type: 'input_video'
         video_url: 'https://example.com/video.mp4'
       properties:
+        end_offset:
+          description: 'Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).'
+          example: '40s'
+          pattern: '^\d+(\.\d{1,9})?s$'
+          type: 'string'
+        fps:
+          description: 'Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).'
+          example: 1
+          exclusiveMinimum: 0
+          format: 'double'
+          maximum: 24
+          type: 'number'
         processing:
           description: 'Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).'
           enum:
             - 'agentic'
             - 'static'
           example: 'agentic'
+          type: 'string'
+        start_offset:
+          description: 'Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).'
+          example: '10s'
+          pattern: '^\d+(\.\d{1,9})?s$'
           type: 'string'
         type:
           enum:
@@ -20986,12 +21020,29 @@ components:
       example:
         url: 'https://example.com/video.mp4'
       properties:
+        end_offset:
+          description: 'Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).'
+          example: '40s'
+          pattern: '^\d+(\.\d{1,9})?s$'
+          type: 'string'
+        fps:
+          description: 'Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).'
+          example: 1
+          exclusiveMinimum: 0
+          format: 'double'
+          maximum: 24
+          type: 'number'
         processing:
           description: 'Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).'
           enum:
             - 'agentic'
             - 'static'
           example: 'agentic'
+          type: 'string'
+        start_offset:
+          description: 'Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).'
+          example: '10s'
+          pattern: '^\d+(\.\d{1,9})?s$'
           type: 'string'
         url:
           description: 'URL of the video (data: URLs supported)'
