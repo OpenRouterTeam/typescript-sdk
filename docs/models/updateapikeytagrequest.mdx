@@ -1,0 +1,18 @@
+---
+title: "UpdateApiKeyTagRequest"
+---
+
+## Example Usage
+
+```typescript
+import { UpdateApiKeyTagRequest } from "@openrouter/sdk/models";
+
+let value: UpdateApiKeyTagRequest = {};
+```
+
+## Fields
+
+| Field                                                                                                                         | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   | Example                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `allowedValues`                                                                                                               | *string*[]                                                                                                                    | ➖                                                                                                            | Approved values for the key, at most 100. Replaces the stored list as a whole.                                                | [<br/>"ads",<br/>"infra",<br/>"search"<br/>]                                                                                  |
+| `isValuesLocked`                                                                                                              | *boolean*                                                                                                                     | ➖                                                                                                            | When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization. | true                                                                                                                          |

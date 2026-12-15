@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 181b7a4111eeb156b0326bf1569c34d7
+  docChecksum: 8ce484628349e583f18996a9e5b4e1ad
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.231
-  configChecksum: 37b564948bdd47c4b86d4456dd744f78
+  releaseVersion: 1.5.232
+  configChecksum: fa7ca3ea21091e2f56987563d00ff125
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1056,6 +1056,10 @@ trackedFiles:
   docs/models/apierrortype.mdx:
     id: b24a14d48751
     pristine_git_object: b777c1e03b3a74483f6f9d701882d9514a4885b1
+  docs/models/apikeytag.mdx: {}
+  docs/models/apikeytagpolicy.mdx: {}
+  docs/models/apikeytagpolicyrequest.mdx: {}
+  docs/models/apikeytagresponse.mdx: {}
   docs/models/apitype.md:
     id: 787314acdd20
     last_write_checksum: sha1:b258d563307f75fb2ba3c99b8e314b0ccdd5d753
@@ -3495,6 +3499,7 @@ trackedFiles:
   docs/models/coverage.mdx:
     id: f7240535492a
     pristine_git_object: f7231088d95122f0661b071eaedcfeceed1b4d3c
+  docs/models/createapikeytagrequest.mdx: {}
   docs/models/createbudgetguardrailpolicyrequest.mdx:
     id: 46c088a514d4
     pristine_git_object: f7aba542a9e683b66a4e626fd90713c0846d3027
@@ -4009,6 +4014,7 @@ trackedFiles:
   docs/models/deferredtoolssearchstrategy.mdx:
     id: 2c7457d86a55
     pristine_git_object: 729861e56f452959791e4c3fb28c2a59592d10de
+  docs/models/deleteapikeytagresponse.mdx: {}
   docs/models/deletebyokkeyresponse.md:
     id: d328bf036543
     last_write_checksum: sha1:87bc23231df23d853cb850dd7e85d00d6a57c72f
@@ -6203,6 +6209,7 @@ trackedFiles:
   docs/models/listaccountguardrailpoliciesresponse.mdx:
     id: 0f5dbe8185d2
     pristine_git_object: 4df2c209ed97cd3d4ee01f72ae85bd86b2b29d19
+  docs/models/listapikeytagsresponse.mdx: {}
   docs/models/listbudgetguardrailpoliciesresponse.mdx:
     id: 4b55d695347c
     pristine_git_object: 875d65e3939e49a1e027c773f4ba945b1c0c758a
@@ -8031,6 +8038,8 @@ trackedFiles:
   docs/models/operations/createapialphaextractionsrequest.mdx:
     id: d1f93784dc8b
     pristine_git_object: c5a8845425abb778a51d656dc20982b142bfa9c9
+  docs/models/operations/createapikeytagglobals.mdx: {}
+  docs/models/operations/createapikeytagrequest.mdx: {}
   docs/models/operations/createaudiospeechglobals.md:
     id: e41ba445c8d8
     last_write_checksum: sha1:f689779ae444ea07df1e38642a1fb51d316ff8b5
@@ -8449,6 +8458,8 @@ trackedFiles:
   docs/models/operations/deleteaccountpolicyrequest.mdx:
     id: 565e896bb8ab
     pristine_git_object: 055490913718978f505619c733b3ceebdc2d02eb
+  docs/models/operations/deleteapikeytagglobals.mdx: {}
+  docs/models/operations/deleteapikeytagrequest.mdx: {}
   docs/models/operations/deletebatchglobals.mdx:
     id: 1a88e54764f2
     pristine_git_object: 80de8b4d5944afb8c71358e250ed5d799797b8b9
@@ -8793,6 +8804,8 @@ trackedFiles:
   docs/models/operations/getapikeypolicyassignmentrequest.mdx:
     id: 3eaaea6d4b14
     pristine_git_object: 665dfb3926d87f11914cad934301013759107aad
+  docs/models/operations/getapikeytagglobals.mdx: {}
+  docs/models/operations/getapikeytagrequest.mdx: {}
   docs/models/operations/getapprankingscategory.md:
     id: e65ac00171d5
     last_write_checksum: sha1:da95a4f3761a59205681c05fd13681e6dfcca184
@@ -9287,6 +9300,8 @@ trackedFiles:
   docs/models/operations/listaccountpoliciesresponse.mdx:
     id: bd30571753f9
     pristine_git_object: 1aa9bb080ac1db6cb8c30b5637c0873d617a689b
+  docs/models/operations/listapikeytagsglobals.mdx: {}
+  docs/models/operations/listapikeytagsrequest.mdx: {}
   docs/models/operations/listaudiospeechjobsglobals.mdx: {}
   docs/models/operations/listaudiospeechjobsrequest.mdx: {}
   docs/models/operations/listbatchesglobals.mdx:
@@ -10095,6 +10110,8 @@ trackedFiles:
   docs/models/operations/updateaccountpolicyrequest.mdx:
     id: 52a9940fb366
     pristine_git_object: 9dc85a7b1473263dd2eeff45b9b47a458f80ab50
+  docs/models/operations/updateapikeytagglobals.mdx: {}
+  docs/models/operations/updateapikeytagrequest.mdx: {}
   docs/models/operations/updatebudgetpolicyglobals.mdx:
     id: 44c005deaefa
     pristine_git_object: 5e8b8a3eb8c63ac6c123b8cf6dcca08cc1da6a3c
@@ -13779,6 +13796,7 @@ trackedFiles:
   docs/models/unprocessableentityresponseerrordata.mdx:
     id: 320e89d56c08
     pristine_git_object: 9ffece30933579d8977f0d9da0412e769e5c76e5
+  docs/models/updateapikeytagrequest.mdx: {}
   docs/models/updatebudgetguardrailpolicyrequest.mdx:
     id: a9d7d660c918
     pristine_git_object: 1d63d3181bca7922689caf1e3093208c6fc4870e
@@ -14379,6 +14397,7 @@ trackedFiles:
   docs/models/workspace.mdx:
     id: a15e7c6b6b9e
     pristine_git_object: 42ab07eaaeb3ea8cee5cc03247be8da6c0984631
+  docs/models/workspaceapikeytagpolicy.mdx: {}
   docs/models/workspacebudget.md:
     id: c678dc2b99c5
     last_write_checksum: sha1:41a7076e626f37245109117de75302fed706700b
@@ -14424,6 +14443,7 @@ trackedFiles:
   docs/sdks/apikeys/README.mdx:
     id: 27fcaae1c346
     pristine_git_object: 5f9aaaa785666416714c3df76102d437e07cb233
+  docs/sdks/apikeytags/README.mdx: {}
   docs/sdks/batch/README.mdx:
     id: e367aa4f4295
     pristine_git_object: 5311701dff5dbfab5d05b2af76f7e9e543a22913
@@ -14656,6 +14676,11 @@ trackedFiles:
   src/funcs/analyticsQueryAnalytics.ts:
     id: 36a22bd7b94b
     pristine_git_object: 6113b5a535a101c687b297e0d5838603600508df
+  src/funcs/apiKeyTagsCreate.ts: {}
+  src/funcs/apiKeyTagsDelete.ts: {}
+  src/funcs/apiKeyTagsGet.ts: {}
+  src/funcs/apiKeyTagsList.ts: {}
+  src/funcs/apiKeyTagsUpdate.ts: {}
   src/funcs/apiKeysCreate.ts:
     id: 133e2c5f487c
     pristine_git_object: 7bbb75276e7bf5a59da713e97e4d8cc6bfea041e
@@ -15621,6 +15646,10 @@ trackedFiles:
   src/models/apierrortype.ts:
     id: 240e785ddd59
     pristine_git_object: c1ef907908d62eba9d40969e27b5d08ccbfbffce
+  src/models/apikeytag.ts: {}
+  src/models/apikeytagpolicy.ts: {}
+  src/models/apikeytagpolicyrequest.ts: {}
+  src/models/apikeytagresponse.ts: {}
   src/models/applypatchcallitem.ts:
     id: bb5c3b2b01b9
     pristine_git_object: 95943c2b02c4900a2bd6d5dc404791e8051bbd5d
@@ -16124,6 +16153,7 @@ trackedFiles:
   src/models/costdetails.ts:
     id: a9138bf3f716
     pristine_git_object: 183bdefa780fa52bd2753634f508ea70be2ccbe6
+  src/models/createapikeytagrequest.ts: {}
   src/models/createbudgetguardrailpolicyrequest.ts:
     id: 7d0dde3c5959
     pristine_git_object: c2866bccafdaa942ceb2897a8ac34663768e677d
@@ -16303,6 +16333,7 @@ trackedFiles:
   src/models/deferredtoolssearchstrategy.ts:
     id: 13c3e936a219
     pristine_git_object: 4c3ec766269fe586ca90187bc67de83001986642
+  src/models/deleteapikeytagresponse.ts: {}
   src/models/deletebyokkeyresponse.ts:
     id: c4010d7a964e
     pristine_git_object: 3837c74219a72b6fda663ecfaf17a7e23f41cd2e
@@ -16882,6 +16913,7 @@ trackedFiles:
   src/models/listaccountguardrailpoliciesresponse.ts:
     id: 915e44b40dd8
     pristine_git_object: 24886c6b7770c51a055adae2960fbb04b18fd846
+  src/models/listapikeytagsresponse.ts: {}
   src/models/listbudgetguardrailpoliciesresponse.ts:
     id: fccb35b6fbe0
     pristine_git_object: f804d6c56e10edd833781914d93e9b902183ba98
@@ -17334,6 +17366,7 @@ trackedFiles:
   src/models/operations/createapialphaextractions.ts:
     id: b3543519030d
     pristine_git_object: 2f2100bb7f7eafc9c3bcc066dfaffb25cb819a37
+  src/models/operations/createapikeytag.ts: {}
   src/models/operations/createaudiospeech.ts:
     id: 70089adf9736
     pristine_git_object: 1f24c6fa2ebc4459e94905da533b9b02a514b1f3
@@ -17426,6 +17459,7 @@ trackedFiles:
   src/models/operations/deleteaccountpolicy.ts:
     id: 62f6b0337194
     pristine_git_object: d0e1847888b8a8a23a430f1115e71dd7b7e525cd
+  src/models/operations/deleteapikeytag.ts: {}
   src/models/operations/deletebatch.ts:
     id: f2c0c45a0e0b
     pristine_git_object: 96e3fabf0d59c625c97d32eff4bb8a2b6ea67b41
@@ -17505,6 +17539,7 @@ trackedFiles:
   src/models/operations/getapikeypolicyassignment.ts:
     id: a37bbe823303
     pristine_git_object: 20e1080cd88c36ed550006e1a8ff45b96901922b
+  src/models/operations/getapikeytag.ts: {}
   src/models/operations/getapprankings.ts:
     id: edd3364e84c1
     pristine_git_object: 18f090439648b6fbd98936558a3669df06d9bbc1
@@ -17623,6 +17658,7 @@ trackedFiles:
   src/models/operations/listaccountpolicies.ts:
     id: 753aeb9db492
     pristine_git_object: f034d6cc2fe9982615360bac981ee89b41e97ab5
+  src/models/operations/listapikeytags.ts: {}
   src/models/operations/listaudiospeechjobs.ts: {}
   src/models/operations/listbatches.ts:
     id: ed6b34dc34af
@@ -17780,6 +17816,7 @@ trackedFiles:
   src/models/operations/updateaccountpolicy.ts:
     id: da2410d14a44
     pristine_git_object: cfb88f6df52155783f59ced6e1458d0ccf8f4a26
+  src/models/operations/updateapikeytag.ts: {}
   src/models/operations/updatebudgetpolicy.ts:
     id: 1a1357546ca1
     pristine_git_object: 7c843310e60fced09b959924b394ce100ae0368d
@@ -18662,6 +18699,7 @@ trackedFiles:
   src/models/unprocessableentityresponseerrordata.ts:
     id: "557063315301"
     pristine_git_object: 8db22a6950c3dd45bf8316b459256ff6c7b0142b
+  src/models/updateapikeytagrequest.ts: {}
   src/models/updatebudgetguardrailpolicyrequest.ts:
     id: 9af5f4afb16a
     pristine_git_object: 1e5e6b9c5c851ae9e2fc6cba04301a593e9fa8fc
@@ -18840,6 +18878,7 @@ trackedFiles:
   src/models/workspace.ts:
     id: f3a6e662c47b
     pristine_git_object: f6e20bbcd132fa084281975e0033cca98d741e04
+  src/models/workspaceapikeytagpolicy.ts: {}
   src/models/workspacebudget.ts:
     id: ede50342c11d
     pristine_git_object: 1567ed146ca0f3acf974a9a9015efa23e597f949
@@ -18862,6 +18901,7 @@ trackedFiles:
   src/sdk/apikeys.ts:
     id: 5dda931501e1
     pristine_git_object: d70f0e5f38251d56e564479ccec67a9e0927a53d
+  src/sdk/apikeytags.ts: {}
   src/sdk/batch.ts:
     id: 254a218f7d6b
     pristine_git_object: d7826b69a24b1a48904708d6d0004a3bcc58cc1e
@@ -23182,7 +23222,7 @@ examples:
   updateOrganizationSettings:
     speakeasy-default-update-organization-settings:
       requestBody:
-        application/json: {"is_filtered_model_catalog_enabled": true}
+        application/json: {}
       responses:
         "200":
           application/json: {"data": {"id": "org_2dHFtVWx2n56w6HkM0000000000", "is_filtered_model_catalog_enabled": true}}
@@ -24730,7 +24770,91 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  listApiKeyTags:
+    speakeasy-default-list-api-key-tags:
+      responses:
+        "200":
+          application/json: {"data": [{"allowed_values": ["ads", "infra", "search"], "is_values_locked": true, "key": "team"}]}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createApiKeyTag:
+    speakeasy-default-create-api-key-tag:
+      requestBody:
+        application/json: {"is_values_locked": true, "key": "team"}
+      responses:
+        "201":
+          application/json: {"data": {"allowed_values": ["ads", "infra", "search"], "is_values_locked": true, "key": "team"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteApiKeyTag:
+    speakeasy-default-delete-api-key-tag:
+      parameters:
+        path:
+          key: "team"
+      responses:
+        "200":
+          application/json: {"deleted": true, "removed_from_key_count": 3}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getApiKeyTag:
+    speakeasy-default-get-api-key-tag:
+      parameters:
+        path:
+          key: "team"
+      responses:
+        "200":
+          application/json: {"data": {"allowed_values": ["ads", "infra", "search"], "is_values_locked": true, "key": "team"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateApiKeyTag:
+    speakeasy-default-update-api-key-tag:
+      parameters:
+        path:
+          key: "team"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"data": {"allowed_values": ["ads", "infra", "search"], "is_values_locked": true, "key": "team"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.privateEndpoints.list()`:  `response.data[].isOwner` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.apiKeyTags.list()`: **Added**\n* `openrouter.apiKeyTags.create()`: **Added**\n* `openrouter.apiKeyTags.delete()`: **Added**\n* `openrouter.apiKeyTags.get()`: **Added**\n* `openrouter.apiKeyTags.update()`: **Added**\n* `openrouter.organization.getSettings()`:  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.organization.updateSettings()`: \n  *  `request.updateOrganizationSettingsRequest` **Changed**\n  *  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.list()`:  `response.data[].apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.create()`:  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.get()`:  `response.data.apiKeyTagPolicy` **Added**\n* `openrouter.workspaces.update()`: \n  *  `request.updateWorkspaceRequest.apiKeyTagPolicy` **Added**\n  *  `response.data.apiKeyTagPolicy` **Added**\n"

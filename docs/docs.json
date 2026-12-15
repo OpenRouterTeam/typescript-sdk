@@ -13,6 +13,7 @@
       "sdks/alphadecisions/README",
       "sdks/analytics/README",
       "sdks/apikeys/README",
+      "sdks/apikeytags/README",
       "sdks/batch/README",
       "sdks/benchmarks/README",
       "sdks/betaresponses/README",

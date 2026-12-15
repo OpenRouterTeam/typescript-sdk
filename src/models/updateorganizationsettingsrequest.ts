@@ -4,17 +4,30 @@
 
 import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
+import {
+  ApiKeyTagPolicyRequest,
+  ApiKeyTagPolicyRequest$Outbound,
+  ApiKeyTagPolicyRequest$outboundSchema,
+} from "./apikeytagpolicyrequest.js";
 
+/**
+ * Fields to update. Omitted fields keep their value; send at least one.
+ */
 export type UpdateOrganizationSettingsRequest = {
+  /**
+   * Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.
+   */
+  apiKeyTagPolicy?: ApiKeyTagPolicyRequest | undefined;
   /**
    * When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.
    */
-  isFilteredModelCatalogEnabled: boolean;
+  isFilteredModelCatalogEnabled?: boolean | undefined;
 };
 
 /** @internal */
 export type UpdateOrganizationSettingsRequest$Outbound = {
-  is_filtered_model_catalog_enabled: boolean;
+  api_key_tag_policy?: ApiKeyTagPolicyRequest$Outbound | undefined;
+  is_filtered_model_catalog_enabled?: boolean | undefined;
 };
 
 /** @internal */
@@ -22,9 +35,11 @@ export const UpdateOrganizationSettingsRequest$outboundSchema: z.ZodType<
   UpdateOrganizationSettingsRequest$Outbound,
   UpdateOrganizationSettingsRequest
 > = z.object({
-  isFilteredModelCatalogEnabled: z.boolean(),
+  apiKeyTagPolicy: ApiKeyTagPolicyRequest$outboundSchema.optional(),
+  isFilteredModelCatalogEnabled: z.boolean().optional(),
 }).transform((v) => {
   return remap$(v, {
+    apiKeyTagPolicy: "api_key_tag_policy",
     isFilteredModelCatalogEnabled: "is_filtered_model_catalog_enabled",
   });
 });

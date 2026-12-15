@@ -6,9 +6,17 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import {
+  ApiKeyTagPolicy,
+  ApiKeyTagPolicy$inboundSchema,
+} from "./apikeytagpolicy.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 export type OrganizationSettings = {
+  /**
+   * Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings.
+   */
+  apiKeyTagPolicy?: ApiKeyTagPolicy | undefined;
   /**
    * ID of the organization the settings belong to
    */
@@ -24,10 +32,12 @@ export const OrganizationSettings$inboundSchema: z.ZodType<
   OrganizationSettings,
   unknown
 > = z.object({
+  api_key_tag_policy: ApiKeyTagPolicy$inboundSchema.optional(),
   id: z.string(),
   is_filtered_model_catalog_enabled: z.boolean(),
 }).transform((v) => {
   return remap$(v, {
+    "api_key_tag_policy": "apiKeyTagPolicy",
     "is_filtered_model_catalog_enabled": "isFilteredModelCatalogEnabled",
   });
 });

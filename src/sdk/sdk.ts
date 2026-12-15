@@ -6,6 +6,7 @@ import { ClientSDK } from "../lib/sdks.js";
 import { Alpha } from "./alpha.js";
 import { Analytics } from "./analytics.js";
 import { APIKeys } from "./apikeys.js";
+import { APIKeyTags } from "./apikeytags.js";
 import { Batch } from "./batch.js";
 import { Benchmarks } from "./benchmarks.js";
 import { Beta } from "./beta.js";
@@ -51,6 +52,11 @@ export class OpenRouter extends ClientSDK {
   private _analytics?: Analytics;
   get analytics(): Analytics {
     return (this._analytics ??= new Analytics(this._options));
+  }
+
+  private _apiKeyTags?: APIKeyTags;
+  get apiKeyTags(): APIKeyTags {
+    return (this._apiKeyTags ??= new APIKeyTags(this._options));
   }
 
   private _alpha?: Alpha;

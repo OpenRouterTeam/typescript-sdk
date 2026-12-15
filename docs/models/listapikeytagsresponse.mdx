@@ -1,0 +1,29 @@
+---
+title: "ListApiKeyTagsResponse"
+---
+
+## Example Usage
+
+```typescript
+import { ListApiKeyTagsResponse } from "@openrouter/sdk/models";
+
+let value: ListApiKeyTagsResponse = {
+  data: [
+    {
+      allowedValues: [
+        "ads",
+        "infra",
+        "search",
+      ],
+      isValuesLocked: true,
+      key: "team",
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                        | Type                                         | Required                                     | Description                                  |
+| -------------------------------------------- | -------------------------------------------- | -------------------------------------------- | -------------------------------------------- |
+| `data`                                       | [models.ApiKeyTag](../models/apikeytag.mdx)[] | ✔️                           | Defined tag keys, sorted by key              |

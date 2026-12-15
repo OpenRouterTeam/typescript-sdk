@@ -1,0 +1,29 @@
+---
+title: "ApiKeyTag"
+---
+
+An organization-wide tag key definition. It sets which values API keys may carry for the key; the tags on a single API key are set with `PATCH /api/v1/keys/{hash}`.
+
+## Example Usage
+
+```typescript
+import { ApiKeyTag } from "@openrouter/sdk/models";
+
+let value: ApiKeyTag = {
+  allowedValues: [
+    "ads",
+    "infra",
+    "search",
+  ],
+  isValuesLocked: true,
+  key: "team",
+};
+```
+
+## Fields
+
+| Field                                                                                                                         | Type                                                                                                                          | Required                                                                                                                      | Description                                                                                                                   | Example                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| `allowedValues`                                                                                                               | *string*[]                                                                                                                    | ✔️                                                                                                            | Approved values for the key, sorted.                                                                                          | [<br/>"ads",<br/>"infra",<br/>"search"<br/>]                                                                                  |
+| `isValuesLocked`                                                                                                              | *boolean*                                                                                                                     | ✔️                                                                                                            | When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization. | true                                                                                                                          |
+| `key`                                                                                                                         | *string*                                                                                                                      | ✔️                                                                                                            | The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.                          | team                                                                                                                          |

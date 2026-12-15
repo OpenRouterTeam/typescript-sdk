@@ -1,0 +1,27 @@
+---
+title: "ApiKeyTagResponse"
+---
+
+## Example Usage
+
+```typescript
+import { ApiKeyTagResponse } from "@openrouter/sdk/models";
+
+let value: ApiKeyTagResponse = {
+  data: {
+    allowedValues: [
+      "ads",
+      "infra",
+      "search",
+    ],
+    isValuesLocked: true,
+    key: "team",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                | Type                                                                                                                                                                 | Required                                                                                                                                                             | Description                                                                                                                                                          | Example                                                                                                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `data`                                                                                                                                                               | [models.ApiKeyTag](../models/apikeytag.mdx)                                                                                                                           | ✔️                                                                                                                                                   | An organization-wide tag key definition. It sets which values API keys may carry for the key; the tags on a single API key are set with `PATCH /api/v1/keys/{hash}`. | \{<br/>"allowed_values": [<br/>"ads",<br/>"infra",<br/>"search"<br/>],<br/>"is_values_locked": true,<br/>"key": "team"<br/>}                                          |

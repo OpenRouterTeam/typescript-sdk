@@ -1,0 +1,21 @@
+---
+title: "DeleteApiKeyTagResponse"
+---
+
+## Example Usage
+
+```typescript
+import { DeleteApiKeyTagResponse } from "@openrouter/sdk/models";
+
+let value: DeleteApiKeyTagResponse = {
+  deleted: true,
+  removedFromKeyCount: 3,
+};
+```
+
+## Fields
+
+| Field                                                    | Type                                                     | Required                                                 | Description                                              | Example                                                  |
+| -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
+| `deleted`                                                | *true*                                                   | ✔️                                       | Confirmation that the tag key was deleted                | true                                                     |
+| `removedFromKeyCount`                                    | *number*                                                 | ✔️                                       | How many API keys carried the tag key and had it removed | 3                                                        |
