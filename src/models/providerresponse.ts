@@ -157,6 +157,7 @@ export const ProviderResponseProviderName = {
   StepFun: "StepFun",
   Stealth: "Stealth",
   StreamLake: "StreamLake",
+  Subquadratic: "Subquadratic",
   Switchpoint: "Switchpoint",
   Tencent: "Tencent",
   Tenstorrent: "Tenstorrent",

@@ -130,6 +130,7 @@ export const BYOKProviderSlug = {
   Speechify: "speechify",
   Stepfun: "stepfun",
   Streamlake: "streamlake",
+  Subquadratic: "subquadratic",
   Switchpoint: "switchpoint",
   Tencent: "tencent",
   Tenstorrent: "tenstorrent",

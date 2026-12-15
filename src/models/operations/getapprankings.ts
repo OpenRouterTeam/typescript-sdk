@@ -41,6 +41,8 @@ export const GetAppRankingsCategory = {
   Creative: "creative",
   Productivity: "productivity",
   Entertainment: "entertainment",
+  Business: "business",
+  DeveloperTools: "developer-tools",
 } as const;
 /**
  * Marketplace category group to filter by (e.g. `coding`). Only apps tagged with a subcategory inside this group are returned. Mutually combinable with `subcategory` — when both are supplied the `subcategory` must belong to the `category` group.
@@ -56,16 +58,25 @@ export const Subcategory = {
   CloudAgent: "cloud-agent",
   ProgrammingApp: "programming-app",
   NativeAppBuilder: "native-app-builder",
+  AgentFramework: "agent-framework",
+  Security: "security",
   CreativeWriting: "creative-writing",
   VideoGen: "video-gen",
   ImageGen: "image-gen",
   AudioGen: "audio-gen",
+  Design: "design",
   Roleplay: "roleplay",
   Game: "game",
   WritingAssistant: "writing-assistant",
   GeneralChat: "general-chat",
   PersonalAgent: "personal-agent",
   Legal: "legal",
+  Research: "research",
+  Education: "education",
+  WorkflowAutomation: "workflow-automation",
+  MeetingAssistant: "meeting-assistant",
+  SalesMarketing: "sales-marketing",
+  CustomerSupport: "customer-support",
 } as const;
 /**
  * Marketplace subcategory to filter by (e.g. `cli-agent`). Takes precedence over `category` for the actual filter; when `category` is also supplied the pair must be consistent.
