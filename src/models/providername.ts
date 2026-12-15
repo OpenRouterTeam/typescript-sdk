@@ -19,7 +19,7 @@ export const ProviderName = {
   AmazonBedrock: "Amazon Bedrock",
   AmazonNova: "Amazon Nova",
   Anthropic: "Anthropic",
-  AnyScale: "AnyScale",
+  Anyscale: "Anyscale",
   ArceeAI: "Arcee AI",
   AssemblyAI: "AssemblyAI",
   AtlasCloud: "AtlasCloud",
