@@ -3472,6 +3472,112 @@ components:
         - 'unmapped'
       example: 'rate_limit_exceeded'
       type: 'string'
+    ApiKeyTag:
+      description: 'An organization-wide tag key definition. It sets which values API keys may carry for the key; the tags on a single API key are set with `PATCH /api/v1/keys/{hash}`.'
+      example:
+        allowed_values:
+          - 'ads'
+          - 'infra'
+          - 'search'
+        is_values_locked: true
+        key: 'team'
+      properties:
+        allowed_values:
+          description: 'Approved values for the key, sorted.'
+          example:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          items:
+            type: 'string'
+          type: 'array'
+        is_values_locked:
+          description: 'When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization.'
+          example: true
+          type: 'boolean'
+        key:
+          description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          example: 'team'
+          type: 'string'
+      required:
+        - 'key'
+        - 'is_values_locked'
+        - 'allowed_values'
+      type: 'object'
+    ApiKeyTagPolicy:
+      description: 'Rules for the tags on every API key in the organization. Each workspace''s own rules apply on top. Present only when the management key can view organization settings.'
+      example:
+        is_admin_defined_keys_only: false
+        is_tags_required_on_new_keys: true
+        required_tag_keys:
+          - 'team'
+      properties:
+        is_admin_defined_keys_only:
+          description: 'When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization''s API keys.'
+          example: false
+          type: 'boolean'
+        is_tags_required_on_new_keys:
+          description: 'When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.'
+          example: true
+          type: 'boolean'
+        required_tag_keys:
+          description: 'Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization''s own required keys.'
+          example:
+            - 'team'
+          items:
+            type: 'string'
+          maxItems: 5
+          type: 'array'
+      required:
+        - 'is_tags_required_on_new_keys'
+        - 'required_tag_keys'
+        - 'is_admin_defined_keys_only'
+      type: 'object'
+    ApiKeyTagPolicyRequest:
+      additionalProperties: false
+      description: 'Rules for the tags on every API key in the organization. Each workspace''s own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.'
+      example:
+        is_admin_defined_keys_only: false
+        is_tags_required_on_new_keys: true
+        required_tag_keys:
+          - 'team'
+      properties:
+        is_admin_defined_keys_only:
+          description: 'When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization''s API keys.'
+          example: false
+          type: 'boolean'
+        is_tags_required_on_new_keys:
+          description: 'When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.'
+          example: true
+          type: 'boolean'
+        required_tag_keys:
+          description: 'Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization''s own required keys.'
+          example:
+            - 'team'
+          items:
+            type: 'string'
+          maxItems: 5
+          type: 'array'
+      required:
+        - 'is_tags_required_on_new_keys'
+        - 'required_tag_keys'
+        - 'is_admin_defined_keys_only'
+      type: 'object'
+    ApiKeyTagResponse:
+      example:
+        data:
+          allowed_values:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          is_values_locked: true
+          key: 'team'
+      properties:
+        data:
+          $ref: '#/components/schemas/ApiKeyTag'
+      required:
+        - 'data'
+      type: 'object'
     ApplyPatchCallItem:
       description: 'A tool call emitted by the model requesting a V4A patch operation. The client applies the patch and echoes an `apply_patch_call_output` on the next turn.'
       example:
@@ -11025,6 +11131,40 @@ components:
       type:
         - 'object'
         - 'null'
+    CreateApiKeyTagRequest:
+      additionalProperties: false
+      example:
+        allowed_values:
+          - 'ads'
+          - 'infra'
+          - 'search'
+        is_values_locked: true
+        key: 'team'
+      properties:
+        allowed_values:
+          default: []
+          description: 'Approved values for the key, at most 100. Replaces the stored list as a whole.'
+          example:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          items:
+            type: 'string'
+          maxItems: 100
+          type: 'array'
+        is_values_locked:
+          default: false
+          description: 'When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization. Defaults to false.'
+          example: true
+          type: 'boolean'
+        key:
+          description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively. Must not consist only of periods, so the key works as a URL path segment.'
+          example: 'team'
+          minLength: 1
+          type: 'string'
+      required:
+        - 'key'
+      type: 'object'
     CreateBudgetGuardrailPolicyRequest:
       properties:
         api_key_hashes:
@@ -14430,6 +14570,24 @@ components:
         - $ref: '#/components/schemas/DeferredRegexSearch'
         - $ref: '#/components/schemas/DeferredBm25Search'
         - $ref: '#/components/schemas/DeferredCustomSearch'
+    DeleteApiKeyTagResponse:
+      example:
+        deleted: true
+        removed_from_key_count: 3
+      properties:
+        deleted:
+          const: true
+          description: 'Confirmation that the tag key was deleted'
+          example: true
+          type: 'boolean'
+        removed_from_key_count:
+          description: 'How many API keys carried the tag key and had it removed'
+          example: 3
+          type: 'integer'
+      required:
+        - 'deleted'
+        - 'removed_from_key_count'
+      type: 'object'
     DeleteBYOKKeyResponse:
       example:
         deleted: true
@@ -20889,6 +21047,24 @@ components:
       required:
         - 'data'
         - 'total_count'
+      type: 'object'
+    ListApiKeyTagsResponse:
+      example:
+        data:
+          - allowed_values:
+              - 'ads'
+              - 'infra'
+              - 'search'
+            is_values_locked: true
+            key: 'team'
+      properties:
+        data:
+          description: 'Defined tag keys, sorted by key'
+          items:
+            $ref: '#/components/schemas/ApiKeyTag'
+          type: 'array'
+      required:
+        - 'data'
       type: 'object'
     ListBudgetGuardrailPoliciesResponse:
       properties:
@@ -30468,9 +30644,16 @@ components:
       type: 'object'
     OrganizationSettings:
       example:
+        api_key_tag_policy:
+          is_admin_defined_keys_only: false
+          is_tags_required_on_new_keys: true
+          required_tag_keys:
+            - 'team'
         id: 'org_2dHFtVWx2n56w6HkM0000000000'
         is_filtered_model_catalog_enabled: true
       properties:
+        api_key_tag_policy:
+          $ref: '#/components/schemas/ApiKeyTagPolicy'
         id:
           description: 'ID of the organization the settings belong to'
           example: 'org_2dHFtVWx2n56w6HkM0000000000'
@@ -41941,6 +42124,30 @@ components:
         - 'code'
         - 'message'
       type: 'object'
+    UpdateApiKeyTagRequest:
+      additionalProperties: false
+      example:
+        allowed_values:
+          - 'ads'
+          - 'infra'
+          - 'search'
+          - 'billing'
+      properties:
+        allowed_values:
+          description: 'Approved values for the key, at most 100. Replaces the stored list as a whole.'
+          example:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          items:
+            type: 'string'
+          maxItems: 100
+          type: 'array'
+        is_values_locked:
+          description: 'When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization.'
+          example: true
+          type: 'boolean'
+      type: 'object'
     UpdateBudgetGuardrailPolicyRequest:
       properties:
         api_key_hashes:
@@ -42629,13 +42836,20 @@ components:
       type: 'object'
     UpdateOrganizationSettingsRequest:
       additionalProperties: false
+      description: 'Fields to update. Omitted fields keep their value; send at least one.'
+      example:
+        api_key_tag_policy:
+          is_admin_defined_keys_only: true
+          is_tags_required_on_new_keys: true
+          required_tag_keys:
+            - 'team'
       properties:
+        api_key_tag_policy:
+          $ref: '#/components/schemas/ApiKeyTagPolicyRequest'
         is_filtered_model_catalog_enabled:
           description: 'When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.'
           example: true
           type: 'boolean'
-      required:
-        - 'is_filtered_model_catalog_enabled'
       type: 'object'
     UpdatePrivateEndpointPromptCaching:
       description: 'Change only the named prompt-caching flags; omitted flags keep their stored value.'
@@ -43070,6 +43284,10 @@ components:
         name: 'Updated Workspace'
         slug: 'updated-workspace'
       properties:
+        api_key_tag_policy:
+          allOf:
+            - $ref: '#/components/schemas/ApiKeyTagPolicyRequest'
+            - description: 'This workspace''s rules for the tags on API keys. The organization''s rules apply on top. Replaced as a whole: send every field. A policy that members could not meet together with the organization''s returns 400.'
         default_image_model:
           description: 'Default image model for this workspace'
           example: 'openai/dall-e-3'
@@ -45163,6 +45381,8 @@ components:
         slug: 'production'
         updated_at: '2025-08-24T15:45:00Z'
       properties:
+        api_key_tag_policy:
+          $ref: '#/components/schemas/WorkspaceApiKeyTagPolicy'
         created_at:
           description: 'ISO 8601 timestamp of when the workspace was created'
           example: '2025-08-24T10:30:00Z'
@@ -45267,6 +45487,47 @@ components:
         - 'created_at'
         - 'updated_at'
         - 'created_by'
+      type: 'object'
+    WorkspaceApiKeyTagPolicy:
+      description: 'This workspace''s rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.'
+      example:
+        effective_required_tag_keys:
+          - 'cost-center'
+          - 'team'
+        is_admin_defined_keys_only: false
+        is_tags_required_on_new_keys: true
+        required_tag_keys:
+          - 'team'
+      properties:
+        effective_required_tag_keys:
+          description: 'Read-only. The tag keys new API keys in this workspace must carry: the organization''s required keys plus this workspace''s, for each policy that requires tags.'
+          example:
+            - 'cost-center'
+            - 'team'
+          items:
+            type: 'string'
+          type: 'array'
+        is_admin_defined_keys_only:
+          description: 'When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization''s API keys.'
+          example: false
+          type: 'boolean'
+        is_tags_required_on_new_keys:
+          description: 'When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.'
+          example: true
+          type: 'boolean'
+        required_tag_keys:
+          description: 'Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization''s own required keys.'
+          example:
+            - 'team'
+          items:
+            type: 'string'
+          maxItems: 5
+          type: 'array'
+      required:
+        - 'is_tags_required_on_new_keys'
+        - 'required_tag_keys'
+        - 'is_admin_defined_keys_only'
+        - 'effective_required_tag_keys'
       type: 'object'
     WorkspaceBudget:
       example:
@@ -45938,6 +46199,408 @@ paths:
       summary: 'Query analytics data'
       tags:
         - 'Analytics'
+  /api-key-tags:
+    get:
+      description: 'List the organization''s defined API key tag keys with their locks and approved values. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'listApiKeyTags'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  - allowed_values:
+                      - 'ads'
+                      - 'infra'
+                      - 'search'
+                    is_values_locked: true
+                    key: 'team'
+              schema:
+                $ref: '#/components/schemas/ListApiKeyTagsResponse'
+          description: 'Defined tag keys'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List API key tag keys'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'list'
+    post:
+      description: 'Define a tag key for the whole organization, optionally locking it to approved values. Defining a key that already exists returns 409. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'createApiKeyTag'
+      requestBody:
+        content:
+          application/json:
+            example:
+              allowed_values:
+                - 'ads'
+                - 'infra'
+                - 'search'
+              is_values_locked: true
+              key: 'team'
+            schema:
+              $ref: '#/components/schemas/CreateApiKeyTagRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              example:
+                data:
+                  allowed_values:
+                    - 'ads'
+                    - 'infra'
+                    - 'search'
+                  is_values_locked: true
+                  key: 'team'
+              schema:
+                $ref: '#/components/schemas/ApiKeyTagResponse'
+          description: 'Tag key defined'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Define an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'create'
+  /api-key-tags/{key}:
+    delete:
+      description: 'Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings, every API key, and the settings of every workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'deleteApiKeyTag'
+      parameters:
+        - description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          in: 'path'
+          name: 'key'
+          required: true
+          schema:
+            description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+            example: 'team'
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                deleted: true
+                removed_from_key_count: 3
+              schema:
+                $ref: '#/components/schemas/DeleteApiKeyTagResponse'
+          description: 'Tag key deleted'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Delete an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'delete'
+    get:
+      description: 'Get one defined API key tag key. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'getApiKeyTag'
+      parameters:
+        - description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          in: 'path'
+          name: 'key'
+          required: true
+          schema:
+            description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+            example: 'team'
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  allowed_values:
+                    - 'ads'
+                    - 'infra'
+                    - 'search'
+                  is_values_locked: true
+                  key: 'team'
+              schema:
+                $ref: '#/components/schemas/ApiKeyTagResponse'
+          description: 'The tag key'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Get an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'get'
+    patch:
+      description: 'Update a defined tag key''s lock or approved values. Omitted fields keep their value. Existing API key tags are not changed. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'updateApiKeyTag'
+      parameters:
+        - description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          in: 'path'
+          name: 'key'
+          required: true
+          schema:
+            description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+            example: 'team'
+            minLength: 1
+            type: 'string'
+      requestBody:
+        content:
+          application/json:
+            example:
+              allowed_values:
+                - 'ads'
+                - 'infra'
+                - 'search'
+                - 'billing'
+            schema:
+              $ref: '#/components/schemas/UpdateApiKeyTagRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  allowed_values:
+                    - 'ads'
+                    - 'infra'
+                    - 'search'
+                  is_values_locked: true
+                  key: 'team'
+              schema:
+                $ref: '#/components/schemas/ApiKeyTagResponse'
+          description: 'Tag key updated'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Update an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'update'
   /api/alpha/decisions:
     post:
       description: 'Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.'
@@ -62491,6 +63154,11 @@ paths:
             application/json:
               example:
                 data:
+                  api_key_tag_policy:
+                    is_admin_defined_keys_only: false
+                    is_tags_required_on_new_keys: true
+                    required_tag_keys:
+                      - 'team'
                   id: 'org_2dHFtVWx2n56w6HkM0000000000'
                   is_filtered_model_catalog_enabled: true
               schema:
@@ -62562,6 +63230,11 @@ paths:
             application/json:
               example:
                 data:
+                  api_key_tag_policy:
+                    is_admin_defined_keys_only: false
+                    is_tags_required_on_new_keys: true
+                    required_tag_keys:
+                      - 'team'
                   id: 'org_2dHFtVWx2n56w6HkM0000000000'
                   is_filtered_model_catalog_enabled: true
               schema:
@@ -71595,6 +72268,8 @@ servers:
     url: 'https://openrouter.ai/api/v1'
     x-speakeasy-server-id: 'production'
 tags:
+  - description: 'API Key Tags endpoints'
+    name: 'API Key Tags'
   - description: 'API key management endpoints'
     name: 'API Keys'
   - description: 'Analytics and usage endpoints'
