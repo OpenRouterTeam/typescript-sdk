@@ -15,6 +15,7 @@ export const ResponseIncludesEnum = {
   CodeInterpreterCallOutputs: "code_interpreter_call.outputs",
   WebSearchCallResults: "web_search_call.results",
   WebSearchCallActionSources: "web_search_call.action.sources",
+  MessageOutputTextLogprobs: "message.output_text.logprobs",
 } as const;
 export type ResponseIncludesEnum = OpenEnum<typeof ResponseIncludesEnum>;
 
