@@ -191,6 +191,7 @@ export type ImageGenerationProviderPreferencesOptions = {
   stealth?: { [k: string]: any } | undefined;
   stepfun?: { [k: string]: any } | undefined;
   streamlake?: { [k: string]: any } | undefined;
+  subquadratic?: { [k: string]: any } | undefined;
   switchpoint?: { [k: string]: any } | undefined;
   targon?: { [k: string]: any } | undefined;
   tencent?: { [k: string]: any } | undefined;
@@ -459,6 +460,7 @@ export type ImageGenerationProviderPreferencesOptions$Outbound = {
   stealth?: { [k: string]: any } | undefined;
   stepfun?: { [k: string]: any } | undefined;
   streamlake?: { [k: string]: any } | undefined;
+  subquadratic?: { [k: string]: any } | undefined;
   switchpoint?: { [k: string]: any } | undefined;
   targon?: { [k: string]: any } | undefined;
   tencent?: { [k: string]: any } | undefined;
@@ -632,6 +634,7 @@ export const ImageGenerationProviderPreferencesOptions$outboundSchema:
     stealth: z.record(z.string(), z.any()).optional(),
     stepfun: z.record(z.string(), z.any()).optional(),
     streamlake: z.record(z.string(), z.any()).optional(),
+    subquadratic: z.record(z.string(), z.any()).optional(),
     switchpoint: z.record(z.string(), z.any()).optional(),
     targon: z.record(z.string(), z.any()).optional(),
     tencent: z.record(z.string(), z.any()).optional(),

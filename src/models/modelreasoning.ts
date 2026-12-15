@@ -45,6 +45,10 @@ export type ModelReasoning = {
    */
   mandatory: boolean;
   /**
+   * Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
+   */
+  persistent?: boolean | undefined;
+  /**
    * Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
    */
   supportedEfforts?: Array<ReasoningEffort | null> | null | undefined;
@@ -64,6 +68,7 @@ export const ModelReasoning$inboundSchema: z.ZodType<ModelReasoning, unknown> =
     default_effort: z.nullable(DefaultEffort$inboundSchema).optional(),
     default_enabled: z.boolean().optional(),
     mandatory: z.boolean(),
+    persistent: z.boolean().optional(),
     supported_efforts: z.nullable(
       z.array(z.nullable(ReasoningEffort$inboundSchema)),
     ).optional(),

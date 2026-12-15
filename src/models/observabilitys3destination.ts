@@ -64,7 +64,7 @@ export type ObservabilityS3DestinationConfig = {
    */
   headers?: { [k: string]: string } | undefined;
   /**
-   * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}
+   * Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}
    */
   pathTemplate: string;
   prefix: string;

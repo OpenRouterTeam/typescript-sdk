@@ -157,6 +157,7 @@ export const Provider = {
   Speechify: "speechify",
   Stepfun: "stepfun",
   Streamlake: "streamlake",
+  Subquadratic: "subquadratic",
   Switchpoint: "switchpoint",
   Tencent: "tencent",
   Tenstorrent: "tenstorrent",
