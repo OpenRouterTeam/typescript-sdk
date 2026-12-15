@@ -11682,7 +11682,9 @@ components:
         limit_usd:
           description: 'Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.'
           example: 50
+          exclusiveMaximum: 1000000
           format: 'double'
+          minimum: 0.000001
           type:
             - 'number'
             - 'null'
@@ -18388,8 +18390,9 @@ components:
         include_byok_in_budgets:
           type: 'boolean'
         limit_usd:
-          exclusiveMinimum: 0
-          minimum: 0
+          exclusiveMaximum: 1000000
+          format: 'double'
+          minimum: 0.000001
           type:
             - 'number'
             - 'null'
@@ -18418,9 +18421,8 @@ components:
           example: false
           type: 'boolean'
         limit_usd:
-          description: 'Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.'
+          description: 'Spending limit in USD'
           example: 50
-          format: 'double'
           type:
             - 'number'
             - 'null'
@@ -42566,7 +42568,9 @@ components:
         limit_usd:
           description: 'New spending limit in USD'
           example: 75
+          exclusiveMaximum: 1000000
           format: 'double'
+          minimum: 0.000001
           type:
             - 'number'
             - 'null'
@@ -43415,9 +43419,11 @@ components:
           example: true
           type: 'boolean'
         limit_usd:
-          description: 'Spending limit in USD. Must be greater than 0.'
+          description: 'Spending limit in USD. Must be at least 0.000001 and less than 1000000.'
           example: 100
+          exclusiveMaximum: 1000000
           format: 'double'
+          minimum: 0.000001
           type: 'number'
       required:
         - 'limit_usd'
@@ -59742,7 +59748,7 @@ paths:
                   example: true
                   type: 'boolean'
                 limit:
-                  description: 'Optional spending limit for the API key in USD'
+                  description: 'Optional spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.'
                   example: 50
                   exclusiveMaximum: 1000000
                   format: 'double'
@@ -60568,7 +60574,7 @@ paths:
                   example: true
                   type: 'boolean'
                 limit:
-                  description: 'New spending limit for the API key in USD'
+                  description: 'New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.'
                   example: 75
                   exclusiveMaximum: 1000000
                   format: 'double'
