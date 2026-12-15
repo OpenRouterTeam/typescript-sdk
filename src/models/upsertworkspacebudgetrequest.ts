@@ -11,7 +11,7 @@ export type UpsertWorkspaceBudgetRequest = {
    */
   includeByokInBudgets?: boolean | undefined;
   /**
-   * Spending limit in USD. Must be greater than 0.
+   * Spending limit in USD. Must be at least 0.000001 and less than 1000000.
    */
   limitUsd: number;
 };
