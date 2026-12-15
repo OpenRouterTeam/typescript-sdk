@@ -5,6 +5,11 @@
 import * as z from "zod/v4";
 import { ClosedEnum } from "../types/enums.js";
 import {
+  PersistentConfigurationUpdateTools,
+  PersistentConfigurationUpdateTools$Outbound,
+  PersistentConfigurationUpdateTools$outboundSchema,
+} from "./persistentconfigurationupdatetools.js";
+import {
   PersistentReasoningUpdate,
   PersistentReasoningUpdate$Outbound,
   PersistentReasoningUpdate$outboundSchema,
@@ -26,6 +31,10 @@ export type PersistentConfigurationUpdateItem = {
    * Renew the deadline without changing the preceding conversation.
    */
   reasoning: PersistentReasoningUpdate;
+  /**
+   * Tool changes applied with a mid-session switch to persistent reasoning.
+   */
+  tools?: PersistentConfigurationUpdateTools | undefined;
   type: PersistentConfigurationUpdateItemType;
 };
 
@@ -38,6 +47,7 @@ export const PersistentConfigurationUpdateItemType$outboundSchema: z.ZodEnum<
 export type PersistentConfigurationUpdateItem$Outbound = {
   id?: string | null | undefined;
   reasoning: PersistentReasoningUpdate$Outbound;
+  tools?: PersistentConfigurationUpdateTools$Outbound | undefined;
   type: string;
 };
 
@@ -48,6 +58,7 @@ export const PersistentConfigurationUpdateItem$outboundSchema: z.ZodType<
 > = z.object({
   id: z.nullable(z.string()).optional(),
   reasoning: PersistentReasoningUpdate$outboundSchema,
+  tools: PersistentConfigurationUpdateTools$outboundSchema.optional(),
   type: PersistentConfigurationUpdateItemType$outboundSchema,
 });
 
