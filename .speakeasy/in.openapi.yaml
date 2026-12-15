@@ -21313,7 +21313,7 @@ components:
       properties:
         data:
           items:
-            $ref: '#/components/schemas/PrivateEndpointSummary'
+            $ref: '#/components/schemas/PrivateEndpointListItem'
           type: 'array'
       required:
         - 'data'
@@ -33730,6 +33730,17 @@ components:
       type:
         - 'string'
         - 'null'
+    PrivateEndpointListItem:
+      allOf:
+        - $ref: '#/components/schemas/PrivateEndpointSummary'
+        - properties:
+            is_owner:
+              description: 'Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.'
+              example: true
+              type: 'boolean'
+          required:
+            - 'is_owner'
+          type: 'object'
     PrivateEndpointParameterCheck:
       example:
         parameter: 'response_format'
@@ -63716,7 +63727,7 @@ paths:
       x-speakeasy-name-override: 'getVersion'
   /private-endpoints:
     get:
-      description: 'List the organization''s private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'List the organization''s private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'listPrivateEndpoints'
       responses:
         '200':
