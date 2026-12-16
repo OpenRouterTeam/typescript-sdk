@@ -12916,15 +12916,18 @@ components:
         - 'sources'
       type: 'object'
     DecisionsEvidenceSource:
-      description: 'A range within the input text at the given message and path.'
+      description: 'A text range located by a path (optionally relative to a message) or by a message and block pair.'
       properties:
+        block:
+          description: 'Zero-based content block index within the specified message.'
+          type: 'integer'
         end:
           type: 'integer'
         message:
           description: 'Zero-based message index in the input.'
           type: 'integer'
         path:
-          description: 'Field names and array indices from the message to the source text.'
+          description: 'Field names and array indices from state, or from the specified message, to the source text.'
           items:
             anyOf:
               - type: 'string'
@@ -12933,8 +12936,6 @@ components:
         start:
           type: 'integer'
       required:
-        - 'message'
-        - 'path'
         - 'start'
         - 'end'
       type: 'object'
