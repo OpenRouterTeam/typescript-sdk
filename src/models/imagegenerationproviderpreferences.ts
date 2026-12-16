@@ -117,6 +117,7 @@ export type ImageGenerationProviderPreferencesOptions = {
   infermatic?: { [k: string]: any } | undefined;
   inflection?: { [k: string]: any } | undefined;
   inocloud?: { [k: string]: any } | undefined;
+  inworld?: { [k: string]: any } | undefined;
   ioNet?: { [k: string]: any } | undefined;
   ionstream?: { [k: string]: any } | undefined;
   juice?: { [k: string]: any } | undefined;
@@ -386,6 +387,7 @@ export type ImageGenerationProviderPreferencesOptions$Outbound = {
   infermatic?: { [k: string]: any } | undefined;
   inflection?: { [k: string]: any } | undefined;
   inocloud?: { [k: string]: any } | undefined;
+  inworld?: { [k: string]: any } | undefined;
   "io-net"?: { [k: string]: any } | undefined;
   ionstream?: { [k: string]: any } | undefined;
   juice?: { [k: string]: any } | undefined;
@@ -560,6 +562,7 @@ export const ImageGenerationProviderPreferencesOptions$outboundSchema:
     infermatic: z.record(z.string(), z.any()).optional(),
     inflection: z.record(z.string(), z.any()).optional(),
     inocloud: z.record(z.string(), z.any()).optional(),
+    inworld: z.record(z.string(), z.any()).optional(),
     ioNet: z.record(z.string(), z.any()).optional(),
     ionstream: z.record(z.string(), z.any()).optional(),
     juice: z.record(z.string(), z.any()).optional(),
