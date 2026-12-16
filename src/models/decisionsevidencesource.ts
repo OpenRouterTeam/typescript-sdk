@@ -10,18 +10,22 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 export type Path = string | number;
 
 /**
- * A range within the input text at the given message and path.
+ * A text range located by a path (optionally relative to a message) or by a message and block pair.
  */
 export type DecisionsEvidenceSource = {
+  /**
+   * Zero-based content block index within the specified message.
+   */
+  block?: number | undefined;
   end: number;
   /**
    * Zero-based message index in the input.
    */
-  message: number;
+  message?: number | undefined;
   /**
-   * Field names and array indices from the message to the source text.
+   * Field names and array indices from state, or from the specified message, to the source text.
    */
-  path: Array<string | number>;
+  path?: Array<string | number> | undefined;
   start: number;
 };
 
@@ -46,9 +50,10 @@ export const DecisionsEvidenceSource$inboundSchema: z.ZodType<
   DecisionsEvidenceSource,
   unknown
 > = z.object({
+  block: z.int().optional(),
   end: z.int(),
-  message: z.int(),
-  path: z.array(z.union([z.string(), z.int()])),
+  message: z.int().optional(),
+  path: z.array(z.union([z.string(), z.int()])).optional(),
   start: z.int(),
 });
 
