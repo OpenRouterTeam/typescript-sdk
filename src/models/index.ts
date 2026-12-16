@@ -351,6 +351,8 @@ export * from "./decisionsboxanswer.js";
 export * from "./decisionsboxquestion.js";
 export * from "./decisionschoiceanswer.js";
 export * from "./decisionschoicequestion.js";
+export * from "./decisionsevidence.js";
+export * from "./decisionsevidencesource.js";
 export * from "./decisionsimageasset.js";
 export * from "./decisionsnoulanswer.js";
 export * from "./decisionsnoulquestion.js";

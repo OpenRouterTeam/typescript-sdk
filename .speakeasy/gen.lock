@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: f495107e78edd0d35876eb7a12f4f559
+  docChecksum: 909c0dfe9bd1d4961e2a3e594ba4da41
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.240
-  configChecksum: f59f3929c156fbdd6d8df1d6b2af0a3c
+  releaseVersion: 1.5.241
+  configChecksum: bbd5d7cc1e0a54bff9c23108b3cb7bd4
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3841,6 +3841,8 @@ trackedFiles:
   docs/models/decisionschoicequestioninstructions.mdx:
     id: da87fadfd34f
     pristine_git_object: d21c978f3c7eca3963565ad2aec15d1760d38de2
+  docs/models/decisionsevidence.mdx: {}
+  docs/models/decisionsevidencesource.mdx: {}
   docs/models/decisionsimageasset.mdx:
     id: 4426174c7eb6
     pristine_git_object: 6c4b61c3f61bfbd3d9fdafaae6158ab8c82ed3e2
@@ -11376,6 +11378,7 @@ trackedFiles:
   docs/models/partition.mdx:
     id: bd13721e1bd9
     pristine_git_object: 7342e309c222d5e06973034bddc93492a14db985
+  docs/models/path.mdx: {}
   docs/models/payloadtoolargeresponseerrordata.mdx:
     id: 87259929d899
     pristine_git_object: afc3e7fab61aa2212a7388d2bcbedff4ec3e085e
@@ -16291,6 +16294,8 @@ trackedFiles:
   src/models/decisionschoicequestion.ts:
     id: 47fb575187d1
     pristine_git_object: 4ef5ad67283dac0ec4a25034d75a77752fb138e9
+  src/models/decisionsevidence.ts: {}
+  src/models/decisionsevidencesource.ts: {}
   src/models/decisionsimageasset.ts:
     id: 4869a6173b1c
     pristine_git_object: 751b78b5dc49888617a854a9027379c542e3b530
@@ -24905,4 +24910,8 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult)` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n  *  `response` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n  *  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.alpha.decisions.create()`:  `response.answers.Map<answers>` **Changed**
+  * `openrouter.decisions.create()`:  `response.answers.Map<answers>` **Changed**
+  * `openrouter.systemOne.create()`:  `response.answers.Map<answers>` **Changed**

@@ -5,6 +5,10 @@
 import * as z from "zod/v4";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import {
+  DecisionsEvidence,
+  DecisionsEvidence$inboundSchema,
+} from "./decisionsevidence.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 /**
@@ -14,6 +18,10 @@ export type Legend = string | { [k: string]: any } | Array<any>;
 
 export type DecisionsScoreAnswer = {
   confidence?: number | undefined;
+  /**
+   * Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+   */
+  evidence?: Array<DecisionsEvidence> | undefined;
   legend?:
     | { [k: string]: string | { [k: string]: any } | Array<any> }
     | undefined;
@@ -45,6 +53,7 @@ export const DecisionsScoreAnswer$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   confidence: z.number().optional(),
+  evidence: z.array(DecisionsEvidence$inboundSchema).optional(),
   legend: z.record(
     z.string(),
     z.union([z.string(), z.record(z.string(), z.any()), z.array(z.any())]),
