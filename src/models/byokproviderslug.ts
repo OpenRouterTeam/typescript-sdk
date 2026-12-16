@@ -99,6 +99,7 @@ export const BYOKProviderSlug = {
   Ollama: "ollama",
   OpenInference: "open-inference",
   Openai: "openai",
+  Ornn: "ornn",
   Parallel: "parallel",
   Parasail: "parasail",
   ParetoAlpha: "pareto-alpha",

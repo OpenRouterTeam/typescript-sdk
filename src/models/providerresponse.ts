@@ -128,6 +128,7 @@ export const ProviderResponseProviderName = {
   Ollama: "Ollama",
   OpenAI: "OpenAI",
   OpenInference: "OpenInference",
+  Ornn: "Ornn",
   Parallel: "Parallel",
   Parasail: "Parasail",
   ParetoAlpha: "ParetoAlpha",
