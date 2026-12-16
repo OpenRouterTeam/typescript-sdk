@@ -97,6 +97,7 @@ export const Provider = {
   InferenceNet: "inference-net",
   Infermatic: "infermatic",
   Inflection: "inflection",
+  Inworld: "inworld",
   IoNet: "io-net",
   Ionstream: "ionstream",
   Juice: "juice",

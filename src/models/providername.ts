@@ -69,6 +69,7 @@ export const ProviderName = {
   IoNet: "Io Net",
   InferactVLLM: "Inferact vLLM",
   Inflection: "Inflection",
+  Inworld: "Inworld",
   Juice: "Juice",
   Kt: "KT",
   LangChain: "LangChain",
