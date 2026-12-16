@@ -58,6 +58,7 @@ export const TaskType = {
   Cyber: "cyber",
   Multilingual: "multilingual",
   Decision: "decision",
+  CodingAgent: "coding-agent",
   Search: "search",
 } as const;
 /**

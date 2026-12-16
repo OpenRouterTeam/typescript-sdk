@@ -37,6 +37,14 @@ export type UnifiedBenchmarksAAItem = {
    */
   agenticIndex: number | null;
   /**
+   * Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
+   */
+  codingAgentIndex: number | null;
+  /**
+   * Coding agent the `coding_agent_index` score was measured in, as Artificial Analysis names it. Null when `coding_agent_index` is null or its configuration names no agent.
+   */
+  codingAgentName: string | null;
+  /**
    * Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
    *
    * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -115,6 +123,8 @@ export const UnifiedBenchmarksAAItem$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   agentic_index: z.nullable(z.number()),
+  coding_agent_index: z.nullable(z.number()),
+  coding_agent_name: z.nullable(z.string()),
   coding_index: z.nullable(z.number()),
   cyber_index: z.nullable(z.number()),
   decision_index: z.nullable(z.number()),
@@ -134,6 +144,8 @@ export const UnifiedBenchmarksAAItem$inboundSchema: z.ZodType<
 }).transform((v) => {
   return remap$(v, {
     "agentic_index": "agenticIndex",
+    "coding_agent_index": "codingAgentIndex",
+    "coding_agent_name": "codingAgentName",
     "coding_index": "codingIndex",
     "cyber_index": "cyberIndex",
     "decision_index": "decisionIndex",

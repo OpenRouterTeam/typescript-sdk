@@ -62,6 +62,7 @@ export const ListModelsUserSort = {
   OpennessHighToLow: "openness-high-to-low",
   MultilingualHighToLow: "multilingual-high-to-low",
   DecisionHighToLow: "decision-high-to-low",
+  CodingAgentHighToLow: "coding-agent-high-to-low",
   DesignArenaEloHighToLow: "design-arena-elo-high-to-low",
 } as const;
 /**

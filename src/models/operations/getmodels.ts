@@ -80,6 +80,7 @@ export const GetModelsSort = {
   OpennessHighToLow: "openness-high-to-low",
   MultilingualHighToLow: "multilingual-high-to-low",
   DecisionHighToLow: "decision-high-to-low",
+  CodingAgentHighToLow: "coding-agent-high-to-low",
   DesignArenaEloHighToLow: "design-arena-elo-high-to-low",
 } as const;
 /**
@@ -343,6 +344,14 @@ export type GetModelsRequest = {
    */
   maxDecisionIndex?: number | null | undefined;
   /**
+   * Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
+   */
+  minCodingAgentIndex?: number | null | undefined;
+  /**
+   * Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
+   */
+  maxCodingAgentIndex?: number | null | undefined;
+  /**
    * Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).
    */
   minToolSuccessRate?: number | null | undefined;
@@ -430,6 +439,8 @@ export type GetModelsRequest$Outbound = {
   max_multilingual_index?: number | null | undefined;
   min_decision_index?: number | null | undefined;
   max_decision_index?: number | null | undefined;
+  min_coding_agent_index?: number | null | undefined;
+  max_coding_agent_index?: number | null | undefined;
   min_tool_success_rate?: number | null | undefined;
   max_tool_success_rate?: number | null | undefined;
 };
@@ -490,6 +501,8 @@ export const GetModelsRequest$outboundSchema: z.ZodType<
   maxMultilingualIndex: z.nullable(z.number()).optional(),
   minDecisionIndex: z.nullable(z.number()).optional(),
   maxDecisionIndex: z.nullable(z.number()).optional(),
+  minCodingAgentIndex: z.nullable(z.number()).optional(),
+  maxCodingAgentIndex: z.nullable(z.number()).optional(),
   minToolSuccessRate: z.nullable(z.number()).optional(),
   maxToolSuccessRate: z.nullable(z.number()).optional(),
 }).transform((v) => {
@@ -531,6 +544,8 @@ export const GetModelsRequest$outboundSchema: z.ZodType<
     maxMultilingualIndex: "max_multilingual_index",
     minDecisionIndex: "min_decision_index",
     maxDecisionIndex: "max_decision_index",
+    minCodingAgentIndex: "min_coding_agent_index",
+    maxCodingAgentIndex: "max_coding_agent_index",
     minToolSuccessRate: "min_tool_success_rate",
     maxToolSuccessRate: "max_tool_success_rate",
   });
