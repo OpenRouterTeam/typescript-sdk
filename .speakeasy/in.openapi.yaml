@@ -12897,6 +12897,11 @@ components:
       properties:
         end:
           type: 'integer'
+        native_sources:
+          description: 'Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources.'
+          items:
+            $ref: '#/components/schemas/DecisionsNativeEvidenceSource'
+          type: 'array'
         score:
           format: 'double'
           type: 'number'
@@ -12961,6 +12966,31 @@ components:
         - 'format'
         - 'data_base64'
       type: 'object'
+    DecisionsNativeEvidenceSource:
+      properties:
+        block:
+          description: 'Zero-based content block index, or null for plain text.'
+          type:
+            - 'integer'
+            - 'null'
+        end:
+          type: 'integer'
+        message:
+          type: 'integer'
+        path:
+          items:
+            $ref: '#/components/schemas/DecisionsNativePathSegment'
+          type: 'array'
+        start:
+          type: 'integer'
+      required:
+        - 'message'
+        - 'block'
+      type: 'object'
+    DecisionsNativePathSegment:
+      anyOf:
+        - type: 'string'
+        - type: 'integer'
     DecisionsNoulAnswer:
       properties:
         confidence:
