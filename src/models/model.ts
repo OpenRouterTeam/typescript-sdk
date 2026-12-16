@@ -112,7 +112,7 @@ export type Model = {
    */
   perRequestLimits: PerRequestLimits | null;
   /**
-   * Pricing information for the model
+   * Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.
    */
   pricing: PublicPricing;
   /**
