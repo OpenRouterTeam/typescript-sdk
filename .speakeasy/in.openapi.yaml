@@ -12844,6 +12844,11 @@ components:
         confidence:
           format: 'double'
           type: 'number'
+        evidence:
+          description: 'Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.'
+          items:
+            $ref: '#/components/schemas/DecisionsEvidence'
+          type: 'array'
         probabilities:
           additionalProperties:
             format: 'double'
@@ -12887,6 +12892,52 @@ components:
         - 'type'
         - 'criteria'
       type: 'object'
+    DecisionsEvidence:
+      description: 'A supporting excerpt with offsets in the provider’s formatted input, a relevance score and references to the original input.'
+      properties:
+        end:
+          type: 'integer'
+        score:
+          format: 'double'
+          type: 'number'
+        sources:
+          items:
+            $ref: '#/components/schemas/DecisionsEvidenceSource'
+          type: 'array'
+        start:
+          type: 'integer'
+        text:
+          type: 'string'
+      required:
+        - 'start'
+        - 'end'
+        - 'text'
+        - 'score'
+        - 'sources'
+      type: 'object'
+    DecisionsEvidenceSource:
+      description: 'A range within the input text at the given message and path.'
+      properties:
+        end:
+          type: 'integer'
+        message:
+          description: 'Zero-based message index in the input.'
+          type: 'integer'
+        path:
+          description: 'Field names and array indices from the message to the source text.'
+          items:
+            anyOf:
+              - type: 'string'
+              - type: 'integer'
+          type: 'array'
+        start:
+          type: 'integer'
+      required:
+        - 'message'
+        - 'path'
+        - 'start'
+        - 'end'
+      type: 'object'
     DecisionsImageAsset:
       additionalProperties: false
       description: 'An image sent once and referenced by its key in the `assets` map. `data_base64` is the PNG or JPEG file in standard base64 with no `data:` prefix. The multipart `part` field of TypeSafe''s API is not accepted.'
@@ -12914,6 +12965,11 @@ components:
         confidence:
           format: 'double'
           type: 'number'
+        evidence:
+          description: 'Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.'
+          items:
+            $ref: '#/components/schemas/DecisionsEvidence'
+          type: 'array'
         noul:
           format: 'double'
           type: 'number'
@@ -13088,6 +13144,11 @@ components:
         confidence:
           format: 'double'
           type: 'number'
+        evidence:
+          description: 'Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.'
+          items:
+            $ref: '#/components/schemas/DecisionsEvidence'
+          type: 'array'
         legend:
           additionalProperties:
             anyOf:
