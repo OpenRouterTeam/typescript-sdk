@@ -203,6 +203,7 @@ export type Account = {
 
 export type Google = {
   accounts: Array<Account>;
+  canSuggestLink?: boolean | undefined;
 };
 
 export type HostRule = {
@@ -536,6 +537,11 @@ export function accountFromJSON(
 /** @internal */
 export const Google$inboundSchema: z.ZodType<Google, unknown> = z.object({
   accounts: z.array(z.lazy(() => Account$inboundSchema)),
+  can_suggest_link: z.boolean().optional(),
+}).transform((v) => {
+  return remap$(v, {
+    "can_suggest_link": "canSuggestLink",
+  });
 });
 
 export function googleFromJSON(
