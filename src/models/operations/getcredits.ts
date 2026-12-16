@@ -54,6 +54,14 @@ export type GetCreditsRequest = {
 
 export type GetCreditsData = {
   /**
+   * Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+   */
+  grantCredits?: number | undefined;
+  /**
+   * Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
+   */
+  grantUsage?: number | undefined;
+  /**
    * Total credits purchased
    */
   totalCredits: number;
@@ -64,7 +72,7 @@ export type GetCreditsData = {
 };
 
 /**
- * Total credits purchased and used
+ * Total credits purchased and used, plus active grant totals when present
  */
 export type GetCreditsResponse = {
   data: GetCreditsData;
@@ -102,10 +110,14 @@ export function getCreditsRequestToJSON(
 /** @internal */
 export const GetCreditsData$inboundSchema: z.ZodType<GetCreditsData, unknown> =
   z.object({
+    grant_credits: z.number().optional(),
+    grant_usage: z.number().optional(),
     total_credits: z.number(),
     total_usage: z.number(),
   }).transform((v) => {
     return remap$(v, {
+      "grant_credits": "grantCredits",
+      "grant_usage": "grantUsage",
       "total_credits": "totalCredits",
       "total_usage": "totalUsage",
     });
