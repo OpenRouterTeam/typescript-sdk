@@ -7981,6 +7981,7 @@ components:
         - 'ollama'
         - 'open-inference'
         - 'openai'
+        - 'ornn'
         - 'parallel'
         - 'parasail'
         - 'pareto-alpha'
@@ -24453,6 +24454,7 @@ components:
                 - 'Ollama'
                 - 'OpenAI'
                 - 'OpenInference'
+                - 'Ornn'
                 - 'Parallel'
                 - 'Parasail'
                 - 'ParetoAlpha'
@@ -35129,6 +35131,7 @@ components:
         - 'Ollama'
         - 'OpenAI'
         - 'OpenInference'
+        - 'Ornn'
         - 'Parallel'
         - 'Parasail'
         - 'ParetoAlpha'
@@ -35512,6 +35515,9 @@ components:
           additionalProperties: {}
           type: 'object'
         openai:
+          additionalProperties: {}
+          type: 'object'
+        ornn:
           additionalProperties: {}
           type: 'object'
         parallel:
@@ -36001,6 +36007,7 @@ components:
             - 'Ollama'
             - 'OpenAI'
             - 'OpenInference'
+            - 'Ornn'
             - 'Parallel'
             - 'Parasail'
             - 'ParetoAlpha'
@@ -50695,6 +50702,7 @@ paths:
               - 'ollama'
               - 'open-inference'
               - 'openai'
+              - 'ornn'
               - 'parallel'
               - 'parasail'
               - 'pareto-alpha'
