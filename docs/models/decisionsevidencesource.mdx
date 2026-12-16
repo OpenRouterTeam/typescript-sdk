@@ -1,0 +1,29 @@
+---
+title: "DecisionsEvidenceSource"
+---
+
+A range within the input text at the given message and path.
+
+## Example Usage
+
+```typescript
+import { DecisionsEvidenceSource } from "@openrouter/sdk/models";
+
+let value: DecisionsEvidenceSource = {
+  end: 21450,
+  message: 852478,
+  path: [
+    84501,
+  ],
+  start: 124885,
+};
+```
+
+## Fields
+
+| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
+| `end`                                                              | *number*                                                           | ✔️                                                 | N/A                                                                |
+| `message`                                                          | *number*                                                           | ✔️                                                 | Zero-based message index in the input.                             |
+| `path`                                                             | *models.Path*[]                                                    | ✔️                                                 | Field names and array indices from the message to the source text. |
+| `start`                                                            | *number*                                                           | ✔️                                                 | N/A                                                                |

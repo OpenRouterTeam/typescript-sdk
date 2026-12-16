@@ -5,10 +5,18 @@
 import * as z from "zod/v4";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import {
+  DecisionsEvidence,
+  DecisionsEvidence$inboundSchema,
+} from "./decisionsevidence.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 export type DecisionsNoulAnswer = {
   confidence?: number | undefined;
+  /**
+   * Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+   */
+  evidence?: Array<DecisionsEvidence> | undefined;
   noul: number;
   type: "noul";
 };
@@ -19,6 +27,7 @@ export const DecisionsNoulAnswer$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   confidence: z.number().optional(),
+  evidence: z.array(DecisionsEvidence$inboundSchema).optional(),
   noul: z.number(),
   type: z.literal("noul"),
 });
