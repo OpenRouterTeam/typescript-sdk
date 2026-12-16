@@ -295,6 +295,11 @@ import {
   TraceConfig$outboundSchema,
 } from "./traceconfig.js";
 import {
+  VideoReadTool,
+  VideoReadTool$Outbound,
+  VideoReadTool$outboundSchema,
+} from "./videoreadtool.js";
+import {
   WebFetchPlugin,
   WebFetchPlugin$Outbound,
   WebFetchPlugin$outboundSchema,
@@ -458,7 +463,8 @@ export type ResponsesRequestToolUnion =
   | (ShellServerToolOpenRouter & { type: "openrouter:shell" })
   | (ToolSearchServerTool & { type: "openrouter:tool_search" })
   | (McpServerToolOpenRouter & { type: "openrouter:mcp" })
-  | (ClockTool & { type: "clock" });
+  | (ClockTool & { type: "clock" })
+  | (VideoReadTool & { type: "video_read" });
 
 /**
  * Request schema for Responses endpoint
@@ -618,6 +624,7 @@ export type ResponsesRequest = {
       | (ToolSearchServerTool & { type: "openrouter:tool_search" })
       | (McpServerToolOpenRouter & { type: "openrouter:mcp" })
       | (ClockTool & { type: "clock" })
+      | (VideoReadTool & { type: "video_read" })
     >
     | undefined;
   topK?: number | undefined;
@@ -859,7 +866,8 @@ export type ResponsesRequestToolUnion$Outbound =
   | (ShellServerToolOpenRouter$Outbound & { type: "openrouter:shell" })
   | (ToolSearchServerTool$Outbound & { type: "openrouter:tool_search" })
   | (McpServerToolOpenRouter$Outbound & { type: "openrouter:mcp" })
-  | (ClockTool$Outbound & { type: "clock" });
+  | (ClockTool$Outbound & { type: "clock" })
+  | (VideoReadTool$Outbound & { type: "video_read" });
 
 /** @internal */
 export const ResponsesRequestToolUnion$outboundSchema: z.ZodType<
@@ -944,6 +952,7 @@ export const ResponsesRequestToolUnion$outboundSchema: z.ZodType<
     z.object({ type: z.literal("openrouter:mcp") }),
   ),
   ClockTool$outboundSchema.and(z.object({ type: z.literal("clock") })),
+  VideoReadTool$outboundSchema.and(z.object({ type: z.literal("video_read") })),
 ]);
 
 export function responsesRequestToolUnionToJSON(
@@ -1058,6 +1067,7 @@ export type ResponsesRequest$Outbound = {
       | (ToolSearchServerTool$Outbound & { type: "openrouter:tool_search" })
       | (McpServerToolOpenRouter$Outbound & { type: "openrouter:mcp" })
       | (ClockTool$Outbound & { type: "clock" })
+      | (VideoReadTool$Outbound & { type: "video_read" })
     >
     | undefined;
   top_k?: number | undefined;
@@ -1217,6 +1227,9 @@ export const ResponsesRequest$outboundSchema: z.ZodType<
         z.object({ type: z.literal("openrouter:mcp") }),
       ),
       ClockTool$outboundSchema.and(z.object({ type: z.literal("clock") })),
+      VideoReadTool$outboundSchema.and(
+        z.object({ type: z.literal("video_read") }),
+      ),
     ]),
   ).optional(),
   topK: z.int().optional(),

@@ -119,6 +119,7 @@ import {
   TextExtendedConfig$inboundSchema,
 } from "./textextendedconfig.js";
 import { Truncation, Truncation$inboundSchema } from "./truncation.js";
+import { VideoReadTool, VideoReadTool$inboundSchema } from "./videoreadtool.js";
 import {
   WebSearchServerTool,
   WebSearchServerTool$inboundSchema,
@@ -179,6 +180,7 @@ export type OpenResponsesResultToolUnion =
   | (CustomTool & { type: "custom" })
   | (NamespaceTool & { type: "namespace" })
   | (ClockTool & { type: "clock" })
+  | (VideoReadTool & { type: "video_read" })
   | discriminatedUnionTypes.Unknown<"type">;
 
 export type InputTokensDetails = {
@@ -313,6 +315,7 @@ export type OpenResponsesResult = {
     | (CustomTool & { type: "custom" })
     | (NamespaceTool & { type: "namespace" })
     | (ClockTool & { type: "clock" })
+    | (VideoReadTool & { type: "video_read" })
     | discriminatedUnionTypes.Unknown<"type">
   >;
   topLogprobs?: number | null | undefined;
@@ -439,6 +442,9 @@ export const OpenResponsesResultToolUnion$inboundSchema: z.ZodType<
     z.object({ type: z.literal("namespace") }),
   ),
   clock: ClockTool$inboundSchema.and(z.object({ type: z.literal("clock") })),
+  video_read: VideoReadTool$inboundSchema.and(
+    z.object({ type: z.literal("video_read") }),
+  ),
 });
 
 export function openResponsesResultToolUnionFromJSON(
@@ -686,6 +692,9 @@ export const OpenResponsesResult$inboundSchema: z.ZodType<
       z.object({ type: z.literal("namespace") }),
     ),
     clock: ClockTool$inboundSchema.and(z.object({ type: z.literal("clock") })),
+    video_read: VideoReadTool$inboundSchema.and(
+      z.object({ type: z.literal("video_read") }),
+    ),
   })),
   top_logprobs: z.nullable(z.int()).optional(),
   top_p: z.nullable(z.number()),

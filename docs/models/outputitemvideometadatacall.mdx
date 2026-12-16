@@ -1,0 +1,28 @@
+---
+title: "OutputItemVideoMetadataCall"
+---
+
+The model asks your app for the metadata of a video. Answer with a `video_metadata_call_output`.
+
+## Example Usage
+
+```typescript
+import { OutputItemVideoMetadataCall } from "@openrouter/sdk/models";
+
+let value: OutputItemVideoMetadataCall = {
+  callId: "call_meta",
+  id: "vmc_123",
+  type: "video_metadata_call",
+};
+```
+
+## Fields
+
+| Field                                                                                                                     | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               | Example                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `callId`                                                                                                                  | *string*                                                                                                                  | ✔️                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `execution`                                                                                                               | *string*                                                                                                                  | ➖                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `id`                                                                                                                      | *string*                                                                                                                  | ✔️                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `type`                                                                                                                    | *"video_metadata_call"*                                                                                                   | ✔️                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `videoId`                                                                                                                 | *string*                                                                                                                  | ➖                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `additionalProperties`                                                                                                    | Record\<string, *any*>                                                                                                     | ➖                                                                                                        | N/A                                                                                                                       | \{<br/>"call_id": "call_meta",<br/>"execution": "client",<br/>"id": "vmc_123",<br/>"type": "video_metadata_call",<br/>"video_id": "checkout"<br/>} |

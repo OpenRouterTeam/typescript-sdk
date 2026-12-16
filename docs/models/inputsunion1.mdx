@@ -632,3 +632,58 @@ const value: models.ToolSearchOutputItem = {
 };
 ```
 
+### `models.VideoMetadataCallItem`
+
+```typescript
+const value: models.VideoMetadataCallItem = {
+  callId: "call_meta",
+  execution: "client",
+  type: "video_metadata_call",
+};
+```
+
+### `models.VideoMetadataCallOutputItem`
+
+```typescript
+const value: models.VideoMetadataCallOutputItem = {
+  callId: "call_meta",
+  execution: "client",
+  output: {
+    durationSeconds: 12,
+    hasAudio: true,
+    height: 1080,
+    width: 1920,
+  },
+  type: "video_metadata_call_output",
+};
+```
+
+### `models.VideoReadCallItem`
+
+```typescript
+const value: models.VideoReadCallItem = {
+  callId: "call_123",
+  endSeconds: 3,
+  execution: "client",
+  modalities: [
+    "frames",
+    "audio",
+  ],
+  startSeconds: 1,
+  status: "completed",
+  type: "video_read_call",
+};
+```
+
+### `models.VideoReadCallOutputItem`
+
+```typescript
+const value: models.VideoReadCallOutputItem = {
+  callId: "call_123",
+  execution: "client",
+  output: {},
+  status: "completed",
+  type: "video_read_call_output",
+};
+```
+

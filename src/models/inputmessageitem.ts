@@ -26,6 +26,11 @@ import {
   InputVideo$Outbound,
   InputVideo$outboundSchema,
 } from "./inputvideo.js";
+import {
+  InputVideoReference,
+  InputVideoReference$Outbound,
+  InputVideoReference$outboundSchema,
+} from "./inputvideoreference.js";
 
 export const InputMessageItemDetail = {
   Auto: "auto",
@@ -50,7 +55,8 @@ export type InputMessageItemContentUnion =
   | InputMessageItemContentInputImage
   | InputFile
   | InputAudio
-  | InputVideo;
+  | InputVideo
+  | InputVideoReference;
 
 export const InputMessageItemRoleDeveloper = {
   Developer: "developer",
@@ -93,6 +99,7 @@ export type InputMessageItem = {
       | InputFile
       | InputAudio
       | InputVideo
+      | InputVideoReference
     >
     | null
     | undefined;
@@ -150,7 +157,8 @@ export type InputMessageItemContentUnion$Outbound =
   | InputMessageItemContentInputImage$Outbound
   | InputFile$Outbound
   | InputAudio$Outbound
-  | InputVideo$Outbound;
+  | InputVideo$Outbound
+  | InputVideoReference$Outbound;
 
 /** @internal */
 export const InputMessageItemContentUnion$outboundSchema: z.ZodType<
@@ -162,6 +170,7 @@ export const InputMessageItemContentUnion$outboundSchema: z.ZodType<
   InputFile$outboundSchema,
   InputAudio$outboundSchema,
   InputVideo$outboundSchema,
+  InputVideoReference$outboundSchema,
 ]);
 
 export function inputMessageItemContentUnionToJSON(
@@ -224,6 +233,7 @@ export type InputMessageItem$Outbound = {
       | InputFile$Outbound
       | InputAudio$Outbound
       | InputVideo$Outbound
+      | InputVideoReference$Outbound
     >
     | null
     | undefined;
@@ -244,6 +254,7 @@ export const InputMessageItem$outboundSchema: z.ZodType<
       InputFile$outboundSchema,
       InputAudio$outboundSchema,
       InputVideo$outboundSchema,
+      InputVideoReference$outboundSchema,
     ])),
   ).optional(),
   id: z.string().optional(),

@@ -1,0 +1,24 @@
+---
+title: "VideoReadFrames"
+---
+
+How to sample frames: crop in source pixels first, then resize to `size`.
+
+## Example Usage
+
+```typescript
+import { VideoReadFrames } from "@openrouter/sdk/models";
+
+let value: VideoReadFrames = {
+  fps: 2,
+};
+```
+
+## Fields
+
+| Field                                                 | Type                                                  | Required                                              | Description                                           | Example                                               |
+| ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------- |
+| `crop`                                                | [models.Crop](../models/crop.mdx)                      | ➖                                    | N/A                                                   |                                                       |
+| `fps`                                                 | *number*                                              | ✔️                                    | N/A                                                   |                                                       |
+| `size`                                                | [models.Size](../models/size.mdx)                      | ➖                                    | N/A                                                   |                                                       |
+| `additionalProperties`                                | Record\<string, *any*>                                 | ➖                                    | N/A                                                   | \{<br/>"fps": 2,<br/>"size": \{<br/>"height": 432,<br/>"width": 768<br/>}<br/>} |
