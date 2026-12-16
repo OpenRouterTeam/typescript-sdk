@@ -103,6 +103,14 @@ import {
   OutputImageGenerationServerToolItem$inboundSchema,
 } from "./outputimagegenerationservertoolitem.js";
 import {
+  OutputItemVideoMetadataCall,
+  OutputItemVideoMetadataCall$inboundSchema,
+} from "./outputitemvideometadatacall.js";
+import {
+  OutputItemVideoReadCall,
+  OutputItemVideoReadCall$inboundSchema,
+} from "./outputitemvideoreadcall.js";
+import {
   OutputMemoryServerToolItem,
   OutputMemoryServerToolItem$inboundSchema,
 } from "./outputmemoryservertoolitem.js";
@@ -212,6 +220,8 @@ export type OutputItems =
   | OutputShellCallItem
   | OutputShellCallOutputItem
   | OutputToolSearchCallItem
+  | OutputItemVideoMetadataCall
+  | OutputItemVideoReadCall
   | (OutputWebSearchCallItem & { type: "web_search_call" })
   | discriminatedUnionTypes.Unknown<"type">;
 
@@ -315,6 +325,8 @@ export const OutputItems$inboundSchema: z.ZodType<OutputItems, unknown> =
     shell_call: OutputShellCallItem$inboundSchema,
     shell_call_output: OutputShellCallOutputItem$inboundSchema,
     tool_search_call: OutputToolSearchCallItem$inboundSchema,
+    video_metadata_call: OutputItemVideoMetadataCall$inboundSchema,
+    video_read_call: OutputItemVideoReadCall$inboundSchema,
     web_search_call: OutputWebSearchCallItem$inboundSchema.and(
       z.object({ type: z.literal("web_search_call") }),
     ),

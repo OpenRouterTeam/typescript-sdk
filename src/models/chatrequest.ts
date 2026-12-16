@@ -179,12 +179,12 @@ import {
   WebSearchPlugin$outboundSchema,
 } from "./websearchplugin.js";
 
-export const Modality = {
+export const ChatRequestModality = {
   Text: "text",
   Image: "image",
   Audio: "audio",
 } as const;
-export type Modality = OpenEnum<typeof Modality>;
+export type ChatRequestModality = OpenEnum<typeof ChatRequestModality>;
 
 export type ChatRequestPlugin =
   | AlignmentPlugin
@@ -356,7 +356,7 @@ export type ChatRequest = {
   /**
    * Output modalities for the response. Supported values are "text", "image", and "audio".
    */
-  modalities?: Array<Modality> | undefined;
+  modalities?: Array<ChatRequestModality> | undefined;
   /**
    * Model to use for completion
    */
@@ -496,8 +496,10 @@ export type ChatRequest = {
 };
 
 /** @internal */
-export const Modality$outboundSchema: z.ZodType<string, Modality> = openEnums
-  .outboundSchema(Modality);
+export const ChatRequestModality$outboundSchema: z.ZodType<
+  string,
+  ChatRequestModality
+> = openEnums.outboundSchema(ChatRequestModality);
 
 /** @internal */
 export type ChatRequestPlugin$Outbound =
@@ -728,7 +730,7 @@ export const ChatRequest$outboundSchema: z.ZodType<
   messages: z.array(ChatMessages$outboundSchema),
   metadata: z.record(z.string(), z.string()).optional(),
   minP: z.nullable(z.number()).optional(),
-  modalities: z.array(Modality$outboundSchema).optional(),
+  modalities: z.array(ChatRequestModality$outboundSchema).optional(),
   model: z.string().optional(),
   models: z.array(z.string()).optional(),
   parallelToolCalls: z.nullable(z.boolean()).optional(),

@@ -300,6 +300,26 @@ import {
   ToolSearchOutputItem$Outbound,
   ToolSearchOutputItem$outboundSchema,
 } from "./toolsearchoutputitem.js";
+import {
+  VideoMetadataCallItem,
+  VideoMetadataCallItem$Outbound,
+  VideoMetadataCallItem$outboundSchema,
+} from "./videometadatacallitem.js";
+import {
+  VideoMetadataCallOutputItem,
+  VideoMetadataCallOutputItem$Outbound,
+  VideoMetadataCallOutputItem$outboundSchema,
+} from "./videometadatacalloutputitem.js";
+import {
+  VideoReadCallItem,
+  VideoReadCallItem$Outbound,
+  VideoReadCallItem$outboundSchema,
+} from "./videoreadcallitem.js";
+import {
+  VideoReadCallOutputItem,
+  VideoReadCallOutputItem$Outbound,
+  VideoReadCallOutputItem$outboundSchema,
+} from "./videoreadcalloutputitem.js";
 
 export const InputsStatusInProgress2 = {
   InProgress: "in_progress",
@@ -433,9 +453,11 @@ export type InputsMessage = {
 
 export type InputsUnion1 =
   | OutputArmorBlockedItem
+  | VideoReadCallItem
   | LocalShellCallItem
   | McpApprovalRequestItem
   | McpCallItem
+  | VideoReadCallOutputItem
   | FunctionCallItem
   | ApplyPatchCallItem
   | OutputFileSearchCallItem
@@ -447,6 +469,7 @@ export type InputsUnion1 =
   | ReasoningDeadlineItem
   | ClockCallOutputItem
   | ToolSearchOutputItem
+  | VideoMetadataCallOutputItem
   | ReasoningItem
   | FunctionCallOutputItem
   | ApplyPatchCallOutputItem
@@ -464,6 +487,7 @@ export type InputsUnion1 =
   | CurrentTimeReminderItem
   | ClockCallItem
   | ToolSearchCallItem
+  | VideoMetadataCallItem
   | OutputWebSearchServerToolItem
   | OutputCodeInterpreterServerToolItem
   | OutputFileSearchServerToolItem
@@ -497,9 +521,11 @@ export type InputsUnion =
   | string
   | Array<
     | OutputArmorBlockedItem
+    | VideoReadCallItem
     | LocalShellCallItem
     | McpApprovalRequestItem
     | McpCallItem
+    | VideoReadCallOutputItem
     | FunctionCallItem
     | ApplyPatchCallItem
     | OutputFileSearchCallItem
@@ -511,6 +537,7 @@ export type InputsUnion =
     | ReasoningDeadlineItem
     | ClockCallOutputItem
     | ToolSearchOutputItem
+    | VideoMetadataCallOutputItem
     | ReasoningItem
     | FunctionCallOutputItem
     | ApplyPatchCallOutputItem
@@ -528,6 +555,7 @@ export type InputsUnion =
     | CurrentTimeReminderItem
     | ClockCallItem
     | ToolSearchCallItem
+    | VideoMetadataCallItem
     | OutputWebSearchServerToolItem
     | OutputCodeInterpreterServerToolItem
     | OutputFileSearchServerToolItem
@@ -808,9 +836,11 @@ export function inputsMessageToJSON(inputsMessage: InputsMessage): string {
 /** @internal */
 export type InputsUnion1$Outbound =
   | OutputArmorBlockedItem$Outbound
+  | VideoReadCallItem$Outbound
   | LocalShellCallItem$Outbound
   | McpApprovalRequestItem$Outbound
   | McpCallItem$Outbound
+  | VideoReadCallOutputItem$Outbound
   | FunctionCallItem$Outbound
   | ApplyPatchCallItem$Outbound
   | OutputFileSearchCallItem$Outbound
@@ -822,6 +852,7 @@ export type InputsUnion1$Outbound =
   | ReasoningDeadlineItem$Outbound
   | ClockCallOutputItem$Outbound
   | ToolSearchOutputItem$Outbound
+  | VideoMetadataCallOutputItem$Outbound
   | ReasoningItem$Outbound
   | FunctionCallOutputItem$Outbound
   | ApplyPatchCallOutputItem$Outbound
@@ -839,6 +870,7 @@ export type InputsUnion1$Outbound =
   | CurrentTimeReminderItem$Outbound
   | ClockCallItem$Outbound
   | ToolSearchCallItem$Outbound
+  | VideoMetadataCallItem$Outbound
   | OutputWebSearchServerToolItem$Outbound
   | OutputCodeInterpreterServerToolItem$Outbound
   | OutputFileSearchServerToolItem$Outbound
@@ -871,9 +903,11 @@ export const InputsUnion1$outboundSchema: z.ZodType<
   InputsUnion1
 > = z.union([
   OutputArmorBlockedItem$outboundSchema,
+  VideoReadCallItem$outboundSchema,
   LocalShellCallItem$outboundSchema,
   McpApprovalRequestItem$outboundSchema,
   McpCallItem$outboundSchema,
+  VideoReadCallOutputItem$outboundSchema,
   FunctionCallItem$outboundSchema,
   ApplyPatchCallItem$outboundSchema,
   OutputFileSearchCallItem$outboundSchema,
@@ -885,6 +919,7 @@ export const InputsUnion1$outboundSchema: z.ZodType<
   ReasoningDeadlineItem$outboundSchema,
   ClockCallOutputItem$outboundSchema,
   ToolSearchOutputItem$outboundSchema,
+  VideoMetadataCallOutputItem$outboundSchema,
   ReasoningItem$outboundSchema,
   FunctionCallOutputItem$outboundSchema,
   ApplyPatchCallOutputItem$outboundSchema,
@@ -902,6 +937,7 @@ export const InputsUnion1$outboundSchema: z.ZodType<
   CurrentTimeReminderItem$outboundSchema,
   ClockCallItem$outboundSchema,
   ToolSearchCallItem$outboundSchema,
+  VideoMetadataCallItem$outboundSchema,
   OutputWebSearchServerToolItem$outboundSchema,
   OutputCodeInterpreterServerToolItem$outboundSchema,
   OutputFileSearchServerToolItem$outboundSchema,
@@ -938,9 +974,11 @@ export type InputsUnion$Outbound =
   | string
   | Array<
     | OutputArmorBlockedItem$Outbound
+    | VideoReadCallItem$Outbound
     | LocalShellCallItem$Outbound
     | McpApprovalRequestItem$Outbound
     | McpCallItem$Outbound
+    | VideoReadCallOutputItem$Outbound
     | FunctionCallItem$Outbound
     | ApplyPatchCallItem$Outbound
     | OutputFileSearchCallItem$Outbound
@@ -952,6 +990,7 @@ export type InputsUnion$Outbound =
     | ReasoningDeadlineItem$Outbound
     | ClockCallOutputItem$Outbound
     | ToolSearchOutputItem$Outbound
+    | VideoMetadataCallOutputItem$Outbound
     | ReasoningItem$Outbound
     | FunctionCallOutputItem$Outbound
     | ApplyPatchCallOutputItem$Outbound
@@ -969,6 +1008,7 @@ export type InputsUnion$Outbound =
     | CurrentTimeReminderItem$Outbound
     | ClockCallItem$Outbound
     | ToolSearchCallItem$Outbound
+    | VideoMetadataCallItem$Outbound
     | OutputWebSearchServerToolItem$Outbound
     | OutputCodeInterpreterServerToolItem$Outbound
     | OutputFileSearchServerToolItem$Outbound
@@ -1005,9 +1045,11 @@ export const InputsUnion$outboundSchema: z.ZodType<
   z.array(
     z.union([
       OutputArmorBlockedItem$outboundSchema,
+      VideoReadCallItem$outboundSchema,
       LocalShellCallItem$outboundSchema,
       McpApprovalRequestItem$outboundSchema,
       McpCallItem$outboundSchema,
+      VideoReadCallOutputItem$outboundSchema,
       FunctionCallItem$outboundSchema,
       ApplyPatchCallItem$outboundSchema,
       OutputFileSearchCallItem$outboundSchema,
@@ -1019,6 +1061,7 @@ export const InputsUnion$outboundSchema: z.ZodType<
       ReasoningDeadlineItem$outboundSchema,
       ClockCallOutputItem$outboundSchema,
       ToolSearchOutputItem$outboundSchema,
+      VideoMetadataCallOutputItem$outboundSchema,
       ReasoningItem$outboundSchema,
       FunctionCallOutputItem$outboundSchema,
       ApplyPatchCallOutputItem$outboundSchema,
@@ -1036,6 +1079,7 @@ export const InputsUnion$outboundSchema: z.ZodType<
       CurrentTimeReminderItem$outboundSchema,
       ClockCallItem$outboundSchema,
       ToolSearchCallItem$outboundSchema,
+      VideoMetadataCallItem$outboundSchema,
       OutputWebSearchServerToolItem$outboundSchema,
       OutputCodeInterpreterServerToolItem$outboundSchema,
       OutputFileSearchServerToolItem$outboundSchema,

@@ -1,0 +1,23 @@
+---
+title: "VideoReadTool"
+---
+
+Lets GPT-6.3 Astra ask your app for frames and audio from a video you reference with `input_video_reference`. Supply it once.
+
+## Example Usage
+
+```typescript
+import { VideoReadTool } from "@openrouter/sdk/models";
+
+let value: VideoReadTool = {
+  execution: "client",
+  type: "video_read",
+};
+```
+
+## Fields
+
+| Field                                                                                                      | Type                                                                                                       | Required                                                                                                   | Description                                                                                                | Example                                                                                                    |
+| ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `execution`                                                                                                | [models.VideoReadToolExecution](../models/videoreadtoolexecution.mdx)                                       | ✔️                                                                                         | Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them. | client                                                                                                     |
+| `type`                                                                                                     | [models.VideoReadToolType](../models/videoreadtooltype.mdx)                                                 | ✔️                                                                                         | N/A                                                                                                        |                                                                                                            |

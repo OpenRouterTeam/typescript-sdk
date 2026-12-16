@@ -1,0 +1,29 @@
+---
+title: "VideoMetadata"
+---
+
+Metadata your app read from the video.
+
+## Example Usage
+
+```typescript
+import { VideoMetadata } from "@openrouter/sdk/models";
+
+let value: VideoMetadata = {
+  durationSeconds: 12,
+  hasAudio: true,
+  height: 1080,
+  width: 1920,
+};
+```
+
+## Fields
+
+| Field                                                                                          | Type                                                                                           | Required                                                                                       | Description                                                                                    | Example                                                                                        |
+| ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `durationSeconds`                                                                              | *number*                                                                                       | ✔️                                                                             | N/A                                                                                            |                                                                                                |
+| `hasAudio`                                                                                     | *boolean*                                                                                      | ✔️                                                                             | N/A                                                                                            |                                                                                                |
+| `height`                                                                                       | *number*                                                                                       | ✔️                                                                             | N/A                                                                                            |                                                                                                |
+| `sourceFps`                                                                                    | *number*                                                                                       | ➖                                                                             | N/A                                                                                            |                                                                                                |
+| `width`                                                                                        | *number*                                                                                       | ✔️                                                                             | N/A                                                                                            |                                                                                                |
+| `additionalProperties`                                                                         | Record\<string, *any*>                                                                          | ➖                                                                             | N/A                                                                                            | \{<br/>"duration_seconds": 12,<br/>"has_audio": true,<br/>"height": 1080,<br/>"source_fps": 30,<br/>"width": 1920<br/>} |

@@ -137,6 +137,11 @@ import {
   ToolSearchServerTool$outboundSchema,
 } from "./toolsearchservertool.js";
 import {
+  VideoReadTool,
+  VideoReadTool$Outbound,
+  VideoReadTool$outboundSchema,
+} from "./videoreadtool.js";
+import {
   WebFetchServerTool,
   WebFetchServerTool$Outbound,
   WebFetchServerTool$outboundSchema,
@@ -219,6 +224,7 @@ export type ToolSearchOutputItemToolUnion =
   | McpServerTool
   | CustomTool
   | McpServerToolOpenRouter
+  | VideoReadTool
   | PreviewWebSearchServerTool
   | Preview20250311WebSearchServerTool
   | LegacyWebSearchServerTool
@@ -265,6 +271,7 @@ export type ToolSearchOutputItem = {
     | McpServerTool
     | CustomTool
     | McpServerToolOpenRouter
+    | VideoReadTool
     | PreviewWebSearchServerTool
     | Preview20250311WebSearchServerTool
     | LegacyWebSearchServerTool
@@ -402,6 +409,7 @@ export type ToolSearchOutputItemToolUnion$Outbound =
   | McpServerTool$Outbound
   | CustomTool$Outbound
   | McpServerToolOpenRouter$Outbound
+  | VideoReadTool$Outbound
   | PreviewWebSearchServerTool$Outbound
   | Preview20250311WebSearchServerTool$Outbound
   | LegacyWebSearchServerTool$Outbound
@@ -439,6 +447,7 @@ export const ToolSearchOutputItemToolUnion$outboundSchema: z.ZodType<
   McpServerTool$outboundSchema,
   CustomTool$outboundSchema,
   McpServerToolOpenRouter$outboundSchema,
+  VideoReadTool$outboundSchema,
   PreviewWebSearchServerTool$outboundSchema,
   Preview20250311WebSearchServerTool$outboundSchema,
   LegacyWebSearchServerTool$outboundSchema,
@@ -494,6 +503,7 @@ export type ToolSearchOutputItem$Outbound = {
     | McpServerTool$Outbound
     | CustomTool$Outbound
     | McpServerToolOpenRouter$Outbound
+    | VideoReadTool$Outbound
     | PreviewWebSearchServerTool$Outbound
     | Preview20250311WebSearchServerTool$Outbound
     | LegacyWebSearchServerTool$Outbound
@@ -540,6 +550,7 @@ export const ToolSearchOutputItem$outboundSchema: z.ZodType<
       McpServerTool$outboundSchema,
       CustomTool$outboundSchema,
       McpServerToolOpenRouter$outboundSchema,
+      VideoReadTool$outboundSchema,
       PreviewWebSearchServerTool$outboundSchema,
       Preview20250311WebSearchServerTool$outboundSchema,
       LegacyWebSearchServerTool$outboundSchema,

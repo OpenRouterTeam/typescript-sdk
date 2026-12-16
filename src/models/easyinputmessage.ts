@@ -26,6 +26,11 @@ import {
   InputVideo$Outbound,
   InputVideo$outboundSchema,
 } from "./inputvideo.js";
+import {
+  InputVideoReference,
+  InputVideoReference$Outbound,
+  InputVideoReference$outboundSchema,
+} from "./inputvideoreference.js";
 
 export const EasyInputMessageDetail = {
   Auto: "auto",
@@ -50,7 +55,8 @@ export type EasyInputMessageContentUnion1 =
   | EasyInputMessageContentInputImage
   | InputFile
   | InputAudio
-  | InputVideo;
+  | InputVideo
+  | InputVideoReference;
 
 export type EasyInputMessageContentUnion2 =
   | Array<
@@ -59,6 +65,7 @@ export type EasyInputMessageContentUnion2 =
     | InputFile
     | InputAudio
     | InputVideo
+    | InputVideoReference
   >
   | string;
 
@@ -132,6 +139,7 @@ export type EasyInputMessage = {
       | InputFile
       | InputAudio
       | InputVideo
+      | InputVideoReference
     >
     | string
     | null
@@ -198,7 +206,8 @@ export type EasyInputMessageContentUnion1$Outbound =
   | EasyInputMessageContentInputImage$Outbound
   | InputFile$Outbound
   | InputAudio$Outbound
-  | InputVideo$Outbound;
+  | InputVideo$Outbound
+  | InputVideoReference$Outbound;
 
 /** @internal */
 export const EasyInputMessageContentUnion1$outboundSchema: z.ZodType<
@@ -210,6 +219,7 @@ export const EasyInputMessageContentUnion1$outboundSchema: z.ZodType<
   InputFile$outboundSchema,
   InputAudio$outboundSchema,
   InputVideo$outboundSchema,
+  InputVideoReference$outboundSchema,
 ]);
 
 export function easyInputMessageContentUnion1ToJSON(
@@ -230,6 +240,7 @@ export type EasyInputMessageContentUnion2$Outbound =
     | InputFile$Outbound
     | InputAudio$Outbound
     | InputVideo$Outbound
+    | InputVideoReference$Outbound
   >
   | string;
 
@@ -244,6 +255,7 @@ export const EasyInputMessageContentUnion2$outboundSchema: z.ZodType<
     InputFile$outboundSchema,
     InputAudio$outboundSchema,
     InputVideo$outboundSchema,
+    InputVideoReference$outboundSchema,
   ])),
   z.string(),
 ]);
@@ -348,6 +360,7 @@ export type EasyInputMessage$Outbound = {
       | InputFile$Outbound
       | InputAudio$Outbound
       | InputVideo$Outbound
+      | InputVideoReference$Outbound
     >
     | string
     | null
@@ -370,6 +383,7 @@ export const EasyInputMessage$outboundSchema: z.ZodType<
         InputFile$outboundSchema,
         InputAudio$outboundSchema,
         InputVideo$outboundSchema,
+        InputVideoReference$outboundSchema,
       ])),
       z.string(),
     ]),

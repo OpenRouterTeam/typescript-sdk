@@ -66,6 +66,14 @@ import {
   OutputItemToolSearchCall$inboundSchema,
 } from "./outputitemtoolsearchcall.js";
 import {
+  OutputItemVideoMetadataCall,
+  OutputItemVideoMetadataCall$inboundSchema,
+} from "./outputitemvideometadatacall.js";
+import {
+  OutputItemVideoReadCall,
+  OutputItemVideoReadCall$inboundSchema,
+} from "./outputitemvideoreadcall.js";
+import {
   OutputItemWebSearchCall,
   OutputItemWebSearchCall$inboundSchema,
 } from "./outputitemwebsearchcall.js";
@@ -93,6 +101,8 @@ export type AlignmentResponsesRejected =
   | OutputItemReasoning
   | (ReasoningDeadlineItem & { type: "reasoning_deadline" })
   | OutputItemToolSearchCall
+  | OutputItemVideoMetadataCall
+  | OutputItemVideoReadCall
   | OutputItemWebSearchCall
   | discriminatedUnionTypes.Unknown<"type">;
 
@@ -126,6 +136,8 @@ export const AlignmentResponsesRejected$inboundSchema: z.ZodType<
     z.object({ type: z.literal("reasoning_deadline") }),
   ),
   tool_search_call: OutputItemToolSearchCall$inboundSchema,
+  video_metadata_call: OutputItemVideoMetadataCall$inboundSchema,
+  video_read_call: OutputItemVideoReadCall$inboundSchema,
   web_search_call: OutputItemWebSearchCall$inboundSchema,
 });
 

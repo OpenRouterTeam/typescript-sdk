@@ -1,0 +1,28 @@
+---
+title: "VideoMetadataCallItem"
+---
+
+A replayed request from the model for the metadata of a video.
+
+## Example Usage
+
+```typescript
+import { VideoMetadataCallItem } from "@openrouter/sdk/models";
+
+let value: VideoMetadataCallItem = {
+  callId: "call_meta",
+  execution: "client",
+  type: "video_metadata_call",
+};
+```
+
+## Fields
+
+| Field                                                                                                                     | Type                                                                                                                      | Required                                                                                                                  | Description                                                                                                               | Example                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `callId`                                                                                                                  | *string*                                                                                                                  | ✔️                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `execution`                                                                                                               | [models.VideoMetadataCallItemExecution](../models/videometadatacallitemexecution.mdx)                                      | ✔️                                                                                                        | Where the video is read. Only `client` is supported: your app reads the frames and audio and returns them.                | client                                                                                                                    |
+| `id`                                                                                                                      | *string*                                                                                                                  | ➖                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `type`                                                                                                                    | [models.VideoMetadataCallItemType](../models/videometadatacallitemtype.mdx)                                                | ✔️                                                                                                        | N/A                                                                                                                       |                                                                                                                           |
+| `videoId`                                                                                                                 | *string*                                                                                                                  | ➖                                                                                                        | Your own identifier for the video. It is never resolved by OpenRouter or OpenAI.                                          | checkout                                                                                                                  |
+| `additionalProperties`                                                                                                    | Record\<string, *any*>                                                                                                     | ➖                                                                                                        | N/A                                                                                                                       | \{<br/>"call_id": "call_meta",<br/>"execution": "client",<br/>"id": "vmc_123",<br/>"type": "video_metadata_call",<br/>"video_id": "checkout"<br/>} |
