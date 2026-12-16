@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 73b0a0e83613da76fd0e9748865d247e
+  docChecksum: 818c44db84d7a9115f8fbc4442315740
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.242
-  configChecksum: 45fd05aefd32bf841fa491361b9dd0a1
+  releaseVersion: 1.5.243
+  configChecksum: 2ba57698c158165174f107cee8886de3
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3852,6 +3852,8 @@ trackedFiles:
   docs/models/decisionsimageassettype.mdx:
     id: 1a2f230ada7f
     pristine_git_object: 581cb58acec456a9287314ef7518e958635bfddf
+  docs/models/decisionsnativeevidencesource.mdx: {}
+  docs/models/decisionsnativepathsegment.mdx: {}
   docs/models/decisionsnoulanswer.mdx:
     id: dde88697c689
     pristine_git_object: d52ff717c49c0874522773b5ba25e54f3c313b4e
@@ -16299,6 +16301,8 @@ trackedFiles:
   src/models/decisionsimageasset.ts:
     id: 4869a6173b1c
     pristine_git_object: 751b78b5dc49888617a854a9027379c542e3b530
+  src/models/decisionsnativeevidencesource.ts: {}
+  src/models/decisionsnativepathsegment.ts: {}
   src/models/decisionsnoulanswer.ts:
     id: da6d759cdb2f
     pristine_git_object: 94818ce12e2dc936e06dae4680c8f877355bc233
@@ -24912,6 +24916,6 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.alpha.decisions.create()`:  `response.answers.Map<answers>.union(noul).evidence[].sources[]` **Changed**
-  * `openrouter.decisions.create()`:  `response.answers.Map<answers>.union(choice).evidence[].sources[]` **Changed**
-  * `openrouter.systemOne.create()`:  `response.answers.Map<answers>.union(choice).evidence[].sources[]` **Changed**
+  * `openrouter.alpha.decisions.create()`:  `response.answers.Map<answers>.union(noul).evidence[].nativeSources` **Added**
+  * `openrouter.decisions.create()`:  `response.answers.Map<answers>.union(noul).evidence[].nativeSources` **Added**
+  * `openrouter.systemOne.create()`:  `response.answers.Map<answers>.union(noul).evidence[].nativeSources` **Added**

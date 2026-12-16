@@ -3,12 +3,17 @@
  */
 
 import * as z from "zod/v4";
+import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import {
   DecisionsEvidenceSource,
   DecisionsEvidenceSource$inboundSchema,
 } from "./decisionsevidencesource.js";
+import {
+  DecisionsNativeEvidenceSource,
+  DecisionsNativeEvidenceSource$inboundSchema,
+} from "./decisionsnativeevidencesource.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 /**
@@ -16,6 +21,10 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
  */
 export type DecisionsEvidence = {
   end: number;
+  /**
+   * Original LangSmith references that needed conversion to a path or lacked a complete range. Only references with both offsets also appear in sources.
+   */
+  nativeSources?: Array<DecisionsNativeEvidenceSource> | undefined;
   score: number;
   sources: Array<DecisionsEvidenceSource>;
   start: number;
@@ -28,10 +37,16 @@ export const DecisionsEvidence$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   end: z.int(),
+  native_sources: z.array(DecisionsNativeEvidenceSource$inboundSchema)
+    .optional(),
   score: z.number(),
   sources: z.array(DecisionsEvidenceSource$inboundSchema),
   start: z.int(),
   text: z.string(),
+}).transform((v) => {
+  return remap$(v, {
+    "native_sources": "nativeSources",
+  });
 });
 
 export function decisionsEvidenceFromJSON(

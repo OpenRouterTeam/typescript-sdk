@@ -354,6 +354,8 @@ export * from "./decisionschoicequestion.js";
 export * from "./decisionsevidence.js";
 export * from "./decisionsevidencesource.js";
 export * from "./decisionsimageasset.js";
+export * from "./decisionsnativeevidencesource.js";
+export * from "./decisionsnativepathsegment.js";
 export * from "./decisionsnoulanswer.js";
 export * from "./decisionsnoulquestion.js";
 export * from "./decisionsrefusalanswer.js";

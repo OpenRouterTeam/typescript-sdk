@@ -1,0 +1,24 @@
+---
+title: "DecisionsNativeEvidenceSource"
+---
+
+## Example Usage
+
+```typescript
+import { DecisionsNativeEvidenceSource } from "@openrouter/sdk/models";
+
+let value: DecisionsNativeEvidenceSource = {
+  block: 993140,
+  message: 478278,
+};
+```
+
+## Fields
+
+| Field                                                   | Type                                                    | Required                                                | Description                                             |
+| ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| `block`                                                 | *number*                                                | ✔️                                      | Zero-based content block index, or null for plain text. |
+| `end`                                                   | *number*                                                | ➖                                      | N/A                                                     |
+| `message`                                               | *number*                                                | ✔️                                      | N/A                                                     |
+| `path`                                                  | *models.DecisionsNativePathSegment*[]                   | ➖                                      | N/A                                                     |
+| `start`                                                 | *number*                                                | ➖                                      | N/A                                                     |
