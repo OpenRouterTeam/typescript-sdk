@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 909c0dfe9bd1d4961e2a3e594ba4da41
+  docChecksum: 73b0a0e83613da76fd0e9748865d247e
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.241
-  configChecksum: bbd5d7cc1e0a54bff9c23108b3cb7bd4
+  releaseVersion: 1.5.242
+  configChecksum: 45fd05aefd32bf841fa491361b9dd0a1
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24912,6 +24912,6 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.alpha.decisions.create()`:  `response.answers.Map<answers>` **Changed**
-  * `openrouter.decisions.create()`:  `response.answers.Map<answers>` **Changed**
-  * `openrouter.systemOne.create()`:  `response.answers.Map<answers>` **Changed**
+  * `openrouter.alpha.decisions.create()`:  `response.answers.Map<answers>.union(noul).evidence[].sources[]` **Changed**
+  * `openrouter.decisions.create()`:  `response.answers.Map<answers>.union(choice).evidence[].sources[]` **Changed**
+  * `openrouter.systemOne.create()`:  `response.answers.Map<answers>.union(choice).evidence[].sources[]` **Changed**

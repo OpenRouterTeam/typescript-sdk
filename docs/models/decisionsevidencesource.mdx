@@ -2,7 +2,7 @@
 title: "DecisionsEvidenceSource"
 ---
 
-A range within the input text at the given message and path.
+A text range located by a path (optionally relative to a message) or by a message and block pair.
 
 ## Example Usage
 
@@ -11,19 +11,16 @@ import { DecisionsEvidenceSource } from "@openrouter/sdk/models";
 
 let value: DecisionsEvidenceSource = {
   end: 21450,
-  message: 852478,
-  path: [
-    84501,
-  ],
-  start: 124885,
+  start: 852478,
 };
 ```
 
 ## Fields
 
-| Field                                                              | Type                                                               | Required                                                           | Description                                                        |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ | ------------------------------------------------------------------ |
-| `end`                                                              | *number*                                                           | ✔️                                                 | N/A                                                                |
-| `message`                                                          | *number*                                                           | ✔️                                                 | Zero-based message index in the input.                             |
-| `path`                                                             | *models.Path*[]                                                    | ✔️                                                 | Field names and array indices from the message to the source text. |
-| `start`                                                            | *number*                                                           | ✔️                                                 | N/A                                                                |
+| Field                                                                                        | Type                                                                                         | Required                                                                                     | Description                                                                                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `block`                                                                                      | *number*                                                                                     | ➖                                                                           | Zero-based content block index within the specified message.                                 |
+| `end`                                                                                        | *number*                                                                                     | ✔️                                                                           | N/A                                                                                          |
+| `message`                                                                                    | *number*                                                                                     | ➖                                                                           | Zero-based message index in the input.                                                       |
+| `path`                                                                                       | *models.Path*[]                                                                              | ➖                                                                           | Field names and array indices from state, or from the specified message, to the source text. |
+| `start`                                                                                      | *number*                                                                                     | ✔️                                                                           | N/A                                                                                          |
