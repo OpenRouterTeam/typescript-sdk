@@ -11667,6 +11667,12 @@ components:
           type:
             - 'boolean'
             - 'null'
+        enforce_verified_zdr:
+          description: 'Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.'
+          example: false
+          type:
+            - 'boolean'
+            - 'null'
         enforce_zdr:
           deprecated: true
           description: 'Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.'
@@ -18436,6 +18442,12 @@ components:
           type:
             - 'boolean'
             - 'null'
+        enforce_verified_zdr:
+          description: 'Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.'
+          example: false
+          type:
+            - 'boolean'
+            - 'null'
         enforce_zdr:
           deprecated: true
           description: 'Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.'
@@ -18736,6 +18748,10 @@ components:
           type:
             - 'boolean'
             - 'null'
+        enforce_verified_zdr:
+          type:
+            - 'boolean'
+            - 'null'
         enforce_zdr:
           type:
             - 'boolean'
@@ -18857,6 +18873,10 @@ components:
             - 'boolean'
             - 'null'
         enforce_first_party_harness_models:
+          type:
+            - 'boolean'
+            - 'null'
+        enforce_verified_zdr:
           type:
             - 'boolean'
             - 'null'
@@ -42997,6 +43017,12 @@ components:
         enforce_first_party_harness_models:
           description: 'Whether coding harnesses list only their vendor''s own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.'
           example: true
+          type:
+            - 'boolean'
+            - 'null'
+        enforce_verified_zdr:
+          description: 'Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.'
+          example: false
           type:
             - 'boolean'
             - 'null'
