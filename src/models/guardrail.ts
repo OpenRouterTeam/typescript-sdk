@@ -86,6 +86,10 @@ export type Guardrail = {
    */
   enforceFirstPartyHarnessModels?: boolean | null | undefined;
   /**
+   * Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+   */
+  enforceVerifiedZdr?: boolean | null | undefined;
+  /**
    * Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
    *
    * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -170,6 +174,7 @@ export const Guardrail$inboundSchema: z.ZodType<Guardrail, unknown> = z.object({
   enable_free_model_training: z.nullable(z.boolean()).optional(),
   enable_paid_model_training: z.nullable(z.boolean()).optional(),
   enforce_first_party_harness_models: z.nullable(z.boolean()).optional(),
+  enforce_verified_zdr: z.nullable(z.boolean()).optional(),
   enforce_zdr: z.nullable(z.boolean()).optional(),
   enforce_zdr_anthropic: z.nullable(z.boolean()).optional(),
   enforce_zdr_google: z.nullable(z.boolean()).optional(),
@@ -201,6 +206,7 @@ export const Guardrail$inboundSchema: z.ZodType<Guardrail, unknown> = z.object({
     "enable_free_model_training": "enableFreeModelTraining",
     "enable_paid_model_training": "enablePaidModelTraining",
     "enforce_first_party_harness_models": "enforceFirstPartyHarnessModels",
+    "enforce_verified_zdr": "enforceVerifiedZdr",
     "enforce_zdr": "enforceZdr",
     "enforce_zdr_anthropic": "enforceZdrAnthropic",
     "enforce_zdr_google": "enforceZdrGoogle",
