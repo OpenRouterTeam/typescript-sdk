@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 9bd9de7c1b9a4235dbbd12f95d79e940
+  docChecksum: 6fe258b6272b8ee96ef0bb0c4e9729cb
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.250
-  configChecksum: b562a79d33ca7d5d17fc683809e39754
+  releaseVersion: 1.5.251
+  configChecksum: d8f3dc5375e477e99870955925e8e980
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24914,4 +24914,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult).instructions.union(Array<>)[].union(OpenAIResponseCustomToolCallOutput).output.union(Array<>)[].union(input_image).promptCacheBreakpoint` **Added**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult).instructions.union(Array<>)[].union(OpenAIResponseCustomToolCallOutput).output.union(Array<>)[].union(input_image).promptCacheBreakpoint` **Added**\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(OpenResponsesResult).instructions.union(Array<>)[].union(OpenAIResponseFunctionToolCallOutput).output.union(Array<>)[].union(input_image).promptCacheBreakpoint` **Added**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult).instructions.union(Array<>)[].union(class (0)).content.union(Array<>)[].union(input_image).promptCacheBreakpoint` **Added**\n* `openrouter.chat.send()`: \n  *  `request.chatRequest.tools[]` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest.tools[]` **Changed**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.tools[].union(OpenRouterWebSearchServerTool).parameters` **Changed**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n  *  `response` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n  *  `response` **Changed**\n"
