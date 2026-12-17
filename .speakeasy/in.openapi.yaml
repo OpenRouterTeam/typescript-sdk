@@ -34305,7 +34305,7 @@ components:
         - $ref: '#/components/schemas/PrivateEndpointSummary'
         - properties:
             is_owner:
-              description: 'Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.'
+              description: 'Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 403 `endpoint_not_managed`. Check `status` for whether the endpoint is currently routable.'
               example: true
               type: 'boolean'
           required:
@@ -65570,7 +65570,7 @@ paths:
         - 'Private Endpoints'
       x-speakeasy-name-override: 'delete'
     get:
-      description: 'Get one private endpoint with its upstream configuration and current pricing. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Get one private endpoint your organization manages, with its upstream configuration and current pricing. For an endpoint your organization can route to but does not manage (`is_owner: false` in the list), returns 403 `endpoint_not_managed`. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'getPrivateEndpoint'
       parameters:
         - description: 'Stable identifier of the private endpoint.'
