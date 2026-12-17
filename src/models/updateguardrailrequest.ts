@@ -110,7 +110,7 @@ export type UpdateGuardrailRequest = {
    */
   enforceZdrXai?: boolean | null | undefined;
   /**
-   * Array of model identifiers to exclude from routing (slug or canonical_slug accepted)
+   * Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.
    */
   ignoredModels?: Array<string> | null | undefined;
   /**

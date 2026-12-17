@@ -37,9 +37,17 @@ export type WebSearchConfig = {
    */
   engine?: WebSearchEngineEnum | undefined;
   /**
+   * Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.
+   */
+  excludeDomains?: Array<string> | undefined;
+  /**
    * Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.
    */
   excludedDomains?: Array<string> | undefined;
+  /**
+   * Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.
+   */
+  includeDomains?: Array<string> | undefined;
   /**
    * Exact maximum number of characters of content per search result. Applies to the Exa, Parallel, and Perplexity engines; ignored with native provider search and Firecrawl. For Exa, caps highlight content per result. For Parallel, caps excerpt content per result (default 1,500 when omitted). For Perplexity, maps to the native `max_tokens_per_page` parameter (converted from characters to tokens) and trims the response to the exact character cap. When both `max_characters` and `search_context_size` are set, `max_characters` takes precedence. When omitted, falls back to `search_context_size` mapping (Exa) or engine defaults (Parallel, Perplexity).
    */
@@ -78,7 +86,9 @@ export type WebSearchConfig = {
 export type WebSearchConfig$Outbound = {
   allowed_domains?: Array<string> | undefined;
   engine?: string | undefined;
+  exclude_domains?: Array<string> | undefined;
   excluded_domains?: Array<string> | undefined;
+  include_domains?: Array<string> | undefined;
   max_characters?: number | undefined;
   max_results?: number | undefined;
   max_total_results?: number | undefined;
@@ -96,7 +106,9 @@ export const WebSearchConfig$outboundSchema: z.ZodType<
 > = z.object({
   allowedDomains: z.array(z.string()).optional(),
   engine: WebSearchEngineEnum$outboundSchema.optional(),
+  excludeDomains: z.array(z.string()).optional(),
   excludedDomains: z.array(z.string()).optional(),
+  includeDomains: z.array(z.string()).optional(),
   maxCharacters: z.int().optional(),
   maxResults: z.int().optional(),
   maxTotalResults: z.int().optional(),
@@ -108,7 +120,9 @@ export const WebSearchConfig$outboundSchema: z.ZodType<
 }).transform((v) => {
   return remap$(v, {
     allowedDomains: "allowed_domains",
+    excludeDomains: "exclude_domains",
     excludedDomains: "excluded_domains",
+    includeDomains: "include_domains",
     maxCharacters: "max_characters",
     maxResults: "max_results",
     maxTotalResults: "max_total_results",
