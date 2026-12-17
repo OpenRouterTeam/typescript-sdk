@@ -112,6 +112,10 @@ export type GenerationResponseData = {
    */
   latency: number | null;
   /**
+   * Metadata stored on this generation: the request body `metadata` plus custom `trace` keys. Present only when the workspace has request metadata storage enabled and the generation has metadata.
+   */
+  metadata?: { [k: string]: string } | undefined;
+  /**
    * Model used for the generation
    */
   model: string;
@@ -292,6 +296,7 @@ export const GenerationResponseData$inboundSchema: z.ZodType<
   id: z.string(),
   is_byok: z.boolean(),
   latency: z.nullable(z.number()),
+  metadata: z.record(z.string(), z.string()).optional(),
   model: z.string(),
   moderation_latency: z.nullable(z.number()),
   native_finish_reason: z.nullable(z.string()),

@@ -563,6 +563,8 @@ export * from "./itemreferenceitem.js";
 export * from "./jevrouterplugin.js";
 export * from "./keyassignment.js";
 export * from "./keybudget.js";
+export * from "./keydatapolicy.js";
+export * from "./keydatapolicyzdrrequired.js";
 export * from "./legacychatcontentvideo.js";
 export * from "./legacychatcontentvideoinput.js";
 export * from "./legacywebsearchservertool.js";
