@@ -20,6 +20,7 @@ export type GuardrailModelAvailabilityPolicyConfig = {
   enableFreeModelTraining?: boolean | null | undefined;
   enablePaidModelTraining?: boolean | null | undefined;
   enforceFirstPartyHarnessModels?: boolean | null | undefined;
+  enforceVerifiedZdr?: boolean | null | undefined;
   enforceZdr?: boolean | null | undefined;
   enforceZdrAnthropic?: boolean | null | undefined;
   enforceZdrGoogle?: boolean | null | undefined;
@@ -53,6 +54,7 @@ export const GuardrailModelAvailabilityPolicyConfig$inboundSchema: z.ZodType<
   enable_free_model_training: z.nullable(z.boolean()).optional(),
   enable_paid_model_training: z.nullable(z.boolean()).optional(),
   enforce_first_party_harness_models: z.nullable(z.boolean()).optional(),
+  enforce_verified_zdr: z.nullable(z.boolean()).optional(),
   enforce_zdr: z.nullable(z.boolean()).optional(),
   enforce_zdr_anthropic: z.nullable(z.boolean()).optional(),
   enforce_zdr_google: z.nullable(z.boolean()).optional(),
@@ -78,6 +80,7 @@ export const GuardrailModelAvailabilityPolicyConfig$inboundSchema: z.ZodType<
     "enable_free_model_training": "enableFreeModelTraining",
     "enable_paid_model_training": "enablePaidModelTraining",
     "enforce_first_party_harness_models": "enforceFirstPartyHarnessModels",
+    "enforce_verified_zdr": "enforceVerifiedZdr",
     "enforce_zdr": "enforceZdr",
     "enforce_zdr_anthropic": "enforceZdrAnthropic",
     "enforce_zdr_google": "enforceZdrGoogle",

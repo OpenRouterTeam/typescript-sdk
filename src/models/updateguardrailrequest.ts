@@ -84,6 +84,10 @@ export type UpdateGuardrailRequest = {
    */
   enforceFirstPartyHarnessModels?: boolean | null | undefined;
   /**
+   * Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
+   */
+  enforceVerifiedZdr?: boolean | null | undefined;
+  /**
    * Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
    *
    * @deprecated field: This will be removed in a future release, please migrate away from it as soon as possible.
@@ -154,6 +158,7 @@ export type UpdateGuardrailRequest$Outbound = {
   enable_free_model_training?: boolean | null | undefined;
   enable_paid_model_training?: boolean | null | undefined;
   enforce_first_party_harness_models?: boolean | null | undefined;
+  enforce_verified_zdr?: boolean | null | undefined;
   enforce_zdr?: boolean | null | undefined;
   enforce_zdr_anthropic?: boolean | null | undefined;
   enforce_zdr_google?: boolean | null | undefined;
@@ -191,6 +196,7 @@ export const UpdateGuardrailRequest$outboundSchema: z.ZodType<
   enableFreeModelTraining: z.nullable(z.boolean()).optional(),
   enablePaidModelTraining: z.nullable(z.boolean()).optional(),
   enforceFirstPartyHarnessModels: z.nullable(z.boolean()).optional(),
+  enforceVerifiedZdr: z.nullable(z.boolean()).optional(),
   enforceZdr: z.nullable(z.boolean()).optional(),
   enforceZdrAnthropic: z.nullable(z.boolean()).optional(),
   enforceZdrGoogle: z.nullable(z.boolean()).optional(),
@@ -218,6 +224,7 @@ export const UpdateGuardrailRequest$outboundSchema: z.ZodType<
     enableFreeModelTraining: "enable_free_model_training",
     enablePaidModelTraining: "enable_paid_model_training",
     enforceFirstPartyHarnessModels: "enforce_first_party_harness_models",
+    enforceVerifiedZdr: "enforce_verified_zdr",
     enforceZdr: "enforce_zdr",
     enforceZdrAnthropic: "enforce_zdr_anthropic",
     enforceZdrGoogle: "enforce_zdr_google",

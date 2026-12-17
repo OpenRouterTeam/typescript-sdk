@@ -17,6 +17,7 @@ export type GuardrailModelAvailabilityPolicyAuthoringConfig = {
   enableFreeModelTraining?: boolean | null | undefined;
   enablePaidModelTraining?: boolean | null | undefined;
   enforceFirstPartyHarnessModels?: boolean | null | undefined;
+  enforceVerifiedZdr?: boolean | null | undefined;
   enforceZdr?: boolean | null | undefined;
   enforceZdrAnthropic?: boolean | null | undefined;
   enforceZdrGoogle?: boolean | null | undefined;
@@ -47,6 +48,7 @@ export type GuardrailModelAvailabilityPolicyAuthoringConfig$Outbound = {
   enable_free_model_training?: boolean | null | undefined;
   enable_paid_model_training?: boolean | null | undefined;
   enforce_first_party_harness_models?: boolean | null | undefined;
+  enforce_verified_zdr?: boolean | null | undefined;
   enforce_zdr?: boolean | null | undefined;
   enforce_zdr_anthropic?: boolean | null | undefined;
   enforce_zdr_google?: boolean | null | undefined;
@@ -78,6 +80,7 @@ export const GuardrailModelAvailabilityPolicyAuthoringConfig$outboundSchema:
     enableFreeModelTraining: z.nullable(z.boolean()).optional(),
     enablePaidModelTraining: z.nullable(z.boolean()).optional(),
     enforceFirstPartyHarnessModels: z.nullable(z.boolean()).optional(),
+    enforceVerifiedZdr: z.nullable(z.boolean()).optional(),
     enforceZdr: z.nullable(z.boolean()).optional(),
     enforceZdrAnthropic: z.nullable(z.boolean()).optional(),
     enforceZdrGoogle: z.nullable(z.boolean()).optional(),
@@ -103,6 +106,7 @@ export const GuardrailModelAvailabilityPolicyAuthoringConfig$outboundSchema:
       enableFreeModelTraining: "enable_free_model_training",
       enablePaidModelTraining: "enable_paid_model_training",
       enforceFirstPartyHarnessModels: "enforce_first_party_harness_models",
+      enforceVerifiedZdr: "enforce_verified_zdr",
       enforceZdr: "enforce_zdr",
       enforceZdrAnthropic: "enforce_zdr_anthropic",
       enforceZdrGoogle: "enforce_zdr_google",

@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: dd8f72dafafb1387fb1089db20bc4eb2
+  docChecksum: 116ff9ced636acb022e4f526f61e3d06
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.252
-  configChecksum: 4fafa52dc3ac982445c82a06dc75b872
+  releaseVersion: 1.5.253
+  configChecksum: ebf4275ef85218b379b7df2c65daa78b
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24918,7 +24918,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.generations.getGeneration()`:  `response.data.metadata` **Added**
-  * `openrouter.apiKeys.getCurrentKeyMetadata()`:  `response.data.dataPolicy` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrails.list()`:  `response.data[].enforceVerifiedZdr` **Added**\n* `openrouter.guardrails.create()`: \n  *  `request.createGuardrailRequest.enforceVerifiedZdr` **Added**\n  *  `response.data.enforceVerifiedZdr` **Added**\n* `openrouter.guardrails.get()`:  `response.data.enforceVerifiedZdr` **Added**\n* `openrouter.guardrails.update()`: \n  *  `request.updateGuardrailRequest.enforceVerifiedZdr` **Added**\n  *  `response.data.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.listAccountPolicies()`:  `response.data[].union(model_availability).config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.createAccountPolicy()`: \n  *  `request.accountGuardrailPolicyRequest.union(model_availability).config.enforceVerifiedZdr` **Added**\n  *  `response.data.union(model_availability).config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.updateAccountPolicy()`: \n  *  `request.accountGuardrailPolicyRequest.union(model_availability).config.enforceVerifiedZdr` **Added**\n  *  `response.data.union(model_availability).config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.listModelAvailabilityPolicies()`:  `response.data[].config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.createModelAvailabilityPolicy()`: \n  *  `request.createModelAvailabilityGuardrailPolicyRequest.config.enforceVerifiedZdr` **Added**\n  *  `response.data.config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.getModelAvailabilityPolicy()`:  `response.data.config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.updateModelAvailabilityPolicy()`: \n  *  `request.updateModelAvailabilityGuardrailPolicyRequest.config.enforceVerifiedZdr` **Added**\n  *  `response.data.config.enforceVerifiedZdr` **Added**\n"
