@@ -114,6 +114,10 @@ export type GetCurrentKeyData = {
    * The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
    */
   creatorUserId: string | null;
+  /**
+   * Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the `guardrails:read` grant.
+   */
+  dataPolicy: models.KeyDataPolicy | null;
   effectiveBudget: models.KeyBudget | null;
   /**
    * ISO 8601 UTC timestamp when the API key expires, or null if no expiration
@@ -263,6 +267,7 @@ export const GetCurrentKeyData$inboundSchema: z.ZodType<
   byok_usage_monthly: z.number(),
   byok_usage_weekly: z.number(),
   creator_user_id: z.nullable(z.string()),
+  data_policy: z.nullable(models.KeyDataPolicy$inboundSchema),
   effective_budget: z.nullable(models.KeyBudget$inboundSchema),
   expires_at: z.nullable(
     z.iso.datetime({ offset: true }).transform(v => new Date(v)),
@@ -291,6 +296,7 @@ export const GetCurrentKeyData$inboundSchema: z.ZodType<
     "byok_usage_monthly": "byokUsageMonthly",
     "byok_usage_weekly": "byokUsageWeekly",
     "creator_user_id": "creatorUserId",
+    "data_policy": "dataPolicy",
     "effective_budget": "effectiveBudget",
     "expires_at": "expiresAt",
     "free_model_daily_requests": "freeModelDailyRequests",

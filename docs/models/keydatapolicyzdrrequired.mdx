@@ -1,0 +1,29 @@
+---
+title: "KeyDataPolicyZdrRequired"
+---
+
+Whether this key's account settings or guardrails require Zero Data Retention for models from each lab.
+
+## Example Usage
+
+```typescript
+import { KeyDataPolicyZdrRequired } from "@openrouter/sdk/models";
+
+let value: KeyDataPolicyZdrRequired = {
+  anthropic: true,
+  google: true,
+  openai: true,
+  other: true,
+  xai: true,
+};
+```
+
+## Fields
+
+| Field                           | Type                            | Required                        | Description                     | Example                         |
+| ------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- | ------------------------------- |
+| `anthropic`                     | *boolean*                       | ✔️              | Anthropic models                | true                            |
+| `google`                        | *boolean*                       | ✔️              | Google models                   | true                            |
+| `openai`                        | *boolean*                       | ✔️              | OpenAI models                   | true                            |
+| `other`                         | *boolean*                       | ✔️              | Models from every other author  | true                            |
+| `xai`                           | *boolean*                       | ✔️              | SpaceXSI models (author `x-ai`) | true                            |
