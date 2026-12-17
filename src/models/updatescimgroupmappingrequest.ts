@@ -6,15 +6,26 @@ import * as z from "zod/v4";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
+/**
+ * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+ */
 export const UpdateScimGroupMappingRequestRole = {
   Admin: "admin",
   Member: "member",
+  Viewer: "viewer",
+  RestrictedViewer: "restricted_viewer",
 } as const;
+/**
+ * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+ */
 export type UpdateScimGroupMappingRequestRole = OpenEnum<
   typeof UpdateScimGroupMappingRequestRole
 >;
 
 export type UpdateScimGroupMappingRequest = {
+  /**
+   * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+   */
   role: UpdateScimGroupMappingRequestRole;
 };
 
