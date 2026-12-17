@@ -23,6 +23,9 @@ export type GuardrailModelAvailabilityPolicyAuthoringConfig = {
   enforceZdrOpenai?: boolean | null | undefined;
   enforceZdrOther?: boolean | null | undefined;
   enforceZdrXai?: boolean | null | undefined;
+  /**
+   * Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+   */
   ignoredModels?: Array<string> | null | undefined;
   ignoredProviders?: Array<string> | null | undefined;
   platformBannedAuthors?: Array<string> | null | undefined;

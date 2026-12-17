@@ -116,7 +116,7 @@ export type Guardrail = {
    */
   id: string;
   /**
-   * Array of model canonical_slugs to exclude from routing
+   * Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
    */
   ignoredModels?: Array<string> | null | undefined;
   /**
