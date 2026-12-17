@@ -522,7 +522,7 @@ components:
                   - $ref: '#/components/schemas/InputImage'
                   - properties: {}
                     type: 'object'
-                description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.'
+                description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.'
                 example:
                   detail: 'auto'
                   image_url: 'https://example.com/image.jpg'
@@ -5716,7 +5716,7 @@ components:
                     - 'integer'
                     - 'null'
                 web_search_requests:
-                  description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+                  description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
                   type:
                     - 'integer'
                     - 'null'
@@ -5977,7 +5977,7 @@ components:
                     - 'integer'
                     - 'null'
                 web_search_requests:
-                  description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+                  description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
                   type:
                     - 'integer'
                     - 'null'
@@ -6191,7 +6191,7 @@ components:
                     - 'integer'
                     - 'null'
                 web_search_requests:
-                  description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+                  description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
                   type:
                     - 'integer'
                     - 'null'
@@ -6621,7 +6621,7 @@ components:
                                 - 'integer'
                                 - 'null'
                             web_search_requests:
-                              description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+                              description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
                               type:
                                 - 'integer'
                                 - 'null'
@@ -6642,7 +6642,7 @@ components:
                                 - 'integer'
                                 - 'null'
                             web_search_requests:
-                              description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+                              description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
                               type:
                                 - 'integer'
                                 - 'null'
@@ -10011,8 +10011,18 @@ components:
           type: 'array'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
+        exclude_domains:
+          description: 'Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.'
+          items:
+            type: 'string'
+          type: 'array'
         excluded_domains:
           description: 'Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.'
+          items:
+            type: 'string'
+          type: 'array'
+        include_domains:
+          description: 'Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.'
           items:
             type: 'string'
           type: 'array'
@@ -11695,7 +11705,7 @@ components:
             - 'boolean'
             - 'null'
         ignored_models:
-          description: 'Array of model identifiers to exclude from routing (slug or canonical_slug accepted)'
+          description: 'Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.'
           example:
             - 'openai/gpt-4o-mini'
           items:
@@ -12656,7 +12666,7 @@ components:
                           - $ref: '#/components/schemas/InputImage'
                           - properties: {}
                             type: 'object'
-                        description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.'
+                        description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.'
                         example:
                           detail: 'auto'
                           image_url: 'https://example.com/image.jpg'
@@ -14875,7 +14885,7 @@ components:
                       - $ref: '#/components/schemas/InputImage'
                       - properties: {}
                         type: 'object'
-                    description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.'
+                    description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.'
                     example:
                       detail: 'auto'
                       image_url: 'https://example.com/image.jpg'
@@ -16776,7 +16786,7 @@ components:
                           - $ref: '#/components/schemas/InputImage'
                           - properties: {}
                             type: 'object'
-                        description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.'
+                        description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.'
                         example:
                           detail: 'auto'
                           image_url: 'https://example.com/image.jpg'
@@ -18462,7 +18472,7 @@ components:
           format: 'uuid'
           type: 'string'
         ignored_models:
-          description: 'Array of model canonical_slugs to exclude from routing'
+          description: 'Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.'
           example:
             - 'openai/gpt-4o-mini-2024-07-18'
           items:
@@ -18744,6 +18754,9 @@ components:
             - 'boolean'
             - 'null'
         ignored_models:
+          description: 'Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.'
+          example:
+            - 'openai/gpt-4o-mini'
           items:
             type: 'string'
           type:
@@ -18865,6 +18878,9 @@ components:
             - 'boolean'
             - 'null'
         ignored_models:
+          description: 'Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.'
+          example:
+            - 'openai/gpt-4o-mini'
           items:
             type: 'string'
           type:
@@ -19993,7 +20009,7 @@ components:
                 - 'integer'
                 - 'null'
             web_search_requests:
-              description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+              description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
               type:
                 - 'integer'
                 - 'null'
@@ -20561,7 +20577,7 @@ components:
         - 'type'
       type: 'object'
     InputImage:
-      description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.'
+      description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.'
       example:
         detail: 'auto'
         image_url: 'https://example.com/image.jpg'
@@ -20582,6 +20598,8 @@ components:
           type:
             - 'string'
             - 'null'
+        prompt_cache_breakpoint:
+          $ref: '#/components/schemas/PromptCacheBreakpoint'
         type:
           enum:
             - 'input_image'
@@ -20607,7 +20625,7 @@ components:
                   - $ref: '#/components/schemas/InputImage'
                   - properties: {}
                     type: 'object'
-                description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.'
+                description: 'Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.'
                 example:
                   detail: 'auto'
                   image_url: 'https://example.com/image.jpg'
@@ -38442,7 +38460,7 @@ components:
             - 'integer'
             - 'null'
         web_search_requests:
-          description: 'Number of web searches performed by server-side tools. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
+          description: 'Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.'
           type:
             - 'integer'
             - 'null'
@@ -42948,7 +42966,7 @@ components:
             - 'boolean'
             - 'null'
         ignored_models:
-          description: 'Array of model identifiers to exclude from routing (slug or canonical_slug accepted)'
+          description: 'Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry.'
           example:
             - 'openai/gpt-4o-mini'
           items:
@@ -45815,8 +45833,18 @@ components:
           type: 'array'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
+        exclude_domains:
+          description: 'Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.'
+          items:
+            type: 'string'
+          type: 'array'
         excluded_domains:
           description: 'Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.'
+          items:
+            type: 'string'
+          type: 'array'
+        include_domains:
+          description: 'Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.'
           items:
             type: 'string'
           type: 'array'
@@ -46034,8 +46062,18 @@ components:
           type: 'array'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
+        exclude_domains:
+          description: 'Alias of `excluded_domains`, matching the name the `web` plugin uses. Cannot be set together with `excluded_domains`.'
+          items:
+            type: 'string'
+          type: 'array'
         excluded_domains:
           description: 'Exclude search results from these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, Anthropic, OpenAI, and SpaceXSI. Cannot be used with allowed_domains.'
+          items:
+            type: 'string'
+          type: 'array'
+        include_domains:
+          description: 'Alias of `allowed_domains`, matching the name the `web` plugin uses. Cannot be set together with `allowed_domains`.'
           items:
             type: 'string'
           type: 'array'
