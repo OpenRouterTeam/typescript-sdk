@@ -2,6 +2,8 @@
 title: "UpdateScimGroupMappingRequestRole"
 ---
 
+Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+
 ## Example Usage
 
 ```typescript
@@ -15,5 +17,5 @@ let value: UpdateScimGroupMappingRequestRole = "admin";
 ## Values
 
 ```typescript
-"admin" | "member" | Unrecognized<string>
+"admin" | "member" | "viewer" | "restricted_viewer" | Unrecognized<string>
 ```

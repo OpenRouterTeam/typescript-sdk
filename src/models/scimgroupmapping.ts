@@ -10,16 +10,27 @@ import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
+/**
+ * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+ */
 export const ScimGroupMappingRole = {
   Admin: "admin",
   Member: "member",
+  Viewer: "viewer",
+  RestrictedViewer: "restricted_viewer",
 } as const;
+/**
+ * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+ */
 export type ScimGroupMappingRole = OpenEnum<typeof ScimGroupMappingRole>;
 
 export type ScimGroupMapping = {
   createdAt: string;
   id: string;
   organizationId: string;
+  /**
+   * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+   */
   role: ScimGroupMappingRole;
   scimGroupId: string;
   updatedAt: string;
