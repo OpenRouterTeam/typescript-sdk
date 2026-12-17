@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 116ff9ced636acb022e4f526f61e3d06
+  docChecksum: 32251a00bebe1b4213ce88cf8391eb6e
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.253
-  configChecksum: ebf4275ef85218b379b7df2c65daa78b
+  releaseVersion: 1.5.254
+  configChecksum: 5f96ee9038ce1842cec8289da01262fc
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1306,6 +1306,7 @@ trackedFiles:
     last_write_checksum: sha1:afff7949b1d353ec2497664f3ea12b7a8a11da60
     pristine_git_object: 71a6cb915f22c7ce2dd3c438998bc818dc05ffdf
     deleted: true
+  docs/models/assets.mdx: {}
   docs/models/audio.mdx:
     id: 78e6e2ea5144
     pristine_git_object: dd55976c0477b2e674bb002605d72c6cc3f7a603
@@ -6621,6 +6622,7 @@ trackedFiles:
   docs/models/mcptoolexecutionerrortype.mdx:
     id: ab59c782ab2d
     pristine_git_object: 238c9626849dd4512d7fd2dde8ae50e16d5d6972
+  docs/models/mediaparts.mdx: {}
   docs/models/memberassignment.md:
     id: 0f0ea1ec8d2d
     last_write_checksum: sha1:a198c01f019b363e0168f0e6f1cbbd0cce1fc772
@@ -6998,6 +7000,7 @@ trackedFiles:
     pristine_git_object: 52a1d320a3b8ac23d826ddba63b9207f470f2bcb
   docs/models/modelinputmodalityv2.mdx: {}
   docs/models/modelinputmodalityv2audio.mdx: {}
+  docs/models/modelinputmodalityv2decisions.mdx: {}
   docs/models/modelinputmodalityv2file.mdx: {}
   docs/models/modelinputmodalityv2formats1.mdx: {}
   docs/models/modelinputmodalityv2formats2.mdx: {}
@@ -7007,11 +7010,13 @@ trackedFiles:
   docs/models/modelinputmodalityv2references1.mdx: {}
   docs/models/modelinputmodalityv2references2.mdx: {}
   docs/models/modelinputmodalityv2role.mdx: {}
+  docs/models/modelinputmodalityv2state.mdx: {}
   docs/models/modelinputmodalityv2supportedinputs1.mdx: {}
   docs/models/modelinputmodalityv2supportedinputs2.mdx: {}
   docs/models/modelinputmodalityv2supportedinputs3.mdx: {}
   docs/models/modelinputmodalityv2supportedinputs4.mdx: {}
   docs/models/modelinputmodalityv2supportedinputs5.mdx: {}
+  docs/models/modelinputmodalityv2supportedinputs6.mdx: {}
   docs/models/modelinputmodalityv2text.mdx: {}
   docs/models/modelinputmodalityv2video.mdx: {}
   docs/models/modellinks.md:
@@ -13111,6 +13116,7 @@ trackedFiles:
   docs/models/supportedinputstype2.mdx: {}
   docs/models/supportedinputstype3.mdx: {}
   docs/models/supportedinputstype4.mdx: {}
+  docs/models/supportedinputstype5.mdx: {}
   docs/models/supportedinputstypeinteger1.mdx: {}
   docs/models/supportedinputstypeinteger2.mdx: {}
   docs/models/supportedquality.mdx: {}
@@ -14032,6 +14038,9 @@ trackedFiles:
     deleted: true
   docs/models/valueenum1.mdx: {}
   docs/models/valueenum10.mdx: {}
+  docs/models/valueenum11.mdx: {}
+  docs/models/valueenum12.mdx: {}
+  docs/models/valueenum13.mdx: {}
   docs/models/valueenum2.mdx: {}
   docs/models/valueenum3.mdx: {}
   docs/models/valueenum4.mdx: {}
@@ -24918,4 +24927,12 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrails.list()`:  `response.data[].enforceVerifiedZdr` **Added**\n* `openrouter.guardrails.create()`: \n  *  `request.createGuardrailRequest.enforceVerifiedZdr` **Added**\n  *  `response.data.enforceVerifiedZdr` **Added**\n* `openrouter.guardrails.get()`:  `response.data.enforceVerifiedZdr` **Added**\n* `openrouter.guardrails.update()`: \n  *  `request.updateGuardrailRequest.enforceVerifiedZdr` **Added**\n  *  `response.data.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.listAccountPolicies()`:  `response.data[].union(model_availability).config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.createAccountPolicy()`: \n  *  `request.accountGuardrailPolicyRequest.union(model_availability).config.enforceVerifiedZdr` **Added**\n  *  `response.data.union(model_availability).config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.updateAccountPolicy()`: \n  *  `request.accountGuardrailPolicyRequest.union(model_availability).config.enforceVerifiedZdr` **Added**\n  *  `response.data.union(model_availability).config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.listModelAvailabilityPolicies()`:  `response.data[].config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.createModelAvailabilityPolicy()`: \n  *  `request.createModelAvailabilityGuardrailPolicyRequest.config.enforceVerifiedZdr` **Added**\n  *  `response.data.config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.getModelAvailabilityPolicy()`:  `response.data.config.enforceVerifiedZdr` **Added**\n* `openrouter.guardrailPolicies.updateModelAvailabilityPolicy()`: \n  *  `request.updateModelAvailabilityGuardrailPolicyRequest.config.enforceVerifiedZdr` **Added**\n  *  `response.data.config.enforceVerifiedZdr` **Added**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.stt.listModels()`:  `response.data[].endpoints[].inputModalities[].union(decisions)` **Added**
+  * `openrouter.stt.getModel()`:  `response.endpoints[].inputModalities[].union(decisions)` **Added**
+  * `openrouter.embeddings.listModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
+  * `openrouter.images.listModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
+  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[].inputModalities[].union(decisions)` **Added**
+  * `openrouter.rerank.listModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
+  * `openrouter.videoGeneration.listVideosModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**

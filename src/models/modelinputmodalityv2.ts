@@ -16,6 +16,62 @@ import {
   ParameterDescriptor$inboundSchema,
 } from "./parameterdescriptor.js";
 
+export const ValueEnum11 = {
+  Png: "png",
+  Jpg: "jpg",
+  Jpeg: "jpeg",
+  Webp: "webp",
+  Pdf: "pdf",
+} as const;
+export type ValueEnum11 = OpenEnum<typeof ValueEnum11>;
+
+export const SupportedInputsType5 = {
+  Enum: "enum",
+} as const;
+export type SupportedInputsType5 = ClosedEnum<typeof SupportedInputsType5>;
+
+export type Assets = {
+  type: SupportedInputsType5;
+  values: Array<ValueEnum11>;
+};
+
+export const ValueEnum12 = {
+  ImageUrl: "image_url",
+  InputAudio: "input_audio",
+  VideoUrl: "video_url",
+  File: "file",
+} as const;
+export type ValueEnum12 = OpenEnum<typeof ValueEnum12>;
+
+export type MediaParts = {
+  type: SupportedInputsType5;
+  values: Array<ValueEnum12>;
+};
+
+export const ValueEnum13 = {
+  String: "string",
+  Object: "object",
+  Array: "array",
+} as const;
+export type ValueEnum13 = OpenEnum<typeof ValueEnum13>;
+
+export type ModelInputModalityV2State = {
+  type: SupportedInputsType5;
+  values: Array<ValueEnum13>;
+};
+
+export type ModelInputModalityV2SupportedInputs6 = {
+  assets?: Assets | undefined;
+  mediaParts?: MediaParts | undefined;
+  state?: ModelInputModalityV2State | undefined;
+};
+
+export type ModelInputModalityV2Decisions = {
+  passthroughParameters?: { [k: string]: ParameterDescriptor } | undefined;
+  supportedInputs?: ModelInputModalityV2SupportedInputs6 | undefined;
+  type: "decisions";
+};
+
 export const ValueEnum9 = {
   ApplicationPdf: "application/pdf",
   TextPlain: "text/plain",
@@ -395,7 +451,132 @@ export type ModelInputModalityV2 =
   | ModelInputModalityV2Video
   | ModelInputModalityV2Audio
   | ModelInputModalityV2File
+  | ModelInputModalityV2Decisions
   | discriminatedUnionTypes.Unknown<"type">;
+
+/** @internal */
+export const ValueEnum11$inboundSchema: z.ZodType<ValueEnum11, unknown> =
+  openEnums.inboundSchema(ValueEnum11);
+
+/** @internal */
+export const SupportedInputsType5$inboundSchema: z.ZodEnum<
+  typeof SupportedInputsType5
+> = z.enum(SupportedInputsType5);
+
+/** @internal */
+export const Assets$inboundSchema: z.ZodType<Assets, unknown> = z.object({
+  type: SupportedInputsType5$inboundSchema,
+  values: z.array(ValueEnum11$inboundSchema),
+});
+
+export function assetsFromJSON(
+  jsonString: string,
+): SafeParseResult<Assets, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => Assets$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'Assets' from JSON`,
+  );
+}
+
+/** @internal */
+export const ValueEnum12$inboundSchema: z.ZodType<ValueEnum12, unknown> =
+  openEnums.inboundSchema(ValueEnum12);
+
+/** @internal */
+export const MediaParts$inboundSchema: z.ZodType<MediaParts, unknown> = z
+  .object({
+    type: SupportedInputsType5$inboundSchema,
+    values: z.array(ValueEnum12$inboundSchema),
+  });
+
+export function mediaPartsFromJSON(
+  jsonString: string,
+): SafeParseResult<MediaParts, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MediaParts$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MediaParts' from JSON`,
+  );
+}
+
+/** @internal */
+export const ValueEnum13$inboundSchema: z.ZodType<ValueEnum13, unknown> =
+  openEnums.inboundSchema(ValueEnum13);
+
+/** @internal */
+export const ModelInputModalityV2State$inboundSchema: z.ZodType<
+  ModelInputModalityV2State,
+  unknown
+> = z.object({
+  type: SupportedInputsType5$inboundSchema,
+  values: z.array(ValueEnum13$inboundSchema),
+});
+
+export function modelInputModalityV2StateFromJSON(
+  jsonString: string,
+): SafeParseResult<ModelInputModalityV2State, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ModelInputModalityV2State$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ModelInputModalityV2State' from JSON`,
+  );
+}
+
+/** @internal */
+export const ModelInputModalityV2SupportedInputs6$inboundSchema: z.ZodType<
+  ModelInputModalityV2SupportedInputs6,
+  unknown
+> = z.object({
+  assets: z.lazy(() => Assets$inboundSchema).optional(),
+  media_parts: z.lazy(() => MediaParts$inboundSchema).optional(),
+  state: z.lazy(() => ModelInputModalityV2State$inboundSchema).optional(),
+}).transform((v) => {
+  return remap$(v, {
+    "media_parts": "mediaParts",
+  });
+});
+
+export function modelInputModalityV2SupportedInputs6FromJSON(
+  jsonString: string,
+): SafeParseResult<ModelInputModalityV2SupportedInputs6, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ModelInputModalityV2SupportedInputs6$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ModelInputModalityV2SupportedInputs6' from JSON`,
+  );
+}
+
+/** @internal */
+export const ModelInputModalityV2Decisions$inboundSchema: z.ZodType<
+  ModelInputModalityV2Decisions,
+  unknown
+> = z.object({
+  passthrough_parameters: z.record(
+    z.string(),
+    ParameterDescriptor$inboundSchema,
+  ).optional(),
+  supported_inputs: z.lazy(() =>
+    ModelInputModalityV2SupportedInputs6$inboundSchema
+  ).optional(),
+  type: z.literal("decisions"),
+}).transform((v) => {
+  return remap$(v, {
+    "passthrough_parameters": "passthroughParameters",
+    "supported_inputs": "supportedInputs",
+  });
+});
+
+export function modelInputModalityV2DecisionsFromJSON(
+  jsonString: string,
+): SafeParseResult<ModelInputModalityV2Decisions, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ModelInputModalityV2Decisions$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ModelInputModalityV2Decisions' from JSON`,
+  );
+}
 
 /** @internal */
 export const ValueEnum9$inboundSchema: z.ZodType<ValueEnum9, unknown> =
@@ -1195,6 +1376,7 @@ export const ModelInputModalityV2$inboundSchema: z.ZodType<
   video: z.lazy(() => ModelInputModalityV2Video$inboundSchema),
   audio: z.lazy(() => ModelInputModalityV2Audio$inboundSchema),
   file: z.lazy(() => ModelInputModalityV2File$inboundSchema),
+  decisions: z.lazy(() => ModelInputModalityV2Decisions$inboundSchema),
 });
 
 export function modelInputModalityV2FromJSON(
