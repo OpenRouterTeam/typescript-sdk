@@ -1,0 +1,24 @@
+---
+title: "DecisionsMultiChoiceQuestion"
+---
+
+Selects every option in `criteria` that applies, possibly none, in one pass. Answered only by endpoints that serve it natively; every other endpoint rejects it with `400` before anything is sent upstream.
+
+## Example Usage
+
+```typescript
+import { DecisionsMultiChoiceQuestion } from "@openrouter/sdk/models";
+
+let value: DecisionsMultiChoiceQuestion = {
+  criteria: {},
+  type: "multi_choice",
+};
+```
+
+## Fields
+
+| Field                                                             | Type                                                              | Required                                                          | Description                                                       |
+| ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `criteria`                                                        | Record\<string, *models.DecisionsMultiChoiceQuestionCriteria*>     | ✔️                                                | N/A                                                               |
+| `instructions`                                                    | *models.DecisionsMultiChoiceQuestionInstructions*                 | ➖                                                | A plain string, or a JSON object or array of structured guidance. |
+| `type`                                                            | *"multi_choice"*                                                  | ✔️                                                | N/A                                                               |

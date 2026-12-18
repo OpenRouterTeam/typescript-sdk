@@ -20,6 +20,11 @@ import {
   DecisionsImageAsset$outboundSchema,
 } from "./decisionsimageasset.js";
 import {
+  DecisionsMultiChoiceQuestion,
+  DecisionsMultiChoiceQuestion$Outbound,
+  DecisionsMultiChoiceQuestion$outboundSchema,
+} from "./decisionsmultichoicequestion.js";
+import {
   DecisionsNoulQuestion,
   DecisionsNoulQuestion$Outbound,
   DecisionsNoulQuestion$outboundSchema,
@@ -41,11 +46,12 @@ import {
 } from "./traceconfig.js";
 
 /**
- * A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
+ * A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.
  */
 export type DecisionsRequestQuestions =
   | DecisionsBoxQuestion
   | DecisionsChoiceQuestion
+  | DecisionsMultiChoiceQuestion
   | DecisionsNoulQuestion
   | DecisionsScoreQuestion;
 
@@ -65,6 +71,7 @@ export type DecisionsRequest = {
     [k: string]:
       | DecisionsBoxQuestion
       | DecisionsChoiceQuestion
+      | DecisionsMultiChoiceQuestion
       | DecisionsNoulQuestion
       | DecisionsScoreQuestion;
   };
@@ -87,6 +94,7 @@ export type DecisionsRequest = {
 export type DecisionsRequestQuestions$Outbound =
   | DecisionsBoxQuestion$Outbound
   | DecisionsChoiceQuestion$Outbound
+  | DecisionsMultiChoiceQuestion$Outbound
   | DecisionsNoulQuestion$Outbound
   | DecisionsScoreQuestion$Outbound;
 
@@ -97,6 +105,7 @@ export const DecisionsRequestQuestions$outboundSchema: z.ZodType<
 > = z.union([
   DecisionsBoxQuestion$outboundSchema,
   DecisionsChoiceQuestion$outboundSchema,
+  DecisionsMultiChoiceQuestion$outboundSchema,
   DecisionsNoulQuestion$outboundSchema,
   DecisionsScoreQuestion$outboundSchema,
 ]);
@@ -138,6 +147,7 @@ export type DecisionsRequest$Outbound = {
     [k: string]:
       | DecisionsBoxQuestion$Outbound
       | DecisionsChoiceQuestion$Outbound
+      | DecisionsMultiChoiceQuestion$Outbound
       | DecisionsNoulQuestion$Outbound
       | DecisionsScoreQuestion$Outbound;
   };
@@ -160,6 +170,7 @@ export const DecisionsRequest$outboundSchema: z.ZodType<
     z.union([
       DecisionsBoxQuestion$outboundSchema,
       DecisionsChoiceQuestion$outboundSchema,
+      DecisionsMultiChoiceQuestion$outboundSchema,
       DecisionsNoulQuestion$outboundSchema,
       DecisionsScoreQuestion$outboundSchema,
     ]),

@@ -2,7 +2,7 @@
 title: "DecisionsRequestQuestions"
 ---
 
-A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
+A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.
 
 
 ## Supported Types
@@ -29,6 +29,15 @@ const value: models.DecisionsChoiceQuestion = {
     },
   },
   type: "choice",
+};
+```
+
+### `models.DecisionsMultiChoiceQuestion`
+
+```typescript
+const value: models.DecisionsMultiChoiceQuestion = {
+  criteria: {},
+  type: "multi_choice",
 };
 ```
 

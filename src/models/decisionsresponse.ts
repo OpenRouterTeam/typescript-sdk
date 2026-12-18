@@ -18,6 +18,10 @@ import {
   DecisionsChoiceAnswer$inboundSchema,
 } from "./decisionschoiceanswer.js";
 import {
+  DecisionsMultiChoiceAnswer,
+  DecisionsMultiChoiceAnswer$inboundSchema,
+} from "./decisionsmultichoiceanswer.js";
+import {
   DecisionsNoulAnswer,
   DecisionsNoulAnswer$inboundSchema,
 } from "./decisionsnoulanswer.js";
@@ -40,11 +44,12 @@ import {
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 /**
- * A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.
+ * A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.
  */
 export type DecisionsResponseAnswers =
   | DecisionsBoxAnswer
   | DecisionsChoiceAnswer
+  | DecisionsMultiChoiceAnswer
   | DecisionsNoulAnswer
   | DecisionsRefusalAnswer
   | DecisionsScoreAnswer
@@ -80,6 +85,7 @@ export type DecisionsResponse = {
     [k: string]:
       | DecisionsBoxAnswer
       | DecisionsChoiceAnswer
+      | DecisionsMultiChoiceAnswer
       | DecisionsNoulAnswer
       | DecisionsRefusalAnswer
       | DecisionsScoreAnswer
@@ -98,6 +104,7 @@ export const DecisionsResponseAnswers$inboundSchema: z.ZodType<
 > = discriminatedUnion("type", {
   box: DecisionsBoxAnswer$inboundSchema,
   choice: DecisionsChoiceAnswer$inboundSchema,
+  multi_choice: DecisionsMultiChoiceAnswer$inboundSchema,
   noul: DecisionsNoulAnswer$inboundSchema,
   refusal: DecisionsRefusalAnswer$inboundSchema,
   score: DecisionsScoreAnswer$inboundSchema,
@@ -156,6 +163,7 @@ export const DecisionsResponse$inboundSchema: z.ZodType<
     discriminatedUnion("type", {
       box: DecisionsBoxAnswer$inboundSchema,
       choice: DecisionsChoiceAnswer$inboundSchema,
+      multi_choice: DecisionsMultiChoiceAnswer$inboundSchema,
       noul: DecisionsNoulAnswer$inboundSchema,
       refusal: DecisionsRefusalAnswer$inboundSchema,
       score: DecisionsScoreAnswer$inboundSchema,

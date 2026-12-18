@@ -2,7 +2,7 @@
 title: "DecisionsResponseAnswers"
 ---
 
-A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.
+A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.
 
 
 ## Supported Types
@@ -27,6 +27,18 @@ const value: models.DecisionsBoxAnswer = {
 const value: models.DecisionsChoiceAnswer = {
   choice: "<value>",
   type: "choice",
+};
+```
+
+### `models.DecisionsMultiChoiceAnswer`
+
+```typescript
+const value: models.DecisionsMultiChoiceAnswer = {
+  choices: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  type: "multi_choice",
 };
 ```
 

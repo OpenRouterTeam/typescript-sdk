@@ -18,6 +18,10 @@ import {
   DecisionsChoiceAnswer$inboundSchema,
 } from "./decisionschoiceanswer.js";
 import {
+  DecisionsMultiChoiceAnswer,
+  DecisionsMultiChoiceAnswer$inboundSchema,
+} from "./decisionsmultichoiceanswer.js";
+import {
   DecisionsNoulAnswer,
   DecisionsNoulAnswer$inboundSchema,
 } from "./decisionsnoulanswer.js";
@@ -97,6 +101,7 @@ export type DecisionsV1ResponseAnswers =
   | DecisionsV1ExtractNumberAnswer
   | DecisionsV1ExtractTextAnswer
   | DecisionsV1ExtractTimeAnswer
+  | DecisionsMultiChoiceAnswer
   | DecisionsV1MultiExtractDateAnswer
   | DecisionsV1MultiExtractNumberAnswer
   | DecisionsV1MultiExtractTextAnswer
@@ -150,6 +155,7 @@ export type DecisionsV1Response = {
       | DecisionsV1ExtractNumberAnswer
       | DecisionsV1ExtractTextAnswer
       | DecisionsV1ExtractTimeAnswer
+      | DecisionsMultiChoiceAnswer
       | DecisionsV1MultiExtractDateAnswer
       | DecisionsV1MultiExtractNumberAnswer
       | DecisionsV1MultiExtractTextAnswer
@@ -187,6 +193,7 @@ export const DecisionsV1ResponseAnswers$inboundSchema: z.ZodType<
   extract_number: DecisionsV1ExtractNumberAnswer$inboundSchema,
   extract_text: DecisionsV1ExtractTextAnswer$inboundSchema,
   extract_time: DecisionsV1ExtractTimeAnswer$inboundSchema,
+  multi_choice: DecisionsMultiChoiceAnswer$inboundSchema,
   multi_extract_date: DecisionsV1MultiExtractDateAnswer$inboundSchema,
   multi_extract_number: DecisionsV1MultiExtractNumberAnswer$inboundSchema,
   multi_extract_text: DecisionsV1MultiExtractTextAnswer$inboundSchema,
@@ -263,6 +270,7 @@ export const DecisionsV1Response$inboundSchema: z.ZodType<
       extract_number: DecisionsV1ExtractNumberAnswer$inboundSchema,
       extract_text: DecisionsV1ExtractTextAnswer$inboundSchema,
       extract_time: DecisionsV1ExtractTimeAnswer$inboundSchema,
+      multi_choice: DecisionsMultiChoiceAnswer$inboundSchema,
       multi_extract_date: DecisionsV1MultiExtractDateAnswer$inboundSchema,
       multi_extract_number: DecisionsV1MultiExtractNumberAnswer$inboundSchema,
       multi_extract_text: DecisionsV1MultiExtractTextAnswer$inboundSchema,
