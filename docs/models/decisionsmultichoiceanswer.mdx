@@ -1,0 +1,26 @@
+---
+title: "DecisionsMultiChoiceAnswer"
+---
+
+## Example Usage
+
+```typescript
+import { DecisionsMultiChoiceAnswer } from "@openrouter/sdk/models";
+
+let value: DecisionsMultiChoiceAnswer = {
+  choices: [
+    "<value 1>",
+    "<value 2>",
+  ],
+  type: "multi_choice",
+};
+```
+
+## Fields
+
+| Field                                                                                | Type                                                                                 | Required                                                                             | Description                                                                          |
+| ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
+| `choices`                                                                            | *string*[]                                                                           | ✔️                                                                   | Every selected option key; empty when no option applies.                             |
+| `confidence`                                                                         | *number*                                                                             | ➖                                                                   | The probability that `choices` is exactly the right set.                             |
+| `probabilities`                                                                      | Record\<string, *number*>                                                             | ➖                                                                   | The probability that each option applies, judged on its own; they need not sum to 1. |
+| `type`                                                                               | *"multi_choice"*                                                                     | ✔️                                                                   | N/A                                                                                  |

@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 32251a00bebe1b4213ce88cf8391eb6e
+  docChecksum: 8d2d035ce534a7939abf38b8926af925
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.254
-  configChecksum: 5f96ee9038ce1842cec8289da01262fc
+  releaseVersion: 1.5.255
+  configChecksum: abbfaa28f063dc978db2bf2cbda9c4ec
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3641,9 +3641,6 @@ trackedFiles:
   docs/models/createworkspaceresponse.mdx:
     id: 753324ec49e4
     pristine_git_object: 37d9ba9e30e443394d721853928776c2cd303355
-  docs/models/criteria.mdx:
-    id: b849a3c52fac
-    pristine_git_object: 0809b19a86b11ccdff169dbafabee59857bcc0c4
   docs/models/criterion.mdx:
     id: d0021b568cf6
     pristine_git_object: dfb678b1a989fc88345526ff0af873a499a6d404
@@ -3839,6 +3836,7 @@ trackedFiles:
   docs/models/decisionschoicequestion.mdx:
     id: 3eb2fe8425a0
     pristine_git_object: 666cd9c1daa8df494a7359b72cb9df4130b3b2a2
+  docs/models/decisionschoicequestioncriteria.mdx: {}
   docs/models/decisionschoicequestioninstructions.mdx:
     id: da87fadfd34f
     pristine_git_object: d21c978f3c7eca3963565ad2aec15d1760d38de2
@@ -3853,6 +3851,10 @@ trackedFiles:
   docs/models/decisionsimageassettype.mdx:
     id: 1a2f230ada7f
     pristine_git_object: 581cb58acec456a9287314ef7518e958635bfddf
+  docs/models/decisionsmultichoiceanswer.mdx: {}
+  docs/models/decisionsmultichoicequestion.mdx: {}
+  docs/models/decisionsmultichoicequestioncriteria.mdx: {}
+  docs/models/decisionsmultichoicequestioninstructions.mdx: {}
   docs/models/decisionsnativeevidencesource.mdx: {}
   docs/models/decisionsnativepathsegment.mdx: {}
   docs/models/decisionsnoulanswer.mdx:
@@ -16312,6 +16314,8 @@ trackedFiles:
   src/models/decisionsimageasset.ts:
     id: 4869a6173b1c
     pristine_git_object: 751b78b5dc49888617a854a9027379c542e3b530
+  src/models/decisionsmultichoiceanswer.ts: {}
+  src/models/decisionsmultichoicequestion.ts: {}
   src/models/decisionsnativeevidencesource.ts: {}
   src/models/decisionsnativepathsegment.ts: {}
   src/models/decisionsnoulanswer.ts:
@@ -24927,12 +24931,4 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.stt.listModels()`:  `response.data[].endpoints[].inputModalities[].union(decisions)` **Added**
-  * `openrouter.stt.getModel()`:  `response.endpoints[].inputModalities[].union(decisions)` **Added**
-  * `openrouter.embeddings.listModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
-  * `openrouter.images.listModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
-  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[].inputModalities[].union(decisions)` **Added**
-  * `openrouter.rerank.listModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
-  * `openrouter.videoGeneration.listVideosModels()`:  `response.data[].inputModalities[].union(decisions)` **Added**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.alpha.decisions.create()`: \n  *  `request.decisionsRequest.questions.Map<questions>.union(multi_choice)` **Added**\n  *  `response.answers.Map<answers>.union(multi_choice)` **Added**\n* `openrouter.decisions.create()`: \n  *  `request.decisionsV1Request.questions.Map<questions>.union(multi_choice)` **Added**\n  *  `response.answers.Map<answers>.union(multi_choice)` **Added**\n* `openrouter.systemOne.create()`: \n  *  `request.decisionsRequest.questions.Map<questions>.union(multi_choice)` **Added**\n  *  `response.answers.Map<answers>.union(multi_choice)` **Added**\n"

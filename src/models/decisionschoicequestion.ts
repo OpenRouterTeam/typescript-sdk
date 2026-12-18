@@ -7,7 +7,10 @@ import * as z from "zod/v4";
 /**
  * A plain string, or a JSON object or array of structured guidance.
  */
-export type Criteria = string | { [k: string]: any } | Array<any>;
+export type DecisionsChoiceQuestionCriteria =
+  | string
+  | { [k: string]: any }
+  | Array<any>;
 
 /**
  * A plain string, or a JSON object or array of structured guidance.
@@ -27,14 +30,24 @@ export type DecisionsChoiceQuestion = {
 };
 
 /** @internal */
-export type Criteria$Outbound = string | { [k: string]: any } | Array<any>;
+export type DecisionsChoiceQuestionCriteria$Outbound = string | {
+  [k: string]: any;
+} | Array<any>;
 
 /** @internal */
-export const Criteria$outboundSchema: z.ZodType<Criteria$Outbound, Criteria> = z
-  .union([z.string(), z.record(z.string(), z.any()), z.array(z.any())]);
+export const DecisionsChoiceQuestionCriteria$outboundSchema: z.ZodType<
+  DecisionsChoiceQuestionCriteria$Outbound,
+  DecisionsChoiceQuestionCriteria
+> = z.union([z.string(), z.record(z.string(), z.any()), z.array(z.any())]);
 
-export function criteriaToJSON(criteria: Criteria): string {
-  return JSON.stringify(Criteria$outboundSchema.parse(criteria));
+export function decisionsChoiceQuestionCriteriaToJSON(
+  decisionsChoiceQuestionCriteria: DecisionsChoiceQuestionCriteria,
+): string {
+  return JSON.stringify(
+    DecisionsChoiceQuestionCriteria$outboundSchema.parse(
+      decisionsChoiceQuestionCriteria,
+    ),
+  );
 }
 
 /** @internal */

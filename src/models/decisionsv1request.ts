@@ -15,6 +15,11 @@ import {
   DecisionsChoiceQuestion$outboundSchema,
 } from "./decisionschoicequestion.js";
 import {
+  DecisionsMultiChoiceQuestion,
+  DecisionsMultiChoiceQuestion$Outbound,
+  DecisionsMultiChoiceQuestion$outboundSchema,
+} from "./decisionsmultichoicequestion.js";
+import {
   DecisionsNoulQuestion,
   DecisionsNoulQuestion$Outbound,
   DecisionsNoulQuestion$outboundSchema,
@@ -101,7 +106,7 @@ import {
 } from "./traceconfig.js";
 
 /**
- * A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
+ * A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. `multi_choice` selects every option in `criteria` that applies, possibly none. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
  */
 export type DecisionsV1RequestQuestions =
   | DecisionsBoxQuestion
@@ -114,6 +119,7 @@ export type DecisionsV1RequestQuestions =
   | DecisionsV1ExtractNumberQuestion
   | DecisionsV1ExtractTextQuestion
   | DecisionsV1ExtractTimeQuestion
+  | DecisionsMultiChoiceQuestion
   | DecisionsV1MultiExtractDateQuestion
   | DecisionsV1MultiExtractNumberQuestion
   | DecisionsV1MultiExtractTextQuestion
@@ -151,6 +157,7 @@ export type DecisionsV1Request = {
       | DecisionsV1ExtractNumberQuestion
       | DecisionsV1ExtractTextQuestion
       | DecisionsV1ExtractTimeQuestion
+      | DecisionsMultiChoiceQuestion
       | DecisionsV1MultiExtractDateQuestion
       | DecisionsV1MultiExtractNumberQuestion
       | DecisionsV1MultiExtractTextQuestion
@@ -189,6 +196,7 @@ export type DecisionsV1RequestQuestions$Outbound =
   | DecisionsV1ExtractNumberQuestion$Outbound
   | DecisionsV1ExtractTextQuestion$Outbound
   | DecisionsV1ExtractTimeQuestion$Outbound
+  | DecisionsMultiChoiceQuestion$Outbound
   | DecisionsV1MultiExtractDateQuestion$Outbound
   | DecisionsV1MultiExtractNumberQuestion$Outbound
   | DecisionsV1MultiExtractTextQuestion$Outbound
@@ -211,6 +219,7 @@ export const DecisionsV1RequestQuestions$outboundSchema: z.ZodType<
   DecisionsV1ExtractNumberQuestion$outboundSchema,
   DecisionsV1ExtractTextQuestion$outboundSchema,
   DecisionsV1ExtractTimeQuestion$outboundSchema,
+  DecisionsMultiChoiceQuestion$outboundSchema,
   DecisionsV1MultiExtractDateQuestion$outboundSchema,
   DecisionsV1MultiExtractNumberQuestion$outboundSchema,
   DecisionsV1MultiExtractTextQuestion$outboundSchema,
@@ -266,6 +275,7 @@ export type DecisionsV1Request$Outbound = {
       | DecisionsV1ExtractNumberQuestion$Outbound
       | DecisionsV1ExtractTextQuestion$Outbound
       | DecisionsV1ExtractTimeQuestion$Outbound
+      | DecisionsMultiChoiceQuestion$Outbound
       | DecisionsV1MultiExtractDateQuestion$Outbound
       | DecisionsV1MultiExtractNumberQuestion$Outbound
       | DecisionsV1MultiExtractTextQuestion$Outbound
@@ -301,6 +311,7 @@ export const DecisionsV1Request$outboundSchema: z.ZodType<
       DecisionsV1ExtractNumberQuestion$outboundSchema,
       DecisionsV1ExtractTextQuestion$outboundSchema,
       DecisionsV1ExtractTimeQuestion$outboundSchema,
+      DecisionsMultiChoiceQuestion$outboundSchema,
       DecisionsV1MultiExtractDateQuestion$outboundSchema,
       DecisionsV1MultiExtractNumberQuestion$outboundSchema,
       DecisionsV1MultiExtractTextQuestion$outboundSchema,
