@@ -1,0 +1,19 @@
+---
+title: "IneligibilityReason"
+---
+
+## Example Usage
+
+```typescript
+import { IneligibilityReason } from "@openrouter/sdk/models";
+
+let value: IneligibilityReason = "provider-ignored-by-account";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
+```
+
+## Values
+
+```typescript
+"provider-not-allowed-by-guardrail" | "provider-not-allowed-by-account" | "provider-ignored-by-account" | "provider-ignored-by-guardrail" | "model-ignored-by-guardrail" | "model-author-not-allowed-by-account" | "model-author-blocked-by-account" | "provisional-provider-not-allowed-by-account" | "provisional-provider-not-allowed-by-guardrail" | "data-region-not-allowed-by-guardrail" | "zdr-violation-by-account" | "zdr-violation-by-guardrail" | "verified-zdr-violation-by-account" | "verified-zdr-violation-by-guardrail" | "free-model-training-violation-by-account" | "free-model-training-violation-by-guardrail" | "paid-model-training-violation-by-account" | "paid-model-training-violation-by-guardrail" | "free-model-publication-violation-by-account" | "free-model-publication-violation-by-guardrail" | "provider-requires-workspace-key" | "byok-only-requires-own-key" | "private-endpoint-requires-own-key" | "service-tier-disabled-by-workspace" | "model-not-served-by-required-preset" | "approval-required-by-openrouter" | Unrecognized<string>
+```

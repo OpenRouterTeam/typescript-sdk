@@ -1,0 +1,32 @@
+---
+title: "ListShadowRulesResponse"
+---
+
+## Example Usage
+
+```typescript
+import { ListShadowRulesResponse } from "@openrouter/sdk/models";
+
+let value: ListShadowRulesResponse = {
+  data: [
+    {
+      createdAt: "2026-10-21T10:30:00.000Z",
+      enabled: true,
+      id: "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b",
+      samplePercent: 10,
+      sourceModel: "anthropic/claude-opus-5.5-20260921",
+      targetByokKeyId: null,
+      targetEndpointId: "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+      targetModel: null,
+      updatedAt: "2026-10-21T10:30:00.000Z",
+      workspaceId: "550e8400-e29b-41d4-a716-446655440000",
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                          | Type                                           | Required                                       | Description                                    |
+| ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- | ---------------------------------------------- |
+| `data`                                         | [models.ShadowRule](../models/shadowrule.mdx)[] | ✔️                             | The workspace shadow rules, oldest first.      |

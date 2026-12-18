@@ -1,0 +1,35 @@
+---
+title: "ListShadowRuleTargetsResponseData"
+---
+
+The targets the workspace rules may pin.
+
+## Example Usage
+
+```typescript
+import { ListShadowRuleTargetsResponseData } from "@openrouter/sdk/models";
+
+let value: ListShadowRuleTargetsResponseData = {
+  byokKeys: [],
+  endpoints: [
+    {
+      id: "7f1e2d3c-4b5a-4c6d-8e7f-901234567890",
+      ineligibilityReasons: [],
+      isDraft: false,
+      isPrivate: true,
+      model: "anthropic/claude-opus-5.5-20260921",
+      providerName: "Anthropic",
+      providerRegion: null,
+      quantization: null,
+      serviceTier: null,
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                                                                                                                              | Type                                                                                                                                               | Required                                                                                                                                           | Description                                                                                                                                        |
+| -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `byokKeys`                                                                                                                                         | [models.ShadowRuleBYOKKeyTarget](../models/shadowrulebyokkeytarget.mdx)[]                                                                           | ✔️                                                                                                                                 | BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key.                                                       |
+| `endpoints`                                                                                                                                        | [models.ShadowRuleEndpointTarget](../models/shadowruleendpointtarget.mdx)[]                                                                         | ✔️                                                                                                                                 | Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin. |

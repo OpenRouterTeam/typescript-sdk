@@ -38,6 +38,7 @@ import { Providers } from "./providers.js";
 import { Rerank } from "./rerank.js";
 import { Responses } from "./responses.js";
 import { Scim } from "./scim.js";
+import { ShadowRouting } from "./shadowrouting.js";
 import { STT } from "./stt.js";
 import { SystemOne } from "./systemone.js";
 import { Tools } from "./tools.js";
@@ -227,6 +228,11 @@ export class OpenRouter extends ClientSDK {
   private _providerRouting?: ProviderRouting;
   get providerRouting(): ProviderRouting {
     return (this._providerRouting ??= new ProviderRouting(this._options));
+  }
+
+  private _shadowRouting?: ShadowRouting;
+  get shadowRouting(): ShadowRouting {
+    return (this._shadowRouting ??= new ShadowRouting(this._options));
   }
 
   private _scim?: Scim;
