@@ -2,6 +2,8 @@
 title: "InputAudioInputAudio"
 ---
 
+Base64 audio with its container format or raw PCM sample rate.
+
 ## Example Usage
 
 ```typescript
@@ -9,7 +11,7 @@ import { InputAudioInputAudio } from "@openrouter/sdk/models";
 
 let value: InputAudioInputAudio = {
   data: "<value>",
-  format: "wav",
+  format: "pcm",
 };
 ```
 
@@ -19,3 +21,4 @@ let value: InputAudioInputAudio = {
 | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------- |
 | `data`                                                   | *string*                                                 | ✔️                                       | N/A                                                      |
 | `format`                                                 | [models.InputAudioFormat](../models/inputaudioformat.mdx) | ✔️                                       | N/A                                                      |
+| `sampleRate`                                             | *any*                                                    | ➖                                       | Sample rate in Hz. Required only for raw PCM.            |

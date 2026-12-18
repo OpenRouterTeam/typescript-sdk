@@ -7,6 +7,11 @@ import { remap as remap$ } from "../lib/primitives.js";
 import * as openEnums from "../types/enums.js";
 import { ClosedEnum, OpenEnum } from "../types/enums.js";
 import {
+  InputAudio,
+  InputAudio$Outbound,
+  InputAudio$outboundSchema,
+} from "./inputaudio.js";
+import {
   InputFile,
   InputFile$Outbound,
   InputFile$outboundSchema,
@@ -16,6 +21,11 @@ import {
   InputText$Outbound,
   InputText$outboundSchema,
 } from "./inputtext.js";
+import {
+  InputVideo,
+  InputVideo$Outbound,
+  InputVideo$outboundSchema,
+} from "./inputvideo.js";
 import {
   PromptCacheBreakpoint,
   PromptCacheBreakpoint$Outbound,
@@ -53,11 +63,19 @@ export type FunctionCallOutputItemOutputInputImage = {
 export type FunctionCallOutputItemOutputUnion1 =
   | InputText
   | FunctionCallOutputItemOutputInputImage
-  | InputFile;
+  | InputFile
+  | InputAudio
+  | InputVideo;
 
 export type FunctionCallOutputItemOutputUnion2 =
   | string
-  | Array<InputText | FunctionCallOutputItemOutputInputImage | InputFile>;
+  | Array<
+    | InputText
+    | FunctionCallOutputItemOutputInputImage
+    | InputFile
+    | InputAudio
+    | InputVideo
+  >;
 
 export const FunctionCallOutputItemTypeFunctionCallOutput = {
   FunctionCallOutput: "function_call_output",
@@ -74,7 +92,13 @@ export type FunctionCallOutputItem = {
   id?: string | null | undefined;
   output:
     | string
-    | Array<InputText | FunctionCallOutputItemOutputInputImage | InputFile>;
+    | Array<
+      | InputText
+      | FunctionCallOutputItemOutputInputImage
+      | InputFile
+      | InputAudio
+      | InputVideo
+    >;
   status?: ToolCallStatus | null | undefined;
   type: FunctionCallOutputItemTypeFunctionCallOutput;
 };
@@ -128,7 +152,9 @@ export function functionCallOutputItemOutputInputImageToJSON(
 export type FunctionCallOutputItemOutputUnion1$Outbound =
   | InputText$Outbound
   | FunctionCallOutputItemOutputInputImage$Outbound
-  | InputFile$Outbound;
+  | InputFile$Outbound
+  | InputAudio$Outbound
+  | InputVideo$Outbound;
 
 /** @internal */
 export const FunctionCallOutputItemOutputUnion1$outboundSchema: z.ZodType<
@@ -138,6 +164,8 @@ export const FunctionCallOutputItemOutputUnion1$outboundSchema: z.ZodType<
   InputText$outboundSchema,
   z.lazy(() => FunctionCallOutputItemOutputInputImage$outboundSchema),
   InputFile$outboundSchema,
+  InputAudio$outboundSchema,
+  InputVideo$outboundSchema,
 ]);
 
 export function functionCallOutputItemOutputUnion1ToJSON(
@@ -157,6 +185,8 @@ export type FunctionCallOutputItemOutputUnion2$Outbound =
     | InputText$Outbound
     | FunctionCallOutputItemOutputInputImage$Outbound
     | InputFile$Outbound
+    | InputAudio$Outbound
+    | InputVideo$Outbound
   >;
 
 /** @internal */
@@ -169,6 +199,8 @@ export const FunctionCallOutputItemOutputUnion2$outboundSchema: z.ZodType<
     InputText$outboundSchema,
     z.lazy(() => FunctionCallOutputItemOutputInputImage$outboundSchema),
     InputFile$outboundSchema,
+    InputAudio$outboundSchema,
+    InputVideo$outboundSchema,
   ])),
 ]);
 
@@ -198,6 +230,8 @@ export type FunctionCallOutputItem$Outbound = {
       | InputText$Outbound
       | FunctionCallOutputItemOutputInputImage$Outbound
       | InputFile$Outbound
+      | InputAudio$Outbound
+      | InputVideo$Outbound
     >;
   status?: string | null | undefined;
   type: string;
@@ -216,6 +250,8 @@ export const FunctionCallOutputItem$outboundSchema: z.ZodType<
       InputText$outboundSchema,
       z.lazy(() => FunctionCallOutputItemOutputInputImage$outboundSchema),
       InputFile$outboundSchema,
+      InputAudio$outboundSchema,
+      InputVideo$outboundSchema,
     ])),
   ]),
   status: z.nullable(ToolCallStatus$outboundSchema).optional(),
