@@ -12996,6 +12996,63 @@ components:
         - 'format'
         - 'data_base64'
       type: 'object'
+    DecisionsMultiChoiceAnswer:
+      properties:
+        choices:
+          description: 'Every selected option key; empty when no option applies.'
+          items:
+            type: 'string'
+          type: 'array'
+        confidence:
+          description: 'The probability that `choices` is exactly the right set.'
+          format: 'double'
+          type: 'number'
+        probabilities:
+          additionalProperties:
+            format: 'double'
+            type: 'number'
+          description: 'The probability that each option applies, judged on its own; they need not sum to 1.'
+          type: 'object'
+        type:
+          enum:
+            - 'multi_choice'
+          type: 'string'
+      required:
+        - 'type'
+        - 'choices'
+      type: 'object'
+    DecisionsMultiChoiceQuestion:
+      description: 'Selects every option in `criteria` that applies, possibly none, in one pass. Answered only by endpoints that serve it natively; every other endpoint rejects it with `400` before anything is sent upstream.'
+      properties:
+        criteria:
+          additionalProperties:
+            anyOf:
+              - type: 'string'
+              - additionalProperties: {}
+                type: 'object'
+              - items: {}
+                type: 'array'
+              - type: 'null'
+            description: 'A plain string, or a JSON object or array of structured guidance.'
+          minProperties: 1
+          type: 'object'
+        instructions:
+          anyOf:
+            - type: 'string'
+            - additionalProperties: {}
+              type: 'object'
+            - items: {}
+              type: 'array'
+            - type: 'null'
+          description: 'A plain string, or a JSON object or array of structured guidance.'
+        type:
+          enum:
+            - 'multi_choice'
+          type: 'string'
+      required:
+        - 'type'
+        - 'criteria'
+      type: 'object'
     DecisionsNativeEvidenceSource:
       properties:
         block:
@@ -13106,11 +13163,12 @@ components:
             - description: 'Provider routing preferences for the request.'
         questions:
           additionalProperties:
-            description: 'A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.'
+            description: 'A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxQuestion'
                 choice: '#/components/schemas/DecisionsChoiceQuestion'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceQuestion'
                 noul: '#/components/schemas/DecisionsNoulQuestion'
                 score: '#/components/schemas/DecisionsScoreQuestion'
               propertyName: 'type'
@@ -13119,6 +13177,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceQuestion'
               - $ref: '#/components/schemas/DecisionsScoreQuestion'
               - $ref: '#/components/schemas/DecisionsBoxQuestion'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceQuestion'
           type: 'object'
         session_id:
           description: 'A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.'
@@ -13152,11 +13211,12 @@ components:
           type: 'array'
         answers:
           additionalProperties:
-            description: 'A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.'
+            description: 'A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxAnswer'
                 choice: '#/components/schemas/DecisionsChoiceAnswer'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceAnswer'
                 noul: '#/components/schemas/DecisionsNoulAnswer'
                 refusal: '#/components/schemas/DecisionsRefusalAnswer'
                 score: '#/components/schemas/DecisionsScoreAnswer'
@@ -13166,6 +13226,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsScoreAnswer'
               - $ref: '#/components/schemas/DecisionsBoxAnswer'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsRefusalAnswer'
           type: 'object'
         id:
@@ -14343,7 +14404,7 @@ components:
             - description: 'Provider routing preferences for the request.'
         questions:
           additionalProperties:
-            description: 'A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
+            description: 'A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. `multi_choice` selects every option in `criteria` that applies, possibly none. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxQuestion'
@@ -14356,6 +14417,7 @@ components:
                 extract_number: '#/components/schemas/DecisionsV1ExtractNumberQuestion'
                 extract_text: '#/components/schemas/DecisionsV1ExtractTextQuestion'
                 extract_time: '#/components/schemas/DecisionsV1ExtractTimeQuestion'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceQuestion'
                 multi_extract_date: '#/components/schemas/DecisionsV1MultiExtractDateQuestion'
                 multi_extract_number: '#/components/schemas/DecisionsV1MultiExtractNumberQuestion'
                 multi_extract_text: '#/components/schemas/DecisionsV1MultiExtractTextQuestion'
@@ -14369,6 +14431,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceQuestion'
               - $ref: '#/components/schemas/DecisionsScoreQuestion'
               - $ref: '#/components/schemas/DecisionsBoxQuestion'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractTextQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractNumberQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractDateQuestion'
@@ -14431,6 +14494,7 @@ components:
                 extract_number: '#/components/schemas/DecisionsV1ExtractNumberAnswer'
                 extract_text: '#/components/schemas/DecisionsV1ExtractTextAnswer'
                 extract_time: '#/components/schemas/DecisionsV1ExtractTimeAnswer'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceAnswer'
                 multi_extract_date: '#/components/schemas/DecisionsV1MultiExtractDateAnswer'
                 multi_extract_number: '#/components/schemas/DecisionsV1MultiExtractNumberAnswer'
                 multi_extract_text: '#/components/schemas/DecisionsV1MultiExtractTextAnswer'
@@ -14443,6 +14507,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsScoreAnswer'
               - $ref: '#/components/schemas/DecisionsBoxAnswer'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsRefusalAnswer'
               - $ref: '#/components/schemas/DecisionsV1ExtractTextAnswer'
               - $ref: '#/components/schemas/DecisionsV1ExtractNumberAnswer'
