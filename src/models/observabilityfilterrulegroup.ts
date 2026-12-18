@@ -22,6 +22,7 @@ export const Field = {
   UserId: "user_id",
   ApiKeyName: "api_key_name",
   FinishReason: "finish_reason",
+  ZdrEnforced: "zdr_enforced",
   Input: "input",
   Output: "output",
   TotalCost: "total_cost",
