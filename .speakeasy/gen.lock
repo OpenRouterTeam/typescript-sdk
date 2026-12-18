@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 946d0a4c96663a7299c560ef623214b0
+  docChecksum: d41a347f1971b20add286b2bd3ee2f82
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.256
-  configChecksum: dcce8edf228af36e8cdf5f096e4d1851
+  releaseVersion: 1.5.257
+  configChecksum: 6ff02d5834372c1bfe2b5c2a1c769eea
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24931,4 +24931,3 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.observability.list()`:  `response.data[].union(arize).filterRules.groups[].rules[].field.enum(zdrEnforced)` **Added**\n* `openrouter.observability.create()`: \n  *  `request.createObservabilityDestinationRequest.filterRules.groups[].rules[].field.enum(zdrEnforced)` **Added**\n  *  `response.data.union(datadog).filterRules.groups[].rules[].field.enum(zdrEnforced)` **Added**\n* `openrouter.observability.get()`:  `response.data.union(clickhouse).filterRules.groups[].rules[].field.enum(zdrEnforced)` **Added**\n* `openrouter.observability.update()`: \n  *  `request.updateObservabilityDestinationRequest.filterRules.groups[].rules[].field.enum(zdrEnforced)` **Added**\n  *  `response.data.union(clickhouse).filterRules.groups[].rules[].field.enum(zdrEnforced)` **Added**\n"
