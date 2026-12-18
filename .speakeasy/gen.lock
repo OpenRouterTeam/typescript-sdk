@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: d41a347f1971b20add286b2bd3ee2f82
+  docChecksum: d06f0185f1df292f598c6712f261ef8e
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.257
-  configChecksum: 6ff02d5834372c1bfe2b5c2a1c769eea
+  releaseVersion: 1.5.258
+  configChecksum: 9669441be4d0ad99bfd78c1a299d0930
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
