@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 6ff7f43c2ac17366a1318a18fe773207
+  docChecksum: 3bda90b8aeda424fa5fd9fe29fbff14e
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.259
-  configChecksum: d710aad3ee5ab13ccacc46eea2fa4063
+  releaseVersion: 1.5.260
+  configChecksum: 2fa8a2902ff43a0da886d50d23a81dc4
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3622,6 +3622,7 @@ trackedFiles:
   docs/models/createscimsyncjobresponse.mdx:
     id: 9b5f284ac7eb
     pristine_git_object: cc3a131d8b1b9d9db3904a84575d761ede84ce5d
+  docs/models/createshadowrulerequest.mdx: {}
   docs/models/createworkspacerequest.md:
     id: 8e9411a464de
     last_write_checksum: sha1:e90b29dbe637a8fb0d8be53f0593ffc9787cc1bf
@@ -4063,6 +4064,7 @@ trackedFiles:
     pristine_git_object: 03bacb6268d3df8258a7f2c1f34fe1e594fab8d6
   docs/models/deletescimgroupoptoutresponse.mdx: {}
   docs/models/deletescimorganizationrolemappingresponse.mdx: {}
+  docs/models/deleteshadowruleresponse.mdx: {}
   docs/models/deleteworkspacebudgetresponse.md:
     id: 3f9e0c7bda7e
     last_write_checksum: sha1:4e5e504602df23c0d6321efc19451fdcaa9fb8a7
@@ -5709,6 +5711,7 @@ trackedFiles:
   docs/models/incompletedetailsreason.mdx:
     id: 23d5913bfe26
     pristine_git_object: 1c9476978992c198c1362f6bb34915b9801cf740
+  docs/models/ineligibilityreason.mdx: {}
   docs/models/input1.md:
     id: 13ac5c7b8e41
     last_write_checksum: sha1:3c27b005986ff4c54ae8fbfc1462745abee1028e
@@ -6312,6 +6315,9 @@ trackedFiles:
     id: 00c0d0c56555
     pristine_git_object: 6b8a94bd34042af4dd07ddb913923e0fef93a843
   docs/models/listscimorganizationrolemappingsresponse.mdx: {}
+  docs/models/listshadowrulesresponse.mdx: {}
+  docs/models/listshadowruletargetsresponse.mdx: {}
+  docs/models/listshadowruletargetsresponsedata.mdx: {}
   docs/models/listtoolsresponse.mdx:
     id: 5e4b02e4e15f
     pristine_git_object: 7a48825fd5882c908052e8ca7c9846d65525bc44
@@ -8409,6 +8415,8 @@ trackedFiles:
   docs/models/operations/createscimsyncjobresponse.mdx:
     id: 2d76b1e8e8b7
     pristine_git_object: 2b1468ef2ef7fd6c3b4d516ab102af6ad40668a3
+  docs/models/operations/createshadowruleglobals.mdx: {}
+  docs/models/operations/createshadowrulerequest.mdx: {}
   docs/models/operations/createsystemoneglobals.mdx:
     id: 984ed7850b98
     pristine_git_object: c03945778b1372a90ba1f28749a3dfb6f3326582
@@ -8616,6 +8624,8 @@ trackedFiles:
   docs/models/operations/deletescimgrouppolicyoptoutrequest.mdx: {}
   docs/models/operations/deletescimorganizationrolemappingglobals.mdx: {}
   docs/models/operations/deletescimorganizationrolemappingrequest.mdx: {}
+  docs/models/operations/deleteshadowruleglobals.mdx: {}
+  docs/models/operations/deleteshadowrulerequest.mdx: {}
   docs/models/operations/deletevaultsecretglobals.mdx:
     id: 86f37fc451c3
     pristine_git_object: cfab57a4a7dea08e79d87caa3a911b8e92f4db0e
@@ -9191,6 +9201,8 @@ trackedFiles:
   docs/models/operations/getsessioncostresponse.mdx:
     id: 4a5ac507b601
     pristine_git_object: fd52ba8e496c4165b92e32d8ed0199f227fce80a
+  docs/models/operations/getshadowruleglobals.mdx: {}
+  docs/models/operations/getshadowrulerequest.mdx: {}
   docs/models/operations/getspeechmodelglobals.mdx: {}
   docs/models/operations/getspeechmodelrequest.mdx: {}
   docs/models/operations/gettaskclassificationsglobals.md:
@@ -9780,6 +9792,10 @@ trackedFiles:
     pristine_git_object: bfd3f13fb3b8fc020f0172d2676c6b42d80e1101
   docs/models/operations/listscimorganizationrolemappingsglobals.mdx: {}
   docs/models/operations/listscimorganizationrolemappingsrequest.mdx: {}
+  docs/models/operations/listshadowrulesglobals.mdx: {}
+  docs/models/operations/listshadowrulesrequest.mdx: {}
+  docs/models/operations/listshadowruletargetsglobals.mdx: {}
+  docs/models/operations/listshadowruletargetsrequest.mdx: {}
   docs/models/operations/listspeechmodelsglobals.mdx: {}
   docs/models/operations/listspeechmodelsrequest.mdx: {}
   docs/models/operations/listtag.mdx: {}
@@ -10248,6 +10264,8 @@ trackedFiles:
     pristine_git_object: 3fd157ff251bc1c0ea914dc84b9c3b024bbcb900
   docs/models/operations/updatescimgrouppolicyassignmentglobals.mdx: {}
   docs/models/operations/updatescimgrouppolicyassignmentrequest.mdx: {}
+  docs/models/operations/updateshadowruleglobals.mdx: {}
+  docs/models/operations/updateshadowrulerequest.mdx: {}
   docs/models/operations/updateworkspaceglobals.md:
     id: c1892ff792dc
     last_write_checksum: sha1:9f38c6549f864b8b76e1dcf6f06aad5523ba1189
@@ -12546,6 +12564,12 @@ trackedFiles:
   docs/models/shadowedby.mdx:
     id: c45218bca65d
     pristine_git_object: e247a0b8da54b8ea25ac4aaadf41ed4fd9a6a524
+  docs/models/shadowrule.mdx: {}
+  docs/models/shadowrulebyokkeytarget.mdx: {}
+  docs/models/shadowruleendpointtarget.mdx: {}
+  docs/models/shadowruleendpointtargetquantization.mdx: {}
+  docs/models/shadowruleendpointtargetservicetier.mdx: {}
+  docs/models/shadowruleresponse.mdx: {}
   docs/models/shellcallitem.md:
     id: c1e5babd4a6a
     last_write_checksum: sha1:767d0b10500ad8c0b4cc9ae967652ae3b9007996
@@ -13951,6 +13975,7 @@ trackedFiles:
     id: 7d08e38ab31d
     pristine_git_object: ccb5cf88a4643477eb0ce2346c29ed71c04f58d1
   docs/models/updatescimgrouppolicyassignmentrequest.mdx: {}
+  docs/models/updateshadowrulerequest.mdx: {}
   docs/models/updateworkspacerequest.md:
     id: 9e53386960ad
     last_write_checksum: sha1:476fb50446924122b7cb274a9a6788daf8e284a7
@@ -14648,6 +14673,7 @@ trackedFiles:
   docs/sdks/scim/README.mdx:
     id: fd6d8a91a053
     pristine_git_object: 006796f6abf9d50d87ae424e304df2b86eb53997
+  docs/sdks/shadowrouting/README.mdx: {}
   docs/sdks/stt/README.md:
     id: 0806154492f9
     last_write_checksum: sha1:aa311f9602dfafdcb8dea4d91c4549876cecc37f
@@ -15156,6 +15182,12 @@ trackedFiles:
   src/funcs/scimUpdate.ts:
     id: 165bac1c9819
     pristine_git_object: c19ce9c7e1a5313ffc6b722251ec4d22dd115ffc
+  src/funcs/shadowRoutingCreate.ts: {}
+  src/funcs/shadowRoutingDelete.ts: {}
+  src/funcs/shadowRoutingGet.ts: {}
+  src/funcs/shadowRoutingList.ts: {}
+  src/funcs/shadowRoutingListTargets.ts: {}
+  src/funcs/shadowRoutingUpdate.ts: {}
   src/funcs/sttCreateTranscription.ts:
     id: 90b735003ac7
     pristine_git_object: 0c666cec81fc6e205a624ef832ca706e1d9d8a57
@@ -16263,6 +16295,7 @@ trackedFiles:
   src/models/createscimsyncjobresponse.ts:
     id: cbd527ad55e4
     pristine_git_object: 0f81d8c1e34b62759ab8d1b92ceb94675a577ebb
+  src/models/createshadowrulerequest.ts: {}
   src/models/createworkspacerequest.ts:
     id: 729716a42b74
     pristine_git_object: daf9d64ee2b5a9546d7d1756efea85c2aaf28348
@@ -16416,6 +16449,7 @@ trackedFiles:
     pristine_git_object: d4c542e500cb2b05dd7a3c95e91ddb1ca8f7173b
   src/models/deletescimgroupoptoutresponse.ts: {}
   src/models/deletescimorganizationrolemappingresponse.ts: {}
+  src/models/deleteshadowruleresponse.ts: {}
   src/models/deleteworkspacebudgetresponse.ts:
     id: abfb4f8daac9
     pristine_git_object: 2e1f60a91eab9082fb13b33fa2abc69c1f94a564
@@ -17029,6 +17063,8 @@ trackedFiles:
     id: d3fac2f94e20
     pristine_git_object: 5b63973a8724442c77527f11a557dfc84d5ea409
   src/models/listscimorganizationrolemappingsresponse.ts: {}
+  src/models/listshadowrulesresponse.ts: {}
+  src/models/listshadowruletargetsresponse.ts: {}
   src/models/listtoolsresponse.ts:
     id: d36b0fe12aa7
     pristine_git_object: 0efff11ce4fa652d75b3ea5cc862f434f048f4a6
@@ -17512,6 +17548,7 @@ trackedFiles:
   src/models/operations/createscimsyncjob.ts:
     id: ebd7800a291d
     pristine_git_object: 38b8d8511d4503a767e6483091e00d06047cb276
+  src/models/operations/createshadowrule.ts: {}
   src/models/operations/createsystemone.ts:
     id: ac12b9bcab42
     pristine_git_object: 8577f62cf4d311802bfaa54f3d251c5b4894d9b3
@@ -17574,6 +17611,7 @@ trackedFiles:
     pristine_git_object: 45d7fdf9e103ebc9c1f0e1f955fdfa1adb80f277
   src/models/operations/deletescimgrouppolicyoptout.ts: {}
   src/models/operations/deletescimorganizationrolemapping.ts: {}
+  src/models/operations/deleteshadowrule.ts: {}
   src/models/operations/deletevaultsecret.ts:
     id: 8a4e4d594e51
     pristine_git_object: 06bdb0c92646f7055ed19cbc6df50aed02077ece
@@ -17694,6 +17732,7 @@ trackedFiles:
   src/models/operations/getsessioncost.ts:
     id: 64d7aeafa13e
     pristine_git_object: a3e95f0b6c906a547972e342eeaa74ff86baadde
+  src/models/operations/getshadowrule.ts: {}
   src/models/operations/getspeechmodel.ts: {}
   src/models/operations/gettaskclassifications.ts:
     id: 8482753ddd33
@@ -17834,6 +17873,8 @@ trackedFiles:
     id: f6a6cc9a951f
     pristine_git_object: 76f7457be38af733c73dd7de01d8a24bf6305b79
   src/models/operations/listscimorganizationrolemappings.ts: {}
+  src/models/operations/listshadowrules.ts: {}
+  src/models/operations/listshadowruletargets.ts: {}
   src/models/operations/listspeechmodels.ts: {}
   src/models/operations/listtools.ts:
     id: 42a61de0bc0f
@@ -17921,6 +17962,7 @@ trackedFiles:
     id: 6b5a9008ec50
     pristine_git_object: 01f1f1a6e40909812c77a29e96924ed3ae237088
   src/models/operations/updatescimgrouppolicyassignment.ts: {}
+  src/models/operations/updateshadowrule.ts: {}
   src/models/operations/updateworkspace.ts:
     id: b10c83b1ce4f
     pristine_git_object: 83e9ddc2f1a627e2875fb531b43454d6275731fc
@@ -18494,6 +18536,10 @@ trackedFiles:
   src/models/setfilteroperator.ts:
     id: 96f1a2679754
     pristine_git_object: 4c676c8e8d9c613dff792dcd619f134edf0f1989
+  src/models/shadowrule.ts: {}
+  src/models/shadowrulebyokkeytarget.ts: {}
+  src/models/shadowruleendpointtarget.ts: {}
+  src/models/shadowruleresponse.ts: {}
   src/models/shellcallitem.ts:
     id: a94bd412c431
     pristine_git_object: af7cfa0bcc37c07c11e5b3f35ae7d0ff834d5aba
@@ -18822,6 +18868,7 @@ trackedFiles:
     id: 36503c874458
     pristine_git_object: ee2b015d94e8ac2de50308dfd728c72a340300ad
   src/models/updatescimgrouppolicyassignmentrequest.ts: {}
+  src/models/updateshadowrulerequest.ts: {}
   src/models/updateworkspacerequest.ts:
     id: 84dd4f01b245
     pristine_git_object: 239740764c3d1131c26598bccbf46809d98a8424
@@ -19083,6 +19130,7 @@ trackedFiles:
   src/sdk/sdk.ts:
     id: 784571af2f69
     pristine_git_object: d9ffd618665fade478a01985ce3a50b4bf03724f
+  src/sdk/shadowrouting.ts: {}
   src/sdk/stt.ts:
     id: fd9e88c22d1f
     pristine_git_object: 0d9653a54123f8e3f0c296810bdedefd5687b81e
@@ -24934,5 +24982,118 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listShadowRules:
+    speakeasy-default-list-shadow-rules:
+      parameters:
+        query:
+          workspace_id: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        "200":
+          application/json: {"data": [{"created_at": "2026-10-21T10:30:00.000Z", "enabled": true, "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b", "sample_percent": 10, "source_model": "anthropic/claude-opus-5.5-20260921", "target_byok_key_id": null, "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890", "target_model": null, "updated_at": "2026-10-21T10:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000"}]}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createShadowRule:
+    speakeasy-default-create-shadow-rule:
+      requestBody:
+        application/json: {"enabled": true, "source_model": "anthropic/claude-opus-5.5-20260921", "target_byok_key_id": null, "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890", "target_model": null, "workspace_id": "550e8400-e29b-41d4-a716-446655440000"}
+      responses:
+        "201":
+          application/json: {"data": {"created_at": "2026-10-21T10:30:00.000Z", "enabled": true, "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b", "sample_percent": 10, "source_model": "anthropic/claude-opus-5.5-20260921", "target_byok_key_id": null, "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890", "target_model": null, "updated_at": "2026-10-21T10:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteShadowRule:
+    speakeasy-default-delete-shadow-rule:
+      parameters:
+        path:
+          id: "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+      responses:
+        "200":
+          application/json: {"deleted": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getShadowRule:
+    speakeasy-default-get-shadow-rule:
+      parameters:
+        path:
+          id: "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "2026-10-21T10:30:00.000Z", "enabled": true, "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b", "sample_percent": 10, "source_model": "anthropic/claude-opus-5.5-20260921", "target_byok_key_id": null, "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890", "target_model": null, "updated_at": "2026-10-21T10:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateShadowRule:
+    speakeasy-default-update-shadow-rule:
+      parameters:
+        path:
+          id: "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b"
+      requestBody:
+        application/json: {}
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "2026-10-21T10:30:00.000Z", "enabled": true, "id": "019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b", "sample_percent": 10, "source_model": "anthropic/claude-opus-5.5-20260921", "target_byok_key_id": null, "target_endpoint_id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890", "target_model": null, "updated_at": "2026-10-21T10:30:00.000Z", "workspace_id": "550e8400-e29b-41d4-a716-446655440000"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listShadowRuleTargets:
+    speakeasy-default-list-shadow-rule-targets:
+      parameters:
+        query:
+          workspace_id: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        "200":
+          application/json: {"data": {"byok_keys": [{"allowed_models": null, "id": "3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f", "name": "Production Anthropic Key"}], "endpoints": [{"id": "7f1e2d3c-4b5a-4c6d-8e7f-901234567890", "ineligibility_reasons": [], "is_draft": false, "is_private": true, "model": "anthropic/claude-opus-5.5-20260921", "provider_name": "Anthropic", "provider_region": null, "quantization": null, "service_tier": null}]}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse).data[].imageEditDetails` **Added**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(BatchImageGenerationResponse).data[].imageEditDetails` **Added**\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(BatchImageGenerationResponse).data[].imageEditDetails` **Added**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(BatchImageGenerationResponse).data[].imageEditDetails` **Added**\n* `openrouter.images.generate()`: \n  *  `request.imageGenerationRequest.imageEditDetails` **Added**\n  *  `response.data[].imageEditDetails` **Added**\n* `openrouter.images.createJob()`: \n  *  `request.imageGenerationRequest.imageEditDetails` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.shadowRouting.list()`: **Added**\n* `openrouter.shadowRouting.create()`: **Added**\n* `openrouter.shadowRouting.delete()`: **Added**\n* `openrouter.shadowRouting.get()`: **Added**\n* `openrouter.shadowRouting.update()`: **Added**\n* `openrouter.shadowRouting.listTargets()`: **Added**\n* `openrouter.workspaces.list()`:  `response.data[].shadowApiKeyHash` **Added**\n* `openrouter.workspaces.create()`:  `response.data.shadowApiKeyHash` **Added**\n* `openrouter.workspaces.get()`:  `response.data.shadowApiKeyHash` **Added**\n* `openrouter.workspaces.update()`: \n  *  `request.updateWorkspaceRequest.shadowApiKeyHash` **Added**\n  *  `response.data.shadowApiKeyHash` **Added**\n"

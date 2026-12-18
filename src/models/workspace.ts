@@ -85,6 +85,10 @@ export type Workspace = {
    */
   name: string;
   /**
+   * Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
+   */
+  shadowApiKeyHash?: string | null | undefined;
+  /**
    * URL-friendly slug for the workspace
    */
   slug: string;
@@ -113,6 +117,7 @@ export const Workspace$inboundSchema: z.ZodType<Workspace, unknown> = z.object({
   is_observability_broadcast_enabled: z.boolean().optional(),
   is_observability_io_logging_enabled: z.boolean().optional(),
   name: z.string(),
+  shadow_api_key_hash: z.nullable(z.string()).optional(),
   slug: z.string(),
   updated_at: z.nullable(z.string()),
 }).transform((v) => {
@@ -131,6 +136,7 @@ export const Workspace$inboundSchema: z.ZodType<Workspace, unknown> = z.object({
     "is_data_discount_logging_enabled": "isDataDiscountLoggingEnabled",
     "is_observability_broadcast_enabled": "isObservabilityBroadcastEnabled",
     "is_observability_io_logging_enabled": "isObservabilityIoLoggingEnabled",
+    "shadow_api_key_hash": "shadowApiKeyHash",
     "updated_at": "updatedAt",
   });
 });

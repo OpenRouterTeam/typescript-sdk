@@ -81,6 +81,10 @@ export type UpdateWorkspaceRequest = {
    */
   name?: string | undefined;
   /**
+   * Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
+   */
+  shadowApiKeyHash?: string | null | undefined;
+  /**
    * New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
    */
   slug?: string | undefined;
@@ -106,6 +110,7 @@ export type UpdateWorkspaceRequest$Outbound = {
   is_observability_broadcast_enabled?: boolean | undefined;
   is_observability_io_logging_enabled?: boolean | undefined;
   name?: string | undefined;
+  shadow_api_key_hash?: string | null | undefined;
   slug?: string | undefined;
 };
 
@@ -128,6 +133,7 @@ export const UpdateWorkspaceRequest$outboundSchema: z.ZodType<
   isObservabilityBroadcastEnabled: z.boolean().optional(),
   isObservabilityIoLoggingEnabled: z.boolean().optional(),
   name: z.string().optional(),
+  shadowApiKeyHash: z.nullable(z.string()).optional(),
   slug: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
@@ -141,6 +147,7 @@ export const UpdateWorkspaceRequest$outboundSchema: z.ZodType<
     isDataDiscountLoggingEnabled: "is_data_discount_logging_enabled",
     isObservabilityBroadcastEnabled: "is_observability_broadcast_enabled",
     isObservabilityIoLoggingEnabled: "is_observability_io_logging_enabled",
+    shadowApiKeyHash: "shadow_api_key_hash",
   });
 });
 
