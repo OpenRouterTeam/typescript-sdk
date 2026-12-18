@@ -5484,6 +5484,11 @@ components:
     BatchImageGenerationImage:
       description: 'A generated image, as a link to its stored copy'
       properties:
+        image_edit_details:
+          description: 'Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.'
+          items:
+            $ref: '#/components/schemas/ImageEditDetail'
+          type: 'array'
         layer:
           $ref: '#/components/schemas/ImageGenerationLayer'
         media_type:
@@ -19227,6 +19232,34 @@ components:
         aspect_ratio: '16:9'
         quality: 'high'
       type: 'object'
+    ImageEditDetail:
+      description: 'Encrypted provider state for continuing an edit of a generated image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`.'
+      example:
+        data: 'gAAAAABo...'
+        format: 'openai-images-v1'
+        id: '6e9cd392-c86f-4fa9-92b4-b415e67cdb2a'
+        type: 'image_edit.encrypted'
+      properties:
+        data:
+          description: 'Opaque provider state. Pass it back unchanged.'
+          type: 'string'
+        format:
+          enum:
+            - 'openai-images-v1'
+            - 'google-gemini-v1'
+          type: 'string'
+        id:
+          description: 'Provider identifier of the generation the state belongs to, when it returns one.'
+          type: 'string'
+        type:
+          enum:
+            - 'image_edit.encrypted'
+          type: 'string'
+      required:
+        - 'type'
+        - 'format'
+        - 'data'
+      type: 'object'
     ImageEndpoint:
       description: 'An endpoint that serves a given image model.'
       example:
@@ -19749,6 +19782,12 @@ components:
           description: 'Display time of each animation frame in milliseconds (20-2000) when `output_format` is `gif`. Ignored by models that do not produce animations.'
           example: 100
           type: 'integer'
+        image_edit_details:
+          description: 'Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.'
+          items:
+            $ref: '#/components/schemas/ImageEditDetail'
+          maxItems: 1
+          type: 'array'
         input_references:
           description: 'Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.'
           items:
@@ -19876,6 +19915,11 @@ components:
               b64_json:
                 description: 'Base64-encoded image bytes. Present unless the request asked for `response_format: "url"` and `url` was issued.'
                 type: 'string'
+              image_edit_details:
+                description: 'Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.'
+                items:
+                  $ref: '#/components/schemas/ImageEditDetail'
+                type: 'array'
               layer:
                 $ref: '#/components/schemas/ImageGenerationLayer'
               media_type:
