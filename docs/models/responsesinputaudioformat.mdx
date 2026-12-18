@@ -1,0 +1,22 @@
+---
+title: "ResponsesInputAudioFormat"
+---
+
+Raw PCM requires the source sample rate in Hz. Encoded containers carry their own sample rate.
+
+## Example Usage
+
+```typescript
+import { ResponsesInputAudioFormat } from "@openrouter/sdk/models";
+
+let value: ResponsesInputAudioFormat = {
+  type: "audio/pcm",
+};
+```
+
+## Fields
+
+| Field                                                                              | Type                                                                               | Required                                                                           | Description                                                                        |
+| ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `sampleRate`                                                                       | *number*                                                                           | ➖                                                                 | Sample rate in Hz. Required only for raw PCM.                                      |
+| `type`                                                                             | [models.ResponsesInputAudioFormatType](../models/responsesinputaudioformattype.mdx) | ✔️                                                                 | N/A                                                                                |

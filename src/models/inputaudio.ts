@@ -9,16 +9,34 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+import {
+  ResponsesInputAudioFormat,
+  ResponsesInputAudioFormat$inboundSchema,
+  ResponsesInputAudioFormat$Outbound,
+  ResponsesInputAudioFormat$outboundSchema,
+} from "./responsesinputaudioformat.js";
 
 export const InputAudioFormat = {
   Mp3: "mp3",
   Wav: "wav",
+  M4a: "m4a",
+  Mp4: "mp4",
+  Webm: "webm",
+  Ogg: "ogg",
+  Pcm: "pcm",
 } as const;
 export type InputAudioFormat = OpenEnum<typeof InputAudioFormat>;
 
+/**
+ * Base64 audio with its container format or raw PCM sample rate.
+ */
 export type InputAudioInputAudio = {
   data: string;
   format: InputAudioFormat;
+  /**
+   * Sample rate in Hz. Required only for raw PCM.
+   */
+  sampleRate?: any | undefined;
 };
 
 /**
@@ -26,9 +44,16 @@ export type InputAudioInputAudio = {
  */
 export type InputAudio = {
   /**
-   * Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL
+   * Base64 audio data URL for WAV, MP3, MP4/M4A, WebM, Ogg, or raw PCM.
    */
   audioUrl?: string | undefined;
+  /**
+   * Raw PCM requires the source sample rate in Hz. Encoded containers carry their own sample rate.
+   */
+  format?: ResponsesInputAudioFormat | undefined;
+  /**
+   * Base64 audio with its container format or raw PCM sample rate.
+   */
   inputAudio?: InputAudioInputAudio | undefined;
   type: "input_audio";
 };
@@ -51,11 +76,17 @@ export const InputAudioInputAudio$inboundSchema: z.ZodType<
 > = z.object({
   data: z.string(),
   format: InputAudioFormat$inboundSchema,
+  sample_rate: z.any().optional(),
+}).transform((v) => {
+  return remap$(v, {
+    "sample_rate": "sampleRate",
+  });
 });
 /** @internal */
 export type InputAudioInputAudio$Outbound = {
   data: string;
   format: string;
+  sample_rate?: any | undefined;
 };
 
 /** @internal */
@@ -65,6 +96,11 @@ export const InputAudioInputAudio$outboundSchema: z.ZodType<
 > = z.object({
   data: z.string(),
   format: InputAudioFormat$outboundSchema,
+  sampleRate: z.any().optional(),
+}).transform((v) => {
+  return remap$(v, {
+    sampleRate: "sample_rate",
+  });
 });
 
 export function inputAudioInputAudioToJSON(
@@ -88,6 +124,7 @@ export function inputAudioInputAudioFromJSON(
 export const InputAudio$inboundSchema: z.ZodType<InputAudio, unknown> = z
   .object({
     audio_url: z.string().optional(),
+    format: ResponsesInputAudioFormat$inboundSchema.optional(),
     input_audio: z.lazy(() => InputAudioInputAudio$inboundSchema).optional(),
     type: z.literal("input_audio"),
   }).transform((v) => {
@@ -99,6 +136,7 @@ export const InputAudio$inboundSchema: z.ZodType<InputAudio, unknown> = z
 /** @internal */
 export type InputAudio$Outbound = {
   audio_url?: string | undefined;
+  format?: ResponsesInputAudioFormat$Outbound | undefined;
   input_audio?: InputAudioInputAudio$Outbound | undefined;
   type: "input_audio";
 };
@@ -109,6 +147,7 @@ export const InputAudio$outboundSchema: z.ZodType<
   InputAudio
 > = z.object({
   audioUrl: z.string().optional(),
+  format: ResponsesInputAudioFormat$outboundSchema.optional(),
   inputAudio: z.lazy(() => InputAudioInputAudio$outboundSchema).optional(),
   type: z.literal("input_audio"),
 }).transform((v) => {

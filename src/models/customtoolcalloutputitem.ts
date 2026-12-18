@@ -7,6 +7,11 @@ import { remap as remap$ } from "../lib/primitives.js";
 import * as openEnums from "../types/enums.js";
 import { ClosedEnum, OpenEnum } from "../types/enums.js";
 import {
+  InputAudio,
+  InputAudio$Outbound,
+  InputAudio$outboundSchema,
+} from "./inputaudio.js";
+import {
   InputFile,
   InputFile$Outbound,
   InputFile$outboundSchema,
@@ -16,6 +21,11 @@ import {
   InputText$Outbound,
   InputText$outboundSchema,
 } from "./inputtext.js";
+import {
+  InputVideo,
+  InputVideo$Outbound,
+  InputVideo$outboundSchema,
+} from "./inputvideo.js";
 import {
   PromptCacheBreakpoint,
   PromptCacheBreakpoint$Outbound,
@@ -49,11 +59,19 @@ export type CustomToolCallOutputItemOutputInputImage = {
 export type CustomToolCallOutputItemOutputUnion1 =
   | InputText
   | CustomToolCallOutputItemOutputInputImage
-  | InputFile;
+  | InputFile
+  | InputAudio
+  | InputVideo;
 
 export type CustomToolCallOutputItemOutputUnion2 =
   | string
-  | Array<InputText | CustomToolCallOutputItemOutputInputImage | InputFile>;
+  | Array<
+    | InputText
+    | CustomToolCallOutputItemOutputInputImage
+    | InputFile
+    | InputAudio
+    | InputVideo
+  >;
 
 export const CustomToolCallOutputItemTypeCustomToolCallOutput = {
   CustomToolCallOutput: "custom_tool_call_output",
@@ -70,7 +88,13 @@ export type CustomToolCallOutputItem = {
   id?: string | undefined;
   output:
     | string
-    | Array<InputText | CustomToolCallOutputItemOutputInputImage | InputFile>;
+    | Array<
+      | InputText
+      | CustomToolCallOutputItemOutputInputImage
+      | InputFile
+      | InputAudio
+      | InputVideo
+    >;
   type: CustomToolCallOutputItemTypeCustomToolCallOutput;
 };
 
@@ -123,7 +147,9 @@ export function customToolCallOutputItemOutputInputImageToJSON(
 export type CustomToolCallOutputItemOutputUnion1$Outbound =
   | InputText$Outbound
   | CustomToolCallOutputItemOutputInputImage$Outbound
-  | InputFile$Outbound;
+  | InputFile$Outbound
+  | InputAudio$Outbound
+  | InputVideo$Outbound;
 
 /** @internal */
 export const CustomToolCallOutputItemOutputUnion1$outboundSchema: z.ZodType<
@@ -133,6 +159,8 @@ export const CustomToolCallOutputItemOutputUnion1$outboundSchema: z.ZodType<
   InputText$outboundSchema,
   z.lazy(() => CustomToolCallOutputItemOutputInputImage$outboundSchema),
   InputFile$outboundSchema,
+  InputAudio$outboundSchema,
+  InputVideo$outboundSchema,
 ]);
 
 export function customToolCallOutputItemOutputUnion1ToJSON(
@@ -152,6 +180,8 @@ export type CustomToolCallOutputItemOutputUnion2$Outbound =
     | InputText$Outbound
     | CustomToolCallOutputItemOutputInputImage$Outbound
     | InputFile$Outbound
+    | InputAudio$Outbound
+    | InputVideo$Outbound
   >;
 
 /** @internal */
@@ -164,6 +194,8 @@ export const CustomToolCallOutputItemOutputUnion2$outboundSchema: z.ZodType<
     InputText$outboundSchema,
     z.lazy(() => CustomToolCallOutputItemOutputInputImage$outboundSchema),
     InputFile$outboundSchema,
+    InputAudio$outboundSchema,
+    InputVideo$outboundSchema,
   ])),
 ]);
 
@@ -193,6 +225,8 @@ export type CustomToolCallOutputItem$Outbound = {
       | InputText$Outbound
       | CustomToolCallOutputItemOutputInputImage$Outbound
       | InputFile$Outbound
+      | InputAudio$Outbound
+      | InputVideo$Outbound
     >;
   type: string;
 };
@@ -210,6 +244,8 @@ export const CustomToolCallOutputItem$outboundSchema: z.ZodType<
       InputText$outboundSchema,
       z.lazy(() => CustomToolCallOutputItemOutputInputImage$outboundSchema),
       InputFile$outboundSchema,
+      InputAudio$outboundSchema,
+      InputVideo$outboundSchema,
     ])),
   ]),
   type: CustomToolCallOutputItemTypeCustomToolCallOutput$outboundSchema,
