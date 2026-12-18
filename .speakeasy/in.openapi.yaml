@@ -12288,6 +12288,66 @@ components:
       required:
         - 'data'
       type: 'object'
+    CreateShadowRuleRequest:
+      example:
+        sample_percent: 10
+        source_model: 'anthropic/claude-opus-5.5-20260921'
+        target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+        workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+      properties:
+        enabled:
+          default: true
+          description: 'Whether the rule copies traffic. A paused rule keeps its settings. Defaults to `true`.'
+          example: true
+          type: 'boolean'
+        sample_percent:
+          description: 'The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request. Defaults to `null`.'
+          example: 10
+          maximum: 100
+          minimum: 1
+          type:
+            - 'integer'
+            - 'null'
+        source_model:
+          description: 'The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.'
+          example: 'anthropic/claude-opus-5.5-20260921'
+          maxLength: 256
+          minLength: 1
+          type: 'string'
+        target_byok_key_id:
+          default: null
+          description: 'The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set.'
+          example: null
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        target_endpoint_id:
+          default: null
+          description: 'The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set.'
+          example: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        target_model:
+          default: null
+          description: 'The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Defaults to `null`.'
+          example: null
+          maxLength: 256
+          minLength: 1
+          type:
+            - 'string'
+            - 'null'
+        workspace_id:
+          description: 'The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.'
+          example: '550e8400-e29b-41d4-a716-446655440000'
+          format: 'uuid'
+          type: 'string'
+      required:
+        - 'workspace_id'
+        - 'source_model'
+      type: 'object'
     CreateWorkspaceRequest:
       example:
         default_image_model: 'openai/dall-e-3'
@@ -14905,6 +14965,18 @@ components:
       properties:
         deleted:
           const: true
+          type: 'boolean'
+      required:
+        - 'deleted'
+      type: 'object'
+    DeleteShadowRuleResponse:
+      example:
+        deleted: true
+      properties:
+        deleted:
+          const: true
+          description: 'Confirmation that the shadow rule was deleted.'
+          example: true
           type: 'boolean'
       required:
         - 'deleted'
@@ -21986,6 +22058,66 @@ components:
         - 'role_mapping_enabled'
         - 'data'
         - 'total_count'
+      type: 'object'
+    ListShadowRulesResponse:
+      example:
+        data:
+          - created_at: '2026-10-21T10:30:00.000Z'
+            enabled: true
+            id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+            sample_percent: 10
+            source_model: 'anthropic/claude-opus-5.5-20260921'
+            target_byok_key_id: null
+            target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+            target_model: null
+            updated_at: '2026-10-21T10:30:00.000Z'
+            workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+      properties:
+        data:
+          description: 'The workspace shadow rules, oldest first.'
+          items:
+            $ref: '#/components/schemas/ShadowRule'
+          type: 'array'
+      required:
+        - 'data'
+      type: 'object'
+    ListShadowRuleTargetsResponse:
+      example:
+        data:
+          byok_keys:
+            - allowed_models: null
+              id: '3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f'
+              name: 'Production Anthropic Key'
+          endpoints:
+            - id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+              ineligibility_reasons: []
+              is_draft: false
+              is_private: true
+              model: 'anthropic/claude-opus-5.5-20260921'
+              provider_name: 'Anthropic'
+              provider_region: null
+              quantization: null
+              service_tier: null
+      properties:
+        data:
+          description: 'The targets the workspace rules may pin.'
+          properties:
+            byok_keys:
+              description: 'BYOK credentials usable in the workspace whose allowed lists admit the workspace shadow key.'
+              items:
+                $ref: '#/components/schemas/ShadowRuleByokKeyTarget'
+              type: 'array'
+            endpoints:
+              description: 'Private endpoints granted to your organization, public endpoints serving `model` when given, and public endpoints the workspace rules already pin.'
+              items:
+                $ref: '#/components/schemas/ShadowRuleEndpointTarget'
+              type: 'array'
+          required:
+            - 'endpoints'
+            - 'byok_keys'
+          type: 'object'
+      required:
+        - 'data'
       type: 'object'
     ListToolsResponse:
       properties:
@@ -38906,6 +39038,241 @@ components:
         - 'not_in'
       example: 'in'
       type: 'string'
+    ShadowRule:
+      description: 'A workspace shadow rule: copies of the live traffic one source model serves in a workspace, pinned to one target for testing under real load. Copies run as the workspace shadow key and never change the response the caller receives.'
+      example:
+        created_at: '2026-10-21T10:30:00.000Z'
+        enabled: true
+        id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+        sample_percent: 10
+        source_model: 'anthropic/claude-opus-5.5-20260921'
+        target_byok_key_id: null
+        target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+        target_model: null
+        updated_at: '2026-10-21T10:30:00.000Z'
+        workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+      properties:
+        created_at:
+          description: 'ISO 8601 timestamp of when the rule was created.'
+          example: '2026-10-21T10:30:00.000Z'
+          type: 'string'
+        enabled:
+          description: 'Whether the rule copies traffic. A paused rule keeps its settings.'
+          example: true
+          type: 'boolean'
+        id:
+          description: 'Stable identifier of the shadow rule.'
+          example: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+          format: 'uuid'
+          type: 'string'
+        sample_percent:
+          description: 'The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request.'
+          example: 10
+          maximum: 100
+          minimum: 1
+          type:
+            - 'integer'
+            - 'null'
+        source_model:
+          description: 'The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation.'
+          example: 'anthropic/claude-opus-5.5-20260921'
+          type: 'string'
+        target_byok_key_id:
+          description: 'The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set.'
+          example: null
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        target_endpoint_id:
+          description: 'The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set.'
+          example: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        target_model:
+          description: 'The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.'
+          example: null
+          type:
+            - 'string'
+            - 'null'
+        updated_at:
+          description: 'ISO 8601 timestamp of when the rule was last edited, paused or resumed.'
+          example: '2026-10-21T10:30:00.000Z'
+          type: 'string'
+        workspace_id:
+          description: 'The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces.'
+          example: '550e8400-e29b-41d4-a716-446655440000'
+          format: 'uuid'
+          type: 'string'
+      required:
+        - 'id'
+        - 'workspace_id'
+        - 'source_model'
+        - 'target_model'
+        - 'target_endpoint_id'
+        - 'target_byok_key_id'
+        - 'sample_percent'
+        - 'enabled'
+        - 'created_at'
+        - 'updated_at'
+      type: 'object'
+    ShadowRuleByokKeyTarget:
+      properties:
+        allowed_models:
+          description: 'The model variants the credential is limited to; `null` or an empty list serves any model of its provider.'
+          example: null
+          items:
+            type: 'string'
+          type:
+            - 'array'
+            - 'null'
+        id:
+          description: 'The BYOK credential ID, for `target_byok_key_id`.'
+          example: '3f2b9c1e-5d6a-4e7b-9c8d-0a1b2c3d4e5f'
+          format: 'uuid'
+          type: 'string'
+        name:
+          description: 'The credential name, or its masked label when it has none.'
+          example: 'Production Anthropic Key'
+          type: 'string'
+      required:
+        - 'id'
+        - 'name'
+        - 'allowed_models'
+      type: 'object'
+    ShadowRuleEndpointTarget:
+      properties:
+        id:
+          description: 'The endpoint ID, for `target_endpoint_id`.'
+          example: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+          format: 'uuid'
+          type: 'string'
+        ineligibility_reasons:
+          description: 'Why the workspace''s data policy (account privacy settings and the guardrails its shadow key runs under) refuses copies on this endpoint. Empty when it accepts them; a rule can pin the endpoint only then. `null` when the workspace has no live shadow key to check against.'
+          example: []
+          items:
+            enum:
+              - 'provider-not-allowed-by-guardrail'
+              - 'provider-not-allowed-by-account'
+              - 'provider-ignored-by-account'
+              - 'provider-ignored-by-guardrail'
+              - 'model-ignored-by-guardrail'
+              - 'model-author-not-allowed-by-account'
+              - 'model-author-blocked-by-account'
+              - 'provisional-provider-not-allowed-by-account'
+              - 'provisional-provider-not-allowed-by-guardrail'
+              - 'data-region-not-allowed-by-guardrail'
+              - 'zdr-violation-by-account'
+              - 'zdr-violation-by-guardrail'
+              - 'verified-zdr-violation-by-account'
+              - 'verified-zdr-violation-by-guardrail'
+              - 'free-model-training-violation-by-account'
+              - 'free-model-training-violation-by-guardrail'
+              - 'paid-model-training-violation-by-account'
+              - 'paid-model-training-violation-by-guardrail'
+              - 'free-model-publication-violation-by-account'
+              - 'free-model-publication-violation-by-guardrail'
+              - 'provider-requires-workspace-key'
+              - 'byok-only-requires-own-key'
+              - 'private-endpoint-requires-own-key'
+              - 'service-tier-disabled-by-workspace'
+              - 'model-not-served-by-required-preset'
+              - 'approval-required-by-openrouter'
+            type: 'string'
+          type:
+            - 'array'
+            - 'null'
+        is_draft:
+          description: 'Whether the endpoint is not yet active, so it receives shadow copies only.'
+          example: false
+          type: 'boolean'
+        is_private:
+          description: 'Whether this is a private endpoint granted to your organization.'
+          example: true
+          type: 'boolean'
+        model:
+          description: 'The model variant the endpoint serves. A rule pinning the endpoint must copy this model: its `target_model`, or its `source_model` when `target_model` is `null`.'
+          example: 'anthropic/claude-opus-5.5-20260921'
+          type: 'string'
+        provider_name:
+          description: 'The provider as the catalog names it.'
+          example: 'Anthropic'
+          type: 'string'
+        provider_region:
+          description: 'The region the endpoint is pinned to, `null` when it pins none.'
+          example: null
+          type:
+            - 'string'
+            - 'null'
+        quantization:
+          description: 'The endpoint quantization, `null` when unknown.'
+          enum:
+            - 'int4'
+            - 'int8'
+            - 'fp4'
+            - 'mxfp4'
+            - 'nvfp4'
+            - 'fp6'
+            - 'fp8'
+            - 'mxfp8'
+            - 'fp16'
+            - 'bf16'
+            - 'fp32'
+            - 'unknown'
+            - null
+          example: null
+          type:
+            - 'string'
+            - 'null'
+        service_tier:
+          description: 'The service tier the endpoint sells under, `null` for the default tier.'
+          enum:
+            - 'flex'
+            - 'priority'
+            - 'ultrafast'
+            - 'fast'
+            - 'turbo'
+            - 'highspeed'
+            - 'prime'
+            - null
+          example: null
+          type:
+            - 'string'
+            - 'null'
+      required:
+        - 'id'
+        - 'model'
+        - 'provider_name'
+        - 'is_private'
+        - 'is_draft'
+        - 'quantization'
+        - 'service_tier'
+        - 'provider_region'
+        - 'ineligibility_reasons'
+      type: 'object'
+    ShadowRuleResponse:
+      example:
+        data:
+          created_at: '2026-10-21T10:30:00.000Z'
+          enabled: true
+          id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+          sample_percent: 10
+          source_model: 'anthropic/claude-opus-5.5-20260921'
+          target_byok_key_id: null
+          target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+          target_model: null
+          updated_at: '2026-10-21T10:30:00.000Z'
+          workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+      properties:
+        data:
+          allOf:
+            - $ref: '#/components/schemas/ShadowRule'
+            - description: 'The shadow rule.'
+      required:
+        - 'data'
+      type: 'object'
     ShellCallItem:
       description: 'A shell command execution call (newer variant)'
       example:
@@ -43995,6 +44362,57 @@ components:
             - 'string'
             - 'null'
       type: 'object'
+    UpdateShadowRuleRequest:
+      example:
+        enabled: false
+        sample_percent: 25
+      properties:
+        enabled:
+          description: 'Whether the rule copies traffic. A paused rule keeps its settings. Omit to keep the stored value.'
+          example: false
+          type: 'boolean'
+        sample_percent:
+          description: 'The sampling percentage for matching traffic. Requests are bucketed by resolved session ID, then by conversation ID when available, otherwise sampled individually. `null` and `100` copy every matching request. Omit to keep the stored value; `null` copies every matching request.'
+          example: 10
+          maximum: 100
+          minimum: 1
+          type:
+            - 'integer'
+            - 'null'
+        source_model:
+          description: 'The model whose requests are copied: a request matches when the first model the router resolves for it is this one. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Fixed at creation. Accepted only when equal to the stored value.'
+          example: 'anthropic/claude-opus-5.5-20260921'
+          maxLength: 256
+          minLength: 1
+          type: 'string'
+        target_byok_key_id:
+          description: 'The BYOK credential (`id` from `/api/v1/byok`) every copy is pinned to, with no fallback. Exactly one of this and `target_endpoint_id` is set. Omit to keep the stored value. Switching to an endpoint sends this as `null` with `target_endpoint_id`.'
+          example: null
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        target_endpoint_id:
+          description: 'The endpoint every copy is pinned to, with no fallback: a private endpoint granted to your organization or a public endpoint, as listed by `GET /api/v1/routing/shadow-rules/targets`. Exactly one of this and `target_byok_key_id` is set. Omit to keep the stored value. Switching to a BYOK credential sends this as `null` with `target_byok_key_id`.'
+          example: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+          format: 'uuid'
+          type:
+            - 'string'
+            - 'null'
+        target_model:
+          description: 'The model each copy runs. `null` runs the copy on `source_model`. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved. Omit to keep the stored value; `null` clears it.'
+          example: null
+          maxLength: 256
+          minLength: 1
+          type:
+            - 'string'
+            - 'null'
+        workspace_id:
+          description: 'The workspace whose traffic the rule copies. Fixed at creation: a rule cannot move between workspaces. Accepted only when equal to the stored value.'
+          example: '550e8400-e29b-41d4-a716-446655440000'
+          format: 'uuid'
+          type: 'string'
+      type: 'object'
     UpdateWorkspaceRequest:
       example:
         name: 'Updated Workspace'
@@ -44084,6 +44502,13 @@ components:
           maxLength: 100
           minLength: 1
           type: 'string'
+        shadow_api_key_hash:
+          description: 'Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace''s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.'
+          example: null
+          pattern: '^[a-f0-9]{64}$'
+          type:
+            - 'string'
+            - 'null'
         slug:
           description: 'New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)'
           example: 'updated-workspace'
@@ -46582,6 +47007,12 @@ components:
           description: 'Name of the workspace'
           example: 'Production'
           type: 'string'
+        shadow_api_key_hash:
+          description: 'Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace''s shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.'
+          example: null
+          type:
+            - 'string'
+            - 'null'
         slug:
           description: 'URL-friendly slug for the workspace'
           example: 'production'
@@ -68743,6 +69174,543 @@ paths:
       tags:
         - 'Provider Routing'
       x-speakeasy-name-override: 'update'
+  /routing/shadow-rules:
+    get:
+      description: 'List a workspace''s shadow rules, oldest first. A workspace holds at most 20 rules. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:read`, `private_endpoints:read` and `byok:read`.'
+      operationId: 'listShadowRules'
+      parameters:
+        - description: 'The workspace whose rules are listed.'
+          in: 'query'
+          name: 'workspace_id'
+          required: true
+          schema:
+            description: 'The workspace whose rules are listed.'
+            example: '550e8400-e29b-41d4-a716-446655440000'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  - created_at: '2026-10-21T10:30:00.000Z'
+                    enabled: true
+                    id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+                    sample_percent: 10
+                    source_model: 'anthropic/claude-opus-5.5-20260921'
+                    target_byok_key_id: null
+                    target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+                    target_model: null
+                    updated_at: '2026-10-21T10:30:00.000Z'
+                    workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+              schema:
+                $ref: '#/components/schemas/ListShadowRulesResponse'
+          description: 'The workspace shadow rules'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List shadow rules'
+      tags:
+        - 'Shadow Routing'
+      x-speakeasy-name-override: 'list'
+    post:
+      description: 'Create a shadow rule that copies the traffic `source_model` serves in a workspace to one pinned target. The workspace must have a shadow key, and its mode must allow shadow traffic (HIPAA workspaces refuse it). A workspace holds at most 20 rules; a 21st returns 409. A target the workspace cannot use, including an endpoint its data policy refuses (see `ineligibility_reasons` on the targets list), returns 400. Copies start only once shadow routing is enabled for your account. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:write`, `private_endpoints:read` and `byok:read`.'
+      operationId: 'createShadowRule'
+      requestBody:
+        content:
+          application/json:
+            example:
+              sample_percent: 10
+              source_model: 'anthropic/claude-opus-5.5-20260921'
+              target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+              workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+            schema:
+              $ref: '#/components/schemas/CreateShadowRuleRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              example:
+                data:
+                  created_at: '2026-10-21T10:30:00.000Z'
+                  enabled: true
+                  id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+                  sample_percent: 10
+                  source_model: 'anthropic/claude-opus-5.5-20260921'
+                  target_byok_key_id: null
+                  target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+                  target_model: null
+                  updated_at: '2026-10-21T10:30:00.000Z'
+                  workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+              schema:
+                $ref: '#/components/schemas/ShadowRuleResponse'
+          description: 'Shadow rule created'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Create a shadow rule'
+      tags:
+        - 'Shadow Routing'
+      x-speakeasy-name-override: 'create'
+  /routing/shadow-rules/{id}:
+    delete:
+      description: 'Delete a shadow rule by its `id`. Deleting stays available in every workspace mode, so a restricted workspace can always remove the rules it holds. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:write`, `private_endpoints:read` and `byok:read`.'
+      operationId: 'deleteShadowRule'
+      parameters:
+        - description: 'The shadow rule ID.'
+          in: 'path'
+          name: 'id'
+          required: true
+          schema:
+            description: 'The shadow rule ID.'
+            example: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                deleted: true
+              schema:
+                $ref: '#/components/schemas/DeleteShadowRuleResponse'
+          description: 'Shadow rule deleted'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Delete a shadow rule'
+      tags:
+        - 'Shadow Routing'
+      x-speakeasy-name-override: 'delete'
+    get:
+      description: 'Get a shadow rule by its `id`. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:read`, `private_endpoints:read` and `byok:read`.'
+      operationId: 'getShadowRule'
+      parameters:
+        - description: 'The shadow rule ID.'
+          in: 'path'
+          name: 'id'
+          required: true
+          schema:
+            description: 'The shadow rule ID.'
+            example: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+            format: 'uuid'
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  created_at: '2026-10-21T10:30:00.000Z'
+                  enabled: true
+                  id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+                  sample_percent: 10
+                  source_model: 'anthropic/claude-opus-5.5-20260921'
+                  target_byok_key_id: null
+                  target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+                  target_model: null
+                  updated_at: '2026-10-21T10:30:00.000Z'
+                  workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+              schema:
+                $ref: '#/components/schemas/ShadowRuleResponse'
+          description: 'The shadow rule'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Get a shadow rule'
+      tags:
+        - 'Shadow Routing'
+      x-speakeasy-name-override: 'get'
+    patch:
+      description: 'Update a shadow rule by its `id`. Omitted fields keep their value and `null` clears a nullable field; a field equal to its stored value is not a change. `workspace_id` and `source_model` are fixed at creation and return 400 when they differ. Editing the target, `target_model` or `sample_percent`, and resuming a paused rule, need the same workspace shadow key and mode as creating one. Pausing (`enabled: false`) is always allowed. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:write`, `private_endpoints:read` and `byok:read`.'
+      operationId: 'updateShadowRule'
+      parameters:
+        - description: 'The shadow rule ID.'
+          in: 'path'
+          name: 'id'
+          required: true
+          schema:
+            description: 'The shadow rule ID.'
+            example: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+            format: 'uuid'
+            type: 'string'
+      requestBody:
+        content:
+          application/json:
+            example:
+              enabled: false
+              sample_percent: 25
+            schema:
+              $ref: '#/components/schemas/UpdateShadowRuleRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  created_at: '2026-10-21T10:30:00.000Z'
+                  enabled: false
+                  id: '019a3b2c-1d4e-7f60-8a9b-0c1d2e3f4a5b'
+                  sample_percent: 25
+                  source_model: 'anthropic/claude-opus-5.5-20260921'
+                  target_byok_key_id: null
+                  target_endpoint_id: '7f1e2d3c-4b5a-4c6d-8e7f-901234567890'
+                  target_model: null
+                  updated_at: '2026-10-21T10:30:00.000Z'
+                  workspace_id: '550e8400-e29b-41d4-a716-446655440000'
+              schema:
+                $ref: '#/components/schemas/ShadowRuleResponse'
+          description: 'The updated shadow rule'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Update a shadow rule'
+      tags:
+        - 'Shadow Routing'
+      x-speakeasy-name-override: 'update'
+  /routing/shadow-rules/targets:
+    get:
+      description: 'List the endpoints and BYOK credentials a workspace''s shadow rules may pin copies to, by the same eligibility rule writes enforce. Each endpoint lists the reasons the workspace''s data policy refuses its copies there, empty when a rule can pin it. Pass `model` to include the public endpoints serving it. Enterprise private beta. Accounts without access receive 403. Requires an organization [management key](/docs/guides/overview/auth/management-api-keys) with `shadow_rules:read`, `private_endpoints:read` and `byok:read`.'
+      operationId: 'listShadowRuleTargets'
+      parameters:
+        - description: 'The workspace whose rules would pin the targets.'
+          in: 'query'
+          name: 'workspace_id'
+          required: true
+          schema:
+            description: 'The workspace whose rules would pin the targets.'
+            example: '550e8400-e29b-41d4-a716-446655440000'
+            format: 'uuid'
+            type: 'string'
+        - description: 'Also list the public endpoints serving this model. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.'
+          in: 'query'
+          name: 'model'
+          required: false
+          schema:
+            description: 'Also list the public endpoints serving this model. A model variant permaslug: the `canonical_slug` of a model in `GET /api/v1/models`, followed by the variant suffix of its `id` for a variant such as `:free`. Stored and returned exactly as sent; slugs and aliases are rejected, not resolved.'
+            example: 'anthropic/claude-opus-5.5-20260921'
+            maxLength: 256
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListShadowRuleTargetsResponse'
+          description: 'The targets the workspace rules may pin'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List shadow rule targets'
+      tags:
+        - 'Shadow Routing'
+      x-speakeasy-name-override: 'listTargets'
   /scim/group-mappings:
     get:
       description: 'List SCIM group-to-workspace mappings for the organization. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
@@ -73532,6 +74500,8 @@ tags:
   - description: 'Speech-to-text endpoints'
     name: 'STT'
     x-displayName: 'Transcriptions'
+  - description: 'Copy sampled workspace traffic to a pinned endpoint or BYOK key. Enterprise private beta. Requires an organization management key with shadow rule, private endpoint and BYOK access.'
+    name: 'Shadow Routing'
   - description: 'System One endpoints for models such as Jev, compatible with the TypeSafe SDKs. See https://openrouter.ai/docs/guides/community/typesafe-sdk.'
     name: 'SystemOne'
     x-displayName: 'System One'
