@@ -8,6 +8,10 @@ import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
+  ImageEditDetail,
+  ImageEditDetail$inboundSchema,
+} from "./imageeditdetail.js";
+import {
   ImageGenerationLayer,
   ImageGenerationLayer$inboundSchema,
 } from "./imagegenerationlayer.js";
@@ -16,6 +20,10 @@ import {
  * A generated image, as a link to its stored copy
  */
 export type BatchImageGenerationImage = {
+  /**
+   * Encrypted provider state for continuing an edit of this image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`. Pass the entries back unchanged as `image_edit_details`, together with this image in `input_references`, on a follow-up image-to-image request to the same provider. Present only when the provider returned it.
+   */
+  imageEditDetails?: Array<ImageEditDetail> | undefined;
   /**
    * Layer metadata, present when the request asked the provider to split the image into layers (Seedream: `provider.options.seed.layer_decomposition: true` with the required `layer_decomposition_options.max_images`, 2 to 16). Decomposition requires `n` to be 1 or omitted; the response returns up to `max_images` images (the base image plus its layers).
    */
@@ -32,11 +40,13 @@ export const BatchImageGenerationImage$inboundSchema: z.ZodType<
   BatchImageGenerationImage,
   unknown
 > = z.object({
+  image_edit_details: z.array(ImageEditDetail$inboundSchema).optional(),
   layer: ImageGenerationLayer$inboundSchema.optional(),
   media_type: z.string().optional(),
   url: z.string(),
 }).transform((v) => {
   return remap$(v, {
+    "image_edit_details": "imageEditDetails",
     "media_type": "mediaType",
   });
 });

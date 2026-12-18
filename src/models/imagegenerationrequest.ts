@@ -12,6 +12,11 @@ import {
   ContentPartImage$outboundSchema,
 } from "./contentpartimage.js";
 import {
+  ImageEditDetail,
+  ImageEditDetail$Outbound,
+  ImageEditDetail$outboundSchema,
+} from "./imageeditdetail.js";
+import {
   ImageGenerationProviderPreferences,
   ImageGenerationProviderPreferences$Outbound,
   ImageGenerationProviderPreferences$outboundSchema,
@@ -187,6 +192,10 @@ export type ImageGenerationRequest = {
    */
   frameDurationMs?: number | undefined;
   /**
+   * Provider edit state from a previous image response (`data[].image_edit_details`), passed back unchanged together with that image in `input_references` to continue editing it. Forwarded only to the provider named by its `format` (OpenAI gpt-image `encrypted_edit_state`, Gemini `thoughtSignature`) and ignored by other providers. For Gemini, put that image first in `input_references`.
+   */
+  imageEditDetails?: Array<ImageEditDetail> | undefined;
+  /**
    * Reference images to guide image-to-image generation, as base64 data URLs or HTTP(S) URLs.
    */
   inputReferences?: Array<ContentPartImage> | undefined;
@@ -347,6 +356,7 @@ export type ImageGenerationRequest$Outbound = {
   background?: string | undefined;
   frame_count?: number | undefined;
   frame_duration_ms?: number | undefined;
+  image_edit_details?: Array<ImageEditDetail$Outbound> | undefined;
   input_references?: Array<ContentPartImage$Outbound> | undefined;
   markup?: Markup$Outbound | undefined;
   model: string;
@@ -375,6 +385,7 @@ export const ImageGenerationRequest$outboundSchema: z.ZodType<
   background: ImageGenerationRequestBackground$outboundSchema.optional(),
   frameCount: z.int().optional(),
   frameDurationMs: z.int().optional(),
+  imageEditDetails: z.array(ImageEditDetail$outboundSchema).optional(),
   inputReferences: z.array(ContentPartImage$outboundSchema).optional(),
   markup: z.lazy(() => Markup$outboundSchema).optional(),
   model: z.string(),
@@ -398,6 +409,7 @@ export const ImageGenerationRequest$outboundSchema: z.ZodType<
     aspectRatio: "aspect_ratio",
     frameCount: "frame_count",
     frameDurationMs: "frame_duration_ms",
+    imageEditDetails: "image_edit_details",
     inputReferences: "input_references",
     outputCompression: "output_compression",
     outputFormat: "output_format",

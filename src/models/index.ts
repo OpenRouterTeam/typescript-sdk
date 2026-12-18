@@ -516,6 +516,7 @@ export * from "./guardrailmoderationpolicyconfig.js";
 export * from "./guardrailpolicyassignmentresponse.js";
 export * from "./guardrailpolicyassignmentstate.js";
 export * from "./imageconfig.js";
+export * from "./imageeditdetail.js";
 export * from "./imageendpoint.js";
 export * from "./imagegencallcompletedevent.js";
 export * from "./imagegencallgeneratingevent.js";

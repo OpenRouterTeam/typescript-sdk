@@ -1,0 +1,26 @@
+---
+title: "ImageEditDetail"
+---
+
+Encrypted provider state for continuing an edit of a generated image, such as OpenAI gpt-image `encrypted_edit_state` or the Gemini image `thoughtSignature`.
+
+## Example Usage
+
+```typescript
+import { ImageEditDetail } from "@openrouter/sdk/models";
+
+let value: ImageEditDetail = {
+  data: "gAAAAABo...",
+  format: "openai-images-v1",
+  type: "image_edit.encrypted",
+};
+```
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `data`                                                                           | *string*                                                                         | ✔️                                                               | Opaque provider state. Pass it back unchanged.                                   |
+| `format`                                                                         | [models.ImageEditDetailFormat](../models/imageeditdetailformat.mdx)               | ✔️                                                               | N/A                                                                              |
+| `id`                                                                             | *string*                                                                         | ➖                                                               | Provider identifier of the generation the state belongs to, when it returns one. |
+| `type`                                                                           | [models.ImageEditDetailType](../models/imageeditdetailtype.mdx)                   | ✔️                                                               | N/A                                                                              |
