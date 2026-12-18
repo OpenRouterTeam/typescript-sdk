@@ -7,7 +7,7 @@ title: "Field"
 ```typescript
 import { Field } from "@openrouter/sdk/models";
 
-let value: Field = "user_id";
+let value: Field = "api_key_name";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
@@ -15,5 +15,5 @@ let value: Field = "user_id";
 ## Values
 
 ```typescript
-"model" | "provider" | "session_id" | "user_id" | "api_key_name" | "finish_reason" | "input" | "output" | "total_cost" | "total_tokens" | "prompt_tokens" | "completion_tokens" | Unrecognized<string>
+"model" | "provider" | "session_id" | "user_id" | "api_key_name" | "finish_reason" | "zdr_enforced" | "input" | "output" | "total_cost" | "total_tokens" | "prompt_tokens" | "completion_tokens" | Unrecognized<string>
 ```
