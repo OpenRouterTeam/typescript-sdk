@@ -7,11 +7,13 @@ title: "PromptCacheOptionsMode"
 ```typescript
 import { PromptCacheOptionsMode } from "@openrouter/sdk/models";
 
-let value: PromptCacheOptionsMode = "explicit";
+let value: PromptCacheOptionsMode = "implicit";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"explicit"
+"explicit" | "implicit" | Unrecognized<string>
 ```

@@ -3,44 +3,32 @@
  */
 
 import * as z from "zod/v4";
-import { safeParse } from "../lib/schemas.js";
-import { ClosedEnum } from "../types/enums.js";
-import { Result as SafeParseResult } from "../types/fp.js";
-import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+import * as openEnums from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 
 export const PromptCacheOptionsMode = {
   Explicit: "explicit",
+  Implicit: "implicit",
 } as const;
-export type PromptCacheOptionsMode = ClosedEnum<typeof PromptCacheOptionsMode>;
+export type PromptCacheOptionsMode = OpenEnum<typeof PromptCacheOptionsMode>;
 
 /**
- * Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
+ * Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
  */
 export type PromptCacheOptions = {
-  mode: PromptCacheOptionsMode;
+  mode?: PromptCacheOptionsMode | null | undefined;
   ttl?: string | null | undefined;
 };
 
 /** @internal */
-export const PromptCacheOptionsMode$inboundSchema: z.ZodEnum<
-  typeof PromptCacheOptionsMode
-> = z.enum(PromptCacheOptionsMode);
-/** @internal */
-export const PromptCacheOptionsMode$outboundSchema: z.ZodEnum<
-  typeof PromptCacheOptionsMode
-> = PromptCacheOptionsMode$inboundSchema;
+export const PromptCacheOptionsMode$outboundSchema: z.ZodType<
+  string,
+  PromptCacheOptionsMode
+> = openEnums.outboundSchema(PromptCacheOptionsMode);
 
 /** @internal */
-export const PromptCacheOptions$inboundSchema: z.ZodType<
-  PromptCacheOptions,
-  unknown
-> = z.object({
-  mode: PromptCacheOptionsMode$inboundSchema,
-  ttl: z.nullable(z.string()).optional(),
-});
-/** @internal */
 export type PromptCacheOptions$Outbound = {
-  mode: string;
+  mode?: string | null | undefined;
   ttl?: string | null | undefined;
 };
 
@@ -49,7 +37,7 @@ export const PromptCacheOptions$outboundSchema: z.ZodType<
   PromptCacheOptions$Outbound,
   PromptCacheOptions
 > = z.object({
-  mode: PromptCacheOptionsMode$outboundSchema,
+  mode: z.nullable(PromptCacheOptionsMode$outboundSchema).optional(),
   ttl: z.nullable(z.string()).optional(),
 });
 
@@ -58,14 +46,5 @@ export function promptCacheOptionsToJSON(
 ): string {
   return JSON.stringify(
     PromptCacheOptions$outboundSchema.parse(promptCacheOptions),
-  );
-}
-export function promptCacheOptionsFromJSON(
-  jsonString: string,
-): SafeParseResult<PromptCacheOptions, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => PromptCacheOptions$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'PromptCacheOptions' from JSON`,
   );
 }

@@ -95,9 +95,9 @@ import {
   PreviewWebSearchServerTool$inboundSchema,
 } from "./previewwebsearchservertool.js";
 import {
-  PromptCacheOptions,
-  PromptCacheOptions$inboundSchema,
-} from "./promptcacheoptions.js";
+  PromptCacheOptionsEcho,
+  PromptCacheOptionsEcho$inboundSchema,
+} from "./promptcacheoptionsecho.js";
 import {
   ResponsesInputTransformation,
   ResponsesInputTransformation$inboundSchema,
@@ -282,9 +282,9 @@ export type OpenResponsesResult = {
   prompt?: StoredPromptTemplate | null | undefined;
   promptCacheKey?: string | null | undefined;
   /**
-   * Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
+   * The request's `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.
    */
-  promptCacheOptions?: PromptCacheOptions | null | undefined;
+  promptCacheOptions?: PromptCacheOptionsEcho | null | undefined;
   reasoning?: BaseReasoningConfig | null | undefined;
   safetyIdentifier?: string | null | undefined;
   serviceTier?: string | null | undefined;
@@ -639,7 +639,8 @@ export const OpenResponsesResult$inboundSchema: z.ZodType<
   previous_response_id: z.nullable(z.string()).optional(),
   prompt: z.nullable(StoredPromptTemplate$inboundSchema).optional(),
   prompt_cache_key: z.nullable(z.string()).optional(),
-  prompt_cache_options: z.nullable(PromptCacheOptions$inboundSchema).optional(),
+  prompt_cache_options: z.nullable(PromptCacheOptionsEcho$inboundSchema)
+    .optional(),
   reasoning: z.nullable(BaseReasoningConfig$inboundSchema).optional(),
   safety_identifier: z.nullable(z.string()).optional(),
   service_tier: z.nullable(z.string()).optional(),
