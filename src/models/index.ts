@@ -842,6 +842,7 @@ export * from "./privateendpointvalidationresponse.js";
 export * from "./privateprovider.js";
 export * from "./promptcachebreakpoint.js";
 export * from "./promptcacheoptions.js";
+export * from "./promptcacheoptionsecho.js";
 export * from "./promptinjectionscanscope.js";
 export * from "./providername.js";
 export * from "./provideroptions.js";

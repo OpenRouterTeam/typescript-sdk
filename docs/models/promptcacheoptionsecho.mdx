@@ -1,0 +1,22 @@
+---
+title: "PromptCacheOptionsEcho"
+---
+
+The request's `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.
+
+## Example Usage
+
+```typescript
+import { PromptCacheOptionsEcho } from "@openrouter/sdk/models";
+
+let value: PromptCacheOptionsEcho = {
+  mode: "explicit",
+};
+```
+
+## Fields
+
+| Field                                                                        | Type                                                                         | Required                                                                     | Description                                                                  |
+| ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `mode`                                                                       | [models.PromptCacheOptionsEchoMode](../models/promptcacheoptionsechomode.mdx) | ✔️                                                           | N/A                                                                          |
+| `ttl`                                                                        | *string*                                                                     | ➖                                                           | N/A                                                                          |

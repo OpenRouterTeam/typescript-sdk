@@ -2,21 +2,19 @@
 title: "PromptCacheOptions"
 ---
 
-Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
+Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
 
 ## Example Usage
 
 ```typescript
 import { PromptCacheOptions } from "@openrouter/sdk/models";
 
-let value: PromptCacheOptions = {
-  mode: "explicit",
-};
+let value: PromptCacheOptions = {};
 ```
 
 ## Fields
 
 | Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
 | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| `mode`                                                               | [models.PromptCacheOptionsMode](../models/promptcacheoptionsmode.mdx) | ✔️                                                   | N/A                                                                  |
+| `mode`                                                               | [models.PromptCacheOptionsMode](../models/promptcacheoptionsmode.mdx) | ➖                                                   | N/A                                                                  |
 | `ttl`                                                                | *string*                                                             | ➖                                                   | N/A                                                                  |
