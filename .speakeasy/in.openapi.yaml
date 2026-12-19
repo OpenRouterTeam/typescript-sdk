@@ -5152,7 +5152,7 @@ components:
             - 'string'
             - 'null'
         prompt_cache_options:
-          $ref: '#/components/schemas/PromptCacheOptions'
+          $ref: '#/components/schemas/PromptCacheOptionsEcho'
         reasoning:
           $ref: '#/components/schemas/BaseReasoningConfig'
         safety_identifier:
@@ -34822,7 +34822,7 @@ components:
         - 'supported'
       type: 'object'
     PrivateEndpointPricing:
-      description: 'Negotiated per-token rates reported for requests routed to this endpoint.'
+      description: 'Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.'
       example:
         cache_read: '0.00000025'
         cache_write: '0.000003125'
@@ -35243,7 +35243,28 @@ components:
         - 'object'
         - 'null'
     PromptCacheOptions:
-      description: 'Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.'
+      description: 'Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.'
+      example:
+        mode: 'explicit'
+        ttl: '30m'
+      properties:
+        mode:
+          enum:
+            - 'explicit'
+            - 'implicit'
+            - null
+          type:
+            - 'string'
+            - 'null'
+        ttl:
+          type:
+            - 'string'
+            - 'null'
+      type:
+        - 'object'
+        - 'null'
+    PromptCacheOptionsEcho:
+      description: 'The request''s `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.'
       example:
         mode: 'explicit'
         ttl: '30m'
