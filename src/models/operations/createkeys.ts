@@ -62,7 +62,7 @@ export type CreateKeysTagRequest = {
 
 export type CreateKeysRequestBody = {
   /**
-   * Optional user ID of the key creator. Only meaningful for organization-owned keys where a specific member is creating the key. A workspace-scoped management key may only name a member of its own workspace.
+   * Optional user ID of the organization member who owns the key. Omit it or set it to null to create a workspace-owned key that belongs to the workspace instead of a member. The member must belong to the organization, and a workspace-scoped management key may only name a member of its own workspace.
    */
   creatorUserId?: string | null | undefined;
   /**
@@ -158,7 +158,7 @@ export type CreateKeysData = {
    */
   createdAt: string;
   /**
-   * The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
+   * The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
    */
   creatorUserId: string | null;
   /**

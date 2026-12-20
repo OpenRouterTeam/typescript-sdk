@@ -6,6 +6,10 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import { safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
+import {
+  CacheWriteTokensDetails,
+  CacheWriteTokensDetails$inboundSchema,
+} from "./cachewritetokensdetails.js";
 import { CostDetails, CostDetails$inboundSchema } from "./costdetails.js";
 import {
   DeferredToolsDetails,
@@ -51,6 +55,10 @@ export type ChatUsagePromptTokensDetails = {
    * Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
    */
   cacheWriteTokens?: number | undefined;
+  /**
+   * Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.
+   */
+  cacheWriteTokensDetails?: CacheWriteTokensDetails | null | undefined;
   /**
    * Cached prompt tokens
    */
@@ -142,12 +150,15 @@ export const ChatUsagePromptTokensDetails$inboundSchema: z.ZodType<
 > = z.object({
   audio_tokens: z.int().optional(),
   cache_write_tokens: z.int().optional(),
+  cache_write_tokens_details: z.nullable(CacheWriteTokensDetails$inboundSchema)
+    .optional(),
   cached_tokens: z.int().optional(),
   video_tokens: z.int().optional(),
 }).transform((v) => {
   return remap$(v, {
     "audio_tokens": "audioTokens",
     "cache_write_tokens": "cacheWriteTokens",
+    "cache_write_tokens_details": "cacheWriteTokensDetails",
     "cached_tokens": "cachedTokens",
     "video_tokens": "videoTokens",
   });
