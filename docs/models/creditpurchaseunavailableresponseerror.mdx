@@ -1,0 +1,22 @@
+---
+title: "CreditPurchaseUnavailableResponseError"
+---
+
+## Example Usage
+
+```typescript
+import { CreditPurchaseUnavailableResponseError } from "@openrouter/sdk/models";
+
+let value: CreditPurchaseUnavailableResponseError = {
+  code: 667014,
+  message: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                            | Type                                                                             | Required                                                                         | Description                                                                      |
+| -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `code`                                                                           | *number*                                                                         | ✔️                                                               | N/A                                                                              |
+| `message`                                                                        | *string*                                                                         | ✔️                                                               | N/A                                                                              |
+| `metadata`                                                                       | [models.Metadata](../models/metadata.mdx)                                         | ➖                                                               | Present when the outcome of a paid request is unknown and its purchase is known. |

@@ -1,0 +1,21 @@
+---
+title: "Metadata"
+---
+
+Present when the outcome of a paid request is unknown and its purchase is known.
+
+## Example Usage
+
+```typescript
+import { Metadata } from "@openrouter/sdk/models";
+
+let value: Metadata = {
+  purchaseId: "pi_3PqXyZ2eZvKYlo2C0abc1234",
+};
+```
+
+## Fields
+
+| Field                                                                               | Type                                                                                | Required                                                                            | Description                                                                         | Example                                                                             |
+| ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `purchaseId`                                                                        | *string*                                                                            | ✔️                                                                  | The purchase to poll with `GET /api/v1/credits/purchases/{id}` before paying again. | pi_3PqXyZ2eZvKYlo2C0abc1234                                                         |

@@ -1,0 +1,19 @@
+---
+title: "CreateCreditPurchaseRequest"
+---
+
+## Example Usage
+
+```typescript
+import { CreateCreditPurchaseRequest } from "@openrouter/sdk/models";
+
+let value: CreateCreditPurchaseRequest = {
+  creditAmountUsd: "25.00",
+};
+```
+
+## Fields
+
+| Field                                                                                                                          | Type                                                                                                                           | Required                                                                                                                       | Description                                                                                                                    | Example                                                                                                                        |
+| ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------ |
+| `creditAmountUsd`                                                                                                              | *string*                                                                                                                       | ✔️                                                                                                             | Credits to buy, in USD with at most two decimals. The platform fee is added on top and shown in the challenge and the receipt. | 25.00                                                                                                                          |

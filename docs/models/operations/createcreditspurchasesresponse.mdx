@@ -1,0 +1,35 @@
+---
+title: "CreateCreditsPurchasesResponse"
+---
+
+## Example Usage
+
+```typescript
+import { CreateCreditsPurchasesResponse } from "@openrouter/sdk/models/operations";
+
+let value: CreateCreditsPurchasesResponse = {
+  headers: {
+    "key": [],
+  },
+  result: {
+    data: {
+      createdAt: "1710976858673",
+      creditAmountUsd: "<value>",
+      failureReason: "<value>",
+      id: "<id>",
+      network: "<value>",
+      platformFeeUsd: "<value>",
+      protocol: "<value>",
+      status: "awaiting_payment",
+      totalChargedUsd: "<value>",
+    },
+  },
+};
+```
+
+## Fields
+
+| Field                                                                   | Type                                                                    | Required                                                                | Description                                                             |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| `headers`                                                               | Record\<string, *string*[]>                                              | ✔️                                                      | N/A                                                                     |
+| `result`                                                                | [models.CreditPurchaseResponse](../../models/creditpurchaseresponse.mdx) | ✔️                                                      | N/A                                                                     |
