@@ -52604,9 +52604,6 @@ paths:
       summary: 'Agent setup guide, served at the purchases collection'
       tags:
         - 'Credits'
-      x-fern-ignore: true
-      x-hidden: true
-      x-speakeasy-ignore: true
     post:
       description: 'Starts an agent credit purchase paid with a Machine Payments Protocol (MPP) credential. Open USD (OUSD) is the default token on Tempo when available. Bridged USDC (USDC.e) is an alternative, and card is available when offered. Discover currencies in `x-payment-info.offers`; select a runtime challenge by its `request.currency` contract address, not a purchase-body field. The first call answers `402` with one `WWW-Authenticate: Payment ...` challenge per payment option; pay one of them and retry the same request, same `Idempotency-Key`, with the signed credential in `Payment-Authorization: Payment ...` (or in `Authorization: Payment ...` when the management key is sent as `X-Api-Key`). A paid request answers `202`: the transfer was broadcast or the card was charged, and the payment is still being confirmed, so credits arrive asynchronously. Poll the URL in the `Location` header, `GET /api/v1/credits/purchases/{id}`, until `status` is `credited` or `failed`.'
       operationId: 'createCreditsPurchases'
@@ -52758,8 +52755,6 @@ paths:
       summary: 'Buy credits with a machine payment'
       tags:
         - 'Credits'
-      x-fern-ignore: true
-      x-hidden: true
       x-payment-info:
         offers:
           - amount: null
@@ -52774,7 +52769,6 @@ paths:
             currency: 'usd'
             intent: 'charge'
             method: 'stripe'
-      x-speakeasy-ignore: true
   /credits/purchases/{id}:
     get:
       description: 'Returns one agent credit purchase of the calling account, read from its Stripe PaymentIntent. Poll this after a `202` until `status` is `credited` or `failed`.'
@@ -52868,9 +52862,6 @@ paths:
       summary: 'Get a credit purchase'
       tags:
         - 'Credits'
-      x-fern-ignore: true
-      x-hidden: true
-      x-speakeasy-ignore: true
   /credits/purchases/setup:
     get:
       operationId: 'listCreditsPurchasesSetup'
@@ -52885,9 +52876,6 @@ paths:
       summary: 'Agent setup guide for buying credits with a machine payment'
       tags:
         - 'Credits'
-      x-fern-ignore: true
-      x-hidden: true
-      x-speakeasy-ignore: true
   /credits/purchases/SKILL.md:
     get:
       operationId: 'listCreditsPurchasesSKILL.md'
@@ -52902,9 +52890,6 @@ paths:
       summary: 'Agent skill for buying OpenRouter credits'
       tags:
         - 'Credits'
-      x-fern-ignore: true
-      x-hidden: true
-      x-speakeasy-ignore: true
   /datasets/app-rankings:
     get:
       description: "Returns the top public apps on OpenRouter ranked by token usage inside the requested\ndate window, matching the public apps marketplace on openrouter.ai/apps. Token totals\nare `prompt_tokens + completion_tokens`; hidden and private apps are excluded and\ntraffic from related app aliases is merged into the canonical visible app.\n\n`sort=popular` (default) ranks by total token volume inside the window.\n`sort=trending` ranks by absolute excess token growth: window volume minus the average\nvolume of the three equal-length periods immediately preceding the window. Apps with\nno excess growth are omitted, so `trending` may return fewer than `limit` rows.\n\nFilter with `category` (marketplace category group, e.g. `coding`) or `subcategory`\n(e.g. `cli-agent`). Ranks are re-numbered 1..N after filtering. Page with `offset` —\n`rank` stays absolute, so the first row of `offset=50` is `rank: 51`.\n\nAuthenticate with any valid OpenRouter API key (same key used for inference).\nRate-limited to 30 requests/minute per key and 500 requests/day per account.\n\nWhen republishing or quoting this dataset, OpenRouter must be cited as:\n\"Source: OpenRouter (openrouter.ai/apps), as of {as_of}.\"\n\nToken counts come from each upstream provider's own tokenizer, so a token attributed\nto one app is not directly comparable to a token attributed to another app whose\ntraffic flows through a different provider.\n\nLicensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): reuse and republish with attribution to OpenRouter."
