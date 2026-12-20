@@ -30943,6 +30943,13 @@ components:
               $ref: '#/components/schemas/TextExtendedConfig'
             usage:
               $ref: '#/components/schemas/Usage'
+            warnings:
+              description: 'Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.'
+              example:
+                - 'The request asked for a 12h prompt cache, but Amazon Bedrock does not support that TTL; the 12h setting was not applied.'
+              items:
+                type: 'string'
+              type: 'array'
           type: 'object'
       description: 'Complete non-streaming response from the Responses API'
       example:
@@ -47738,6 +47745,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
           description: 'Forbidden - Authentication successful but insufficient permissions'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -47974,6 +47991,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/RequestTimeoutResponse'
           description: 'Request Timeout - Operation exceeded time limit'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -61512,7 +61539,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -61944,7 +61971,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.'
         '500':
           content:
             application/json:
@@ -62039,7 +62066,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `PATCH /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.'
         '500':
           content:
             application/json:
@@ -62360,7 +62387,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.'
         '500':
           content:
             application/json:
@@ -62796,7 +62823,7 @@ paths:
                   message: 'Rate limit exceeded'
               schema:
                 $ref: '#/components/schemas/TooManyRequestsResponse'
-          description: 'Too Many Requests - Rate limit exceeded'
+          description: 'Too Many Requests - Rate limit exceeded. Each client IP can make 64 requests per minute to this endpoint and `DELETE /keys/{hash}` combined, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429. This endpoint also counts against a per-account daily limit on key creations, updates and deletions, which defaults to 10,000 and can be higher for your account. That 429 includes the `X-RateLimit-*` headers but not `Retry-After`; wait until `X-RateLimit-Reset`.'
         '500':
           content:
             application/json:
