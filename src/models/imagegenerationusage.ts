@@ -37,6 +37,20 @@ export type ImageGenerationUsageCompletionTokensDetails = {
 };
 
 /**
+ * Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+ */
+export type ImageGenerationUsageCacheWriteTokensDetails = {
+  /**
+   * Cache-write tokens written with a 12-hour TTL.
+   */
+  ttl12hTokens?: number | null | undefined;
+  /**
+   * Cache-write tokens written with a 30-minute TTL.
+   */
+  ttl30mTokens?: number | null | undefined;
+};
+
+/**
  * Breakdown of tokens used in the prompt.
  */
 export type ImageGenerationUsagePromptTokensDetails = {
@@ -48,6 +62,13 @@ export type ImageGenerationUsagePromptTokensDetails = {
    * Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
    */
   cacheWriteTokens?: number | null | undefined;
+  /**
+   * Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+   */
+  cacheWriteTokensDetails?:
+    | ImageGenerationUsageCacheWriteTokensDetails
+    | null
+    | undefined;
   /**
    * Tokens cached by the endpoint.
    */
@@ -163,12 +184,43 @@ export function imageGenerationUsageCompletionTokensDetailsFromJSON(
 }
 
 /** @internal */
+export const ImageGenerationUsageCacheWriteTokensDetails$inboundSchema:
+  z.ZodType<ImageGenerationUsageCacheWriteTokensDetails, unknown> = z.object({
+    ttl_12h_tokens: z.nullable(z.int()).optional(),
+    ttl_30m_tokens: z.nullable(z.int()).optional(),
+  }).transform((v) => {
+    return remap$(v, {
+      "ttl_12h_tokens": "ttl12hTokens",
+      "ttl_30m_tokens": "ttl30mTokens",
+    });
+  });
+
+export function imageGenerationUsageCacheWriteTokensDetailsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  ImageGenerationUsageCacheWriteTokensDetails,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ImageGenerationUsageCacheWriteTokensDetails$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'ImageGenerationUsageCacheWriteTokensDetails' from JSON`,
+  );
+}
+
+/** @internal */
 export const ImageGenerationUsagePromptTokensDetails$inboundSchema: z.ZodType<
   ImageGenerationUsagePromptTokensDetails,
   unknown
 > = z.object({
   audio_tokens: z.nullable(z.int()).optional(),
   cache_write_tokens: z.nullable(z.int()).optional(),
+  cache_write_tokens_details: z.nullable(
+    z.lazy(() => ImageGenerationUsageCacheWriteTokensDetails$inboundSchema),
+  ).optional(),
   cached_tokens: z.nullable(z.int()).optional(),
   file_tokens: z.nullable(z.int()).optional(),
   video_tokens: z.nullable(z.int()).optional(),
@@ -176,6 +228,7 @@ export const ImageGenerationUsagePromptTokensDetails$inboundSchema: z.ZodType<
   return remap$(v, {
     "audio_tokens": "audioTokens",
     "cache_write_tokens": "cacheWriteTokens",
+    "cache_write_tokens_details": "cacheWriteTokensDetails",
     "cached_tokens": "cachedTokens",
     "file_tokens": "fileTokens",
     "video_tokens": "videoTokens",

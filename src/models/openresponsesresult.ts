@@ -32,6 +32,10 @@ import {
   BaseReasoningConfig,
   BaseReasoningConfig$inboundSchema,
 } from "./basereasoningconfig.js";
+import {
+  CacheWriteTokensDetails,
+  CacheWriteTokensDetails$inboundSchema,
+} from "./cachewritetokensdetails.js";
 import { ClockTool, ClockTool$inboundSchema } from "./clocktool.js";
 import {
   CodeInterpreterServerTool,
@@ -185,6 +189,10 @@ export type OpenResponsesResultToolUnion =
 
 export type InputTokensDetails = {
   cacheWriteTokens?: number | null | undefined;
+  /**
+   * Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.
+   */
+  cacheWriteTokensDetails?: CacheWriteTokensDetails | null | undefined;
   cachedTokens: number;
 };
 
@@ -463,10 +471,13 @@ export const InputTokensDetails$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   cache_write_tokens: z.nullable(z.int()).optional(),
+  cache_write_tokens_details: z.nullable(CacheWriteTokensDetails$inboundSchema)
+    .optional(),
   cached_tokens: z.int(),
 }).transform((v) => {
   return remap$(v, {
     "cache_write_tokens": "cacheWriteTokens",
+    "cache_write_tokens_details": "cacheWriteTokensDetails",
     "cached_tokens": "cachedTokens",
   });
 });

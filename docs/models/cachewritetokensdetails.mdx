@@ -1,0 +1,20 @@
+---
+title: "CacheWriteTokensDetails"
+---
+
+Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.
+
+## Example Usage
+
+```typescript
+import { CacheWriteTokensDetails } from "@openrouter/sdk/models";
+
+let value: CacheWriteTokensDetails = {};
+```
+
+## Fields
+
+| Field                                            | Type                                             | Required                                         | Description                                      |
+| ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ | ------------------------------------------------ |
+| `ttl12hTokens`                                   | *number*                                         | ➖                               | Cache-write tokens written with a 12-hour TTL.   |
+| `ttl30mTokens`                                   | *number*                                         | ➖                               | Cache-write tokens written with a 30-minute TTL. |
