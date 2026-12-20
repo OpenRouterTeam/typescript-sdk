@@ -78,6 +78,20 @@ export type BatchPaymentRequiredResponseCompletionTokensDetails = {
 };
 
 /**
+ * Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+ */
+export type BatchPaymentRequiredResponseCacheWriteTokensDetails = {
+  /**
+   * Cache-write tokens written with a 12-hour TTL.
+   */
+  ttl12hTokens?: number | null | undefined;
+  /**
+   * Cache-write tokens written with a 30-minute TTL.
+   */
+  ttl30mTokens?: number | null | undefined;
+};
+
+/**
  * Breakdown of tokens used in the prompt.
  */
 export type BatchPaymentRequiredResponsePromptTokensDetails = {
@@ -89,6 +103,13 @@ export type BatchPaymentRequiredResponsePromptTokensDetails = {
    * Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
    */
   cacheWriteTokens?: number | null | undefined;
+  /**
+   * Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+   */
+  cacheWriteTokensDetails?:
+    | BatchPaymentRequiredResponseCacheWriteTokensDetails
+    | null
+    | undefined;
   /**
    * Tokens cached by the endpoint.
    */
@@ -264,11 +285,45 @@ export function batchPaymentRequiredResponseCompletionTokensDetailsFromJSON(
 }
 
 /** @internal */
+export const BatchPaymentRequiredResponseCacheWriteTokensDetails$inboundSchema:
+  z.ZodType<BatchPaymentRequiredResponseCacheWriteTokensDetails, unknown> = z
+    .object({
+      ttl_12h_tokens: z.nullable(z.int()).optional(),
+      ttl_30m_tokens: z.nullable(z.int()).optional(),
+    }).transform((v) => {
+      return remap$(v, {
+        "ttl_12h_tokens": "ttl12hTokens",
+        "ttl_30m_tokens": "ttl30mTokens",
+      });
+    });
+
+export function batchPaymentRequiredResponseCacheWriteTokensDetailsFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  BatchPaymentRequiredResponseCacheWriteTokensDetails,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      BatchPaymentRequiredResponseCacheWriteTokensDetails$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'BatchPaymentRequiredResponseCacheWriteTokensDetails' from JSON`,
+  );
+}
+
+/** @internal */
 export const BatchPaymentRequiredResponsePromptTokensDetails$inboundSchema:
   z.ZodType<BatchPaymentRequiredResponsePromptTokensDetails, unknown> = z
     .object({
       audio_tokens: z.nullable(z.int()).optional(),
       cache_write_tokens: z.nullable(z.int()).optional(),
+      cache_write_tokens_details: z.nullable(
+        z.lazy(() =>
+          BatchPaymentRequiredResponseCacheWriteTokensDetails$inboundSchema
+        ),
+      ).optional(),
       cached_tokens: z.nullable(z.int()).optional(),
       file_tokens: z.nullable(z.int()).optional(),
       video_tokens: z.nullable(z.int()).optional(),
@@ -276,6 +331,7 @@ export const BatchPaymentRequiredResponsePromptTokensDetails$inboundSchema:
       return remap$(v, {
         "audio_tokens": "audioTokens",
         "cache_write_tokens": "cacheWriteTokens",
+        "cache_write_tokens_details": "cacheWriteTokensDetails",
         "cached_tokens": "cachedTokens",
         "file_tokens": "fileTokens",
         "video_tokens": "videoTokens",

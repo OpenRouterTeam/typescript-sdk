@@ -205,6 +205,7 @@ export * from "./bulkunassignmembersrequest.js";
 export * from "./bulkunassignmembersresponse.js";
 export * from "./byokkey.js";
 export * from "./byokproviderslug.js";
+export * from "./cachewritetokensdetails.js";
 export * from "./capabilitydescriptor.js";
 export * from "./capacityguardrailpolicy.js";
 export * from "./capacityguardrailpolicydetail.js";
