@@ -1,0 +1,35 @@
+---
+title: "CreditPurchase"
+---
+
+## Example Usage
+
+```typescript
+import { CreditPurchase } from "@openrouter/sdk/models";
+
+let value: CreditPurchase = {
+  createdAt: "1728944266876",
+  creditAmountUsd: "<value>",
+  failureReason: "<value>",
+  id: "<id>",
+  network: "<value>",
+  platformFeeUsd: "<value>",
+  protocol: "<value>",
+  status: "failed",
+  totalChargedUsd: "<value>",
+};
+```
+
+## Fields
+
+| Field                                                                | Type                                                                 | Required                                                             | Description                                                          |
+| -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| `createdAt`                                                          | *string*                                                             | ✔️                                                   | N/A                                                                  |
+| `creditAmountUsd`                                                    | *string*                                                             | ✔️                                                   | N/A                                                                  |
+| `failureReason`                                                      | *string*                                                             | ✔️                                                   | N/A                                                                  |
+| `id`                                                                 | *string*                                                             | ✔️                                                   | Purchase id, the Stripe PaymentIntent that owns the deposit address. |
+| `network`                                                            | *string*                                                             | ✔️                                                   | N/A                                                                  |
+| `platformFeeUsd`                                                     | *string*                                                             | ✔️                                                   | N/A                                                                  |
+| `protocol`                                                           | *string*                                                             | ✔️                                                   | N/A                                                                  |
+| `status`                                                             | [models.CreditPurchaseStatus](../models/creditpurchasestatus.mdx)     | ✔️                                                   | N/A                                                                  |
+| `totalChargedUsd`                                                    | *string*                                                             | ✔️                                                   | N/A                                                                  |

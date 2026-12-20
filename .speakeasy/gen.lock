@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 118c23c9395196a029ad3fcfc727d83c
+  docChecksum: b3a84b6dbc8f35fffdec63edc2356952
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.264
-  configChecksum: 0c3a7741fae95be0e7d448954c1c49af
+  releaseVersion: 1.5.265
+  configChecksum: a5b43707afdc39dca9c4c6347191ff21
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -3534,6 +3534,7 @@ trackedFiles:
     pristine_git_object: 5ebb548b4dc421bf35e55cb76d3efa2d58af69d7
   docs/models/createcapacityguardrailpolicyrequest.mdx: {}
   docs/models/createcapacityguardrailpolicyrequestpolicytype.mdx: {}
+  docs/models/createcreditpurchaserequest.mdx: {}
   docs/models/createexternaluserrequest.mdx:
     id: 56b13a9e4f18
     pristine_git_object: 95696766cf0d9fa3b7b0c0b497457a24e2004d91
@@ -3647,6 +3648,10 @@ trackedFiles:
   docs/models/createworkspaceresponse.mdx:
     id: 753324ec49e4
     pristine_git_object: 37d9ba9e30e443394d721853928776c2cd303355
+  docs/models/creditpurchase.mdx: {}
+  docs/models/creditpurchaseresponse.mdx: {}
+  docs/models/creditpurchasestatus.mdx: {}
+  docs/models/creditpurchaseunavailableresponseerror.mdx: {}
   docs/models/criterion.mdx:
     id: d0021b568cf6
     pristine_git_object: dfb678b1a989fc88345526ff0af873a499a6d404
@@ -4357,6 +4362,8 @@ trackedFiles:
   docs/models/errors/createprivateendpointvalidationfailedresponseerror.mdx:
     id: 9ed5e5f1264c
     pristine_git_object: ea3d6ed9219ca78a74dc8c541aa3a383e4acc176
+  docs/models/errors/creditpurchasepaymentrequirederror.mdx: {}
+  docs/models/errors/creditpurchaseunavailableresponseerror.mdx: {}
   docs/models/errors/edgenetworktimeoutresponseerror.mdx:
     id: 9dfa2f911aba
     pristine_git_object: 848a45b04e91d7ce12cc0f59f66d9ca09976bc2e
@@ -6916,6 +6923,7 @@ trackedFiles:
     last_write_checksum: sha1:321ca37d526c7527188ae279bab450e1fcc5b042
     pristine_git_object: 9542bc27d42f614830669705364d734a9fdabab0
     deleted: true
+  docs/models/metadata.mdx: {}
   docs/models/metadatalevel.md:
     id: b0f932ae3619
     last_write_checksum: sha1:0f5c6702fdaa1825b1d3767c7315e96f66752547
@@ -8164,6 +8172,10 @@ trackedFiles:
     pristine_git_object: 34f0a3cd9330f97b2520ac54b011c0a26457a7f9
   docs/models/operations/createcapacitypolicyglobals.mdx: {}
   docs/models/operations/createcapacitypolicyrequest.mdx: {}
+  docs/models/operations/createcreditspurchasesglobals.mdx: {}
+  docs/models/operations/createcreditspurchasesrequest.mdx: {}
+  docs/models/operations/createcreditspurchasesresponse.mdx: {}
+  docs/models/operations/createcreditspurchasessecurity.mdx: {}
   docs/models/operations/createdecisionsglobals.mdx: {}
   docs/models/operations/createdecisionsrequest.mdx: {}
   docs/models/operations/createembeddingsdata.mdx:
@@ -8955,6 +8967,8 @@ trackedFiles:
   docs/models/operations/getcontainerfilerequest.mdx:
     id: 60d6ec369a65
     pristine_git_object: 3670be1026a75dd4bee8cd57fcc9d2c30e9cebb0
+  docs/models/operations/getcreditpurchasessetupguideglobals.mdx: {}
+  docs/models/operations/getcreditpurchasessetupguiderequest.mdx: {}
   docs/models/operations/getcreditsdata.mdx:
     id: a729a21bc78b
     pristine_git_object: 829f2aca349386b322854f799214276f20a9a5a0
@@ -9391,6 +9405,13 @@ trackedFiles:
   docs/models/operations/listcontainerfilesrequest.mdx:
     id: f92bb567b314
     pristine_git_object: c28f5532fb547d875ec817ff6344591665ebf2a3
+  docs/models/operations/listcreditspurchasesglobals.mdx: {}
+  docs/models/operations/listcreditspurchasesrequest.mdx: {}
+  docs/models/operations/listcreditspurchasessecurity.mdx: {}
+  docs/models/operations/listcreditspurchasessetupglobals.mdx: {}
+  docs/models/operations/listcreditspurchasessetuprequest.mdx: {}
+  docs/models/operations/listcreditspurchasesskillmdglobals.mdx: {}
+  docs/models/operations/listcreditspurchasesskillmdrequest.mdx: {}
   docs/models/operations/listdata.mdx:
     id: 50698a46e95c
     pristine_git_object: fea595438d220abb73f8a92a3de75b1cdbc552e3
@@ -14840,9 +14861,14 @@ trackedFiles:
   src/funcs/containersPromoteContainerFile.ts:
     id: b1e9dfab640d
     pristine_git_object: 527798ca6587a8a5a8ac752e233b06451b01f019
+  src/funcs/creditsCreateCreditsPurchases.ts: {}
+  src/funcs/creditsGetCreditPurchasesSetupGuide.ts: {}
   src/funcs/creditsGetCredits.ts:
     id: 88fdc1315137
     pristine_git_object: fa93cf8090c4810a56957013925c9b73d63c0324
+  src/funcs/creditsListCreditsPurchases.ts: {}
+  src/funcs/creditsListCreditsPurchasesSKILLMd.ts: {}
+  src/funcs/creditsListCreditsPurchasesSetup.ts: {}
   src/funcs/datasetsGetAppRankings.ts:
     id: 2ae09697d446
     pristine_git_object: 3d5e44c45bba8add9eb8569e3e28c37507c2444e
@@ -16262,6 +16288,7 @@ trackedFiles:
     id: 93fb8363303b
     pristine_git_object: db7f7476736a5d486bcbfe50c06b5c80c6e2883e
   src/models/createcapacityguardrailpolicyrequest.ts: {}
+  src/models/createcreditpurchaserequest.ts: {}
   src/models/createexternaluserrequest.ts:
     id: dabbf073ef0b
     pristine_git_object: ff23af8082b911c16d061e83c3ff26202e52de6b
@@ -16313,6 +16340,9 @@ trackedFiles:
   src/models/createworkspaceresponse.ts:
     id: 8cdd42874330
     pristine_git_object: 6ea71694bc225ce09045e67e802e421d408bf9b6
+  src/models/creditpurchase.ts: {}
+  src/models/creditpurchaseresponse.ts: {}
+  src/models/creditpurchaseunavailableresponseerror.ts: {}
   src/models/currenttimereminderitem.ts: {}
   src/models/customtool.ts:
     id: b293ddf87321
@@ -16517,6 +16547,8 @@ trackedFiles:
   src/models/errors/createprivateendpointvalidationfailedresponseerror.ts:
     id: 81ce190d6cf1
     pristine_git_object: 75e7abc9c9ccd74e94129dd80c9b44424617af9f
+  src/models/errors/creditpurchasepaymentrequirederror.ts: {}
+  src/models/errors/creditpurchaseunavailableresponseerror.ts: {}
   src/models/errors/edgenetworktimeoutresponseerror.ts:
     id: da53f308c771
     pristine_git_object: 318bd87a8e1dd5c6211faacb2af94ea95c5ffae5
@@ -17502,6 +17534,7 @@ trackedFiles:
     id: 1725e1bba8d8
     pristine_git_object: 536c37a011550df4f81508b09ac6790233bf92c6
   src/models/operations/createcapacitypolicy.ts: {}
+  src/models/operations/createcreditspurchases.ts: {}
   src/models/operations/createdecisions.ts: {}
   src/models/operations/createembeddings.ts:
     id: 7c210337fdff
@@ -17674,6 +17707,7 @@ trackedFiles:
   src/models/operations/getcontainerfile.ts:
     id: 2fb4120bb6ff
     pristine_git_object: 6b728bfd12fa8d2d55a58e8d85097aea7923299b
+  src/models/operations/getcreditpurchasessetupguide.ts: {}
   src/models/operations/getcredits.ts:
     id: 0e5a438307ae
     pristine_git_object: 582583b06840936f57378e254912c100f7082cf8
@@ -17788,6 +17822,9 @@ trackedFiles:
   src/models/operations/listcontainerfiles.ts:
     id: 833ac1772f55
     pristine_git_object: cd8b9ec3151136cd984fb48af161ca264099bb15
+  src/models/operations/listcreditspurchases.ts: {}
+  src/models/operations/listcreditspurchasessetup.ts: {}
+  src/models/operations/listcreditspurchasesskillmd.ts: {}
   src/models/operations/listembeddingsmodels.ts:
     id: 568d609eb99c
     pristine_git_object: 109269b90ae4958fcbeda9ccea8be33e77a741fa
@@ -25112,14 +25149,76 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getCreditPurchasesSetupGuide:
+    speakeasy-default-get-credit-purchases-setup-guide:
+      responses:
+        "200":
+          text/markdown: "<value>"
+  createCreditsPurchases:
+    speakeasy-default-create-credits-purchases:
+      parameters:
+        header:
+          idempotency-key: "6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d"
+      requestBody:
+        application/json: {"credit_amount_usd": "25.00"}
+      responses:
+        "202":
+          application/json: {"data": {"created_at": "1719892288142", "credit_amount_usd": "<value>", "failure_reason": "<value>", "id": "<id>", "network": "<value>", "platform_fee_usd": "<value>", "protocol": "<value>", "status": "credited", "total_charged_usd": "<value>"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/problem+json: {"setup": "https://openrouter.ai/api/v1/credits/purchases/setup", "status": 539.86, "title": "<value>", "type": "https://paymentauth.org/problems/payment-required"}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "The payment transfer could not be confirmed; poll the purchase before retrying"}}
+  listCreditsPurchases:
+    speakeasy-default-list-credits-purchases:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "1725146341012", "credit_amount_usd": "<value>", "failure_reason": "<value>", "id": "<id>", "network": "<value>", "platform_fee_usd": "<value>", "protocol": "<value>", "status": "awaiting_payment", "total_charged_usd": "<value>"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  listCreditsPurchasesSetup:
+    speakeasy-default-list-credits-purchases-setup:
+      responses:
+        "200":
+          text/markdown: "<value>"
+  listCreditsPurchasesSKILL.md:
+    speakeasy-default-list-credits-purchases-SKILL-md:
+      responses:
+        "200":
+          text/markdown: "<value>"
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.analytics.getAnalyticsMeta()`:  `error.status[429]` **Added**
-  * `openrouter.analytics.queryAnalytics()`:  `error.status[429]` **Added**
-  * `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult).warnings` **Added**
-  * `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult).warnings` **Added**
-  * `openrouter.batch.cancel()`:  `response.results[].response.body.union(OpenResponsesResult).warnings` **Added**
-  * `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult).warnings` **Added**
-  * `openrouter.responses.send()`:  `response` **Changed**
-  * `openrouter.beta.responses.send()`:  `response` **Changed**
+  * `openrouter.credits.getCreditPurchasesSetupGuide()`: **Added**
+  * `openrouter.credits.createCreditsPurchases()`: **Added**
+  * `openrouter.credits.listCreditsPurchases()`: **Added**
+  * `openrouter.credits.listCreditsPurchasesSetup()`: **Added**
+  * `openrouter.credits.listCreditsPurchasesSkill.md()`: **Added**

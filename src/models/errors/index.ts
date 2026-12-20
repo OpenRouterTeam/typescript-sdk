@@ -10,6 +10,8 @@ export * from "./clientclosedrequestresponseerror.js";
 export * from "./conflictresponseerror.js";
 export * from "./createprivateendpoint.js";
 export * from "./createprivateendpointvalidationfailedresponseerror.js";
+export * from "./creditpurchasepaymentrequirederror.js";
+export * from "./creditpurchaseunavailableresponseerror.js";
 export * from "./edgenetworktimeoutresponseerror.js";
 export * from "./forbiddenresponseerror.js";
 export * from "./gatewaytimeoutresponseerror.js";
