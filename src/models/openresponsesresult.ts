@@ -357,6 +357,10 @@ export type OpenResponsesResult = {
   safeguardResults?:
     | Array<AnthropicSafeguardResult | ArmorSafeguardResult>
     | undefined;
+  /**
+   * Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.
+   */
+  warnings?: Array<string> | undefined;
 };
 
 /** @internal */
@@ -727,6 +731,7 @@ export const OpenResponsesResult$inboundSchema: z.ZodType<
       ArmorSafeguardResult$inboundSchema,
     ]),
   ).optional(),
+  warnings: z.array(z.string()).optional(),
 }).transform((v) => {
   return remap$(v, {
     "completed_at": "completedAt",

@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 4d8b33084318c3d641fe7738f334c604
+  docChecksum: 118c23c9395196a029ad3fcfc727d83c
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.263
-  configChecksum: 15e67cf420b9538ad891ce44681e0875
+  releaseVersion: 1.5.264
+  configChecksum: 0c3a7741fae95be0e7d448954c1c49af
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -20608,6 +20608,8 @@ examples:
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
   queryAnalytics:
     speakeasy-default-query-analytics:
       requestBody:
@@ -20625,6 +20627,8 @@ examples:
           application/json: {"error": {"code": 408, "message": "Operation timed out. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
   listPresets:
     speakeasy-default-list-presets:
       parameters:
@@ -25109,4 +25113,13 @@ examples:
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.list()`:  `response.data[].usage.promptTokensDetails.cacheWriteTokensDetails` **Added**\n* `openrouter.batch.createBatches()`:  `response` **Changed**\n* `openrouter.batch.getBatches()`: \n  *  `response` **Changed**\n  *  `error.usage.promptTokensDetails.cacheWriteTokensDetails` **Added**\n* `openrouter.batch.cancel()`:  `response` **Changed**\n* `openrouter.batch.getResults()`: \n  *  `response.data[].response.body` **Changed**\n  *  `error.usage.promptTokensDetails.cacheWriteTokensDetails` **Added**\n* `openrouter.chat.send()`:  `response` **Changed**\n* `openrouter.images.generate()`:  `response` **Changed**\n* `openrouter.images.createJob()`:  `response.usage.promptTokensDetails.cacheWriteTokensDetails` **Added**\n* `openrouter.images.getJob()`:  `response.usage.promptTokensDetails.cacheWriteTokensDetails` **Added**\n* `openrouter.responses.send()`:  `response` **Changed**\n* `openrouter.beta.responses.send()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.analytics.getAnalyticsMeta()`:  `error.status[429]` **Added**
+  * `openrouter.analytics.queryAnalytics()`:  `error.status[429]` **Added**
+  * `openrouter.batch.createBatches()`:  `response.results[].response.body.union(OpenResponsesResult).warnings` **Added**
+  * `openrouter.batch.getBatches()`:  `response.results[].response.body.union(OpenResponsesResult).warnings` **Added**
+  * `openrouter.batch.cancel()`:  `response.results[].response.body.union(OpenResponsesResult).warnings` **Added**
+  * `openrouter.batch.getResults()`:  `response.data[].response.body.union(OpenResponsesResult).warnings` **Added**
+  * `openrouter.responses.send()`:  `response` **Changed**
+  * `openrouter.beta.responses.send()`:  `response` **Changed**
