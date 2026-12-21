@@ -19900,7 +19900,7 @@ components:
             - $ref: '#/components/schemas/ProviderSort'
             - $ref: '#/components/schemas/ProviderSortConfig'
             - type: 'null'
-          description: 'The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.'
+          description: 'The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.'
           example: 'price'
         zdr:
           description: 'Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.'
@@ -36238,7 +36238,7 @@ components:
             - $ref: '#/components/schemas/ProviderSort'
             - $ref: '#/components/schemas/ProviderSortConfig'
             - type: 'null'
-          description: 'The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.'
+          description: 'The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.'
           example: 'price'
         tee:
           description: 'Whether to restrict routing to TEE endpoints, where the request is encrypted to a key held inside the provider enclave. When true, only TEE endpoints will be used.'
