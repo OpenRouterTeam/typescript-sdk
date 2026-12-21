@@ -2,7 +2,7 @@
 title: "ProviderPreferencesSort"
 ---
 
-The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
 
 
 ## Supported Types

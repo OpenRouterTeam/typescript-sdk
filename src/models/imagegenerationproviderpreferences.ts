@@ -220,7 +220,7 @@ export type ImageGenerationProviderPreferencesOptions = {
 export type ImageGenerationProviderPreferencesOrder = ProviderName | string;
 
 /**
- * The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+ * The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
  */
 export type ImageGenerationProviderPreferencesSort =
   | ProviderSort
@@ -261,7 +261,7 @@ export type ImageGenerationProviderPreferences = {
    */
   order?: Array<ProviderName | string> | null | undefined;
   /**
-   * The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+   * The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
    */
   sort?: ProviderSort | ProviderSortConfig | null | undefined;
   /**
