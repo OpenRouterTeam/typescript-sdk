@@ -44,6 +44,7 @@ export const ProviderResponseProviderName = {
   AkashML: "AkashML",
   Ai21: "AI21",
   AionLabs: "AionLabs",
+  Alchemy: "Alchemy",
   Alibaba: "Alibaba",
   Ambient: "Ambient",
   AntDigital: "Ant Digital",

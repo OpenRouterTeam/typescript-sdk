@@ -50,6 +50,7 @@ export type ImageGenerationProviderPreferencesOptions = {
   ai21?: { [k: string]: any } | undefined;
   aionLabs?: { [k: string]: any } | undefined;
   akashml?: { [k: string]: any } | undefined;
+  alchemy?: { [k: string]: any } | undefined;
   alibaba?: { [k: string]: any } | undefined;
   amazonBedrock?: { [k: string]: any } | undefined;
   amazonBedrockClaudeOnAws?: { [k: string]: any } | undefined;
@@ -321,6 +322,7 @@ export type ImageGenerationProviderPreferencesOptions$Outbound = {
   ai21?: { [k: string]: any } | undefined;
   "aion-labs"?: { [k: string]: any } | undefined;
   akashml?: { [k: string]: any } | undefined;
+  alchemy?: { [k: string]: any } | undefined;
   alibaba?: { [k: string]: any } | undefined;
   "amazon-bedrock"?: { [k: string]: any } | undefined;
   "amazon-bedrock/claude-on-aws"?: { [k: string]: any } | undefined;
@@ -497,6 +499,7 @@ export const ImageGenerationProviderPreferencesOptions$outboundSchema:
     ai21: z.record(z.string(), z.any()).optional(),
     aionLabs: z.record(z.string(), z.any()).optional(),
     akashml: z.record(z.string(), z.any()).optional(),
+    alchemy: z.record(z.string(), z.any()).optional(),
     alibaba: z.record(z.string(), z.any()).optional(),
     amazonBedrock: z.record(z.string(), z.any()).optional(),
     amazonBedrockClaudeOnAws: z.record(z.string(), z.any()).optional(),
