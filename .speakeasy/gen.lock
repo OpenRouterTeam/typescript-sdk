@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: f53b081be082d2ae995bbcd22740d219
+  docChecksum: 17bb7e62ae5fa1ca57e8ed6d46017ff4
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.270
-  configChecksum: df4071e4309a02b3180410867105bf08
+  releaseVersion: 1.5.271
+  configChecksum: 4f65eb64fe7d6bf9392909563bff31bd
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25236,4 +25236,3 @@ examples:
         "200":
           text/markdown: "<value>"
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.chat.send()`: \n  *  `request.chatRequest` **Changed**\n* `openrouter.presets.createPresetsChatCompletions()`: \n  *  `request.chatRequest` **Changed**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest.tools[].union(ImageGenerationServerTool_OpenRouter).parameters.additionalProperties.Map<ImageGenerationServerToolConfig>.union(boolean)` **Added**\n* `openrouter.presets.createPresetsResponses()`: \n  *  `request.responsesRequest` **Changed**\n* `openrouter.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n* `openrouter.beta.responses.send()`: \n  *  `request.responsesRequest` **Changed**\n"
