@@ -120,7 +120,7 @@ run();
 
 ## createSpeechJob
 
-Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
+Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
 
 ### Example Usage
 
@@ -202,16 +202,20 @@ run();
 
 ### Errors
 
-| Error Type                          | Status Code                         | Content Type                        |
-| ----------------------------------- | ----------------------------------- | ----------------------------------- |
-| errors.BadRequestResponseError      | 400                                 | application/json                    |
-| errors.UnauthorizedResponseError    | 401                                 | application/json                    |
-| errors.PaymentRequiredResponseError | 402                                 | application/json                    |
-| errors.ForbiddenResponseError       | 403                                 | application/json                    |
-| errors.NotFoundResponseError        | 404                                 | application/json                    |
-| errors.TooManyRequestsResponseError | 429                                 | application/json                    |
-| errors.InternalServerResponseError  | 500                                 | application/json                    |
-| errors.OpenRouterDefaultError       | 4XX, 5XX                            | \*/\*                               |
+| Error Type                              | Status Code                             | Content Type                            |
+| --------------------------------------- | --------------------------------------- | --------------------------------------- |
+| errors.BadRequestResponseError          | 400                                     | application/json                        |
+| errors.UnauthorizedResponseError        | 401                                     | application/json                        |
+| errors.PaymentRequiredResponseError     | 402                                     | application/json                        |
+| errors.ForbiddenResponseError           | 403                                     | application/json                        |
+| errors.NotFoundResponseError            | 404                                     | application/json                        |
+| errors.ConflictResponseError            | 409                                     | application/json                        |
+| errors.PayloadTooLargeResponseError     | 413                                     | application/json                        |
+| errors.UnprocessableEntityResponseError | 422                                     | application/json                        |
+| errors.TooManyRequestsResponseError     | 429                                     | application/json                        |
+| errors.InternalServerResponseError      | 500                                     | application/json                        |
+| errors.ServiceUnavailableResponseError  | 503                                     | application/json                        |
+| errors.OpenRouterDefaultError           | 4XX, 5XX                                | \*/\*                                   |
 
 ## getSpeechJob
 

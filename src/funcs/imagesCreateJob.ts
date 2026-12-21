@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Create an image generation job
  *
  * @remarks
- * Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.
+ * Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
  */
 export function imagesCreateJob(
   client: OpenRouterCore,
@@ -45,10 +45,13 @@ export function imagesCreateJob(
     | errors.PaymentRequiredResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
+    | errors.ConflictResponseError
     | errors.PayloadTooLargeResponseError
+    | errors.UnprocessableEntityResponseError
     | errors.TooManyRequestsResponseError
     | errors.InternalServerResponseError
     | errors.BadGatewayResponseError
+    | errors.ServiceUnavailableResponseError
     | errors.EdgeNetworkTimeoutResponseError
     | errors.ProviderOverloadedResponseError
     | OpenRouterError
@@ -81,10 +84,13 @@ async function $do(
       | errors.PaymentRequiredResponseError
       | errors.ForbiddenResponseError
       | errors.NotFoundResponseError
+      | errors.ConflictResponseError
       | errors.PayloadTooLargeResponseError
+      | errors.UnprocessableEntityResponseError
       | errors.TooManyRequestsResponseError
       | errors.InternalServerResponseError
       | errors.BadGatewayResponseError
+      | errors.ServiceUnavailableResponseError
       | errors.EdgeNetworkTimeoutResponseError
       | errors.ProviderOverloadedResponseError
       | OpenRouterError
@@ -201,10 +207,13 @@ async function $do(
     | errors.PaymentRequiredResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
+    | errors.ConflictResponseError
     | errors.PayloadTooLargeResponseError
+    | errors.UnprocessableEntityResponseError
     | errors.TooManyRequestsResponseError
     | errors.InternalServerResponseError
     | errors.BadGatewayResponseError
+    | errors.ServiceUnavailableResponseError
     | errors.EdgeNetworkTimeoutResponseError
     | errors.ProviderOverloadedResponseError
     | OpenRouterError
@@ -222,10 +231,13 @@ async function $do(
     M.jsonErr(402, errors.PaymentRequiredResponseError$inboundSchema),
     M.jsonErr(403, errors.ForbiddenResponseError$inboundSchema),
     M.jsonErr(404, errors.NotFoundResponseError$inboundSchema),
+    M.jsonErr(409, errors.ConflictResponseError$inboundSchema),
     M.jsonErr(413, errors.PayloadTooLargeResponseError$inboundSchema),
+    M.jsonErr(422, errors.UnprocessableEntityResponseError$inboundSchema),
     M.jsonErr(429, errors.TooManyRequestsResponseError$inboundSchema),
     M.jsonErr(500, errors.InternalServerResponseError$inboundSchema),
     M.jsonErr(502, errors.BadGatewayResponseError$inboundSchema),
+    M.jsonErr(503, errors.ServiceUnavailableResponseError$inboundSchema),
     M.jsonErr(524, errors.EdgeNetworkTimeoutResponseError$inboundSchema),
     M.jsonErr(529, errors.ProviderOverloadedResponseError$inboundSchema),
     M.fail("4XX"),
