@@ -48997,8 +48997,18 @@ paths:
       x-speakeasy-name-override: 'createSpeech'
   /audio/speech/jobs:
     post:
-      description: 'Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.'
+      description: 'Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.'
       operationId: 'createAudioSpeechJobs'
+      parameters:
+        - description: 'Optional retry key scoped to the authenticated organization, workspace, data region, API key and creator. A rotated API key starts a new scope.'
+          in: 'header'
+          name: 'Idempotency-Key'
+          required: false
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          x-speakeasy-ignore: true
       requestBody:
         content:
           application/json:
@@ -49072,6 +49082,36 @@ paths:
               schema:
                 $ref: '#/components/schemas/NotFoundResponse'
           description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '413':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 413
+                  message: 'Request payload too large'
+              schema:
+                $ref: '#/components/schemas/PayloadTooLargeResponse'
+          description: 'Payload Too Large - Request payload exceeds size limits'
+        '422':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 422
+                  message: 'Invalid argument'
+              schema:
+                $ref: '#/components/schemas/UnprocessableEntityResponse'
+          description: 'Unprocessable Entity - Semantic validation failure'
         '429':
           content:
             application/json:
@@ -49092,6 +49132,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/InternalServerResponse'
           description: 'Internal Server Error - Unexpected server error'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Service temporarily unavailable'
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableResponse'
+          description: 'Service Unavailable - Service temporarily unavailable'
       summary: 'Create a speech generation job'
       tags:
         - 'TTS'
@@ -60357,8 +60407,18 @@ paths:
       x-speakeasy-name-override: 'generate'
   /images/jobs:
     post:
-      description: 'Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours.'
+      description: 'Submits an asynchronous image generation job and returns `202` with a job (`ImageGenerationJobResponse`) as soon as it is accepted. Poll `GET /images/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. Outputs are always delivered as signed download URLs (`response_format` is treated as `url`), so the request is rejected with a 400 when URLs cannot be issued for the caller: `stream: true`, zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), stored URLs not being available for the account, or layer decomposition, whose layer metadata a job does not return. A job fails if the outputs cannot be stored. At 15 minutes, cancellation is initiated and callers should keep polling until `status` is `completed` or `failed` (a run that already delivered while settling can still complete). Completed results stay readable until the earlier of 24 hours or `expires_at` (signed URL expiry); failed jobs stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.'
       operationId: 'createImagesJobs'
+      parameters:
+        - description: 'Optional retry key scoped to the authenticated organization, workspace, data region, API key and creator. A rotated API key starts a new scope.'
+          in: 'header'
+          name: 'Idempotency-Key'
+          required: false
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          x-speakeasy-ignore: true
       requestBody:
         content:
           application/json:
@@ -60430,6 +60490,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/NotFoundResponse'
           description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
         '413':
           content:
             application/json:
@@ -60440,6 +60510,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/PayloadTooLargeResponse'
           description: 'Payload Too Large - Request payload exceeds size limits'
+        '422':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 422
+                  message: 'Invalid argument'
+              schema:
+                $ref: '#/components/schemas/UnprocessableEntityResponse'
+          description: 'Unprocessable Entity - Semantic validation failure'
         '429':
           content:
             application/json:
@@ -60470,6 +60550,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/BadGatewayResponse'
           description: 'Bad Gateway - Provider/upstream API failure'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Service temporarily unavailable'
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableResponse'
+          description: 'Service Unavailable - Service temporarily unavailable'
         '524':
           content:
             application/json:
@@ -73136,8 +73226,18 @@ paths:
         - 'Vault'
   /videos:
     post:
-      description: 'Submits a video generation request and returns a polling URL to check status'
+      description: 'Submits a video generation request and returns a polling URL. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.'
       operationId: 'createVideos'
+      parameters:
+        - description: 'Optional retry key scoped to the authenticated organization, workspace, data region, API key and creator. A rotated API key starts a new scope.'
+          in: 'header'
+          name: 'Idempotency-Key'
+          required: false
+          schema:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          x-speakeasy-ignore: true
       requestBody:
         content:
           application/json:
@@ -73212,6 +73312,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/NotFoundResponse'
           description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
         '413':
           content:
             application/json:
@@ -73222,6 +73332,16 @@ paths:
               schema:
                 $ref: '#/components/schemas/PayloadTooLargeResponse'
           description: 'Payload Too Large - Request payload exceeds size limits'
+        '422':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 422
+                  message: 'Invalid argument'
+              schema:
+                $ref: '#/components/schemas/UnprocessableEntityResponse'
+          description: 'Unprocessable Entity - Semantic validation failure'
         '429':
           content:
             application/json:
