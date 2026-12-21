@@ -85,7 +85,7 @@ export type ProviderPreferencesOnly = ProviderName | string;
 export type ProviderPreferencesOrder = ProviderName | string;
 
 /**
- * The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+ * The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
  */
 export type ProviderPreferencesSort = ProviderSort | ProviderSortConfig;
 
@@ -151,7 +151,7 @@ export type ProviderPreferences = {
    */
   requireParameters?: boolean | null | undefined;
   /**
-   * The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+   * The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
    */
   sort?: ProviderSort | ProviderSortConfig | null | undefined;
   /**
