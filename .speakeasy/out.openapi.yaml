@@ -1731,6 +1731,8 @@ components:
           type:
             - 'string'
             - 'null'
+        signature:
+          type: 'string'
         type:
           enum:
             - 'compaction'
@@ -2247,6 +2249,22 @@ components:
         input_tokens: 100
         output_tokens: 50
         type: 'message'
+    AnthropicOnDemandCompaction:
+      additionalProperties: false
+      description: 'Return a signed summary of the conversation for replay in a later request.'
+      example:
+        type: 'summarize'
+      properties:
+        instructions:
+          maxLength: 16384
+          type: 'string'
+        type:
+          enum:
+            - 'summarize'
+          type: 'string'
+      required:
+        - 'type'
+      type: 'object'
     AnthropicOutputEffort:
       enum:
         - 'low'
@@ -2780,6 +2798,7 @@ components:
         - 'summarized'
         - 'omitted'
         - 'updates'
+        - 'titles'
         - null
       example: 'summarized'
       type:
@@ -23513,6 +23532,10 @@ components:
                 - 'partial_json'
               type: 'object'
             - properties:
+                estimated_tokens:
+                  type:
+                    - 'integer'
+                    - 'null'
                 thinking:
                   type: 'string'
                 type:
@@ -23624,6 +23647,8 @@ components:
                   type:
                     - 'string'
                     - 'null'
+                signature:
+                  type: 'string'
                 type:
                   enum:
                     - 'compaction'
@@ -24049,6 +24074,8 @@ components:
                         type:
                           - 'string'
                           - 'null'
+                      signature:
+                        type: 'string'
                       type:
                         enum:
                           - 'compaction'
@@ -24164,6 +24191,8 @@ components:
       properties:
         cache_control:
           $ref: '#/components/schemas/AnthropicCacheControlDirective'
+        compaction:
+          $ref: '#/components/schemas/AnthropicOnDemandCompaction'
         context_management:
           properties:
             edits:

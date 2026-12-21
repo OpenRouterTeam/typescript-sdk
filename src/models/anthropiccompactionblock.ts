@@ -11,6 +11,7 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 export type AnthropicCompactionBlock = {
   content: string | null;
   encryptedContent?: string | null | undefined;
+  signature?: string | undefined;
   type: "compaction";
 };
 
@@ -21,6 +22,7 @@ export const AnthropicCompactionBlock$inboundSchema: z.ZodType<
 > = z.object({
   content: z.nullable(z.string()),
   encrypted_content: z.nullable(z.string()).optional(),
+  signature: z.string().optional(),
   type: z.literal("compaction"),
 }).transform((v) => {
   return remap$(v, {
