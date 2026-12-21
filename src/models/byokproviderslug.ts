@@ -13,6 +13,7 @@ export const BYOKProviderSlug = {
   Ai21: "ai21",
   AionLabs: "aion-labs",
   Akashml: "akashml",
+  Alchemy: "alchemy",
   Alibaba: "alibaba",
   AmazonBedrock: "amazon-bedrock",
   AmazonBedrockClaudeOnAws: "amazon-bedrock/claude-on-aws",
