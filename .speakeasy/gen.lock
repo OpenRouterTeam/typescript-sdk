@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: ca6438a78b7294dd2c926c10d3b2b08d
+  docChecksum: be70ff6b5874bf11f56d71053b28ddf8
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.267
-  configChecksum: 8ff3460ca896136a835e65d6941cd8a4
+  releaseVersion: 1.5.268
+  configChecksum: 1c64c1c0445965fa79edadcf1455a62a
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -700,6 +700,8 @@ trackedFiles:
   docs/models/anthropicmessageusageiterationtype.mdx:
     id: a38abfec518c
     pristine_git_object: 643e7ca5acf238f794bbb6a64286eae13d404a6f
+  docs/models/anthropicondemandcompaction.mdx: {}
+  docs/models/anthropicondemandcompactiontype.mdx: {}
   docs/models/anthropicoutputeffort.mdx:
     id: 6740ae95b45c
     pristine_git_object: 11ac853d1f0546c40cfcf53ec9fc5cd58ff05e95
@@ -15624,6 +15626,7 @@ trackedFiles:
   src/models/anthropicmessageusageiteration.ts:
     id: fabb23153447
     pristine_git_object: 98bc74f9b419da56f4284b5aaad033c11b0cc5da
+  src/models/anthropicondemandcompaction.ts: {}
   src/models/anthropicoutputeffort.ts:
     id: 148cf525912e
     pristine_git_object: 87750c47ee40099aca9fbbdc9d5ea7f66c643cfa
@@ -25233,11 +25236,4 @@ examples:
         "200":
           text/markdown: "<value>"
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed**
-  * `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed**
-  * `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed**
-  * `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed**
-  * `openrouter.responses.send()`:  `response` **Changed**
-  * `openrouter.beta.responses.send()`:  `response` **Changed**
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.createBatches()`:  `response.results[].response.body.union(class (2)).content[].union(compaction).signature` **Added**\n* `openrouter.batch.getBatches()`:  `response.results[].response.body.union(class (2)).content[].union(compaction).signature` **Added**\n* `openrouter.batch.cancel()`:  `response.results[].response.body.union(class (2)).content[].union(compaction).signature` **Added**\n* `openrouter.batch.getResults()`:  `response.data[].response.body.union(class (2)).content[].union(compaction).signature` **Added**\n* `openrouter.presets.createPresetsMessages()`: \n  *  `request.messagesRequest` **Changed**\n"

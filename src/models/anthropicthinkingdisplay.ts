@@ -10,6 +10,7 @@ export const AnthropicThinkingDisplay = {
   Summarized: "summarized",
   Omitted: "omitted",
   Updates: "updates",
+  Titles: "titles",
 } as const;
 export type AnthropicThinkingDisplay = OpenEnum<
   typeof AnthropicThinkingDisplay

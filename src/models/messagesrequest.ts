@@ -31,6 +31,11 @@ import {
   AnthropicInputTokensTrigger$outboundSchema,
 } from "./anthropicinputtokenstrigger.js";
 import {
+  AnthropicOnDemandCompaction,
+  AnthropicOnDemandCompaction$Outbound,
+  AnthropicOnDemandCompaction$outboundSchema,
+} from "./anthropicondemandcompaction.js";
+import {
   AnthropicSafeguard,
   AnthropicSafeguard$Outbound,
   AnthropicSafeguard$outboundSchema,
@@ -558,6 +563,10 @@ export type MessagesRequest = {
    * Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching — OpenRouter converts them to the provider's native format.
    */
   cacheControl?: AnthropicCacheControlDirective | undefined;
+  /**
+   * Return a signed summary of the conversation for replay in a later request.
+   */
+  compaction?: AnthropicOnDemandCompaction | undefined;
   contextManagement?: MessagesRequestContextManagement | null | undefined;
   /**
    * Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.
@@ -1646,6 +1655,7 @@ export function messagesRequestToolUnionToJSON(
 /** @internal */
 export type MessagesRequest$Outbound = {
   cache_control?: AnthropicCacheControlDirective$Outbound | undefined;
+  compaction?: AnthropicOnDemandCompaction$Outbound | undefined;
   context_management?:
     | MessagesRequestContextManagement$Outbound
     | null
@@ -1734,6 +1744,7 @@ export const MessagesRequest$outboundSchema: z.ZodType<
   MessagesRequest
 > = z.object({
   cacheControl: AnthropicCacheControlDirective$outboundSchema.optional(),
+  compaction: AnthropicOnDemandCompaction$outboundSchema.optional(),
   contextManagement: z.nullable(
     z.lazy(() => MessagesRequestContextManagement$outboundSchema),
   ).optional(),

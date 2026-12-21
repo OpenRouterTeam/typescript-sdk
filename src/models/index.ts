@@ -81,6 +81,7 @@ export * from "./anthropicinputtransformation.js";
 export * from "./anthropiciterationcachecreation.js";
 export * from "./anthropicmessageoutputconfig.js";
 export * from "./anthropicmessageusageiteration.js";
+export * from "./anthropicondemandcompaction.js";
 export * from "./anthropicoutputeffort.js";
 export * from "./anthropicoutputtokensdetails.js";
 export * from "./anthropicplaintextsource.js";
