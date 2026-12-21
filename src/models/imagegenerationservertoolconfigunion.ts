@@ -4,19 +4,24 @@
 
 import * as z from "zod/v4";
 
-export type ImageGenerationServerToolConfigUnion = string | number | Array<any>;
+export type ImageGenerationServerToolConfigUnion =
+  | string
+  | number
+  | boolean
+  | Array<any>;
 
 /** @internal */
 export type ImageGenerationServerToolConfigUnion$Outbound =
   | string
   | number
+  | boolean
   | Array<any>;
 
 /** @internal */
 export const ImageGenerationServerToolConfigUnion$outboundSchema: z.ZodType<
   ImageGenerationServerToolConfigUnion$Outbound,
   ImageGenerationServerToolConfigUnion
-> = z.union([z.string(), z.number(), z.array(z.any())]);
+> = z.union([z.string(), z.number(), z.boolean(), z.array(z.any())]);
 
 export function imageGenerationServerToolConfigUnionToJSON(
   imageGenerationServerToolConfigUnion: ImageGenerationServerToolConfigUnion,
