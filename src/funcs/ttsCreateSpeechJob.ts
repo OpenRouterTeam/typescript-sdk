@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Create a speech generation job
  *
  * @remarks
- * Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours.
+ * Submits an asynchronous speech generation job and returns `202` with a job (`SpeechGenerationJobResponse`) as soon as it is accepted. Poll `GET /audio/speech/jobs/{jobId}` (the returned `polling_url`) until `status` is `completed` or `failed`. The body is the `POST /audio/speech` body. The audio is always delivered as a signed download URL (`output_delivery` is treated as `url`), so the request is rejected with a 400 when a URL cannot be issued for the caller: zero data retention (`provider.zdr`, or any zero-data-retention setting on the account or its guardrails, even one the synchronous request would not apply), or no workspace to store the audio in. `stream_format: "sse"`, `timestamp_granularities` and `separate_tracks` are also rejected, since a job returns one audio URL only. A job fails if the audio cannot be stored. A job that is still running after 15 minutes is cancelled and fails; results stay readable for 24 hours. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
  */
 export function ttsCreateSpeechJob(
   client: OpenRouterCore,
@@ -45,8 +45,12 @@ export function ttsCreateSpeechJob(
     | errors.PaymentRequiredResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
+    | errors.ConflictResponseError
+    | errors.PayloadTooLargeResponseError
+    | errors.UnprocessableEntityResponseError
     | errors.TooManyRequestsResponseError
     | errors.InternalServerResponseError
+    | errors.ServiceUnavailableResponseError
     | OpenRouterError
     | ResponseValidationError
     | ConnectionError
@@ -77,8 +81,12 @@ async function $do(
       | errors.PaymentRequiredResponseError
       | errors.ForbiddenResponseError
       | errors.NotFoundResponseError
+      | errors.ConflictResponseError
+      | errors.PayloadTooLargeResponseError
+      | errors.UnprocessableEntityResponseError
       | errors.TooManyRequestsResponseError
       | errors.InternalServerResponseError
+      | errors.ServiceUnavailableResponseError
       | OpenRouterError
       | ResponseValidationError
       | ConnectionError
@@ -192,8 +200,12 @@ async function $do(
     | errors.PaymentRequiredResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
+    | errors.ConflictResponseError
+    | errors.PayloadTooLargeResponseError
+    | errors.UnprocessableEntityResponseError
     | errors.TooManyRequestsResponseError
     | errors.InternalServerResponseError
+    | errors.ServiceUnavailableResponseError
     | OpenRouterError
     | ResponseValidationError
     | ConnectionError
@@ -209,8 +221,12 @@ async function $do(
     M.jsonErr(402, errors.PaymentRequiredResponseError$inboundSchema),
     M.jsonErr(403, errors.ForbiddenResponseError$inboundSchema),
     M.jsonErr(404, errors.NotFoundResponseError$inboundSchema),
+    M.jsonErr(409, errors.ConflictResponseError$inboundSchema),
+    M.jsonErr(413, errors.PayloadTooLargeResponseError$inboundSchema),
+    M.jsonErr(422, errors.UnprocessableEntityResponseError$inboundSchema),
     M.jsonErr(429, errors.TooManyRequestsResponseError$inboundSchema),
     M.jsonErr(500, errors.InternalServerResponseError$inboundSchema),
+    M.jsonErr(503, errors.ServiceUnavailableResponseError$inboundSchema),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

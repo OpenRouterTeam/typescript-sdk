@@ -31,7 +31,7 @@ import { Result } from "../types/fp.js";
  * Submit a video generation request
  *
  * @remarks
- * Submits a video generation request and returns a polling URL to check status
+ * Submits a video generation request and returns a polling URL. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
  */
 export function videoGenerationGenerate(
   client: OpenRouterCore,
@@ -45,7 +45,9 @@ export function videoGenerationGenerate(
     | errors.PaymentRequiredResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
+    | errors.ConflictResponseError
     | errors.PayloadTooLargeResponseError
+    | errors.UnprocessableEntityResponseError
     | errors.TooManyRequestsResponseError
     | errors.ClientClosedRequestResponseError
     | errors.InternalServerResponseError
@@ -80,7 +82,9 @@ async function $do(
       | errors.PaymentRequiredResponseError
       | errors.ForbiddenResponseError
       | errors.NotFoundResponseError
+      | errors.ConflictResponseError
       | errors.PayloadTooLargeResponseError
+      | errors.UnprocessableEntityResponseError
       | errors.TooManyRequestsResponseError
       | errors.ClientClosedRequestResponseError
       | errors.InternalServerResponseError
@@ -199,7 +203,9 @@ async function $do(
     | errors.PaymentRequiredResponseError
     | errors.ForbiddenResponseError
     | errors.NotFoundResponseError
+    | errors.ConflictResponseError
     | errors.PayloadTooLargeResponseError
+    | errors.UnprocessableEntityResponseError
     | errors.TooManyRequestsResponseError
     | errors.ClientClosedRequestResponseError
     | errors.InternalServerResponseError
@@ -219,7 +225,9 @@ async function $do(
     M.jsonErr(402, errors.PaymentRequiredResponseError$inboundSchema),
     M.jsonErr(403, errors.ForbiddenResponseError$inboundSchema),
     M.jsonErr(404, errors.NotFoundResponseError$inboundSchema),
+    M.jsonErr(409, errors.ConflictResponseError$inboundSchema),
     M.jsonErr(413, errors.PayloadTooLargeResponseError$inboundSchema),
+    M.jsonErr(422, errors.UnprocessableEntityResponseError$inboundSchema),
     M.jsonErr(429, errors.TooManyRequestsResponseError$inboundSchema),
     M.jsonErr(499, errors.ClientClosedRequestResponseError$inboundSchema),
     M.jsonErr(500, errors.InternalServerResponseError$inboundSchema),

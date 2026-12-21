@@ -16,7 +16,7 @@ export class VideoGeneration extends ClientSDK {
    * Submit a video generation request
    *
    * @remarks
-   * Submits a video generation request and returns a polling URL to check status
+   * Submits a video generation request and returns a polling URL. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
    */
   async generate(
     request: operations.CreateVideosRequest,

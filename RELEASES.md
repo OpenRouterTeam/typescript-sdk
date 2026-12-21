@@ -7027,3 +7027,13 @@ Based on:
 - [typescript v1.5.265] .
 ### Releases
 - [NPM v1.5.265] https://www.npmjs.com/package/@openrouter/sdk/v/1.5.265 - .
+
+## 2026-12-21 01:40:35
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.808.1 (2.960.8) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.5.266] .
+### Releases
+- [NPM v1.5.266] https://www.npmjs.com/package/@openrouter/sdk/v/1.5.266 - .

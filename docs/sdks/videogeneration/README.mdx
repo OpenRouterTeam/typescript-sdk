@@ -16,7 +16,7 @@ Video Generation endpoints
 
 ## generate
 
-Submits a video generation request and returns a polling URL to check status
+Submits a video generation request and returns a polling URL. An identical retry within 24 hours of acceptance returns the original 202 receipt, not current job status. An in-progress submission returns 409 for up to 15 minutes; an unresolved outcome then returns 503 for the rest of the claim window (24 hours from the pending deadline). Reusing a key with a different valid request returns 422.
 
 ### Example Usage
 
@@ -107,7 +107,9 @@ run();
 | errors.PaymentRequiredResponseError     | 402                                     | application/json                        |
 | errors.ForbiddenResponseError           | 403                                     | application/json                        |
 | errors.NotFoundResponseError            | 404                                     | application/json                        |
+| errors.ConflictResponseError            | 409                                     | application/json                        |
 | errors.PayloadTooLargeResponseError     | 413                                     | application/json                        |
+| errors.UnprocessableEntityResponseError | 422                                     | application/json                        |
 | errors.TooManyRequestsResponseError     | 429                                     | application/json                        |
 | errors.ClientClosedRequestResponseError | 499                                     | application/json                        |
 | errors.InternalServerResponseError      | 500                                     | application/json                        |

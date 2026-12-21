@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: b3a84b6dbc8f35fffdec63edc2356952
+  docChecksum: ea62b69e7d868077c8fd4feb1d73637d
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.265
-  configChecksum: a5b43707afdc39dca9c4c6347191ff21
+  releaseVersion: 1.5.266
+  configChecksum: 4696dfd747d72e035a9e34c23f6e0fde
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -20052,6 +20052,10 @@ examples:
           application/json: {"error": {"code": 499, "message": "The request was cancelled."}}
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "422":
+          application/json: {"error": {"code": 422, "message": "Invalid argument"}}
   getVideos:
     speakeasy-default-get-videos:
       parameters:
@@ -24764,6 +24768,12 @@ examples:
           application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
         "529":
           application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "422":
+          application/json: {"error": {"code": 422, "message": "Invalid argument"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
   listImagesJobs:
     speakeasy-default-list-images-jobs:
       parameters:
@@ -24801,6 +24811,14 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "404":
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "413":
+          application/json: {"error": {"code": 413, "message": "Request payload too large"}}
+        "422":
+          application/json: {"error": {"code": 422, "message": "Invalid argument"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
   listAudioSpeechJobs:
     speakeasy-default-list-audio-speech-jobs:
       parameters:
@@ -25217,8 +25235,6 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.credits.getCreditPurchasesSetupGuide()`: **Added**
-  * `openrouter.credits.createCreditsPurchases()`: **Added**
-  * `openrouter.credits.listCreditsPurchases()`: **Added**
-  * `openrouter.credits.listCreditsPurchasesSetup()`: **Added**
-  * `openrouter.credits.listCreditsPurchasesSkill.md()`: **Added**
+  * `openrouter.tts.createSpeechJob()`:  `error` **Changed**
+  * `openrouter.images.createJob()`:  `error` **Changed**
+  * `openrouter.videoGeneration.generate()`:  `error` **Changed**
