@@ -19407,6 +19407,7 @@ components:
           - type: 'string'
           - format: 'double'
             type: 'number'
+          - type: 'boolean'
           - items: {}
             type: 'array'
       description: 'Provider-specific image configuration options. Keys and values vary by model/provider. See https://openrouter.ai/docs/guides/overview/multimodal/image-generation for more details.'
@@ -20208,6 +20209,7 @@ components:
           - type: 'string'
           - format: 'double'
             type: 'number'
+          - type: 'boolean'
           - items: {}
             type: 'array'
       description: 'Configuration for the openrouter:image_generation server tool. Accepts all image_config params (aspect_ratio, quality, size, background, output_format, output_compression, moderation, etc.) plus a model field.'
