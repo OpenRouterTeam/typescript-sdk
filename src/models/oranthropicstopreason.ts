@@ -15,6 +15,7 @@ export const ORAnthropicStopReason = {
   PauseTurn: "pause_turn",
   Refusal: "refusal",
   Compaction: "compaction",
+  SchemaEnforcementFailed: "schema_enforcement_failed",
 } as const;
 export type ORAnthropicStopReason = OpenEnum<typeof ORAnthropicStopReason>;
 

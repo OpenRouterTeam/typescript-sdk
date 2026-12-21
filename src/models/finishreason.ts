@@ -12,6 +12,7 @@ export const FinishReason = {
   ToolCalls: "tool_calls",
   ContentFilter: "content_filter",
   FunctionCall: "function_call",
+  Error: "error",
 } as const;
 export type FinishReason = OpenEnum<typeof FinishReason>;
 
