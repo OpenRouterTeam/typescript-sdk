@@ -38,6 +38,7 @@ export const CodeEnum = {
   DataResidencyMismatch: "data_residency_mismatch",
   FlexUnavailable: "flex_unavailable",
   PermissionDenied: "permission_denied",
+  SchemaEnforcementFailed: "schema_enforcement_failed",
 } as const;
 export type CodeEnum = OpenEnum<typeof CodeEnum>;
 

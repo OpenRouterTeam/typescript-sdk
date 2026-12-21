@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: ea62b69e7d868077c8fd4feb1d73637d
+  docChecksum: ca6438a78b7294dd2c926c10d3b2b08d
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.266
-  configChecksum: 4696dfd747d72e035a9e34c23f6e0fde
+  releaseVersion: 1.5.267
+  configChecksum: 8ff3460ca896136a835e65d6941cd8a4
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25235,6 +25235,9 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.tts.createSpeechJob()`:  `error` **Changed**
-  * `openrouter.images.createJob()`:  `error` **Changed**
-  * `openrouter.videoGeneration.generate()`:  `error` **Changed**
+  * `openrouter.batch.createBatches()`:  `response.results[].response.body` **Changed**
+  * `openrouter.batch.getBatches()`:  `response.results[].response.body` **Changed**
+  * `openrouter.batch.cancel()`:  `response.results[].response.body` **Changed**
+  * `openrouter.batch.getResults()`:  `response.data[].response.body` **Changed**
+  * `openrouter.responses.send()`:  `response` **Changed**
+  * `openrouter.beta.responses.send()`:  `response` **Changed**
