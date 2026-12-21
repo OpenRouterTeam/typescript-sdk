@@ -16766,6 +16766,7 @@ components:
         - 'tool_calls'
         - 'content_filter'
         - 'function_call'
+        - 'error'
       example: 'stop'
       type: 'string'
     ForbiddenResponse:
@@ -30793,6 +30794,7 @@ components:
             - 'data_residency_mismatch'
             - 'flex_unavailable'
             - 'permission_denied'
+            - 'schema_enforcement_failed'
           title: 'CodeEnum'
           type: 'string'
         message:
@@ -31430,6 +31432,7 @@ components:
         - 'pause_turn'
         - 'refusal'
         - 'compaction'
+        - 'schema_enforcement_failed'
         - null
       example: 'end_turn'
       type:
@@ -38063,6 +38066,7 @@ components:
             - 'data_residency_mismatch'
             - 'flex_unavailable'
             - 'permission_denied'
+            - 'schema_enforcement_failed'
           type: 'string'
         message:
           type: 'string'
