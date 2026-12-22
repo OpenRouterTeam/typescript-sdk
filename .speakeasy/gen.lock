@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: ca83b0379c88216b7a60c635d16118fa
+  docChecksum: 25f40a07d6fca6704ee0e9f337d3e7e4
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.277
-  configChecksum: c326de91ebc165ae0130e3ab4647ed42
+  releaseVersion: 1.5.278
+  configChecksum: 69f4f7f722ecedc04c93669d963c0899
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -24694,7 +24694,7 @@ examples:
   createCapacityPolicy:
     speakeasy-default-create-capacity-policy:
       requestBody:
-        application/json: {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "name": "Engineering monthly budget", "policy_type": "rate_limit", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}
+        application/json: {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "name": "Engineering monthly budget", "policy_type": "rate_limit"}
       responses:
         "201":
           application/json: {"data": {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "name": "Engineering monthly budget", "policy_type": "rate_limit"}}
@@ -24758,7 +24758,7 @@ examples:
         path:
           id: "550e8400-e29b-41d4-a716-446655440000"
       requestBody:
-        application/json: {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "name": "Engineering monthly budget", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}
+        application/json: {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "name": "Engineering monthly budget"}
       responses:
         "200":
           application/json: {"data": {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "name": "Engineering monthly budget", "policy_type": "rate_limit"}}
@@ -25287,4 +25287,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.scim.listOrganizationRoleMappings()`:  `response.data[].role.enum(viewer)` **Added**\n* `openrouter.scim.createOrganizationRoleMapping()`: \n  *  `request.createScimOrganizationRoleMappingRequest.role.enum(viewer)` **Added**\n  *  `response.data.role.enum(viewer)` **Added**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrailPolicies.listCapacityPolicies()`:  `request` **Changed**\n* `openrouter.guardrailPolicies.createCapacityPolicy()`: \n  *  `request.createCapacityGuardrailPolicyRequest.workspaceId` **Changed**\n* `openrouter.guardrailPolicies.deleteCapacityPolicy()`: \n  *  `request.workspaceId` **Changed**\n* `openrouter.guardrailPolicies.getCapacityPolicy()`: \n  *  `request.workspaceId` **Changed**\n* `openrouter.guardrailPolicies.updateCapacityPolicy()`: \n  *  `request.updateCapacityGuardrailPolicyRequest.workspaceId` **Changed**\n"

@@ -1695,9 +1695,7 @@ const openRouter = new OpenRouter({
 });
 
 async function run() {
-  const result = await openRouter.guardrailPolicies.listCapacityPolicies({
-    workspaceId: "0df9e665-d932-5740-b2c7-b52af166bc11",
-  });
+  const result = await openRouter.guardrailPolicies.listCapacityPolicies();
 
   for await (const page of result) {
     console.log(page);
@@ -1725,9 +1723,7 @@ const openRouter = new OpenRouterCore({
 });
 
 async function run() {
-  const res = await guardrailPoliciesListCapacityPolicies(openRouter, {
-    workspaceId: "0df9e665-d932-5740-b2c7-b52af166bc11",
-  });
+  const res = await guardrailPoliciesListCapacityPolicies(openRouter);
   if (res.ok) {
     const { value: result } = res;
     for await (const page of result) {
@@ -1799,7 +1795,6 @@ async function run() {
       },
       name: "Engineering monthly budget",
       policyType: "rate_limit",
-      workspaceId: "0df9e665-d932-5740-b2c7-b52af166bc11",
     },
   });
 
@@ -1844,7 +1839,6 @@ async function run() {
       },
       name: "Engineering monthly budget",
       policyType: "rate_limit",
-      workspaceId: "0df9e665-d932-5740-b2c7-b52af166bc11",
     },
   });
   if (res.ok) {
@@ -2088,7 +2082,6 @@ async function run() {
         ],
       },
       name: "Engineering monthly budget",
-      workspaceId: "0df9e665-d932-5740-b2c7-b52af166bc11",
     },
   });
 
@@ -2133,7 +2126,6 @@ async function run() {
         ],
       },
       name: "Engineering monthly budget",
-      workspaceId: "0df9e665-d932-5740-b2c7-b52af166bc11",
     },
   });
   if (res.ok) {
