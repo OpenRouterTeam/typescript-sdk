@@ -30,7 +30,7 @@ export type GetMemberPolicyAssignmentGlobals = {
 };
 
 /**
- * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+ * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
  */
 export const GetMemberPolicyAssignmentPolicyType = {
   Budget: "budget",
@@ -39,7 +39,7 @@ export const GetMemberPolicyAssignmentPolicyType = {
   RateLimit: "rate_limit",
 } as const;
 /**
- * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+ * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
  */
 export type GetMemberPolicyAssignmentPolicyType = OpenEnum<
   typeof GetMemberPolicyAssignmentPolicyType
@@ -74,7 +74,7 @@ export type GetMemberPolicyAssignmentRequest = {
    */
   workspaceId?: string | undefined;
   /**
-   * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+   * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
    */
   policyType: GetMemberPolicyAssignmentPolicyType;
 };

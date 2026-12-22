@@ -13,7 +13,7 @@ import {
 } from "./guardrailpolicyassignmentstate.js";
 
 /**
- * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+ * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
  */
 export const ChangeGuardrailPolicyAssignmentRequestPolicyType = {
   Budget: "budget",
@@ -22,7 +22,7 @@ export const ChangeGuardrailPolicyAssignmentRequestPolicyType = {
   RateLimit: "rate_limit",
 } as const;
 /**
- * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+ * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
  */
 export type ChangeGuardrailPolicyAssignmentRequestPolicyType = OpenEnum<
   typeof ChangeGuardrailPolicyAssignmentRequestPolicyType
@@ -39,7 +39,7 @@ export type ChangeGuardrailPolicyAssignmentRequest = {
    */
   policyId: string;
   /**
-   * Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.
+   * Policy type the assignment is read or changed for. `rate_limit` requires capacity policy access, which is included with the Enterprise plan.
    */
   policyType: ChangeGuardrailPolicyAssignmentRequestPolicyType;
   /**
