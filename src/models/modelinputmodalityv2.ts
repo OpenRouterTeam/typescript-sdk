@@ -340,8 +340,30 @@ export type MaxContentSizeBytesUnit1 = OpenEnum<
   typeof MaxContentSizeBytesUnit1
 >;
 
+/**
+ * Largest accepted size of each decoded image
+ */
 export type MaxContentSizeBytes1 = {
   unit?: MaxContentSizeBytesUnit1 | undefined;
+  value: number;
+};
+
+export const MaxTotalContentSizeBytesUnit = {
+  Second: "second",
+  Pixel: "pixel",
+  Byte: "byte",
+  Token: "token",
+  Character: "character",
+} as const;
+export type MaxTotalContentSizeBytesUnit = OpenEnum<
+  typeof MaxTotalContentSizeBytesUnit
+>;
+
+/**
+ * Largest accepted combined size of all decoded images in one request
+ */
+export type MaxTotalContentSizeBytes = {
+  unit?: MaxTotalContentSizeBytesUnit | undefined;
   value: number;
 };
 
@@ -380,6 +402,16 @@ export type ModelInputModalityV2Role = {
   values: Array<ValueEnum3>;
 };
 
+/**
+ * Accepted width and height of each image; both sides must be in range
+ */
+export type SideLength = {
+  max?: number | undefined;
+  min?: number | undefined;
+  type: SupportedInputsTypeInteger1;
+  unit?: UnitInteger1 | undefined;
+};
+
 export const ValueEnum4 = {
   Url: "url",
   Base64: "base64",
@@ -394,9 +426,20 @@ export type Sources1 = {
 export type ModelInputModalityV2SupportedInputs2 = {
   detailLevels?: DetailLevels | undefined;
   formats?: ModelInputModalityV2Formats1 | undefined;
+  /**
+   * Largest accepted size of each decoded image
+   */
   maxContentSizeBytes?: MaxContentSizeBytes1 | undefined;
+  /**
+   * Largest accepted combined size of all decoded images in one request
+   */
+  maxTotalContentSizeBytes?: MaxTotalContentSizeBytes | undefined;
   references?: ModelInputModalityV2References1 | undefined;
   role?: ModelInputModalityV2Role | undefined;
+  /**
+   * Accepted width and height of each image; both sides must be in range
+   */
+  sideLength?: SideLength | undefined;
   sources?: Sources1 | undefined;
 };
 
@@ -1128,6 +1171,31 @@ export function maxContentSizeBytes1FromJSON(
 }
 
 /** @internal */
+export const MaxTotalContentSizeBytesUnit$inboundSchema: z.ZodType<
+  MaxTotalContentSizeBytesUnit,
+  unknown
+> = openEnums.inboundSchema(MaxTotalContentSizeBytesUnit);
+
+/** @internal */
+export const MaxTotalContentSizeBytes$inboundSchema: z.ZodType<
+  MaxTotalContentSizeBytes,
+  unknown
+> = z.object({
+  unit: MaxTotalContentSizeBytesUnit$inboundSchema.optional(),
+  value: z.int(),
+});
+
+export function maxTotalContentSizeBytesFromJSON(
+  jsonString: string,
+): SafeParseResult<MaxTotalContentSizeBytes, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MaxTotalContentSizeBytes$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MaxTotalContentSizeBytes' from JSON`,
+  );
+}
+
+/** @internal */
 export const SupportedInputsTypeInteger1$inboundSchema: z.ZodEnum<
   typeof SupportedInputsTypeInteger1
 > = z.enum(SupportedInputsTypeInteger1);
@@ -1181,6 +1249,25 @@ export function modelInputModalityV2RoleFromJSON(
 }
 
 /** @internal */
+export const SideLength$inboundSchema: z.ZodType<SideLength, unknown> = z
+  .object({
+    max: z.int().optional(),
+    min: z.int().optional(),
+    type: SupportedInputsTypeInteger1$inboundSchema,
+    unit: UnitInteger1$inboundSchema.optional(),
+  });
+
+export function sideLengthFromJSON(
+  jsonString: string,
+): SafeParseResult<SideLength, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => SideLength$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'SideLength' from JSON`,
+  );
+}
+
+/** @internal */
 export const ValueEnum4$inboundSchema: z.ZodType<ValueEnum4, unknown> =
   openEnums.inboundSchema(ValueEnum4);
 
@@ -1209,14 +1296,20 @@ export const ModelInputModalityV2SupportedInputs2$inboundSchema: z.ZodType<
   formats: z.lazy(() => ModelInputModalityV2Formats1$inboundSchema).optional(),
   max_content_size_bytes: z.lazy(() => MaxContentSizeBytes1$inboundSchema)
     .optional(),
+  max_total_content_size_bytes: z.lazy(() =>
+    MaxTotalContentSizeBytes$inboundSchema
+  ).optional(),
   references: z.lazy(() => ModelInputModalityV2References1$inboundSchema)
     .optional(),
   role: z.lazy(() => ModelInputModalityV2Role$inboundSchema).optional(),
+  side_length: z.lazy(() => SideLength$inboundSchema).optional(),
   sources: z.lazy(() => Sources1$inboundSchema).optional(),
 }).transform((v) => {
   return remap$(v, {
     "detail_levels": "detailLevels",
     "max_content_size_bytes": "maxContentSizeBytes",
+    "max_total_content_size_bytes": "maxTotalContentSizeBytes",
+    "side_length": "sideLength",
   });
 });
 
