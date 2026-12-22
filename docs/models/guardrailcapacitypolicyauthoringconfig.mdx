@@ -1,0 +1,30 @@
+---
+title: "GuardrailCapacityPolicyAuthoringConfig"
+---
+
+## Example Usage
+
+```typescript
+import { GuardrailCapacityPolicyAuthoringConfig } from "@openrouter/sdk/models";
+
+let value: GuardrailCapacityPolicyAuthoringConfig = {
+  bucketBy: [
+    "member",
+    "model",
+  ],
+  limits: [
+    {
+      limit: 100000,
+      models: "all",
+      unit: "tokens",
+    },
+  ],
+};
+```
+
+## Fields
+
+| Field                                                                                                                  | Type                                                                                                                   | Required                                                                                                               | Description                                                                                                            | Example                                                                                                                |
+| ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `bucketBy`                                                                                                             | [models.GuardrailCapacityPolicyAuthoringConfigBucketBy](../models/guardrailcapacitypolicyauthoringconfigbucketby.mdx)[] | ✔️                                                                                                     | Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.          | [<br/>"member",<br/>"model"<br/>]                                                                                      |
+| `limits`                                                                                                               | [models.GuardrailCapacityAuthoringLimit](../models/guardrailcapacityauthoringlimit.mdx)[]                               | ✔️                                                                                                     | One or more per-minute token or request limits (up to 200 entries and 200 listed models total).                        |                                                                                                                        |

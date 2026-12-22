@@ -6,10 +6,10 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import { ClosedEnum } from "../types/enums.js";
 import {
-  GuardrailCapacityPolicyConfig,
-  GuardrailCapacityPolicyConfig$Outbound,
-  GuardrailCapacityPolicyConfig$outboundSchema,
-} from "./guardrailcapacitypolicyconfig.js";
+  GuardrailCapacityPolicyAuthoringConfig,
+  GuardrailCapacityPolicyAuthoringConfig$Outbound,
+  GuardrailCapacityPolicyAuthoringConfig$outboundSchema,
+} from "./guardrailcapacitypolicyauthoringconfig.js";
 
 export const CreateCapacityGuardrailPolicyRequestPolicyType = {
   RateLimit: "rate_limit",
@@ -23,7 +23,7 @@ export type CreateCapacityGuardrailPolicyRequest = {
    * API key hashes
    */
   apiKeyHashes?: Array<string> | undefined;
-  config: GuardrailCapacityPolicyConfig;
+  config: GuardrailCapacityPolicyAuthoringConfig;
   /**
    * Make this the workspace default for its policy type. Defaults to `false`.
    */
@@ -64,7 +64,7 @@ export const CreateCapacityGuardrailPolicyRequestPolicyType$outboundSchema:
 /** @internal */
 export type CreateCapacityGuardrailPolicyRequest$Outbound = {
   api_key_hashes?: Array<string> | undefined;
-  config: GuardrailCapacityPolicyConfig$Outbound;
+  config: GuardrailCapacityPolicyAuthoringConfig$Outbound;
   is_workspace_default?: boolean | undefined;
   member_ids?: Array<string> | undefined;
   move_existing_assignments?: boolean | undefined;
@@ -81,7 +81,7 @@ export const CreateCapacityGuardrailPolicyRequest$outboundSchema: z.ZodType<
   CreateCapacityGuardrailPolicyRequest
 > = z.object({
   apiKeyHashes: z.array(z.string()).optional(),
-  config: GuardrailCapacityPolicyConfig$outboundSchema,
+  config: GuardrailCapacityPolicyAuthoringConfig$outboundSchema,
   isWorkspaceDefault: z.boolean().optional(),
   memberIds: z.array(z.string()).optional(),
   moveExistingAssignments: z.boolean().optional(),

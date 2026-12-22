@@ -12,23 +12,23 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
   GuardrailCapacityLimit,
   GuardrailCapacityLimit$inboundSchema,
-  GuardrailCapacityLimit$Outbound,
-  GuardrailCapacityLimit$outboundSchema,
 } from "./guardrailcapacitylimit.js";
 
-export const BucketBy = {
+export const GuardrailCapacityPolicyConfigBucketBy = {
   Workspace: "workspace",
   Member: "member",
   ApiKey: "api_key",
   Model: "model",
 } as const;
-export type BucketBy = OpenEnum<typeof BucketBy>;
+export type GuardrailCapacityPolicyConfigBucketBy = OpenEnum<
+  typeof GuardrailCapacityPolicyConfigBucketBy
+>;
 
 export type GuardrailCapacityPolicyConfig = {
   /**
    * Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
    */
-  bucketBy: Array<BucketBy>;
+  bucketBy: Array<GuardrailCapacityPolicyConfigBucketBy>;
   /**
    * One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
    */
@@ -36,52 +36,24 @@ export type GuardrailCapacityPolicyConfig = {
 };
 
 /** @internal */
-export const BucketBy$inboundSchema: z.ZodType<BucketBy, unknown> = openEnums
-  .inboundSchema(BucketBy);
-/** @internal */
-export const BucketBy$outboundSchema: z.ZodType<string, BucketBy> = openEnums
-  .outboundSchema(BucketBy);
+export const GuardrailCapacityPolicyConfigBucketBy$inboundSchema: z.ZodType<
+  GuardrailCapacityPolicyConfigBucketBy,
+  unknown
+> = openEnums.inboundSchema(GuardrailCapacityPolicyConfigBucketBy);
 
 /** @internal */
 export const GuardrailCapacityPolicyConfig$inboundSchema: z.ZodType<
   GuardrailCapacityPolicyConfig,
   unknown
 > = z.object({
-  bucket_by: z.array(BucketBy$inboundSchema),
+  bucket_by: z.array(GuardrailCapacityPolicyConfigBucketBy$inboundSchema),
   limits: z.array(GuardrailCapacityLimit$inboundSchema),
 }).transform((v) => {
   return remap$(v, {
     "bucket_by": "bucketBy",
   });
 });
-/** @internal */
-export type GuardrailCapacityPolicyConfig$Outbound = {
-  bucket_by: Array<string>;
-  limits: Array<GuardrailCapacityLimit$Outbound>;
-};
 
-/** @internal */
-export const GuardrailCapacityPolicyConfig$outboundSchema: z.ZodType<
-  GuardrailCapacityPolicyConfig$Outbound,
-  GuardrailCapacityPolicyConfig
-> = z.object({
-  bucketBy: z.array(BucketBy$outboundSchema),
-  limits: z.array(GuardrailCapacityLimit$outboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    bucketBy: "bucket_by",
-  });
-});
-
-export function guardrailCapacityPolicyConfigToJSON(
-  guardrailCapacityPolicyConfig: GuardrailCapacityPolicyConfig,
-): string {
-  return JSON.stringify(
-    GuardrailCapacityPolicyConfig$outboundSchema.parse(
-      guardrailCapacityPolicyConfig,
-    ),
-  );
-}
 export function guardrailCapacityPolicyConfigFromJSON(
   jsonString: string,
 ): SafeParseResult<GuardrailCapacityPolicyConfig, SDKValidationError> {

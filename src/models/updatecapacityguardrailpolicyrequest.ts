@@ -5,17 +5,17 @@
 import * as z from "zod/v4";
 import { remap as remap$ } from "../lib/primitives.js";
 import {
-  GuardrailCapacityPolicyConfig,
-  GuardrailCapacityPolicyConfig$Outbound,
-  GuardrailCapacityPolicyConfig$outboundSchema,
-} from "./guardrailcapacitypolicyconfig.js";
+  GuardrailCapacityPolicyAuthoringConfig,
+  GuardrailCapacityPolicyAuthoringConfig$Outbound,
+  GuardrailCapacityPolicyAuthoringConfig$outboundSchema,
+} from "./guardrailcapacitypolicyauthoringconfig.js";
 
 export type UpdateCapacityGuardrailPolicyRequest = {
   /**
    * Complete new list of assigned API keys. Send together with `member_ids`, or omit both to keep the stored assignments.
    */
   apiKeyHashes?: Array<string> | undefined;
-  config: GuardrailCapacityPolicyConfig;
+  config: GuardrailCapacityPolicyAuthoringConfig;
   /**
    * Omit to keep the stored default status; `false` unsets the policy as the workspace default.
    */
@@ -45,7 +45,7 @@ export type UpdateCapacityGuardrailPolicyRequest = {
 /** @internal */
 export type UpdateCapacityGuardrailPolicyRequest$Outbound = {
   api_key_hashes?: Array<string> | undefined;
-  config: GuardrailCapacityPolicyConfig$Outbound;
+  config: GuardrailCapacityPolicyAuthoringConfig$Outbound;
   is_workspace_default?: boolean | undefined;
   member_ids?: Array<string> | undefined;
   name: string;
@@ -60,7 +60,7 @@ export const UpdateCapacityGuardrailPolicyRequest$outboundSchema: z.ZodType<
   UpdateCapacityGuardrailPolicyRequest
 > = z.object({
   apiKeyHashes: z.array(z.string()).optional(),
-  config: GuardrailCapacityPolicyConfig$outboundSchema,
+  config: GuardrailCapacityPolicyAuthoringConfig$outboundSchema,
   isWorkspaceDefault: z.boolean().optional(),
   memberIds: z.array(z.string()).optional(),
   name: z.string(),
