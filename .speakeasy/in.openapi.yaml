@@ -63771,14 +63771,15 @@ paths:
               - 'false'
             example: 'true'
             type: 'string'
-        - description: 'When set to "true", return only models with zero data retention endpoints.'
+        - description: 'Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.'
           in: 'query'
           name: 'zdr'
           required: false
           schema:
-            description: 'When set to "true", return only models with zero data retention endpoints.'
+            description: 'Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.'
             enum:
               - 'true'
+              - 'strict'
             example: 'true'
             type: 'string'
         - description: 'Filter to models with endpoints in the given data region ("eu" or "us").'
