@@ -194,6 +194,7 @@ export * from "./sendchatcompletionrequest.js";
 export * from "./storeinternvaultsecret.js";
 export * from "./storevaultsecret.js";
 export * from "./submitgenerationfeedback.js";
+export * from "./submitproductfeedback.js";
 export * from "./updateaccountpolicy.js";
 export * from "./updateapikeytag.js";
 export * from "./updatebudgetpolicy.js";

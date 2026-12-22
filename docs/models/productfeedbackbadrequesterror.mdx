@@ -1,0 +1,26 @@
+---
+title: "ProductFeedbackBadRequestError"
+---
+
+## Example Usage
+
+```typescript
+import { ProductFeedbackBadRequestError } from "@openrouter/sdk/models";
+
+let value: ProductFeedbackBadRequestError = {
+  code: "<value>",
+  expected: "<value>",
+  location: "<value>",
+  path: "/usr/local/src",
+};
+```
+
+## Fields
+
+| Field                              | Type                               | Required                           | Description                        |
+| ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------------- |
+| `allowedValues`                    | *models.AllowedValue*[]            | ➖                 | N/A                                |
+| `code`                             | *string*                           | ✔️                 | N/A                                |
+| `expected`                         | *string*                           | ✔️                 | N/A                                |
+| `location`                         | *string*                           | ✔️                 | N/A                                |
+| `path`                             | *string*                           | ✔️                 | JSON Pointer to the invalid field. |
