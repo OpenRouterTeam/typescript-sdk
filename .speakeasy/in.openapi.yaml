@@ -35445,6 +35445,156 @@ components:
         - 'base_url'
         - 'created_at'
       type: 'object'
+    ProductFeedbackBadRequest:
+      properties:
+        code:
+          description: 'For field validation errors, this is validation_failed.'
+          type: 'string'
+        detail:
+          type: 'string'
+        doc_url:
+          type: 'string'
+        error:
+          $ref: '#/components/schemas/BadRequestResponseErrorData'
+        errors:
+          items:
+            properties:
+              allowed_values:
+                items:
+                  anyOf:
+                    - type: 'string'
+                    - format: 'double'
+                      type: 'number'
+                    - type: 'boolean'
+                    - type: 'null'
+                type: 'array'
+              code:
+                type: 'string'
+              expected:
+                type: 'string'
+              location:
+                type: 'string'
+              path:
+                description: 'JSON Pointer to the invalid field.'
+                type: 'string'
+            required:
+              - 'location'
+              - 'path'
+              - 'code'
+              - 'expected'
+            type: 'object'
+          type: 'array'
+        example:
+          $ref: '#/components/schemas/ProductFeedbackRequest'
+        retryable:
+          const: false
+          type: 'boolean'
+        status:
+          type: 'integer'
+        title:
+          type: 'string'
+        type:
+          type: 'string'
+      required:
+        - 'error'
+      type: 'object'
+    ProductFeedbackReceipt:
+      additionalProperties: false
+      properties:
+        data:
+          additionalProperties: false
+          properties:
+            feedback_item_id:
+              format: 'uuid'
+              type: 'string'
+            review_required:
+              const: true
+              type: 'boolean'
+            success:
+              const: true
+              type: 'boolean'
+          required:
+            - 'success'
+            - 'review_required'
+            - 'feedback_item_id'
+          type: 'object'
+      required:
+        - 'data'
+      type: 'object'
+    ProductFeedbackRequest:
+      additionalProperties: false
+      properties:
+        actual:
+          description: 'What happened instead. Up to 500 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        details:
+          description: 'Explain what happened without including secrets or personal data. Placeholders such as "test" or "n/a" are rejected. Up to 2180 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        expected:
+          description: 'What you expected to happen. Up to 500 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        impact:
+          enum:
+            - 'blocked'
+            - 'worked_around'
+            - 'friction'
+            - 'none'
+          type: 'string'
+        other_type:
+          description: 'A custom category of one to three whitespace-separated words after trimming. Up to 40 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        source:
+          default: 'api'
+          description: 'The surface the feedback came from; defaults to api.'
+          enum:
+            - 'api'
+            - 'ori'
+            - 'web'
+          type: 'string'
+        submission_id:
+          description: 'Idempotency UUID'
+          format: 'uuid'
+          type: 'string'
+        summary:
+          description: 'Summarize your feedback. Placeholders such as "test" or "n/a" are rejected. Up to 300 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        task:
+          description: 'What you were trying to do. Up to 300 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        tool:
+          description: 'A tool name or API path, up to 120 characters after trimming.'
+          pattern: '^\s*[a-zA-Z0-9_./:{}-]{1,120}\s*$'
+          type: 'string'
+        topic:
+          description: 'Use ori for Ori feedback. Other or omitted topics go to general product review.'
+          maxLength: 32
+          pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          type: 'string'
+        type:
+          enum:
+            - 'bug'
+            - 'friction'
+            - 'feature'
+            - 'docs'
+            - 'praise'
+            - 'other'
+          type: 'string'
+        user_consented:
+          const: true
+          description: 'Legacy explicit consent flag'
+          type: 'boolean'
+      required:
+        - 'type'
+        - 'impact'
+        - 'summary'
+        - 'details'
+      type: 'object'
     PromptCacheBreakpoint:
       description: 'Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style `cache_control`, OpenRouter converts the marker to that format automatically. `ttl` ("30m" or "12h") overrides the request-level `prompt_cache_options.ttl` for this boundary; 12h writes bill at the higher cache-write rate.'
       example:
@@ -54918,6 +55068,95 @@ paths:
         - 'External Users'
       x-speakeasy-group: 'externalUsers'
       x-speakeasy-name-override: 'update'
+  /feedback:
+    post:
+      description: 'Send feedback about OpenRouter. No API key is required. You can include a personal API key to associate the report with your account. HIPAA workspaces are not supported. Do not include personal data, patient information, or secrets. If you retry the same report, reuse its `submission_id`.'
+      operationId: 'submitProductFeedback'
+      requestBody:
+        content:
+          application/json:
+            example:
+              details: 'I expected a filter in settings.'
+              impact: 'worked_around'
+              summary: 'Missing filter'
+              type: 'friction'
+            schema:
+              $ref: '#/components/schemas/ProductFeedbackRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  feedback_item_id: '9773cfad-42de-446b-b1b0-f3370d5e18e3'
+                  review_required: true
+                  success: true
+              schema:
+                $ref: '#/components/schemas/ProductFeedbackReceipt'
+          description: 'Submission receipt. It does not confirm that the report passed review or was delivered.'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductFeedbackBadRequest'
+          description: 'The request is invalid. When an `errors` array is present, it lists what to correct.'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Invalid credentials'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'The supplied credential is invalid.'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Could not identify the authenticated account.'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Feedback is not available to this caller.'
+        '413':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 413
+                  message: 'Request payload too large'
+              schema:
+                $ref: '#/components/schemas/PayloadTooLargeResponse'
+          description: 'Payload Too Large - Request payload exceeds size limits'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Feedback is limited to 4 requests per minute and 20 requests per day per user, organization, or anonymous IP.'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Service temporarily unavailable'
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableResponse'
+          description: 'Service Unavailable - Service temporarily unavailable'
+      security:
+        - {}
+        - apiKey: []
+      summary: 'Submit product feedback'
+      tags:
+        - 'Feedback'
   /files:
     get:
       description: 'Lists files belonging to the workspace of the authenticating API key.'
@@ -74977,6 +75216,8 @@ tags:
     name: 'Endpoints'
   - description: 'External Users endpoints'
     name: 'External Users'
+  - description: 'Submit product feedback about OpenRouter.'
+    name: 'Feedback'
   - description: 'Files endpoints'
     name: 'Files'
   - description: 'Generation history endpoints'
