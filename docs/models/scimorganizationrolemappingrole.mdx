@@ -2,7 +2,7 @@
 title: "ScimOrganizationRoleMappingRole"
 ---
 
-Organization role granted to members of the mapped SCIM group.
+Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 
 ## Example Usage
 
@@ -17,5 +17,5 @@ let value: ScimOrganizationRoleMappingRole = "member";
 ## Values
 
 ```typescript
-"admin" | "member" | Unrecognized<string>
+"admin" | "member" | "viewer" | Unrecognized<string>
 ```

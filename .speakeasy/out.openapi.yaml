@@ -12447,7 +12447,7 @@ components:
     CreateScimGroupMappingRequest:
       properties:
         role:
-          description: 'Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).'
+          description: 'Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.'
           enum:
             - 'admin'
             - 'member'
@@ -12476,10 +12476,11 @@ components:
     CreateScimOrganizationRoleMappingRequest:
       properties:
         role:
-          description: 'Organization role granted to members of the mapped SCIM group.'
+          description: 'Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.'
           enum:
             - 'admin'
             - 'member'
+            - 'viewer'
           example: 'member'
           type: 'string'
           x-speakeasy-unknown-values: allow
@@ -39244,7 +39245,7 @@ components:
         organization_id:
           type: 'string'
         role:
-          description: 'Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).'
+          description: 'Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.'
           enum:
             - 'admin'
             - 'member'
@@ -39360,10 +39361,11 @@ components:
           description: 'Resolution order when a user is in several mapped groups; lower wins.'
           type: 'integer'
         role:
-          description: 'Organization role granted to members of the mapped SCIM group.'
+          description: 'Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.'
           enum:
             - 'admin'
             - 'member'
+            - 'viewer'
           example: 'member'
           type: 'string'
           x-speakeasy-unknown-values: allow
@@ -45304,7 +45306,7 @@ components:
     UpdateScimGroupMappingRequest:
       properties:
         role:
-          description: 'Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).'
+          description: 'Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.'
           enum:
             - 'admin'
             - 'member'
