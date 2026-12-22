@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 264b3abdec953831a0a25bdd0674d35b
+  docChecksum: 1f06fb37ca0d56fb517c7b1c57a73fdd
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.275
-  configChecksum: 88a85ec66b49ecd1803c45ecffa32519
+  releaseVersion: 1.5.276
+  configChecksum: 2244d0f8ee7a055ed00ad9e9ce134141
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -6462,6 +6462,8 @@ trackedFiles:
     pristine_git_object: 97f834634ef9a48c3e87983937473371a5796224
   docs/models/maxpromptlength.mdx: {}
   docs/models/maxpromptlengthunit.mdx: {}
+  docs/models/maxtotalcontentsizebytes.mdx: {}
+  docs/models/maxtotalcontentsizebytesunit.mdx: {}
   docs/models/mcpapprovalrequestitem.md:
     id: 2c88c9f4d7dc
     last_write_checksum: sha1:8f4b006482550cf40216991898ef3aee19f1183e
@@ -12739,6 +12741,7 @@ trackedFiles:
   docs/models/shellservertooltype.mdx:
     id: 1c0207f982d3
     pristine_git_object: 60b7ab1d8a1094570e073b81f5e0f010f62a5581
+  docs/models/sidelength.mdx: {}
   docs/models/size.md:
     id: fa13061e86ae
     last_write_checksum: sha1:18590e6cfd13d671a075480e68beecab874b614c
@@ -25284,3 +25287,12 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.stt.listModels()`:  `response.data[].endpoints[].inputModalities[].union(image).supportedInputs` **Changed**
+  * `openrouter.stt.getModel()`:  `response.endpoints[].inputModalities[].union(image).supportedInputs` **Changed**
+  * `openrouter.embeddings.listModels()`:  `response.data[].inputModalities[].union(image).supportedInputs` **Changed**
+  * `openrouter.images.listModels()`:  `response.data[].inputModalities[].union(image).supportedInputs` **Changed**
+  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[].inputModalities[].union(image).supportedInputs` **Changed**
+  * `openrouter.rerank.listModels()`:  `response.data[].inputModalities[].union(image).supportedInputs` **Changed**
+  * `openrouter.videoGeneration.listVideosModels()`:  `response.data[].inputModalities[].union(image).supportedInputs` **Changed**
