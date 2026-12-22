@@ -359,7 +359,7 @@ export class GuardrailPolicies extends ClientSDK {
    * List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.
    */
   async listCapacityPolicies(
-    request: operations.ListCapacityPoliciesRequest,
+    request?: operations.ListCapacityPoliciesRequest | undefined,
     options?: RequestOptions,
   ): Promise<
     PageIterator<operations.ListCapacityPoliciesResponse, { offset: number }>
