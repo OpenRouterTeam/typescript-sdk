@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 386d7d15f392a7fc3fd86e2614d85397
+  docChecksum: 6282f96ea753180abdf20d086e568622
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.280
-  configChecksum: 193d9eeecc53861d78e04dda533daf3b
+  releaseVersion: 1.5.281
+  configChecksum: 2566908571a4b42d3ca9532600dadd9c
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25286,4 +25286,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrailPolicies.listCapacityPolicies()`:  `response.data[].config.limits[].models` **Changed** (Breaking ⚠️)\n* `openrouter.guardrailPolicies.createCapacityPolicy()`: \n  *  `request.createCapacityGuardrailPolicyRequest.config.limits[].models` **Changed** (Breaking ⚠️)\n  *  `response.data.config.limits[].models` **Changed** (Breaking ⚠️)\n* `openrouter.guardrailPolicies.getCapacityPolicy()`:  `response.data.config.limits[].models` **Changed** (Breaking ⚠️)\n* `openrouter.guardrailPolicies.updateCapacityPolicy()`: \n  *  `request.updateCapacityGuardrailPolicyRequest.config.limits[].models` **Changed** (Breaking ⚠️)\n  *  `response.data.config.limits[].models` **Changed** (Breaking ⚠️)\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.models.list()`: \n  *  `request.zdr` **Changed**\n"
