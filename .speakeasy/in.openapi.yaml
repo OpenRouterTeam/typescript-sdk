@@ -26004,6 +26004,25 @@ components:
                   type: 'object'
                 max_content_size_bytes:
                   additionalProperties: false
+                  description: 'Largest accepted size of each decoded image'
+                  properties:
+                    unit:
+                      enum:
+                        - 'second'
+                        - 'pixel'
+                        - 'byte'
+                        - 'token'
+                        - 'character'
+                      type: 'string'
+                    value:
+                      minimum: 1
+                      type: 'integer'
+                  required:
+                    - 'value'
+                  type: 'object'
+                max_total_content_size_bytes:
+                  additionalProperties: false
+                  description: 'Largest accepted combined size of all decoded images in one request'
                   properties:
                     unit:
                       enum:
@@ -26059,6 +26078,29 @@ components:
                   required:
                     - 'type'
                     - 'values'
+                  type: 'object'
+                side_length:
+                  additionalProperties: false
+                  description: 'Accepted width and height of each image; both sides must be in range'
+                  properties:
+                    max:
+                      type: 'integer'
+                    min:
+                      type: 'integer'
+                    type:
+                      enum:
+                        - 'integer'
+                      type: 'string'
+                    unit:
+                      enum:
+                        - 'second'
+                        - 'pixel'
+                        - 'byte'
+                        - 'token'
+                        - 'character'
+                      type: 'string'
+                  required:
+                    - 'type'
                   type: 'object'
                 sources:
                   additionalProperties: false
