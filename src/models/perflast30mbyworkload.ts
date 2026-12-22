@@ -14,6 +14,7 @@ import {
   ImageGeneration,
   ImageGeneration$inboundSchema,
 } from "./imagegeneration.js";
+import { Realtime, Realtime$inboundSchema } from "./realtime.js";
 import { Rerank, Rerank$inboundSchema } from "./rerank.js";
 import { STT, STT$inboundSchema } from "./stt.js";
 import {
@@ -40,6 +41,7 @@ export type PerfLast30mByWorkload = {
   embeddings?: Embeddings | undefined;
   extractions?: Extractions | undefined;
   imageGeneration?: ImageGeneration | undefined;
+  realtime?: Realtime | undefined;
   rerank?: Rerank | undefined;
   stt?: STT | undefined;
   textGeneration?: TextGeneration | undefined;
@@ -58,6 +60,7 @@ export const PerfLast30mByWorkload$inboundSchema: z.ZodType<
   embeddings: Embeddings$inboundSchema.optional(),
   extractions: Extractions$inboundSchema.optional(),
   image_generation: ImageGeneration$inboundSchema.optional(),
+  realtime: Realtime$inboundSchema.optional(),
   rerank: Rerank$inboundSchema.optional(),
   stt: STT$inboundSchema.optional(),
   text_generation: TextGeneration$inboundSchema.optional(),

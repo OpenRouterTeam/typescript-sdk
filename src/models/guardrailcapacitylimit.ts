@@ -12,18 +12,22 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 /**
  * Apply this limit to every model.
  */
-export const ModelsEnum = {
+export const GuardrailCapacityLimitModelsEnum = {
   All: "all",
 } as const;
 /**
  * Apply this limit to every model.
  */
-export type ModelsEnum = ClosedEnum<typeof ModelsEnum>;
+export type GuardrailCapacityLimitModelsEnum = ClosedEnum<
+  typeof GuardrailCapacityLimitModelsEnum
+>;
 
 /**
  * Either `"all"` to cover every model or a non-empty list of exact model slugs.
  */
-export type Models = ModelsEnum | Array<string>;
+export type GuardrailCapacityLimitModelsUnion =
+  | GuardrailCapacityLimitModelsEnum
+  | Array<string>;
 
 /**
  * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
@@ -47,7 +51,7 @@ export type GuardrailCapacityLimit = {
   /**
    * Either `"all"` to cover every model or a non-empty list of exact model slugs.
    */
-  models: ModelsEnum | Array<string>;
+  models: GuardrailCapacityLimitModelsEnum | Array<string>;
   /**
    * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
    */
@@ -55,35 +59,26 @@ export type GuardrailCapacityLimit = {
 };
 
 /** @internal */
-export const ModelsEnum$inboundSchema: z.ZodEnum<typeof ModelsEnum> = z.enum(
-  ModelsEnum,
-);
-/** @internal */
-export const ModelsEnum$outboundSchema: z.ZodEnum<typeof ModelsEnum> =
-  ModelsEnum$inboundSchema;
+export const GuardrailCapacityLimitModelsEnum$inboundSchema: z.ZodEnum<
+  typeof GuardrailCapacityLimitModelsEnum
+> = z.enum(GuardrailCapacityLimitModelsEnum);
 
 /** @internal */
-export const Models$inboundSchema: z.ZodType<Models, unknown> = z.union([
-  ModelsEnum$inboundSchema,
+export const GuardrailCapacityLimitModelsUnion$inboundSchema: z.ZodType<
+  GuardrailCapacityLimitModelsUnion,
+  unknown
+> = z.union([
+  GuardrailCapacityLimitModelsEnum$inboundSchema,
   z.array(z.string()),
 ]);
-/** @internal */
-export type Models$Outbound = string | Array<string>;
 
-/** @internal */
-export const Models$outboundSchema: z.ZodType<Models$Outbound, Models> = z
-  .union([ModelsEnum$outboundSchema, z.array(z.string())]);
-
-export function modelsToJSON(models: Models): string {
-  return JSON.stringify(Models$outboundSchema.parse(models));
-}
-export function modelsFromJSON(
+export function guardrailCapacityLimitModelsUnionFromJSON(
   jsonString: string,
-): SafeParseResult<Models, SDKValidationError> {
+): SafeParseResult<GuardrailCapacityLimitModelsUnion, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Models$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Models' from JSON`,
+    (x) => GuardrailCapacityLimitModelsUnion$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'GuardrailCapacityLimitModelsUnion' from JSON`,
   );
 }
 
@@ -92,11 +87,6 @@ export const GuardrailCapacityLimitUnit$inboundSchema: z.ZodType<
   GuardrailCapacityLimitUnit,
   unknown
 > = openEnums.inboundSchema(GuardrailCapacityLimitUnit);
-/** @internal */
-export const GuardrailCapacityLimitUnit$outboundSchema: z.ZodType<
-  string,
-  GuardrailCapacityLimitUnit
-> = openEnums.outboundSchema(GuardrailCapacityLimitUnit);
 
 /** @internal */
 export const GuardrailCapacityLimit$inboundSchema: z.ZodType<
@@ -104,33 +94,13 @@ export const GuardrailCapacityLimit$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   limit: z.int(),
-  models: z.union([ModelsEnum$inboundSchema, z.array(z.string())]),
+  models: z.union([
+    GuardrailCapacityLimitModelsEnum$inboundSchema,
+    z.array(z.string()),
+  ]),
   unit: GuardrailCapacityLimitUnit$inboundSchema,
 });
-/** @internal */
-export type GuardrailCapacityLimit$Outbound = {
-  limit: number;
-  models: string | Array<string>;
-  unit: string;
-};
 
-/** @internal */
-export const GuardrailCapacityLimit$outboundSchema: z.ZodType<
-  GuardrailCapacityLimit$Outbound,
-  GuardrailCapacityLimit
-> = z.object({
-  limit: z.int(),
-  models: z.union([ModelsEnum$outboundSchema, z.array(z.string())]),
-  unit: GuardrailCapacityLimitUnit$outboundSchema,
-});
-
-export function guardrailCapacityLimitToJSON(
-  guardrailCapacityLimit: GuardrailCapacityLimit,
-): string {
-  return JSON.stringify(
-    GuardrailCapacityLimit$outboundSchema.parse(guardrailCapacityLimit),
-  );
-}
 export function guardrailCapacityLimitFromJSON(
   jsonString: string,
 ): SafeParseResult<GuardrailCapacityLimit, SDKValidationError> {

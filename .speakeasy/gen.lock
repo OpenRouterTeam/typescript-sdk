@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 2b51b817acbcbfb9886cb3b6e675e646
+  docChecksum: 2f20f9782cb62c2e234cec0eb236085d
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.272
-  configChecksum: 2bb34967b8ea4d0c310013e0a89f2e24
+  releaseVersion: 1.5.273
+  configChecksum: 847073bd364e933bbc3ea6abfb0b583d
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -1876,7 +1876,6 @@ trackedFiles:
   docs/models/box.mdx:
     id: 60189ae274d6
     pristine_git_object: 55fa409925b0e7e3d4b2450df703c101f67a3d0d
-  docs/models/bucketby.mdx: {}
   docs/models/budgetaccountguardrailpolicy.mdx:
     id: 298ff31bc409
     pristine_git_object: 85cd4adb90e4471fbeb6035f4700a5ecb9c3dfd6
@@ -5285,9 +5284,18 @@ trackedFiles:
   docs/models/guardrailbudgetpolicyconfig.mdx:
     id: 24366aa6d86d
     pristine_git_object: 186835a3aa3f19ae5f41e772545555ecdb47e4a6
+  docs/models/guardrailcapacityauthoringlimit.mdx: {}
+  docs/models/guardrailcapacityauthoringlimitmodelsenum.mdx: {}
+  docs/models/guardrailcapacityauthoringlimitmodelsunion.mdx: {}
+  docs/models/guardrailcapacityauthoringlimitunit.mdx: {}
   docs/models/guardrailcapacitylimit.mdx: {}
+  docs/models/guardrailcapacitylimitmodelsenum.mdx: {}
+  docs/models/guardrailcapacitylimitmodelsunion.mdx: {}
   docs/models/guardrailcapacitylimitunit.mdx: {}
+  docs/models/guardrailcapacitypolicyauthoringconfig.mdx: {}
+  docs/models/guardrailcapacitypolicyauthoringconfigbucketby.mdx: {}
   docs/models/guardrailcapacitypolicyconfig.mdx: {}
+  docs/models/guardrailcapacitypolicyconfigbucketby.mdx: {}
   docs/models/guardraildataregion.mdx:
     id: 3cac5d56218f
     pristine_git_object: 4d893b87c579a77f076856e1751b78fba195fa3f
@@ -7081,7 +7089,6 @@ trackedFiles:
   docs/models/modelresponse.mdx:
     id: b41c751b5708
     pristine_git_object: ceca43a5e0d19729f5320b7b47e2dec9f1420af4
-  docs/models/models.mdx: {}
   docs/models/modelscountresponse.mdx:
     id: 9ce251dc48fa
     pristine_git_object: c7bd6b349663b873261d53e4cbd632ad114bb1de
@@ -7093,7 +7100,6 @@ trackedFiles:
   docs/models/modelscountresponsedata.mdx:
     id: 35e5d2aa9065
     pristine_git_object: d7dff46eef5200f916f309d3dbb9ec88287b2ff3
-  docs/models/modelsenum.mdx: {}
   docs/models/modelslistresponse.mdx:
     id: e4fca550ce24
     pristine_git_object: 2a14e36bfe5ee3c0e09a04f3b055bbede5dcee51
@@ -11955,6 +11961,7 @@ trackedFiles:
   docs/models/rankingsdailyresponse.mdx:
     id: f45981aaf1df
     pristine_git_object: 8a5cd1de667a274983502683ccef9d2d6f733b1f
+  docs/models/realtime.mdx: {}
   docs/models/reasoningconfig.md:
     id: 21ecd2b7375c
     last_write_checksum: sha1:9d6c1935b81fdba42c3946830346e90748e1ef9d
@@ -16871,7 +16878,9 @@ trackedFiles:
   src/models/guardrailbudgetpolicyconfig.ts:
     id: a7c9ca00225f
     pristine_git_object: b04f3df95563c88ba8f8c962e5e9e94694c4aa17
+  src/models/guardrailcapacityauthoringlimit.ts: {}
   src/models/guardrailcapacitylimit.ts: {}
+  src/models/guardrailcapacitypolicyauthoringconfig.ts: {}
   src/models/guardrailcapacitypolicyconfig.ts: {}
   src/models/guardraildataregion.ts:
     id: 5e2e4801b177
@@ -18408,6 +18417,7 @@ trackedFiles:
   src/models/rankingsdailyresponse.ts:
     id: d4c3689c5ec7
     pristine_git_object: 9a2e44f85b3cf7e0ccbd348d4ac0bbf502355639
+  src/models/realtime.ts: {}
   src/models/reasoningcontext.ts:
     id: 999ae13f294f
     pristine_git_object: a5208eac1a026b717bd03716f04111a699a362ca
@@ -25236,3 +25246,7 @@ examples:
         "200":
           text/markdown: "<value>"
 examplesVersion: 1.0.2
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].perfLast30mByWorkload.realtime` **Added**
+  * `openrouter.endpoints.list()`:  `response.data.endpoints[].perfLast30mByWorkload.realtime` **Added**
