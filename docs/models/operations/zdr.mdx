@@ -2,7 +2,7 @@
 title: "Zdr"
 ---
 
-When set to "true", return only models with zero data retention endpoints.
+Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
 
 ## Example Usage
 
@@ -10,10 +10,12 @@ When set to "true", return only models with zero data retention endpoints.
 import { Zdr } from "@openrouter/sdk/models/operations";
 
 let value: Zdr = "true";
+
+// Open enum: unrecognized values are captured as Unrecognized<string>
 ```
 
 ## Values
 
 ```typescript
-"true"
+"true" | "strict" | Unrecognized<string>
 ```

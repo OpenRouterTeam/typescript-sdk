@@ -6,7 +6,7 @@ import * as z from "zod/v4";
 import { remap as remap$ } from "../../lib/primitives.js";
 import { safeParse } from "../../lib/schemas.js";
 import * as openEnums from "../../types/enums.js";
-import { ClosedEnum, OpenEnum } from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -101,15 +101,16 @@ export const Distillable = {
 export type Distillable = OpenEnum<typeof Distillable>;
 
 /**
- * When set to "true", return only models with zero data retention endpoints.
+ * Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
  */
 export const Zdr = {
   True: "true",
+  Strict: "strict",
 } as const;
 /**
- * When set to "true", return only models with zero data retention endpoints.
+ * Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
  */
-export type Zdr = ClosedEnum<typeof Zdr>;
+export type Zdr = OpenEnum<typeof Zdr>;
 
 /**
  * Filter to models with endpoints in the given data region ("eu" or "us").
@@ -208,7 +209,7 @@ export type GetModelsRequest = {
    */
   distillable?: Distillable | undefined;
   /**
-   * When set to "true", return only models with zero data retention endpoints.
+   * Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
    */
   zdr?: Zdr | undefined;
   /**
@@ -380,7 +381,8 @@ export const Distillable$outboundSchema: z.ZodType<string, Distillable> =
   openEnums.outboundSchema(Distillable);
 
 /** @internal */
-export const Zdr$outboundSchema: z.ZodEnum<typeof Zdr> = z.enum(Zdr);
+export const Zdr$outboundSchema: z.ZodType<string, Zdr> = openEnums
+  .outboundSchema(Zdr);
 
 /** @internal */
 export const Region$outboundSchema: z.ZodType<string, Region> = openEnums
