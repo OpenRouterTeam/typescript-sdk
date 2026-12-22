@@ -516,6 +516,7 @@ export * from "./guardrailbudgetpolicyauthoringconfig.js";
 export * from "./guardrailbudgetpolicyconfig.js";
 export * from "./guardrailcapacityauthoringlimit.js";
 export * from "./guardrailcapacitylimit.js";
+export * from "./guardrailcapacitylimitmodels.js";
 export * from "./guardrailcapacitypolicyauthoringconfig.js";
 export * from "./guardrailcapacitypolicyconfig.js";
 export * from "./guardraildataregion.js";

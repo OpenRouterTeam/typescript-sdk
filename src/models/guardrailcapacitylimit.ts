@@ -5,29 +5,13 @@
 import * as z from "zod/v4";
 import { safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
-import { ClosedEnum, OpenEnum } from "../types/enums.js";
+import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
-
-/**
- * Apply this limit to every model.
- */
-export const GuardrailCapacityLimitModelsEnum = {
-  All: "all",
-} as const;
-/**
- * Apply this limit to every model.
- */
-export type GuardrailCapacityLimitModelsEnum = ClosedEnum<
-  typeof GuardrailCapacityLimitModelsEnum
->;
-
-/**
- * Either `"all"` to cover every model or a non-empty list of exact model slugs.
- */
-export type GuardrailCapacityLimitModelsUnion =
-  | GuardrailCapacityLimitModelsEnum
-  | Array<string>;
+import {
+  GuardrailCapacityLimitModels,
+  GuardrailCapacityLimitModels$inboundSchema,
+} from "./guardrailcapacitylimitmodels.js";
 
 /**
  * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
@@ -51,36 +35,12 @@ export type GuardrailCapacityLimit = {
   /**
    * Either `"all"` to cover every model or a non-empty list of exact model slugs.
    */
-  models: GuardrailCapacityLimitModelsEnum | Array<string>;
+  models: GuardrailCapacityLimitModels;
   /**
    * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
    */
   unit: GuardrailCapacityLimitUnit;
 };
-
-/** @internal */
-export const GuardrailCapacityLimitModelsEnum$inboundSchema: z.ZodEnum<
-  typeof GuardrailCapacityLimitModelsEnum
-> = z.enum(GuardrailCapacityLimitModelsEnum);
-
-/** @internal */
-export const GuardrailCapacityLimitModelsUnion$inboundSchema: z.ZodType<
-  GuardrailCapacityLimitModelsUnion,
-  unknown
-> = z.union([
-  GuardrailCapacityLimitModelsEnum$inboundSchema,
-  z.array(z.string()),
-]);
-
-export function guardrailCapacityLimitModelsUnionFromJSON(
-  jsonString: string,
-): SafeParseResult<GuardrailCapacityLimitModelsUnion, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => GuardrailCapacityLimitModelsUnion$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'GuardrailCapacityLimitModelsUnion' from JSON`,
-  );
-}
 
 /** @internal */
 export const GuardrailCapacityLimitUnit$inboundSchema: z.ZodType<
@@ -94,10 +54,7 @@ export const GuardrailCapacityLimit$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   limit: z.int(),
-  models: z.union([
-    GuardrailCapacityLimitModelsEnum$inboundSchema,
-    z.array(z.string()),
-  ]),
+  models: GuardrailCapacityLimitModels$inboundSchema,
   unit: GuardrailCapacityLimitUnit$inboundSchema,
 });
 

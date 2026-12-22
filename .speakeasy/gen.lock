@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 53ed0404249cdc0429fe7519c88ef438
+  docChecksum: 386d7d15f392a7fc3fd86e2614d85397
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.279
-  configChecksum: 9d199312b998c48e6a03c86b717296c3
+  releaseVersion: 1.5.280
+  configChecksum: 193d9eeecc53861d78e04dda533daf3b
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -5287,12 +5287,9 @@ trackedFiles:
     id: 24366aa6d86d
     pristine_git_object: 186835a3aa3f19ae5f41e772545555ecdb47e4a6
   docs/models/guardrailcapacityauthoringlimit.mdx: {}
-  docs/models/guardrailcapacityauthoringlimitmodelsenum.mdx: {}
-  docs/models/guardrailcapacityauthoringlimitmodelsunion.mdx: {}
   docs/models/guardrailcapacityauthoringlimitunit.mdx: {}
   docs/models/guardrailcapacitylimit.mdx: {}
-  docs/models/guardrailcapacitylimitmodelsenum.mdx: {}
-  docs/models/guardrailcapacitylimitmodelsunion.mdx: {}
+  docs/models/guardrailcapacitylimitmodels.mdx: {}
   docs/models/guardrailcapacitylimitunit.mdx: {}
   docs/models/guardrailcapacitypolicyauthoringconfig.mdx: {}
   docs/models/guardrailcapacitypolicyauthoringconfigbucketby.mdx: {}
@@ -7105,6 +7102,7 @@ trackedFiles:
   docs/models/modelscountresponsedata.mdx:
     id: 35e5d2aa9065
     pristine_git_object: d7dff46eef5200f916f309d3dbb9ec88287b2ff3
+  docs/models/modelsenum.mdx: {}
   docs/models/modelslistresponse.mdx:
     id: e4fca550ce24
     pristine_git_object: 2a14e36bfe5ee3c0e09a04f3b055bbede5dcee51
@@ -16897,6 +16895,7 @@ trackedFiles:
     pristine_git_object: b04f3df95563c88ba8f8c962e5e9e94694c4aa17
   src/models/guardrailcapacityauthoringlimit.ts: {}
   src/models/guardrailcapacitylimit.ts: {}
+  src/models/guardrailcapacitylimitmodels.ts: {}
   src/models/guardrailcapacitypolicyauthoringconfig.ts: {}
   src/models/guardrailcapacitypolicyconfig.ts: {}
   src/models/guardraildataregion.ts:
@@ -25287,4 +25286,4 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.tts.createSpeech()`: \n  *  `request.speechRequest.responseFormat` **Changed**\n* `openrouter.tts.createSpeechJob()`: \n  *  `request.speechRequest.responseFormat` **Changed**\n"
+releaseNotes: "## Typescript SDK Changes:\n* `openrouter.guardrailPolicies.listCapacityPolicies()`:  `response.data[].config.limits[].models` **Changed** (Breaking ⚠️)\n* `openrouter.guardrailPolicies.createCapacityPolicy()`: \n  *  `request.createCapacityGuardrailPolicyRequest.config.limits[].models` **Changed** (Breaking ⚠️)\n  *  `response.data.config.limits[].models` **Changed** (Breaking ⚠️)\n* `openrouter.guardrailPolicies.getCapacityPolicy()`:  `response.data.config.limits[].models` **Changed** (Breaking ⚠️)\n* `openrouter.guardrailPolicies.updateCapacityPolicy()`: \n  *  `request.updateCapacityGuardrailPolicyRequest.config.limits[].models` **Changed** (Breaking ⚠️)\n  *  `response.data.config.limits[].models` **Changed** (Breaking ⚠️)\n"

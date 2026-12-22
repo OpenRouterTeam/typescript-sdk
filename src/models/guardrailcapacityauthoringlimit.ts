@@ -4,27 +4,12 @@
 
 import * as z from "zod/v4";
 import * as openEnums from "../types/enums.js";
-import { ClosedEnum, OpenEnum } from "../types/enums.js";
-
-/**
- * Apply this limit to every model.
- */
-export const GuardrailCapacityAuthoringLimitModelsEnum = {
-  All: "all",
-} as const;
-/**
- * Apply this limit to every model.
- */
-export type GuardrailCapacityAuthoringLimitModelsEnum = ClosedEnum<
-  typeof GuardrailCapacityAuthoringLimitModelsEnum
->;
-
-/**
- * Either `"all"` to cover every model or a non-empty list of exact model slugs.
- */
-export type GuardrailCapacityAuthoringLimitModelsUnion =
-  | GuardrailCapacityAuthoringLimitModelsEnum
-  | Array<string>;
+import { OpenEnum } from "../types/enums.js";
+import {
+  GuardrailCapacityLimitModels,
+  GuardrailCapacityLimitModels$Outbound,
+  GuardrailCapacityLimitModels$outboundSchema,
+} from "./guardrailcapacitylimitmodels.js";
 
 /**
  * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
@@ -48,44 +33,12 @@ export type GuardrailCapacityAuthoringLimit = {
   /**
    * Either `"all"` to cover every model or a non-empty list of exact model slugs.
    */
-  models: GuardrailCapacityAuthoringLimitModelsEnum | Array<string>;
+  models: GuardrailCapacityLimitModels;
   /**
    * Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
    */
   unit: GuardrailCapacityAuthoringLimitUnit;
 };
-
-/** @internal */
-export const GuardrailCapacityAuthoringLimitModelsEnum$outboundSchema:
-  z.ZodEnum<typeof GuardrailCapacityAuthoringLimitModelsEnum> = z.enum(
-    GuardrailCapacityAuthoringLimitModelsEnum,
-  );
-
-/** @internal */
-export type GuardrailCapacityAuthoringLimitModelsUnion$Outbound =
-  | string
-  | Array<string>;
-
-/** @internal */
-export const GuardrailCapacityAuthoringLimitModelsUnion$outboundSchema:
-  z.ZodType<
-    GuardrailCapacityAuthoringLimitModelsUnion$Outbound,
-    GuardrailCapacityAuthoringLimitModelsUnion
-  > = z.union([
-    GuardrailCapacityAuthoringLimitModelsEnum$outboundSchema,
-    z.array(z.string()),
-  ]);
-
-export function guardrailCapacityAuthoringLimitModelsUnionToJSON(
-  guardrailCapacityAuthoringLimitModelsUnion:
-    GuardrailCapacityAuthoringLimitModelsUnion,
-): string {
-  return JSON.stringify(
-    GuardrailCapacityAuthoringLimitModelsUnion$outboundSchema.parse(
-      guardrailCapacityAuthoringLimitModelsUnion,
-    ),
-  );
-}
 
 /** @internal */
 export const GuardrailCapacityAuthoringLimitUnit$outboundSchema: z.ZodType<
@@ -96,7 +49,7 @@ export const GuardrailCapacityAuthoringLimitUnit$outboundSchema: z.ZodType<
 /** @internal */
 export type GuardrailCapacityAuthoringLimit$Outbound = {
   limit: number;
-  models: string | Array<string>;
+  models: GuardrailCapacityLimitModels$Outbound;
   unit: string;
 };
 
@@ -106,10 +59,7 @@ export const GuardrailCapacityAuthoringLimit$outboundSchema: z.ZodType<
   GuardrailCapacityAuthoringLimit
 > = z.object({
   limit: z.int(),
-  models: z.union([
-    GuardrailCapacityAuthoringLimitModelsEnum$outboundSchema,
-    z.array(z.string()),
-  ]),
+  models: GuardrailCapacityLimitModels$outboundSchema,
   unit: GuardrailCapacityAuthoringLimitUnit$outboundSchema,
 });
 
