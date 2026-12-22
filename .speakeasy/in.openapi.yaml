@@ -18855,22 +18855,7 @@ components:
           minimum: 1
           type: 'integer'
         models:
-          anyOf:
-            - description: 'Apply this limit to every model.'
-              enum:
-                - 'all'
-              type: 'string'
-            - description: 'Exact model slugs covered by this limit (wildcards are not supported).'
-              example:
-                - 'openai/gpt-4o'
-              items:
-                maxLength: 255
-                minLength: 1
-                type: 'string'
-              minItems: 1
-              type: 'array'
-          description: 'Either `"all"` to cover every model or a non-empty list of exact model slugs.'
-          example: 'all'
+          $ref: '#/components/schemas/GuardrailCapacityLimitModels'
         unit:
           description: 'Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).'
           enum:
@@ -18892,22 +18877,7 @@ components:
           minimum: 1
           type: 'integer'
         models:
-          anyOf:
-            - description: 'Apply this limit to every model.'
-              enum:
-                - 'all'
-              type: 'string'
-            - description: 'Exact model slugs covered by this limit (wildcards are not supported).'
-              example:
-                - 'openai/gpt-4o'
-              items:
-                maxLength: 255
-                minLength: 1
-                type: 'string'
-              minItems: 1
-              type: 'array'
-          description: 'Either `"all"` to cover every model or a non-empty list of exact model slugs.'
-          example: 'all'
+          $ref: '#/components/schemas/GuardrailCapacityLimitModels'
         unit:
           description: 'Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).'
           enum:
@@ -18920,6 +18890,24 @@ components:
         - 'limit'
         - 'models'
       type: 'object'
+    GuardrailCapacityLimitModels:
+      anyOf:
+        - description: 'Apply this limit to every model.'
+          enum:
+            - 'all'
+          type: 'string'
+          x-speakeasy-name-override: 'ModelsEnum'
+        - description: 'Exact model slugs covered by this limit (wildcards are not supported).'
+          example:
+            - 'openai/gpt-4o'
+          items:
+            maxLength: 255
+            minLength: 1
+            type: 'string'
+          minItems: 1
+          type: 'array'
+      description: 'Either `"all"` to cover every model or a non-empty list of exact model slugs.'
+      example: 'all'
     GuardrailCapacityPolicyAuthoringConfig:
       additionalProperties: false
       example:
