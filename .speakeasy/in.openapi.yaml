@@ -8272,7 +8272,7 @@ components:
           format: 'uuid'
           type: 'string'
         policy_type:
-          description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+          description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
           enum:
             - 'budget'
             - 'model_availability'
@@ -11571,7 +11571,7 @@ components:
             - 'rate_limit'
           type: 'string'
         workspace_id:
-          description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           example: '0df9e665-d932-5740-b2c7-b52af166bc11'
           format: 'uuid'
           type: 'string'
@@ -11579,7 +11579,6 @@ components:
         - 'name'
         - 'policy_type'
         - 'config'
-        - 'workspace_id'
       type: 'object'
     CreateCreditPurchaseRequest:
       properties:
@@ -44023,14 +44022,13 @@ components:
             type: 'string'
           type: 'array'
         workspace_id:
-          description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           example: '0df9e665-d932-5740-b2c7-b52af166bc11'
           format: 'uuid'
           type: 'string'
       required:
         - 'name'
         - 'config'
-        - 'workspace_id'
       type: 'object'
     UpdateExternalUserRequest:
       additionalProperties: false
@@ -58094,12 +58092,12 @@ paths:
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
-        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
           in: 'query'
           name: 'policy_type'
           required: true
           schema:
-            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
             enum:
               - 'budget'
               - 'model_availability'
@@ -58281,12 +58279,12 @@ paths:
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
-        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
           in: 'query'
           name: 'policy_type'
           required: true
           schema:
-            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
             enum:
               - 'budget'
               - 'model_availability'
@@ -59340,12 +59338,12 @@ paths:
             maximum: 100
             minimum: 1
             type: 'integer'
-        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+        - description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           in: 'query'
           name: 'workspace_id'
-          required: true
+          required: false
           schema:
-            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
@@ -59515,12 +59513,12 @@ paths:
             example: '550e8400-e29b-41d4-a716-446655440000'
             format: 'uuid'
             type: 'string'
-        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+        - description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           in: 'query'
           name: 'workspace_id'
-          required: true
+          required: false
           schema:
-            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
@@ -59608,12 +59606,12 @@ paths:
             example: '550e8400-e29b-41d4-a716-446655440000'
             format: 'uuid'
             type: 'string'
-        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+        - description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           in: 'query'
           name: 'workspace_id'
-          required: true
+          required: false
           schema:
-            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
