@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 2f20f9782cb62c2e234cec0eb236085d
+  docChecksum: cd930f79f35ecbe32847d754ef491e4f
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.273
-  configChecksum: 847073bd364e933bbc3ea6abfb0b583d
+  releaseVersion: 1.5.274
+  configChecksum: 8cd277df4ed9127b3f9cd96757c38465
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -305,6 +305,7 @@ trackedFiles:
     last_write_checksum: sha1:3da7bc09fea68a6efb108b613b37035cfe03cda3
     pristine_git_object: 5044879001f545ec94bc2c498273bd24271af33e
     deleted: true
+  docs/models/allowedvalue.mdx: {}
   docs/models/always.md:
     id: 017ae40db277
     last_write_checksum: sha1:ad37e192d0d5375f48064a5ad6a0c3658ff5438e
@@ -4398,6 +4399,7 @@ trackedFiles:
   docs/models/errors/paymentrequiredresponseerror.mdx:
     id: b019f717fb2b
     pristine_git_object: fe19a9555a9c7aa8e4f4ccf5ca2050c0e139d0d7
+  docs/models/errors/productfeedbackbadrequesterror.mdx: {}
   docs/models/errors/provideroverloadedresponseerror.mdx:
     id: f120363b9d90
     pristine_git_object: 9c46f9b9281c82f08b6740dcb8d88e5d47d44784
@@ -5723,6 +5725,7 @@ trackedFiles:
   docs/models/imagestreamingresponsedata.mdx:
     id: e75c33d30346
     pristine_git_object: ea0a479082a3616f46f15e0e5d3994311e25c3f7
+  docs/models/impact.mdx: {}
   docs/models/incompletedetails.md:
     id: 70e90cfe66f5
     last_write_checksum: sha1:041a856de2ef1adaaea37f5c9593b60ccde12f31
@@ -10151,6 +10154,8 @@ trackedFiles:
   docs/models/operations/submitgenerationfeedbackrequest.mdx:
     id: b74ddadd8c9d
     pristine_git_object: 3f1f5e9a5e0503af5a66996c2a65751e65d628ab
+  docs/models/operations/submitproductfeedbackglobals.mdx: {}
+  docs/models/operations/submitproductfeedbackrequest.mdx: {}
   docs/models/operations/tasktype.md:
     id: 8c10844969fe
     last_write_checksum: sha1:5df90e1a08131b66a04f04d1ab325767dea670a9
@@ -11735,6 +11740,12 @@ trackedFiles:
   docs/models/privateprovider.mdx:
     id: c625619e5bf3
     pristine_git_object: aecc725a2ac3e4dfba9648b16cd8d921f7c2d856
+  docs/models/productfeedbackbadrequesterror.mdx: {}
+  docs/models/productfeedbackreceipt.mdx: {}
+  docs/models/productfeedbackreceiptdata.mdx: {}
+  docs/models/productfeedbackrequest.mdx: {}
+  docs/models/productfeedbackrequestsource.mdx: {}
+  docs/models/productfeedbackrequesttype.mdx: {}
   docs/models/profile.mdx:
     id: 8b2583827bbb
     pristine_git_object: 8f64361b4d3fcec30fa61b97d07fdd082d443020
@@ -14634,6 +14645,7 @@ trackedFiles:
   docs/sdks/extractions/README.mdx:
     id: 7b1a30cfc1d9
     pristine_git_object: d7910d525d674d5da7d984913e77be4cc72eeb71
+  docs/sdks/feedback/README.mdx: {}
   docs/sdks/files/README.md:
     id: e576d7a117f0
     last_write_checksum: sha1:b79bb5f476d0265d6eccb9c139fdbc1861b7488f
@@ -14915,6 +14927,7 @@ trackedFiles:
   src/funcs/externalUsersUpdate.ts:
     id: ac683db4ab5f
     pristine_git_object: 055b011295c191995689b2e4957ab938b0748bbc
+  src/funcs/feedbackSubmitProductFeedback.ts: {}
   src/funcs/filesDelete.ts:
     id: f46eef07df95
     pristine_git_object: 8020131a8e251e079700e939a382092a4970175d
@@ -16598,6 +16611,7 @@ trackedFiles:
   src/models/errors/paymentrequiredresponseerror.ts:
     id: f70439757fb9
     pristine_git_object: 2233930dd6384f4124825476a488df5f40eea34e
+  src/models/errors/productfeedbackbadrequesterror.ts: {}
   src/models/errors/provideroverloadedresponseerror.ts:
     id: ba8edf813fa0
     pristine_git_object: 1cb33f240c996ecdc03b67de340d48cb64a69511
@@ -17979,6 +17993,7 @@ trackedFiles:
   src/models/operations/submitgenerationfeedback.ts:
     id: 0c88d9ca4722
     pristine_git_object: 646fd903439244dc59e478dbb0c58d840b99c253
+  src/models/operations/submitproductfeedback.ts: {}
   src/models/operations/updateaccountpolicy.ts:
     id: da2410d14a44
     pristine_git_object: cfb88f6df52155783f59ced6e1458d0ccf8f4a26
@@ -18354,6 +18369,9 @@ trackedFiles:
   src/models/privateprovider.ts:
     id: bae774ca2103
     pristine_git_object: 6776b71f8e8d93d94a24756f734128a0aacde416
+  src/models/productfeedbackbadrequesterror.ts: {}
+  src/models/productfeedbackreceipt.ts: {}
+  src/models/productfeedbackrequest.ts: {}
   src/models/promptcachebreakpoint.ts:
     id: f8222f76987b
     pristine_git_object: eef96a6895234d422d0bcec4055400bf49a5b66e
@@ -19138,6 +19156,7 @@ trackedFiles:
   src/sdk/extractions.ts:
     id: 86201a09fb0f
     pristine_git_object: c4d0974157555529beea676fee87ede98f04e766
+  src/sdk/feedback.ts: {}
   src/sdk/files.ts:
     id: bb9172f41ecb
     pristine_git_object: 2fdfa89d2d3e4b589e3002aa247df62187421a9d
@@ -25245,8 +25264,26 @@ examples:
       responses:
         "200":
           text/markdown: "<value>"
+  submitProductFeedback:
+    speakeasy-default-submit-product-feedback:
+      requestBody:
+        application/json: {"details": "<value>", "impact": "none", "source": "api", "summary": "<value>", "type": "other", "user_consented": true}
+      responses:
+        "200":
+          application/json: {"data": {"feedback_item_id": "82404fad-2df6-4f4e-8be1-9e1fc7414d15", "review_required": true, "success": true}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}, "retryable": false}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "413":
+          application/json: {"error": {"code": 413, "message": "Request payload too large"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].perfLast30mByWorkload.realtime` **Added**
-  * `openrouter.endpoints.list()`:  `response.data.endpoints[].perfLast30mByWorkload.realtime` **Added**
+  * `openrouter.feedback.submitProductFeedback()`: **Added**

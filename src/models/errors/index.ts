@@ -24,6 +24,7 @@ export * from "./openrouterdefaulterror.js";
 export * from "./openroutererror.js";
 export * from "./payloadtoolargeresponseerror.js";
 export * from "./paymentrequiredresponseerror.js";
+export * from "./productfeedbackbadrequesterror.js";
 export * from "./provideroverloadedresponseerror.js";
 export * from "./requesttimeoutresponseerror.js";
 export * from "./responsesbadrequestresponseerror.js";

@@ -21,6 +21,7 @@ import { Embeddings } from "./embeddings.js";
 import { Endpoints } from "./endpoints.js";
 import { EndUsers } from "./endusers.js";
 import { ExternalUsers } from "./externalusers.js";
+import { Feedback } from "./feedback.js";
 import { Files } from "./files.js";
 import { Generations } from "./generations.js";
 import { GuardrailPolicies } from "./guardrailpolicies.js";
@@ -143,6 +144,11 @@ export class OpenRouter extends ClientSDK {
   private _endUsers?: EndUsers;
   get endUsers(): EndUsers {
     return (this._endUsers ??= new EndUsers(this._options));
+  }
+
+  private _feedback?: Feedback;
+  get feedback(): Feedback {
+    return (this._feedback ??= new Feedback(this._options));
   }
 
   private _files?: Files;
