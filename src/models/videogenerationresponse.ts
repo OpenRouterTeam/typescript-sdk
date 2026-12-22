@@ -68,7 +68,7 @@ export type VideoGenerationResponse = {
    */
   statusDetail?: StatusDetail | undefined;
   /**
-   * Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available.
+   * Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available. Absent when your key or account may see the job’s status but not download its output.
    */
   unsignedUrls?: Array<string> | undefined;
   /**
