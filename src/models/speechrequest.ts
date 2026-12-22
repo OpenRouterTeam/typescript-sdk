@@ -120,6 +120,8 @@ export const SpeechRequestResponseFormat = {
   Mp3: "mp3",
   Pcm: "pcm",
   Wav: "wav",
+  Opus: "opus",
+  Flac: "flac",
 } as const;
 /**
  * Audio output format. Defaults to `pcm`, or to `mp3` when `timestamp_granularities` is nonempty.
