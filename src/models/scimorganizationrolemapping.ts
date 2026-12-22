@@ -11,14 +11,15 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 
 /**
- * Organization role granted to members of the mapped SCIM group.
+ * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
  */
 export const ScimOrganizationRoleMappingRole = {
   Admin: "admin",
   Member: "member",
+  Viewer: "viewer",
 } as const;
 /**
- * Organization role granted to members of the mapped SCIM group.
+ * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
  */
 export type ScimOrganizationRoleMappingRole = OpenEnum<
   typeof ScimOrganizationRoleMappingRole
@@ -32,7 +33,7 @@ export type ScimOrganizationRoleMapping = {
    */
   precedence: number;
   /**
-   * Organization role granted to members of the mapped SCIM group.
+   * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
    */
   role: ScimOrganizationRoleMappingRole;
   scimGroupDisplayName: string;

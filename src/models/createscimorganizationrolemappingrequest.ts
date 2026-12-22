@@ -8,14 +8,15 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
 /**
- * Organization role granted to members of the mapped SCIM group.
+ * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
  */
 export const CreateScimOrganizationRoleMappingRequestRole = {
   Admin: "admin",
   Member: "member",
+  Viewer: "viewer",
 } as const;
 /**
- * Organization role granted to members of the mapped SCIM group.
+ * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
  */
 export type CreateScimOrganizationRoleMappingRequestRole = OpenEnum<
   typeof CreateScimOrganizationRoleMappingRequestRole
@@ -23,7 +24,7 @@ export type CreateScimOrganizationRoleMappingRequestRole = OpenEnum<
 
 export type CreateScimOrganizationRoleMappingRequest = {
   /**
-   * Organization role granted to members of the mapped SCIM group.
+   * Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
    */
   role: CreateScimOrganizationRoleMappingRequestRole;
   scimGroupId: string;

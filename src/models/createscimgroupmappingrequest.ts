@@ -8,7 +8,7 @@ import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 
 /**
- * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+ * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
  */
 export const CreateScimGroupMappingRequestRole = {
   Admin: "admin",
@@ -17,7 +17,7 @@ export const CreateScimGroupMappingRequestRole = {
   RestrictedViewer: "restricted_viewer",
 } as const;
 /**
- * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+ * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
  */
 export type CreateScimGroupMappingRequestRole = OpenEnum<
   typeof CreateScimGroupMappingRequestRole
@@ -25,7 +25,7 @@ export type CreateScimGroupMappingRequestRole = OpenEnum<
 
 export type CreateScimGroupMappingRequest = {
   /**
-   * Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+   * Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
    */
   role: CreateScimGroupMappingRequestRole;
   scimGroupId: string;
