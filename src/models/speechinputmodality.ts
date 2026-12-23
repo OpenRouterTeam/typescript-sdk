@@ -88,6 +88,10 @@ export type Turns = OpenEnum<typeof Turns>;
  */
 export type SpeechInputModalityText = {
   /**
+   * The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.
+   */
+  maxCharacters?: number | undefined;
+  /**
    * `optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.
    */
   turns?: Turns | undefined;
@@ -250,8 +254,13 @@ export const SpeechInputModalityText$inboundSchema: z.ZodType<
   SpeechInputModalityText,
   unknown
 > = z.object({
+  max_characters: z.int().optional(),
   turns: Turns$inboundSchema.optional(),
   type: z.literal("text"),
+}).transform((v) => {
+  return remap$(v, {
+    "max_characters": "maxCharacters",
+  });
 });
 
 export function speechInputModalityTextFromJSON(

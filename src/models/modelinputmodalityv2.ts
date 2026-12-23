@@ -348,6 +348,23 @@ export type MaxContentSizeBytes1 = {
   value: number;
 };
 
+export const MaxPixelsUnit = {
+  Second: "second",
+  Pixel: "pixel",
+  Byte: "byte",
+  Token: "token",
+  Character: "character",
+} as const;
+export type MaxPixelsUnit = OpenEnum<typeof MaxPixelsUnit>;
+
+/**
+ * Largest accepted pixel count (width x height) of each image
+ */
+export type MaxPixels = {
+  unit?: MaxPixelsUnit | undefined;
+  value: number;
+};
+
 export const MaxTotalContentSizeBytesUnit = {
   Second: "second",
   Pixel: "pixel",
@@ -430,6 +447,10 @@ export type ModelInputModalityV2SupportedInputs2 = {
    * Largest accepted size of each decoded image
    */
   maxContentSizeBytes?: MaxContentSizeBytes1 | undefined;
+  /**
+   * Largest accepted pixel count (width x height) of each image
+   */
+  maxPixels?: MaxPixels | undefined;
   /**
    * Largest accepted combined size of all decoded images in one request
    */
@@ -1171,6 +1192,26 @@ export function maxContentSizeBytes1FromJSON(
 }
 
 /** @internal */
+export const MaxPixelsUnit$inboundSchema: z.ZodType<MaxPixelsUnit, unknown> =
+  openEnums.inboundSchema(MaxPixelsUnit);
+
+/** @internal */
+export const MaxPixels$inboundSchema: z.ZodType<MaxPixels, unknown> = z.object({
+  unit: MaxPixelsUnit$inboundSchema.optional(),
+  value: z.int(),
+});
+
+export function maxPixelsFromJSON(
+  jsonString: string,
+): SafeParseResult<MaxPixels, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => MaxPixels$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'MaxPixels' from JSON`,
+  );
+}
+
+/** @internal */
 export const MaxTotalContentSizeBytesUnit$inboundSchema: z.ZodType<
   MaxTotalContentSizeBytesUnit,
   unknown
@@ -1296,6 +1337,7 @@ export const ModelInputModalityV2SupportedInputs2$inboundSchema: z.ZodType<
   formats: z.lazy(() => ModelInputModalityV2Formats1$inboundSchema).optional(),
   max_content_size_bytes: z.lazy(() => MaxContentSizeBytes1$inboundSchema)
     .optional(),
+  max_pixels: z.lazy(() => MaxPixels$inboundSchema).optional(),
   max_total_content_size_bytes: z.lazy(() =>
     MaxTotalContentSizeBytes$inboundSchema
   ).optional(),
@@ -1308,6 +1350,7 @@ export const ModelInputModalityV2SupportedInputs2$inboundSchema: z.ZodType<
   return remap$(v, {
     "detail_levels": "detailLevels",
     "max_content_size_bytes": "maxContentSizeBytes",
+    "max_pixels": "maxPixels",
     "max_total_content_size_bytes": "maxTotalContentSizeBytes",
     "side_length": "sideLength",
   });

@@ -51,7 +51,7 @@ export type ImageEndpoint = {
    */
   inputImageRole?: InputImageRole | undefined;
   /**
-   * Typed inputs the model accepts, following the Models API V2 document.
+   * Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.
    */
   inputModalities?: Array<ModelInputModalityV2> | undefined;
   /**
