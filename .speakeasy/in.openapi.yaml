@@ -37479,6 +37479,9 @@ components:
         max:
           format: 'double'
           type: 'number'
+        max_edge:
+          description: '`input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared.'
+          type: 'integer'
         max_pixels:
           description: '`input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.'
           type: 'integer'
