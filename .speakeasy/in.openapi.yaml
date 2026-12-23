@@ -19565,7 +19565,7 @@ components:
           example: 'edit'
           type: 'string'
         input_modalities:
-          description: 'Typed inputs the model accepts, following the Models API V2 document.'
+          description: 'Typed inputs this endpoint accepts, following the Models API V2 document. Input limits apply to this endpoint only.'
           items:
             $ref: '#/components/schemas/ModelInputModalityV2'
           minItems: 1
@@ -20680,7 +20680,7 @@ components:
           example: 'bytedance-seed/seedream-4.5'
           type: 'string'
         input_modalities:
-          description: 'Typed inputs the model accepts, following the Models API V2 document.'
+          description: 'Typed inputs the model accepts, following the Models API V2 document. Input limits cover every endpoint of the model: each is the widest any endpoint accepts, and is absent when an endpoint declares none. One endpoint may accept less; its own limits are behind the endpoints URL.'
           items:
             $ref: '#/components/schemas/ModelInputModalityV2'
           minItems: 1
@@ -25993,6 +25993,24 @@ components:
                 max_content_size_bytes:
                   additionalProperties: false
                   description: 'Largest accepted size of each decoded image'
+                  properties:
+                    unit:
+                      enum:
+                        - 'second'
+                        - 'pixel'
+                        - 'byte'
+                        - 'token'
+                        - 'character'
+                      type: 'string'
+                    value:
+                      minimum: 1
+                      type: 'integer'
+                  required:
+                    - 'value'
+                  type: 'object'
+                max_pixels:
+                  additionalProperties: false
+                  description: 'Largest accepted pixel count (width x height) of each image'
                   properties:
                     unit:
                       enum:
@@ -40253,6 +40271,10 @@ components:
       oneOf:
         - description: 'The `input` text.'
           properties:
+            max_characters:
+              description: 'The most characters `input` may hold by the limit the provider states, summed over turns. A longer request is rejected before it reaches the provider, except that ElevenLabs accepts up to 10% more. On the model, the highest limit of its endpoints. Absent: no character limit is published, which does not mean the input is unlimited.'
+              example: 10000
+              type: 'integer'
             turns:
               description: '`optional`: `input` may also be a multi-speaker turn array, which cannot be combined with `input_references`. `required`: `input` must be a turn array with at least two distinct voices. Absent: `input` is a string.'
               enum:
