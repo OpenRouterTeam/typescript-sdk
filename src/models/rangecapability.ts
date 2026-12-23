@@ -14,6 +14,10 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 export type RangeCapability = {
   max: number;
   /**
+   * `input_references` only: largest accepted longer side of each reference image, in pixels. Absent when none is declared.
+   */
+  maxEdge?: number | undefined;
+  /**
    * `input_references` only: largest accepted pixel count (width x height) of each reference image. Absent when none is declared.
    */
   maxPixels?: number | undefined;
@@ -31,12 +35,14 @@ export const RangeCapability$inboundSchema: z.ZodType<
   unknown
 > = z.object({
   max: z.number(),
+  max_edge: z.int().optional(),
   max_pixels: z.int().optional(),
   min: z.number(),
   min_edge: z.int().optional(),
   type: z.literal("range"),
 }).transform((v) => {
   return remap$(v, {
+    "max_edge": "maxEdge",
     "max_pixels": "maxPixels",
     "min_edge": "minEdge",
   });

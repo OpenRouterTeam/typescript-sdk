@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: c7f45ae2f3b2a87bc59641deb9b58458
+  docChecksum: 5215cfdb055da199e63fbcc10abd1514
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.283
-  configChecksum: 91ca4a72352c6fa963ca9cdc432d4e08
+  releaseVersion: 1.5.284
+  configChecksum: 875803652d8ba2426c3a874e8b1ba286
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25290,12 +25290,5 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `openrouter.tts.listModels()`:  `response.data[].endpoints[].inputModalities[].union(text).maxCharacters` **Added**
-  * `openrouter.tts.getModel()`:  `response.endpoints[].inputModalities[].union(text).maxCharacters` **Added**
-  * `openrouter.stt.listModels()`:  `response.data[].endpoints[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
-  * `openrouter.stt.getModel()`:  `response.endpoints[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
-  * `openrouter.embeddings.listModels()`:  `response.data[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
-  * `openrouter.images.listModels()`:  `response.data[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
-  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
-  * `openrouter.rerank.listModels()`:  `response.data[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
-  * `openrouter.videoGeneration.listVideosModels()`:  `response.data[].inputModalities[].union(image).supportedInputs.maxPixels` **Added**
+  * `openrouter.images.listModels()`:  `response.data[].supportedParameters.Map<CapabilityDescriptor>.union(range).maxEdge` **Added**
+  * `openrouter.images.listModelEndpoints()`:  `response.endpoints[].supportedParameters.Map<CapabilityDescriptor>.union(range).maxEdge` **Added**
