@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: db1a01861391a1804afaeb2776e3dab3
+  docChecksum: 038a431b9d88f6afce3105ef389a5965
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.285
-  configChecksum: 84665e520c84449724792e214ffba650
+  releaseVersion: 1.5.286
+  configChecksum: 2903eb9f44087afbbeb676eb1256e754
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25288,4 +25288,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.observability.list()`:  `response.data[].union(grafana).filterRules.groups[].rules[].field` **Changed**\n* `openrouter.observability.create()`: \n  *  `request.createObservabilityDestinationRequest.filterRules.groups[].rules[].field` **Changed**\n  *  `response.data.union(langfuse).filterRules.groups[].rules[].field` **Changed**\n* `openrouter.observability.get()`:  `response.data.union(newrelic).filterRules.groups[].rules[].field` **Changed**\n* `openrouter.observability.update()`: \n  *  `request.updateObservabilityDestinationRequest.filterRules.groups[].rules[].field` **Changed**\n  *  `response.data.union(clickhouse).filterRules.groups[].rules[].field` **Changed**\n"

@@ -59,7 +59,7 @@ export type CreateAudioTranscriptionsMultipartRequestBody = {
    */
   diarize?: boolean | undefined;
   /**
-   * The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB; send larger files as base64 JSON via input_audio, or by URL via source_url. Exactly one of file or source_url is required.
+   * The audio file to transcribe. The format is derived from the filename extension or the file part content type. Max 25 MB on buffered/non-offload paths, or up to 70 MB on Durable Object-offloaded providers; send larger files by URL via source_url. Exactly one of file or source_url is required.
    */
   file?: CreateAudioTranscriptionsMultipartFile | Blob | undefined;
   /**
