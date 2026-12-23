@@ -23,6 +23,8 @@ export const Field = {
   ApiKeyName: "api_key_name",
   FinishReason: "finish_reason",
   ZdrEnforced: "zdr_enforced",
+  StorageRestricted: "storage_restricted",
+  StorageRestrictionReasons: "storage_restriction_reasons",
   Input: "input",
   Output: "output",
   TotalCost: "total_cost",
