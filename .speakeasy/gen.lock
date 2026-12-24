@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 12fdc37187c95d08258da0e0112c6fce
+  docChecksum: 85cf6ddb702feb0263ee1f9e25ac7e66
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.287
-  configChecksum: 25f5dc4b40ad03a5fbdb5393c9f01426
+  releaseVersion: 1.5.288
+  configChecksum: 45edb4b8b67b0766be06449716e6bb85
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25288,4 +25288,12 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.batch.list()`:  `response.data[].usage.serverToolUse.webFetchRequests` **Added**\n* `openrouter.batch.createBatches()`:  `response` **Changed**\n* `openrouter.batch.getBatches()`: \n  *  `response` **Changed**\n  *  `error.usage.serverToolUse.webFetchRequests` **Added**\n* `openrouter.batch.cancel()`:  `response` **Changed**\n* `openrouter.batch.getResults()`: \n  *  `response.data[].response.body` **Changed**\n  *  `error.usage.serverToolUse.webFetchRequests` **Added**\n* `openrouter.chat.send()`:  `response` **Changed**\n* `openrouter.images.generate()`:  `response` **Changed**\n* `openrouter.images.createJob()`:  `response.usage.serverToolUse.webFetchRequests` **Added**\n* `openrouter.images.getJob()`:  `response.usage.serverToolUse.webFetchRequests` **Added**\n* `openrouter.responses.send()`:  `response` **Changed**\n* `openrouter.beta.responses.send()`:  `response` **Changed**\n"
+releaseNotes: |
+  ## Typescript SDK Changes:
+  * `openrouter.embeddings.listModels()`:  `response.data[].pricing.overrides[].minUnitIndex` **Added**
+  * `openrouter.endpoints.listZdrEndpoints()`:  `response.data[].pricing.overrides[].minUnitIndex` **Added**
+  * `openrouter.endpoints.list()`:  `response.data.endpoints[].pricing.overrides[].minUnitIndex` **Added**
+  * `openrouter.models.get()`:  `response.data.pricing.overrides[].minUnitIndex` **Added**
+  * `openrouter.models.list()`:  `response.data[].pricing.overrides[].minUnitIndex` **Added**
+  * `openrouter.models.listForUser()`:  `response.data[].pricing.overrides[].minUnitIndex` **Added**
+  * `openrouter.rerank.listModels()`:  `response.data[].pricing.overrides[].minUnitIndex` **Added**
