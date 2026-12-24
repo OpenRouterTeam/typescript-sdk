@@ -22,7 +22,7 @@ export const UtcDay = {
 export type UtcDay = OpenEnum<typeof UtcDay>;
 
 /**
- * A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price.
+ * A conditional override of the base pricing. An entry applies only when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price.
  */
 export type PricingOverride = {
   /**
@@ -53,6 +53,10 @@ export type PricingOverride = {
    * Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
    */
   minPromptTokens?: number | undefined;
+  /**
+   * Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
+   */
+  minUnitIndex?: number | undefined;
   /**
    * Overridden price in USD per token for prompt (input) processing
    */
@@ -87,6 +91,7 @@ export const PricingOverride$inboundSchema: z.ZodType<
   input_cache_write: z.string().optional(),
   input_cache_write_1h: z.string().optional(),
   min_prompt_tokens: z.number().optional(),
+  min_unit_index: z.number().optional(),
   prompt: z.string().optional(),
   utc_days: z.array(UtcDay$inboundSchema).optional(),
   utc_end: z.number().optional(),
@@ -98,6 +103,7 @@ export const PricingOverride$inboundSchema: z.ZodType<
     "input_cache_write": "inputCacheWrite",
     "input_cache_write_1h": "inputCacheWrite1h",
     "min_prompt_tokens": "minPromptTokens",
+    "min_unit_index": "minUnitIndex",
     "utc_days": "utcDays",
     "utc_end": "utcEnd",
     "utc_start": "utcStart",
