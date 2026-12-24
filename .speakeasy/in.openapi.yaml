@@ -10139,6 +10139,10 @@ components:
       example:
         type: 'web_search_preview'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         allowed_domains:
           description: 'Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.'
           items:
@@ -21804,6 +21808,10 @@ components:
             - 'example.com'
         type: 'web_search'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
         filters:
@@ -34636,6 +34644,10 @@ components:
       example:
         type: 'web_search_preview_2025_03_11'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
         filters:
@@ -34668,6 +34680,10 @@ components:
       example:
         type: 'web_search_preview'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
         filters:
@@ -47172,6 +47188,10 @@ components:
         max_results: 5
         search_context_size: 'medium'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         allowed_domains:
           description: 'Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.'
           items:
@@ -47352,6 +47372,10 @@ components:
             - 'example.com'
         type: 'web_search_2025_08_26'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         engine:
           $ref: '#/components/schemas/WebSearchEngineEnum'
         filters:
@@ -47401,6 +47425,10 @@ components:
         max_results: 5
         search_context_size: 'medium'
       properties:
+        allow_uncapped_native:
+          description: 'Set to true to let the provider''s own search run on an API key with a spend limit even when OpenRouter can''t cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace''s Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key''s remaining limit by the cost of the provider''s searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.'
+          example: true
+          type: 'boolean'
         allowed_domains:
           description: 'Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.'
           items:
