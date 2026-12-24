@@ -32,6 +32,10 @@ import {
  */
 export type WebSearchServerToolConfig = {
   /**
+   * Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.
+   */
+  allowUncappedNative?: boolean | undefined;
+  /**
    * Limit search results to these domains. Supported by Exa, Firecrawl, Parallel, Perplexity, and most native providers (Anthropic, OpenAI, SpaceXSI). Cannot be used with excluded_domains.
    */
   allowedDomains?: Array<string> | undefined;
@@ -87,6 +91,7 @@ export type WebSearchServerToolConfig = {
 
 /** @internal */
 export type WebSearchServerToolConfig$Outbound = {
+  allow_uncapped_native?: boolean | undefined;
   allowed_domains?: Array<string> | undefined;
   engine?: string | undefined;
   exclude_domains?: Array<string> | undefined;
@@ -107,6 +112,7 @@ export const WebSearchServerToolConfig$outboundSchema: z.ZodType<
   WebSearchServerToolConfig$Outbound,
   WebSearchServerToolConfig
 > = z.object({
+  allowUncappedNative: z.boolean().optional(),
   allowedDomains: z.array(z.string()).optional(),
   engine: WebSearchEngineEnum$outboundSchema.optional(),
   excludeDomains: z.array(z.string()).optional(),
@@ -122,6 +128,7 @@ export const WebSearchServerToolConfig$outboundSchema: z.ZodType<
   xSearch: XSearchOptions$outboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
+    allowUncappedNative: "allow_uncapped_native",
     allowedDomains: "allowed_domains",
     excludeDomains: "exclude_domains",
     excludedDomains: "excluded_domains",
