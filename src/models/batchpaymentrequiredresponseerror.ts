@@ -137,6 +137,10 @@ export type BatchPaymentRequiredResponseServerToolUse = {
    */
   toolCallsRequested?: number | null | undefined;
   /**
+   * Number of web fetches the provider ran with its native web fetch tool. Absent when no provider-native fetch count was reported; a fetch OpenRouter ran is counted in tool_calls_executed.
+   */
+  webFetchRequests?: number | null | undefined;
+  /**
    * Number of billed web searches run by server-side tools. A server-orchestrated search call that did not run (for example, refused by max_uses or the key spend limit) or that failed is not counted, so this can be lower than tool_calls_requested. For server-orchestrated tool calls a web search is also counted in tool_calls_requested; provider-native web search may report web_search_requests only. Do not sum the two.
    */
   webSearchRequests?: number | null | undefined;
@@ -361,11 +365,13 @@ export const BatchPaymentRequiredResponseServerToolUse$inboundSchema: z.ZodType<
 > = z.object({
   tool_calls_executed: z.nullable(z.int()).optional(),
   tool_calls_requested: z.nullable(z.int()).optional(),
+  web_fetch_requests: z.nullable(z.int()).optional(),
   web_search_requests: z.nullable(z.int()).optional(),
 }).transform((v) => {
   return remap$(v, {
     "tool_calls_executed": "toolCallsExecuted",
     "tool_calls_requested": "toolCallsRequested",
+    "web_fetch_requests": "webFetchRequests",
     "web_search_requests": "webSearchRequests",
   });
 });
