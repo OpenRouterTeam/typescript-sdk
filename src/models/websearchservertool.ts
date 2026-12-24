@@ -54,6 +54,10 @@ export type WebSearchServerToolType = ClosedEnum<
  */
 export type WebSearchServerTool = {
   /**
+   * Set to true to let the provider's own search run on an API key with a spend limit even when OpenRouter can't cap how many searches the provider runs, as with Google Search on Gemini. Takes effect only when a workspace admin has turned on uncapped native search for `openrouter:web_search` on the workspace's Server Tools page. Without both, such a request uses Exa instead. A request can then go over the key's remaining limit by the cost of the provider's searches; the overage is billed to your credits. Ignored on keys without a spend limit and when the provider accepts a search cap.
+   */
+  allowUncappedNative?: boolean | undefined;
+  /**
    * Which search engine to use. "auto" (default) uses native if the provider supports it, otherwise Exa. "native" forces the provider's built-in search. "exa" forces the Exa search API. "firecrawl" uses the Firecrawl search API. "parallel" uses the Parallel search API. "perplexity" uses the Perplexity Search API (raw ranked results).
    */
   engine?: WebSearchEngineEnum | undefined;
@@ -99,6 +103,7 @@ export const WebSearchServerTool$inboundSchema: z.ZodType<
   WebSearchServerTool,
   unknown
 > = z.object({
+  allow_uncapped_native: z.boolean().optional(),
   engine: WebSearchEngineEnum$inboundSchema.optional(),
   filters: z.nullable(WebSearchDomainFilter$inboundSchema).optional(),
   max_results: z.int().optional(),
@@ -110,6 +115,7 @@ export const WebSearchServerTool$inboundSchema: z.ZodType<
   x_search: XSearchOptions$inboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
+    "allow_uncapped_native": "allowUncappedNative",
     "max_results": "maxResults",
     "max_uses": "maxUses",
     "search_context_size": "searchContextSize",
@@ -119,6 +125,7 @@ export const WebSearchServerTool$inboundSchema: z.ZodType<
 });
 /** @internal */
 export type WebSearchServerTool$Outbound = {
+  allow_uncapped_native?: boolean | undefined;
   engine?: string | undefined;
   filters?: WebSearchDomainFilter$Outbound | null | undefined;
   max_results?: number | undefined;
@@ -135,6 +142,7 @@ export const WebSearchServerTool$outboundSchema: z.ZodType<
   WebSearchServerTool$Outbound,
   WebSearchServerTool
 > = z.object({
+  allowUncappedNative: z.boolean().optional(),
   engine: WebSearchEngineEnum$outboundSchema.optional(),
   filters: z.nullable(WebSearchDomainFilter$outboundSchema).optional(),
   maxResults: z.int().optional(),
@@ -146,6 +154,7 @@ export const WebSearchServerTool$outboundSchema: z.ZodType<
   xSearch: XSearchOptions$outboundSchema.optional(),
 }).transform((v) => {
   return remap$(v, {
+    allowUncappedNative: "allow_uncapped_native",
     maxResults: "max_results",
     maxUses: "max_uses",
     searchContextSize: "search_context_size",
