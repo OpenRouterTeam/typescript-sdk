@@ -37,6 +37,10 @@ import {
  * An endpoint whose data policy does not retain prompts by default
  */
 export type PublicZdrEndpoint = {
+  /**
+   * Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint's `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.
+   */
+  allowedPassthroughParameters?: Array<string> | undefined;
   contextLength: number;
   /**
    * Latency percentiles in milliseconds over the last 30 minutes. Latency measures time to first token. Only visible when authenticated with an API key or cookie; returns null for unauthenticated requests.
@@ -113,6 +117,7 @@ export const PublicZdrEndpoint$inboundSchema: z.ZodType<
   PublicZdrEndpoint,
   unknown
 > = z.object({
+  allowed_passthrough_parameters: z.array(z.string()).optional(),
   context_length: z.int(),
   latency_last_30m: z.nullable(PercentileStats$inboundSchema),
   max_completion_tokens: z.nullable(z.int()),
@@ -142,6 +147,7 @@ export const PublicZdrEndpoint$inboundSchema: z.ZodType<
   safety_retention: z.boolean(),
 }).transform((v) => {
   return remap$(v, {
+    "allowed_passthrough_parameters": "allowedPassthroughParameters",
     "context_length": "contextLength",
     "latency_last_30m": "latencyLast30m",
     "max_completion_tokens": "maxCompletionTokens",
