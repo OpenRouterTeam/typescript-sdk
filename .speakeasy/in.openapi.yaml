@@ -37269,6 +37269,16 @@ components:
         uptime_last_30m: 99.5
         uptime_last_5m: 100
       properties:
+        allowed_passthrough_parameters:
+          description: 'Provider-specific options this STT endpoint accepts under `provider.options`, keyed by the endpoint''s `tag`. Only present on transcription endpoints. Some providers also receive options that are not listed here.'
+          example:
+            - 'punctuate'
+            - 'diarize'
+            - 'smart_format'
+            - 'detect_language'
+          items:
+            type: 'string'
+          type: 'array'
         context_length:
           type: 'integer'
         latency_last_30m:
