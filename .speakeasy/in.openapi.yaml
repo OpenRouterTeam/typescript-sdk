@@ -12346,6 +12346,13 @@ components:
           maxLength: 80
           minLength: 1
           type: 'string'
+        extra_upstream_headers:
+          additionalProperties:
+            type: 'string'
+          description: 'Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.'
+          example:
+            X-Tenant-Id: 'acme-prod'
+          type: 'object'
         name:
           description: 'Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.'
           example: 'Acme'
@@ -44804,6 +44811,13 @@ components:
           maxLength: 80
           minLength: 1
           type: 'string'
+        extra_upstream_headers:
+          additionalProperties:
+            type: 'string'
+          description: 'Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.'
+          example:
+            X-Tenant-Id: 'acme-prod'
+          type: 'object'
       type: 'object'
     UpdateProviderRoutingConfigRequest:
       additionalProperties: false
