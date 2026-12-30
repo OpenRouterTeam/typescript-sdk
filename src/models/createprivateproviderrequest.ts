@@ -18,6 +18,10 @@ export type CreatePrivateProviderRequest = {
    */
   displayName?: string | undefined;
   /**
+   * Fixed headers sent on every request to this provider, including endpoint validation, such as an integration or tenant ID. Values are not treated as secrets, so never put a credential or personal data here. An update replaces the whole set, and an empty object clears it. Changing the set clears the validation of the endpoints under this provider. Credential, transport and OpenRouter headers are rejected. Responses never return this field.
+   */
+  extraUpstreamHeaders?: { [k: string]: string } | undefined;
+  /**
    * Provider name, shown in your activity, logs and Broadcast output. 2-64 letters, numbers, spaces, dots, underscores or hyphens. Cannot be changed later. Neither the name nor its slug may match a public provider name or slug (case-insensitive); other customers may use the same name.
    */
   name: string;
@@ -31,6 +35,7 @@ export type CreatePrivateProviderRequest = {
 export type CreatePrivateProviderRequest$Outbound = {
   base_url?: string | undefined;
   display_name?: string | undefined;
+  extra_upstream_headers?: { [k: string]: string } | undefined;
   name: string;
   slug?: string | undefined;
 };
@@ -42,12 +47,14 @@ export const CreatePrivateProviderRequest$outboundSchema: z.ZodType<
 > = z.object({
   baseUrl: z.string().optional(),
   displayName: z.string().optional(),
+  extraUpstreamHeaders: z.record(z.string(), z.string()).optional(),
   name: z.string(),
   slug: z.string().optional(),
 }).transform((v) => {
   return remap$(v, {
     baseUrl: "base_url",
     displayName: "display_name",
+    extraUpstreamHeaders: "extra_upstream_headers",
   });
 });
 
