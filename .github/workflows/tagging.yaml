@@ -11,7 +11,7 @@ permissions:
   workflow_dispatch: {}
 jobs:
   tag:
-    uses: speakeasy-api/sdk-generation-action/.github/workflows/tag.yaml@68f3bfefb79354d39358bf4699863dabd2cea0f6 # v15.60.11
+    uses: speakeasy-api/sdk-generation-action/.github/workflows/tag.yaml@df23d258ff635034e785e20576302ebf581b4c95 # v15.62.1
     with:
       registry_tags: main
     secrets:
