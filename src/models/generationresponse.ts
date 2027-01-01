@@ -236,7 +236,7 @@ export type GenerationResponseData = {
    */
   upstreamInferencePromptCost?: number | null | undefined;
   /**
-   * Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). Never discounted. Not a breakdown of upstream_inference_cost
+   * Flat per-request fee the endpoint charged for this generation in USD, or null if the endpoint has no per-request fee or the fee was not recorded (generations stored before this field existed). After any discount. Not a breakdown of upstream_inference_cost
    */
   upstreamInferenceRequestCost?: number | null | undefined;
   /**

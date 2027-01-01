@@ -1,12 +1,12 @@
 lockVersion: ""
 id: ""
 management:
-  docChecksum: 9b0d31968c52624a66e6d1a29ffe3842
+  docChecksum: e90f5a03141a73ed6b67655e4ae3bc1e
   docVersion: 1.0.0
   speakeasyVersion: 1.808.1
   generationVersion: 2.960.8
-  releaseVersion: 1.5.292
-  configChecksum: 1c6830683579d30c2ed95d288dd8ef9e
+  releaseVersion: 1.5.293
+  configChecksum: 3ca2da753930ca236ab190dc8eca080a
   repoURL: https://github.com/OpenRouterTeam/typescript-sdk.git
   installationURL: https://github.com/OpenRouterTeam/typescript-sdk
   published: true
@@ -25288,4 +25288,3 @@ examples:
         "503":
           application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `openrouter.privateProviders.create()`: \n  *  `request.createPrivateProviderRequest.extraUpstreamHeaders` **Added**\n* `openrouter.privateProviders.update()`: \n  *  `request.updatePrivateProviderRequest.extraUpstreamHeaders` **Added**\n"
