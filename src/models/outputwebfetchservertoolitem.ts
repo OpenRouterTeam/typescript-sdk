@@ -36,7 +36,7 @@ export type OutputWebFetchServerToolItem = {
   httpStatus?: number | undefined;
   id?: string | undefined;
   /**
-   * The time the content was fetched, as an ISO 8601 timestamp.
+   * The time the content was fetched from the page, as an ISO 8601 timestamp. Absent when the engine returns a page without saying when it fetched it. The `parallel` engine reports only the start of the UTC day.
    */
   retrievedAt?: string | undefined;
   status: ToolCallStatus;
